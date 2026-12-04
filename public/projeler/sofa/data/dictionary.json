@@ -1,0 +1,1378 @@
+{
+  "engineVersion": "2.1.0",
+  "variables": [
+    {
+      "key": "ageYears",
+      "label": "Yaş",
+      "labelEn": "Age",
+      "unit": "yıl",
+      "group": "context",
+      "kind": "integer",
+      "populations": [
+        "adult",
+        "pediatric"
+      ],
+      "legacyOnly": false,
+      "timing": "context",
+      "validityMinutes": null,
+      "panel": "history"
+    },
+    {
+      "key": "ageMonths",
+      "label": "Ek ay (2 yaş altı)",
+      "labelEn": "Additional months (under 2 years)",
+      "unit": "ay",
+      "group": "context",
+      "kind": "integer",
+      "populations": [
+        "pediatric"
+      ],
+      "help": "Phoenix yaş bantları için: 1 yaş 3 ay → yaş 1, ay 3.",
+      "legacyOnly": false,
+      "timing": "context",
+      "validityMinutes": null,
+      "panel": "history"
+    },
+    {
+      "key": "sex",
+      "label": "Cinsiyet",
+      "labelEn": "Sex",
+      "unit": "",
+      "group": "context",
+      "kind": "choice",
+      "populations": [
+        "adult",
+        "pediatric"
+      ],
+      "choices": [
+        {
+          "value": "female",
+          "label": "Kadın"
+        },
+        {
+          "value": "male",
+          "label": "Erkek"
+        }
+      ],
+      "legacyOnly": false,
+      "timing": "context",
+      "validityMinutes": null,
+      "panel": "history"
+    },
+    {
+      "key": "weightKg",
+      "label": "Vücut ağırlığı",
+      "labelEn": "Body weight",
+      "unit": "kg",
+      "group": "context",
+      "kind": "number",
+      "populations": [
+        "adult",
+        "pediatric"
+      ],
+      "help": "Vazopresör dozu ve idrar çıkışı (mL/kg/sa) için.",
+      "legacyOnly": false,
+      "timing": "context",
+      "validityMinutes": null,
+      "panel": "history"
+    },
+    {
+      "key": "pregnant",
+      "label": "Gebelik",
+      "labelEn": "Pregnancy",
+      "unit": "",
+      "group": "context",
+      "kind": "boolean",
+      "populations": [
+        "adult"
+      ],
+      "help": "NEWS2 gebelikte geçerli değildir.",
+      "legacyOnly": false,
+      "timing": "context",
+      "validityMinutes": null,
+      "panel": "history"
+    },
+    {
+      "key": "heartRate",
+      "label": "Nabız",
+      "labelEn": "Heart rate",
+      "unit": "/dk",
+      "group": "vitals",
+      "kind": "integer",
+      "populations": [
+        "adult",
+        "pediatric"
+      ],
+      "legacyOnly": false,
+      "timing": "vital",
+      "validityMinutes": 60,
+      "panel": "vitals"
+    },
+    {
+      "key": "sbp",
+      "label": "Sistolik KB",
+      "labelEn": "Systolic blood pressure",
+      "unit": "mmHg",
+      "group": "vitals",
+      "kind": "integer",
+      "populations": [
+        "adult",
+        "pediatric"
+      ],
+      "legacyOnly": false,
+      "timing": "vital",
+      "validityMinutes": 60,
+      "panel": "vitals"
+    },
+    {
+      "key": "dbp",
+      "label": "Diyastolik KB",
+      "labelEn": "Diastolic blood pressure",
+      "unit": "mmHg",
+      "group": "vitals",
+      "kind": "integer",
+      "populations": [
+        "adult",
+        "pediatric"
+      ],
+      "legacyOnly": false,
+      "timing": "vital",
+      "validityMinutes": 60,
+      "panel": "vitals"
+    },
+    {
+      "key": "map",
+      "label": "Ortalama arter basıncı",
+      "labelEn": "Mean arterial pressure",
+      "unit": "mmHg",
+      "group": "vitals",
+      "kind": "integer",
+      "populations": [
+        "adult",
+        "pediatric"
+      ],
+      "help": "Boş bırakılırsa sistolik ve diyastolikten hesaplanır.",
+      "legacyOnly": false,
+      "timing": "vital",
+      "validityMinutes": 60,
+      "panel": "vitals"
+    },
+    {
+      "key": "respiratoryRate",
+      "label": "Solunum sayısı",
+      "labelEn": "Respiratory rate",
+      "unit": "/dk",
+      "group": "vitals",
+      "kind": "integer",
+      "populations": [
+        "adult",
+        "pediatric"
+      ],
+      "legacyOnly": false,
+      "timing": "vital",
+      "validityMinutes": 60,
+      "panel": "vitals"
+    },
+    {
+      "key": "temperature",
+      "label": "Vücut ısısı",
+      "labelEn": "Body temperature",
+      "unit": "°C",
+      "group": "vitals",
+      "kind": "number",
+      "populations": [
+        "adult",
+        "pediatric"
+      ],
+      "legacyOnly": false,
+      "timing": "vital",
+      "validityMinutes": 60,
+      "panel": "vitals"
+    },
+    {
+      "key": "spo2",
+      "label": "SpO₂",
+      "labelEn": "SpO2",
+      "unit": "%",
+      "group": "vitals",
+      "kind": "integer",
+      "populations": [
+        "adult",
+        "pediatric"
+      ],
+      "legacyOnly": false,
+      "timing": "vital",
+      "validityMinutes": 60,
+      "panel": "vitals"
+    },
+    {
+      "key": "acvpu",
+      "label": "Bilinç (ACVPU)",
+      "labelEn": "Consciousness (ACVPU)",
+      "unit": "",
+      "group": "vitals",
+      "kind": "choice",
+      "populations": [
+        "adult",
+        "pediatric"
+      ],
+      "choices": [
+        {
+          "value": "alert",
+          "label": "A · Uyanık"
+        },
+        {
+          "value": "newConfusion",
+          "label": "C · Yeni konfüzyon"
+        },
+        {
+          "value": "voice",
+          "label": "V · Sese yanıt"
+        },
+        {
+          "value": "pain",
+          "label": "P · Ağrıya yanıt"
+        },
+        {
+          "value": "unresponsive",
+          "label": "U · Yanıtsız"
+        }
+      ],
+      "legacyOnly": false,
+      "timing": "vital",
+      "validityMinutes": 60,
+      "panel": "vitals"
+    },
+    {
+      "key": "newsScale2",
+      "label": "Hiperkapnik solunum yetmezliği (SpO₂ hedefi %88–92)",
+      "labelEn": "Hypercapnic respiratory failure (SpO2 target 88-92%)",
+      "unit": "",
+      "group": "vitals",
+      "kind": "boolean",
+      "populations": [
+        "adult"
+      ],
+      "help": "Yalnızca hekim tarafından hedef %88–92 olarak belirlendiyse işaretleyin; NEWS2 SpO₂ Skala 2 kullanılır.",
+      "legacyOnly": false,
+      "timing": "context",
+      "validityMinutes": null,
+      "panel": "bedside"
+    },
+    {
+      "key": "o2Device",
+      "label": "Oksijen / solunum desteği",
+      "labelEn": "Oxygen / respiratory support",
+      "unit": "",
+      "group": "respiratory",
+      "kind": "choice",
+      "populations": [
+        "adult",
+        "pediatric"
+      ],
+      "choices": [
+        {
+          "value": "roomAir",
+          "label": "Oda havası"
+        },
+        {
+          "value": "nasalCannula",
+          "label": "Nazal kanül"
+        },
+        {
+          "value": "simpleMask",
+          "label": "Basit yüz maskesi"
+        },
+        {
+          "value": "venturi",
+          "label": "Venturi maske"
+        },
+        {
+          "value": "reservoirMask",
+          "label": "Rezervuarlı maske"
+        },
+        {
+          "value": "hfnc",
+          "label": "Yüksek akımlı nazal (HFNC)"
+        },
+        {
+          "value": "niv",
+          "label": "CPAP / BiPAP / NIV"
+        },
+        {
+          "value": "imv",
+          "label": "İnvaziv mekanik ventilasyon"
+        },
+        {
+          "value": "ecmo",
+          "label": "ECMO"
+        }
+      ],
+      "legacyOnly": false,
+      "timing": "oxygen",
+      "validityMinutes": 720,
+      "panel": "bedside"
+    },
+    {
+      "key": "o2FlowLpm",
+      "label": "O₂ akımı",
+      "labelEn": "Oxygen flow",
+      "unit": "L/dk",
+      "group": "respiratory",
+      "kind": "number",
+      "populations": [
+        "adult",
+        "pediatric"
+      ],
+      "legacyOnly": false,
+      "timing": "oxygen",
+      "validityMinutes": 720,
+      "panel": "bedside"
+    },
+    {
+      "key": "fio2",
+      "label": "FiO₂",
+      "labelEn": "FiO2",
+      "unit": "%",
+      "group": "respiratory",
+      "kind": "number",
+      "populations": [
+        "adult",
+        "pediatric"
+      ],
+      "help": "Boş bırakılırsa cihaz ve akımdan tahmin edilir.",
+      "legacyOnly": false,
+      "timing": "oxygen",
+      "validityMinutes": 720,
+      "panel": "bedside"
+    },
+    {
+      "key": "pao2",
+      "label": "PaO₂",
+      "labelEn": "PaO2",
+      "unit": "mmHg",
+      "group": "respiratory",
+      "kind": "number",
+      "populations": [
+        "adult",
+        "pediatric"
+      ],
+      "legacyOnly": false,
+      "timing": "bloodGas",
+      "validityMinutes": 360,
+      "panel": "bloodGas"
+    },
+    {
+      "key": "paCo2",
+      "label": "PaCO₂",
+      "labelEn": "PaCO2",
+      "unit": "mmHg",
+      "group": "respiratory",
+      "kind": "number",
+      "populations": [
+        "adult",
+        "pediatric"
+      ],
+      "legacyOnly": false,
+      "timing": "bloodGas",
+      "validityMinutes": 360,
+      "panel": "bloodGas"
+    },
+    {
+      "key": "paO2Fio2",
+      "label": "PaO₂/FiO₂",
+      "labelEn": "PaO2/FiO2",
+      "unit": "mmHg",
+      "group": "respiratory",
+      "kind": "number",
+      "populations": [
+        "adult",
+        "pediatric"
+      ],
+      "help": "Boş bırakılırsa PaO₂ ve FiO₂'den hesaplanır.",
+      "legacyOnly": false,
+      "timing": "bloodGas",
+      "validityMinutes": 360,
+      "panel": "bloodGas"
+    },
+    {
+      "key": "ph",
+      "label": "pH",
+      "labelEn": "pH",
+      "unit": "",
+      "group": "respiratory",
+      "kind": "number",
+      "populations": [
+        "adult",
+        "pediatric"
+      ],
+      "legacyOnly": false,
+      "timing": "bloodGas",
+      "validityMinutes": 360,
+      "panel": "bloodGas"
+    },
+    {
+      "key": "hco3",
+      "label": "HCO₃",
+      "labelEn": "HCO3",
+      "unit": "mmol/L",
+      "group": "respiratory",
+      "kind": "number",
+      "populations": [
+        "adult",
+        "pediatric"
+      ],
+      "legacyOnly": false,
+      "timing": "bloodGas",
+      "validityMinutes": 360,
+      "panel": "bloodGas"
+    },
+    {
+      "key": "lactate",
+      "label": "Laktat",
+      "labelEn": "Lactate",
+      "unit": "mmol/L",
+      "group": "respiratory",
+      "kind": "number",
+      "populations": [
+        "adult",
+        "pediatric"
+      ],
+      "legacyOnly": false,
+      "timing": "bloodGas",
+      "validityMinutes": 360,
+      "panel": "bloodGas"
+    },
+    {
+      "key": "norepinephrine",
+      "label": "Norepinefrin (baz)",
+      "labelEn": "Norepinephrine (base)",
+      "unit": "µg/kg/dk",
+      "group": "cardiovascular",
+      "kind": "number",
+      "populations": [
+        "adult",
+        "pediatric"
+      ],
+      "help": "SOFA-2 baz dozu kullanır: 1 mg baz = 2 mg bitartarat monohidrat. En az 1 saattir sürekli infüzyonda olmalı.",
+      "legacyOnly": false,
+      "timing": "infusion",
+      "validityMinutes": 1440,
+      "panel": "bedside"
+    },
+    {
+      "key": "epinephrine",
+      "label": "Adrenalin",
+      "labelEn": "Epinephrine",
+      "unit": "µg/kg/dk",
+      "group": "cardiovascular",
+      "kind": "number",
+      "populations": [
+        "adult",
+        "pediatric"
+      ],
+      "legacyOnly": false,
+      "timing": "infusion",
+      "validityMinutes": 1440,
+      "panel": "bedside"
+    },
+    {
+      "key": "dopamine",
+      "label": "Dopamin",
+      "labelEn": "Dopamine",
+      "unit": "µg/kg/dk",
+      "group": "cardiovascular",
+      "kind": "number",
+      "populations": [
+        "adult",
+        "pediatric"
+      ],
+      "legacyOnly": false,
+      "timing": "infusion",
+      "validityMinutes": 1440,
+      "panel": "bedside"
+    },
+    {
+      "key": "dobutamine",
+      "label": "Dobutamin",
+      "labelEn": "Dobutamine",
+      "unit": "µg/kg/dk",
+      "group": "cardiovascular",
+      "kind": "number",
+      "populations": [
+        "adult",
+        "pediatric"
+      ],
+      "legacyOnly": false,
+      "timing": "infusion",
+      "validityMinutes": 1440,
+      "panel": "bedside"
+    },
+    {
+      "key": "vasopressin",
+      "label": "Vazopressin infüzyonu",
+      "labelEn": "Vasopressin infusion",
+      "unit": "",
+      "group": "cardiovascular",
+      "kind": "boolean",
+      "populations": [
+        "adult",
+        "pediatric"
+      ],
+      "legacyOnly": false,
+      "timing": "infusion",
+      "validityMinutes": 1440,
+      "panel": "bedside"
+    },
+    {
+      "key": "otherVasoactive",
+      "label": "Diğer vazoaktif / inotrop",
+      "labelEn": "Other vasoactive / inotrope",
+      "unit": "",
+      "group": "cardiovascular",
+      "kind": "boolean",
+      "populations": [
+        "adult",
+        "pediatric"
+      ],
+      "help": "Fenilefrin, milrinon, levosimendan vb.",
+      "legacyOnly": false,
+      "timing": "infusion",
+      "validityMinutes": 1440,
+      "panel": "bedside"
+    },
+    {
+      "key": "mechanicalSupport",
+      "label": "Mekanik dolaşım desteği",
+      "labelEn": "Mechanical circulatory support",
+      "unit": "",
+      "group": "cardiovascular",
+      "kind": "boolean",
+      "populations": [
+        "adult",
+        "pediatric"
+      ],
+      "help": "IABP, VA-ECMO, Impella, LVAD.",
+      "legacyOnly": false,
+      "timing": "infusion",
+      "validityMinutes": 1440,
+      "panel": "bedside"
+    },
+    {
+      "key": "vasoactiveUnavailable",
+      "label": "Vazoaktif verilemiyor / tedavi sınırı",
+      "labelEn": "Vasoactives unavailable / ceiling of care",
+      "unit": "",
+      "group": "cardiovascular",
+      "kind": "boolean",
+      "populations": [
+        "adult"
+      ],
+      "help": "SOFA-2 bu durumda yalnızca OAB eşiklerini kullanır.",
+      "legacyOnly": false,
+      "timing": "infusion",
+      "validityMinutes": 1440,
+      "panel": "bedside"
+    },
+    {
+      "key": "gcsE",
+      "label": "GKS Göz (E)",
+      "labelEn": "GCS eye (E)",
+      "unit": "",
+      "group": "neuro",
+      "kind": "integer",
+      "populations": [
+        "adult",
+        "pediatric"
+      ],
+      "legacyOnly": false,
+      "timing": "vital",
+      "validityMinutes": 60,
+      "panel": "bedside"
+    },
+    {
+      "key": "gcsV",
+      "label": "GKS Sözel (V)",
+      "labelEn": "GCS verbal (V)",
+      "unit": "",
+      "group": "neuro",
+      "kind": "integer",
+      "populations": [
+        "adult",
+        "pediatric"
+      ],
+      "legacyOnly": false,
+      "timing": "vital",
+      "validityMinutes": 60,
+      "panel": "bedside"
+    },
+    {
+      "key": "gcsM",
+      "label": "GKS Motor (M)",
+      "labelEn": "GCS motor (M)",
+      "unit": "",
+      "group": "neuro",
+      "kind": "integer",
+      "populations": [
+        "adult",
+        "pediatric"
+      ],
+      "legacyOnly": false,
+      "timing": "vital",
+      "validityMinutes": 60,
+      "panel": "bedside"
+    },
+    {
+      "key": "gcs",
+      "label": "Glasgow Koma Skalası",
+      "labelEn": "Glasgow Coma Scale",
+      "unit": "",
+      "group": "neuro",
+      "kind": "integer",
+      "populations": [
+        "adult",
+        "pediatric"
+      ],
+      "help": "E+V+M girildiyse otomatik toplanır.",
+      "legacyOnly": false,
+      "timing": "vital",
+      "validityMinutes": 60,
+      "panel": "bedside"
+    },
+    {
+      "key": "sedated",
+      "label": "Sedasyon altında",
+      "labelEn": "Sedated",
+      "unit": "",
+      "group": "neuro",
+      "kind": "boolean",
+      "populations": [
+        "adult",
+        "pediatric"
+      ],
+      "help": "Sedasyon öncesi son GKS'yi girin (SOFA-2 kuralı).",
+      "legacyOnly": false,
+      "timing": "infusion",
+      "validityMinutes": 1440,
+      "panel": "bedside"
+    },
+    {
+      "key": "deliriumDrugs",
+      "label": "Deliryum için ilaç tedavisi",
+      "labelEn": "Drug treatment for delirium",
+      "unit": "",
+      "group": "neuro",
+      "kind": "boolean",
+      "populations": [
+        "adult"
+      ],
+      "legacyOnly": false,
+      "timing": "infusion",
+      "validityMinutes": 1440,
+      "panel": "bedside"
+    },
+    {
+      "key": "pupilsFixedBilateral",
+      "label": "İki taraflı fiks pupil",
+      "labelEn": "Bilateral fixed pupils",
+      "unit": "",
+      "group": "neuro",
+      "kind": "boolean",
+      "populations": [
+        "pediatric"
+      ],
+      "legacyOnly": false,
+      "timing": "vital",
+      "validityMinutes": 60,
+      "panel": "bedside"
+    },
+    {
+      "key": "creatinine",
+      "label": "Kreatinin",
+      "labelEn": "Creatinine",
+      "unit": "mg/dL",
+      "group": "renal",
+      "kind": "number",
+      "populations": [
+        "adult",
+        "pediatric"
+      ],
+      "legacyOnly": false,
+      "timing": "lab",
+      "validityMinutes": 1440,
+      "panel": "biochemistry"
+    },
+    {
+      "key": "urineOutputCategory",
+      "label": "İdrar çıkışı",
+      "labelEn": "Urine output",
+      "unit": "",
+      "group": "renal",
+      "kind": "choice",
+      "populations": [
+        "adult",
+        "pediatric"
+      ],
+      "choices": [
+        {
+          "value": "normal",
+          "label": "≥0,5 mL/kg/sa"
+        },
+        {
+          "value": "lt05For6h",
+          "label": "<0,5 mL/kg/sa, 6–12 saat"
+        },
+        {
+          "value": "lt05For12h",
+          "label": "<0,5 mL/kg/sa, ≥12 saat"
+        },
+        {
+          "value": "lt03For24h",
+          "label": "<0,3 mL/kg/sa, ≥24 saat"
+        },
+        {
+          "value": "anuria12h",
+          "label": "Anüri ≥12 saat"
+        }
+      ],
+      "legacyOnly": false,
+      "timing": "lab",
+      "validityMinutes": 1440,
+      "panel": "bedside"
+    },
+    {
+      "key": "urineOutput24hMl",
+      "label": "24 saatlik idrar",
+      "labelEn": "24-hour urine output",
+      "unit": "mL/gün",
+      "group": "renal",
+      "kind": "number",
+      "populations": [
+        "adult",
+        "pediatric"
+      ],
+      "help": "Yalnızca SOFA-1 için.",
+      "legacyOnly": false,
+      "timing": "lab",
+      "validityMinutes": 1440,
+      "panel": "bedside"
+    },
+    {
+      "key": "rrt",
+      "label": "Renal replasman tedavisi alıyor",
+      "labelEn": "Receiving renal replacement therapy",
+      "unit": "",
+      "group": "renal",
+      "kind": "boolean",
+      "populations": [
+        "adult",
+        "pediatric"
+      ],
+      "legacyOnly": false,
+      "timing": "lab",
+      "validityMinutes": 1440,
+      "panel": "bedside"
+    },
+    {
+      "key": "potassium",
+      "label": "Potasyum",
+      "labelEn": "Potassium",
+      "unit": "mmol/L",
+      "group": "renal",
+      "kind": "number",
+      "populations": [
+        "adult",
+        "pediatric"
+      ],
+      "legacyOnly": false,
+      "timing": "lab",
+      "validityMinutes": 1440,
+      "panel": "biochemistry"
+    },
+    {
+      "key": "bilirubin",
+      "label": "Total bilirubin",
+      "labelEn": "Total bilirubin",
+      "unit": "mg/dL",
+      "group": "liver",
+      "kind": "number",
+      "populations": [
+        "adult",
+        "pediatric"
+      ],
+      "legacyOnly": false,
+      "timing": "lab",
+      "validityMinutes": 1440,
+      "panel": "biochemistry"
+    },
+    {
+      "key": "platelets",
+      "label": "Trombosit",
+      "labelEn": "Platelets",
+      "unit": "×10³/µL",
+      "group": "hemostasis",
+      "kind": "number",
+      "populations": [
+        "adult",
+        "pediatric"
+      ],
+      "legacyOnly": false,
+      "timing": "lab",
+      "validityMinutes": 1440,
+      "panel": "hemogram"
+    },
+    {
+      "key": "inr",
+      "label": "INR",
+      "labelEn": "INR",
+      "unit": "",
+      "group": "hemostasis",
+      "kind": "number",
+      "populations": [
+        "adult",
+        "pediatric"
+      ],
+      "legacyOnly": false,
+      "timing": "lab",
+      "validityMinutes": 1440,
+      "panel": "coagulation"
+    },
+    {
+      "key": "dDimer",
+      "label": "D-dimer (FEU)",
+      "labelEn": "D-dimer (FEU)",
+      "unit": "mg/L",
+      "group": "hemostasis",
+      "kind": "number",
+      "populations": [
+        "pediatric"
+      ],
+      "legacyOnly": false,
+      "timing": "lab",
+      "validityMinutes": 1440,
+      "panel": "coagulation"
+    },
+    {
+      "key": "fibrinogen",
+      "label": "Fibrinojen",
+      "labelEn": "Fibrinogen",
+      "unit": "mg/dL",
+      "group": "hemostasis",
+      "kind": "number",
+      "populations": [
+        "pediatric"
+      ],
+      "legacyOnly": false,
+      "timing": "lab",
+      "validityMinutes": 1440,
+      "panel": "coagulation"
+    },
+    {
+      "key": "wbc",
+      "label": "Lökosit (WBC)",
+      "labelEn": "White blood cells",
+      "unit": "×10³/µL",
+      "group": "labs",
+      "kind": "number",
+      "populations": [
+        "adult",
+        "pediatric"
+      ],
+      "help": "12,5 veya 12500 yazabilirsiniz.",
+      "legacyOnly": false,
+      "timing": "lab",
+      "validityMinutes": 1440,
+      "panel": "hemogram"
+    },
+    {
+      "key": "bands",
+      "label": "İmmatür (çomak) nötrofil",
+      "labelEn": "Immature (band) neutrophils",
+      "unit": "%",
+      "group": "labs",
+      "kind": "number",
+      "populations": [
+        "adult",
+        "pediatric"
+      ],
+      "legacyOnly": false,
+      "timing": "lab",
+      "validityMinutes": 1440,
+      "panel": "hemogram"
+    },
+    {
+      "key": "suspectedInfection",
+      "label": "Enfeksiyon şüphesi",
+      "labelEn": "Suspected infection",
+      "unit": "",
+      "group": "infection",
+      "kind": "boolean",
+      "populations": [
+        "adult",
+        "pediatric"
+      ],
+      "legacyOnly": false,
+      "timing": "context",
+      "validityMinutes": null,
+      "panel": "history"
+    },
+    {
+      "key": "infectionSource",
+      "label": "Olası enfeksiyon odağı",
+      "labelEn": "Suspected source of infection",
+      "unit": "",
+      "group": "infection",
+      "kind": "choice",
+      "populations": [
+        "adult",
+        "pediatric"
+      ],
+      "choices": [
+        {
+          "value": "pulmonary",
+          "label": "Akciğer (alt solunum yolu)"
+        },
+        {
+          "value": "urinary",
+          "label": "İdrar yolu"
+        },
+        {
+          "value": "abdominal",
+          "label": "Karın içi"
+        },
+        {
+          "value": "skinSoftTissue",
+          "label": "Deri / yumuşak doku"
+        },
+        {
+          "value": "cns",
+          "label": "Merkezi sinir sistemi"
+        },
+        {
+          "value": "bloodstream",
+          "label": "Kan dolaşımı / kateter"
+        },
+        {
+          "value": "other",
+          "label": "Diğer"
+        },
+        {
+          "value": "unknown",
+          "label": "Bilinmiyor"
+        }
+      ],
+      "legacyOnly": false,
+      "timing": "context",
+      "validityMinutes": null,
+      "panel": "history"
+    },
+    {
+      "key": "terminalIllness",
+      "label": "Terminal hastalık",
+      "labelEn": "Terminal illness",
+      "unit": "",
+      "group": "infection",
+      "kind": "boolean",
+      "populations": [
+        "adult"
+      ],
+      "help": "Metastatik kanser veya 30 gün içinde beklenen ölüm (MEDS).",
+      "legacyOnly": false,
+      "timing": "context",
+      "validityMinutes": null,
+      "panel": "history"
+    },
+    {
+      "key": "nursingHomeResident",
+      "label": "Bakımevinde yaşıyor",
+      "labelEn": "Nursing home resident",
+      "unit": "",
+      "group": "infection",
+      "kind": "boolean",
+      "populations": [
+        "adult"
+      ],
+      "legacyOnly": false,
+      "timing": "context",
+      "validityMinutes": null,
+      "panel": "history"
+    },
+    {
+      "key": "baselineSofa",
+      "label": "Bilinen bazal SOFA",
+      "labelEn": "Known baseline SOFA",
+      "unit": "",
+      "group": "infection",
+      "kind": "integer",
+      "populations": [
+        "adult"
+      ],
+      "help": "Bilinmiyorsa boş bırakın; Sepsis-3 için 0 kabul edilir.",
+      "legacyOnly": false,
+      "timing": "context",
+      "validityMinutes": null,
+      "panel": "history"
+    },
+    {
+      "key": "sofa1RespSupportLegacy",
+      "label": "Solunum desteği (v1 kaydı)",
+      "labelEn": "Respiratory support (v1 record)",
+      "unit": "",
+      "group": "respiratory",
+      "kind": "boolean",
+      "populations": [
+        "adult",
+        "pediatric"
+      ],
+      "legacyOnly": true,
+      "timing": "context",
+      "validityMinutes": null,
+      "panel": "bedside"
+    },
+    {
+      "key": "sofa1CvCategoryLegacy",
+      "label": "Kardiyovasküler durum (v1 kaydı)",
+      "labelEn": "Cardiovascular category (v1 record)",
+      "unit": "",
+      "group": "cardiovascular",
+      "kind": "choice",
+      "populations": [
+        "adult",
+        "pediatric"
+      ],
+      "choices": [
+        {
+          "value": "none",
+          "label": "OAB ≥70 mmHg"
+        },
+        {
+          "value": "hypotension",
+          "label": "OAB <70 mmHg"
+        },
+        {
+          "value": "lowDoseSupport",
+          "label": "Dopamin ≤5 veya dobutamin"
+        },
+        {
+          "value": "moderateDoseSupport",
+          "label": "Dopamin >5 veya adrenalin/norepinefrin ≤0,1"
+        },
+        {
+          "value": "highDoseSupport",
+          "label": "Dopamin >15 veya adrenalin/norepinefrin >0,1"
+        }
+      ],
+      "legacyOnly": true,
+      "timing": "context",
+      "validityMinutes": null,
+      "panel": "bedside"
+    }
+  ],
+  "scores": [
+    {
+      "id": "sofa2",
+      "name": "SOFA-2 Skoru",
+      "nameEn": "Sequential Organ Failure Assessment 2 (SOFA-2, 2025)",
+      "short": "SOFA-2",
+      "version": "sofa2-2025.1",
+      "family": "organDysfunction",
+      "populations": [
+        "adult"
+      ],
+      "citation": "Ranzani OT, Singer M, Salluh JIF, et al. Development and Validation of the Sequential Organ Failure Assessment (SOFA)-2 Score. JAMA. 2025. doi:10.1001/jama.2025.20516"
+    },
+    {
+      "id": "sofa",
+      "name": "SOFA Skoru (1996)",
+      "nameEn": "Sequential Organ Failure Assessment (SOFA, 1996)",
+      "short": "SOFA",
+      "version": "sofa1-1996.2",
+      "family": "organDysfunction",
+      "populations": [
+        "adult"
+      ],
+      "citation": "Vincent JL, Moreno R, Takala J, et al. The SOFA (Sepsis-related Organ Failure Assessment) score to describe organ dysfunction/failure. Intensive Care Med. 1996;22:707-710."
+    },
+    {
+      "id": "news2",
+      "name": "NEWS2 Erken Uyarı Skoru",
+      "nameEn": "National Early Warning Score 2 (NEWS2)",
+      "short": "NEWS2",
+      "version": "news2-2017.1",
+      "family": "earlyWarning",
+      "populations": [
+        "adult",
+        "pediatric"
+      ],
+      "citation": "Royal College of Physicians. National Early Warning Score (NEWS) 2: Standardising the assessment of acute-illness severity in the NHS. London: RCP, 2017."
+    },
+    {
+      "id": "qsofa",
+      "name": "qSOFA",
+      "nameEn": "quick SOFA (qSOFA)",
+      "short": "qSOFA",
+      "version": "qsofa-2016.1",
+      "family": "sepsisScreen",
+      "populations": [
+        "adult"
+      ],
+      "citation": "Seymour CW, Liu VX, Iwashyna TJ, et al. Assessment of Clinical Criteria for Sepsis (Sepsis-3). JAMA. 2016;315:762-774."
+    },
+    {
+      "id": "lqsofa",
+      "name": "Laktat-qSOFA",
+      "nameEn": "Lactate-enhanced quick SOFA (LqSOFA)",
+      "short": "LqSOFA",
+      "version": "lqsofa-2017.1",
+      "family": "sepsisScreen",
+      "populations": [
+        "adult"
+      ],
+      "citation": "Shetty A, MacDonald SP, Williams JM, et al. Lactate ≥2 mmol/L plus qSOFA improves utility over qSOFA alone in emergency department patients presenting with suspected sepsis. Emerg Med Australas. 2017;29:626-634."
+    },
+    {
+      "id": "sirs",
+      "name": "SIRS Kriterleri",
+      "nameEn": "Systemic Inflammatory Response Syndrome criteria (SIRS)",
+      "short": "SIRS",
+      "version": "sirs-1992.2",
+      "family": "sepsisScreen",
+      "populations": [
+        "adult"
+      ],
+      "citation": "Bone RC, Balk RA, Cerra FB, et al. Definitions for sepsis and organ failure. ACCP/SCCM Consensus Conference. Chest. 1992;101:1644-55."
+    },
+    {
+      "id": "phoenix",
+      "name": "Phoenix Sepsis Skoru (pediatrik)",
+      "nameEn": "Phoenix Sepsis Score (pediatric)",
+      "short": "Phoenix",
+      "version": "phoenix-2024.1",
+      "family": "organDysfunction",
+      "populations": [
+        "pediatric"
+      ],
+      "citation": "Schlapbach LJ, Watson RS, Sorce LR, et al. International Consensus Criteria for Pediatric Sepsis and Septic Shock. JAMA. 2024;331:665-674. / Sanchez-Pinto LN, Bennett TD, DeWitt PE, et al. Development and Validation of the Phoenix Criteria. JAMA. 2024;331:675-686."
+    },
+    {
+      "id": "rems",
+      "name": "REMS (Hızlı Acil Tıp Skoru)",
+      "nameEn": "Rapid Emergency Medicine Score (REMS)",
+      "short": "REMS",
+      "version": "rems-2004.1",
+      "family": "prognostic",
+      "populations": [
+        "adult"
+      ],
+      "citation": "Olsson T, Terent A, Lind L. Rapid Emergency Medicine score: a new prognostic tool for in-hospital mortality in nonsurgical emergency department patients. J Intern Med. 2004;255:579-587."
+    },
+    {
+      "id": "meds",
+      "name": "MEDS (Acil Serviste Sepsis Mortalitesi)",
+      "nameEn": "Mortality in Emergency Department Sepsis (MEDS) score",
+      "short": "MEDS",
+      "version": "meds-2003.1",
+      "family": "prognostic",
+      "populations": [
+        "adult"
+      ],
+      "citation": "Shapiro NI, Wolfe RE, Moore RB, et al. Mortality in Emergency Department Sepsis (MEDS) score: a prospectively derived and validated clinical prediction rule. Crit Care Med. 2003;31:670-675."
+    },
+    {
+      "id": "shockIndex",
+      "name": "Şok İndeksi",
+      "nameEn": "Shock Index",
+      "short": "ŞI",
+      "version": "si-1967.1",
+      "family": "bedsideIndex",
+      "populations": [
+        "adult"
+      ],
+      "citation": "Allgöwer M, Burri C. Schockindex. Dtsch Med Wochenschr. 1967;92:1947-50."
+    },
+    {
+      "id": "modifiedShockIndex",
+      "name": "Modifiye Şok İndeksi",
+      "nameEn": "Modified Shock Index",
+      "short": "MŞI",
+      "version": "msi-2012.1",
+      "family": "bedsideIndex",
+      "populations": [
+        "adult"
+      ],
+      "citation": "Liu YC, Liu JH, Fang ZA, et al. Modified shock index and mortality rate of emergency patients. World J Emerg Med. 2012;3:114-117."
+    },
+    {
+      "id": "ageShockIndex",
+      "name": "Yaş-Şok İndeksi",
+      "nameEn": "Age Shock Index",
+      "short": "Yaş-ŞI",
+      "version": "asi-2016.1",
+      "family": "bedsideIndex",
+      "populations": [
+        "adult"
+      ],
+      "citation": "Zarzaur BL, Croce MA, Magnotti LJ, et al. Identifying life-threatening shock in the older injured patient: an analysis of the National Trauma Data Bank. J Trauma. 2010;68:1134-8."
+    },
+    {
+      "id": "sipa",
+      "name": "Pediatrik Yaşa Göre Şok İndeksi (SIPA)",
+      "nameEn": "Shock Index, Pediatric Age-adjusted (SIPA)",
+      "short": "SIPA",
+      "version": "sipa-2015.1",
+      "family": "bedsideIndex",
+      "populations": [
+        "pediatric"
+      ],
+      "citation": "Acker SN, Ross JT, Partrick DA, Tong S, Bensard DD. Pediatric specific shock index accurately identifies severely injured children. J Pediatr Surg. 2015;50:331-334."
+    },
+    {
+      "id": "rox",
+      "name": "ROX İndeksi",
+      "nameEn": "ROX index",
+      "short": "ROX",
+      "version": "rox-2019.1",
+      "family": "bedsideIndex",
+      "populations": [
+        "adult"
+      ],
+      "citation": "Roca O, Caralt B, Messika J, et al. An Index Combining Respiratory Rate and Oxygenation to Predict Outcome of Nasal High-Flow Therapy. Am J Respir Crit Care Med. 2019;199:1368-1376."
+    }
+  ],
+  "sepsisCategories": [
+    {
+      "value": "undetermined",
+      "label": "Belirlenemedi"
+    },
+    {
+      "value": "noInfectionSuspected",
+      "label": "Enfeksiyon şüphesi yok"
+    },
+    {
+      "value": "infectionWithoutDysfunction",
+      "label": "Enfeksiyon; sepsis kriteri yok"
+    },
+    {
+      "value": "sepsis",
+      "label": "Sepsis"
+    },
+    {
+      "value": "septicShock",
+      "label": "Septik şok"
+    }
+  ],
+  "bundleItems": [
+    {
+      "field": "lactateAt",
+      "label": "Laktat ölçümü",
+      "targetMinutes": 60
+    },
+    {
+      "field": "culturesAt",
+      "label": "Kan kültürü (antibiyotikten önce)",
+      "targetMinutes": 60
+    },
+    {
+      "field": "antibioticsAt",
+      "label": "Geniş spektrumlu antibiyotik",
+      "targetMinutes": 60
+    },
+    {
+      "field": "fluidStartAt",
+      "label": "30 mL/kg kristaloid başlandı",
+      "targetMinutes": 60
+    },
+    {
+      "field": "vasopressorAt",
+      "label": "Vazopresör başlandı",
+      "targetMinutes": 60
+    },
+    {
+      "field": "lactateRepeatAt",
+      "label": "Tekrar laktat (ilk >2 ise)",
+      "targetMinutes": 360
+    }
+  ],
+  "dispositions": [
+    {
+      "value": "discharged",
+      "label": "Taburcu"
+    },
+    {
+      "value": "ward",
+      "label": "Servise yatış"
+    },
+    {
+      "value": "icu",
+      "label": "Yoğun bakıma yatış"
+    },
+    {
+      "value": "or",
+      "label": "Ameliyathane"
+    },
+    {
+      "value": "transfer",
+      "label": "Başka merkeze sevk"
+    },
+    {
+      "value": "leftAma",
+      "label": "Kendi isteğiyle ayrıldı"
+    },
+    {
+      "value": "deathInEd",
+      "label": "Acil serviste exitus"
+    }
+  ],
+  "consent": [
+    {
+      "value": "obtained",
+      "label": "Onam alındı"
+    },
+    {
+      "value": "waived",
+      "label": "Etik kurul muafiyeti"
+    },
+    {
+      "value": "declined",
+      "label": "Reddetti"
+    },
+    {
+      "value": "notAsked",
+      "label": "Sorulmadı"
+    }
+  ],
+  "valueSources": [
+    "manual",
+    "ocr",
+    "voice",
+    "derived",
+    "estimated",
+    "legacy",
+    "carried"
+  ],
+  "analysisPolicy": {
+    "version": "ap1",
+    "T0": {
+      "anchor": "first vital sign (acvpu, gcs, gcsE, heartRate, respiratoryRate, sbp, spo2, temperature)",
+      "windowMinutes": 15,
+      "excludes": "blood gas and laboratory values",
+      "sealAfterMinutes": 60
+    },
+    "TLAB": {
+      "anchor": "latest first sample time of bilirubin, creatinine, platelets",
+      "vitalsWindowMinutes": 120,
+      "maxHoursFromArrival": 24,
+      "sealAfterMinutes": 60
+    },
+    "T6H": {
+      "targetHours": 6,
+      "toleranceMinutes": 60,
+      "sealAfterHours": 7
+    },
+    "T24H": {
+      "targetHours": 24,
+      "toleranceMinutes": 120,
+      "sealAfterHours": 26
+    }
+  }
+}

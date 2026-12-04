@@ -1,0 +1,43 @@
+<section id="akis" data-transition="fade" style="background:#F6F5F0;color:#1C2B30;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:48px">
+<div style="display:flex;flex-direction:column;gap:20px">
+<p style="font-size:26px;letter-spacing:3px;text-transform:uppercase;color:#17706C;font-weight:600">Analiz akışı</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:64px;font-weight:600;line-height:1.1;color:#0F2A36">Videodan rapora 14 adım, beş aşama</h2>
+</div>
+<div style="display:flex;gap:20px;align-items:stretch">
+<div style="flex:1;display:flex;flex-direction:column;gap:14px;background:#FFFFFC;border:1px solid #DEDDD4;border-top:6px solid #17706C;border-radius:16px;padding:28px">
+<p style="font-size:24px;color:#17706C;font-weight:600">1 · Girdi</p>
+<h3 style="font-size:32px;font-weight:600;color:#0F2A36;line-height:1.2">Video ve ses</h3>
+<p style="font-size:24px;line-height:1.4;color:#46565B">Dosya ya da bağlantı (YouTube, Drive, Vimeo, .mp4)</p>
+<p style="font-size:24px;line-height:1.4;color:#46565B">16 kHz mono ses — ffmpeg</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:14px;background:#FFFFFC;border:1px solid #DEDDD4;border-top:6px solid #17706C;border-radius:16px;padding:28px">
+<p style="font-size:24px;color:#17706C;font-weight:600">2 · Anlama</p>
+<h3 style="font-size:32px;font-weight:600;color:#0F2A36;line-height:1.2">Kim, ne dedi?</h3>
+<p style="font-size:24px;line-height:1.4;color:#46565B">Konuşma tanıma — Whisper large-v3</p>
+<p style="font-size:24px;line-height:1.4;color:#46565B">Konuşmacı ayırma — pyannote + 3D-Speaker</p>
+<p style="font-size:24px;line-height:1.4;color:#46565B">Transkript düzeltme ve hekim / hasta rolü</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:14px;background:#FFFFFC;border:1px solid #DEDDD4;border-top:6px solid #17706C;border-radius:16px;padding:28px">
+<p style="font-size:24px;color:#17706C;font-weight:600">3 · Ölçme</p>
+<h3 style="font-size:32px;font-weight:600;color:#0F2A36;line-height:1.2">Nasıl konuştu?</h3>
+<p style="font-size:24px;line-height:1.4;color:#46565B">Konuşma payı, soru türleri, söz kesme, jargon</p>
+<p style="font-size:24px;line-height:1.4;color:#46565B">Yüz ifadesi ve bakış (isteğe bağlı) — YuNet + HSEmotion</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:14px;background:#FFFFFC;border:1px solid #DEDDD4;border-top:6px solid #C9772B;border-radius:16px;padding:28px">
+<p style="font-size:24px;color:#A35E1E;font-weight:600">4 · Puanlama</p>
+<h3 style="font-size:32px;font-weight:600;color:#0F2A36;line-height:1.2">Rubriğe göre</h3>
+<p style="font-size:24px;line-height:1.4;color:#46565B">Kural tabanlı: yalnız hekimin sözlerinde</p>
+<p style="font-size:24px;line-height:1.4;color:#46565B">Dil modeli: gemma4, 3 oy, sabit tohum</p>
+<p style="font-size:24px;line-height:1.4;color:#46565B">Kanıt doğrulama ve birleştirme</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:14px;background:#FFFFFC;border:1px solid #DEDDD4;border-top:6px solid #C9772B;border-radius:16px;padding:28px">
+<p style="font-size:24px;color:#A35E1E;font-weight:600">5 · Rapor</p>
+<h3 style="font-size:32px;font-weight:600;color:#0F2A36;line-height:1.2">Eğiticiye hazır</h3>
+<p style="font-size:24px;line-height:1.4;color:#46565B">Vaka özeti ve empati fırsatları</p>
+<p style="font-size:24px;line-height:1.4;color:#46565B">Kayıt kalitesi: iyi / orta / zayıf</p>
+<p style="font-size:24px;line-height:1.4;color:#46565B">Bölüm ve toplam ön-puan</p>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#6A777B">Anamnez Analiz · 05 · Arayüzdeki ilerleme çubuğu bu adımları gösterir</p>
+<aside>Akış 0’dan 13’e kadar 14 adımdır. İlk üç aşama görüşmeyi yazıya ve ölçümlere dönüştürür; son iki aşama rubriğe göre puanlar ve eğitici için raporu hazırlar. Yüz analizi isteğe bağlıdır.</aside>
+</section>

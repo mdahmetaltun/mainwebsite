@@ -1,0 +1,70 @@
+{
+ "v": 4,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-10-21T11:30:00Z"
+ },
+ "lists": "css",
+ "title": "Cybersecurity Regulations & Governance in Türkiye · Ankara 2026",
+ "order": [
+  "cover",
+  "film",
+  "ssb",
+  "why",
+  "timeline",
+  "map",
+  "k-law",
+  "law",
+  "fines",
+  "sectors",
+  "duties",
+  "delay",
+  "clocks",
+  "kvkk",
+  "guide",
+  "defence",
+  "export",
+  "shgm",
+  "ip",
+  "raci",
+  "lines",
+  "board",
+  "sprint",
+  "takeaways",
+  "refs",
+  "thanks"
+ ],
+ "sections": {
+  "s1": {
+   "description": "Why governance and how the system is built",
+   "start": "cover"
+  },
+  "s2": {
+   "description": "Law 7545, sectors and clocks",
+   "start": "law"
+  },
+  "s3": {
+   "description": "Data, Guide, defence, exports, UAV rules, IP",
+   "start": "kvkk"
+  },
+  "s4": {
+   "description": "Governing it: map, model, sprint",
+   "start": "raci"
+  }
+ },
+ "faces": {
+  "source-serif-4": {
+   "family": "Source Serif 4",
+   "href": "https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400..700&display=swap"
+  },
+  "ibm-plex-sans": {
+   "family": "IBM Plex Sans",
+   "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+  },
+  "ibm-plex-mono": {
+   "family": "IBM Plex Mono",
+   "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+  }
+ },
+ "designSystems": []
+}

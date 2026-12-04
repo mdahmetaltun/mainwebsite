@@ -1,0 +1,960 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>CÜTAM Cyberbiosecurity — HSP Presentation (Interactive)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<style>
+/* Layout: one 1920×1080 stage scaled to the window; presenter chrome (progress, controls, notes, overview) lives around it. Single deliberate world: the deck's navy / paper / teal. */
+:root{
+  --ink:#10222B; --paper:#F4F6F5; --accent:#0B6E5F; --mint:#6CC7B5; --amber:#9A5A0A;
+  --card:#FBFCFB; --line:#D3DCD9; --rule:#C3CECA; --muted:#42545C; --faint:#5B6B72;
+  --tint:#E3EFEC; --tintline:#B9D6CF; --dmuted:#C9D6D9; --dsub:#B7C7CB; --dfaint:#8FA3A9; --dseg:#1C3A45; --dteal:#3E8F80;
+  --chrome:#071217; --chrome2:#0E1E25; --chromeline:#20363F; --chrometext:#DCE6E4; --chromesub:#93A7AC;
+  --f-display:Archivo,"Arial Narrow",Arial,sans-serif;
+  --f-body:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",Menlo,"Courier New",monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+  color-scheme:dark;
+}
+html,body{height:100%}
+[hidden]{display:none!important}
+body{margin:0;background:var(--chrome);color:var(--chrometext);font-family:var(--f-body);overflow:hidden;-webkit-tap-highlight-color:transparent}
+::selection{background:var(--mint);color:var(--ink)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+
+#app{position:fixed;inset:0;display:flex;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+#viewport{position:relative;flex:1;min-width:0;min-height:0;overflow:hidden;cursor:pointer;touch-action:pan-y}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;box-shadow:0 30px 80px -20px rgba(0,0,0,.6);background:var(--paper);overflow:hidden}
+#progress{position:absolute;left:0;top:0;height:3px;width:100%;z-index:6;background:transparent}
+#progress i{display:block;height:100%;width:0;background:var(--mint);transition:width .45s var(--ease)}
+
+/* ---------- slide base ---------- */
+.slide{position:absolute;inset:0;box-sizing:border-box;padding:112px 128px 160px;display:flex;flex-direction:column;gap:44px;overflow:hidden;
+  background:var(--paper);color:var(--ink);font-family:var(--f-body);
+  visibility:hidden;opacity:0;transform:translateX(28px);
+  transition:opacity .38s var(--ease),transform .5s var(--ease),visibility 0s linear .5s}
+.slide.past{transform:translateX(-28px)}
+.slide.active{visibility:visible;opacity:1;transform:none;transition:opacity .45s var(--ease) .06s,transform .55s var(--ease) .06s,visibility 0s}
+.slide.dark{background:var(--ink);color:var(--paper)}
+.slide p,.slide h1,.slide h2,.slide h3,.slide ul,.slide table{margin:0}
+.slide b{font-weight:600}
+.slide .note{display:none}
+.mono{font-family:var(--f-mono)}
+.eb{font-family:var(--f-mono);font-size:24px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--accent)}
+.dark .eb{color:var(--mint)}
+.h2{font-family:var(--f-display);font-size:60px;font-weight:700;line-height:1.1;letter-spacing:-1px;text-wrap:balance}
+.head{display:flex;flex-direction:column;gap:12px}
+.h3{font-family:var(--f-display);font-weight:700;line-height:1.2}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:28px;box-sizing:border-box}
+.card.tint{background:var(--tint);border-color:var(--tintline)}
+.card.inv{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.muted{color:var(--muted)} .faint{color:var(--faint)} .acc{color:var(--accent)}
+.t24{font-size:24px} .t26{font-size:26px} .t28{font-size:28px} .t30{font-size:30px}
+.lh4{line-height:1.4} .lh45{line-height:1.45}
+.row{display:flex;flex-direction:row} .col{display:flex;flex-direction:column}
+.f1{flex:1;min-width:0}
+.num{font-variant-numeric:tabular-nums}
+.foot{position:absolute;bottom:64px;font-family:var(--f-mono);font-size:24px;color:var(--faint)}
+.dark .foot{color:var(--dfaint)}
+.foot.l{left:128px;width:1200px} .foot.r{right:128px;width:200px;text-align:right}
+.ic{display:inline-block;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- step engine: content is visible by default; hidden states apply only once JS runs ---------- */
+.js .slide [data-step]{--d:0ms;transition-property:opacity,transform,clip-path,stroke-dashoffset,filter,background-color;
+  transition-duration:var(--dur,.6s);transition-timing-function:var(--tf,var(--ease));transition-delay:var(--d)}
+.js .slide [data-step]:not(.in).fx-rise{opacity:0;transform:translateY(18px)}
+.js .slide [data-step]:not(.in).fx-fade{opacity:0}
+.js .slide [data-step]:not(.in).fx-left{opacity:0;transform:translateX(-22px)}
+.js .slide [data-step]:not(.in).fx-pop{opacity:0;transform:scale(.6)}
+.js .slide [data-step]:not(.in).fx-grow{transform:scaleX(0)}
+.js .slide [data-step]:not(.in).fx-open{clip-path:inset(0 100% 0 0 round 12px);opacity:.4}
+.js .slide [data-step]:not(.in).fx-draw{stroke-dashoffset:1}
+.js .slide [data-step]:not(.in).fx-lit{opacity:.22;filter:grayscale(1)}
+.fx-grow{transform-origin:left center}
+.fx-open{clip-path:inset(0 0 0 0 round 12px)}
+.fx-draw{stroke-dasharray:1;stroke-dashoffset:0}
+/* sub-effects ride on an ancestor step and inherit its delay */
+.sub-grow,.sub-pop,.sub-rise{transition:transform .9s var(--ease) calc(var(--d,0ms) + var(--sd,120ms)),opacity .5s var(--ease) calc(var(--d,0ms) + var(--sd,120ms))}
+.sub-grow{transform-origin:left center}
+.js .slide [data-step]:not(.in) .sub-grow{transform:scaleX(0)}
+.js .slide [data-step]:not(.in) .sub-pop{transform:scale(0);opacity:0}
+.js .slide [data-step]:not(.in) .sub-rise{transform:translateY(14px);opacity:0}
+.sub-draw{stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset .6s var(--ease) calc(var(--d,0ms) + var(--sd,250ms))}
+.js .slide [data-step]:not(.in) .sub-draw{stroke-dashoffset:1}
+/* ping ring for milestones */
+.ping{position:relative}
+.ping::after{content:"";position:absolute;inset:-7px;border:2px solid var(--accent);border-radius:50%;opacity:0;pointer-events:none}
+.js .slide .in .ping::after,.js .slide .ping.in::after{animation:ping 1.1s var(--ease) calc(var(--d,0ms) + var(--sd,120ms) + 120ms) forwards}
+@keyframes ping{0%{opacity:.8;transform:scale(.5)}100%{opacity:0;transform:scale(2.1)}}
+.instant,.instant *,.instant *::after{transition:none!important;animation:none!important}
+
+/* ---------- cover / closing motif ---------- */
+.motif{position:absolute;left:1360px;top:0;width:560px;height:1080px;overflow:hidden}
+.dots{position:absolute;inset:-24px;background-image:radial-gradient(circle at 3px 3px,#24404A 2.2px,transparent 2.7px);background-size:24px 24px}
+.slide.active .dots{animation:drift 9s linear infinite}
+@keyframes drift{to{transform:translate(24px,24px)}}
+.motif svg{position:absolute;left:150px;top:250px;width:600px;height:600px;overflow:visible}
+.wspin{transform-box:view-box;transform-origin:300px 300px}
+.slide.active .wspin{animation:spin 240s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.wo{fill:none;stroke:var(--dteal);stroke-width:3}
+.slide.active .wo{animation:wdraw 1.8s var(--ease) both;animation-delay:calc(var(--k)*140ms + 200ms)}
+@keyframes wdraw{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+.wcore{fill:var(--accent);transform-box:view-box;transform-origin:300px 300px}
+.slide.active .wcore{animation:breathe 7s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.035)}}
+
+/* ---------- CSF wheel ---------- */
+.seg{fill:var(--dseg);transform-box:view-box;transform-origin:300px 300px}
+.js .slide .seg[data-step]:not(.in){opacity:0;transform:rotate(-42deg) scale(.9)}
+.js .slide .seg.in{animation:segflash 1.2s ease-out var(--d) both}
+@keyframes segflash{0%{fill:#17A58D}100%{fill:#1C3A45}}
+.wcenter{fill:var(--accent);transform-box:view-box;transform-origin:300px 300px}
+.wl{font-family:var(--f-display);font-weight:700;fill:var(--paper)}
+
+/* ---------- maturity scale ---------- */
+.lvl{position:relative;width:72px;height:60px;border-radius:8px;background:#ECF0EF;border:1px solid var(--line);overflow:hidden;box-sizing:border-box}
+.lvl i{position:absolute;inset:0;transform-origin:bottom center}
+.lvl b{position:relative;display:block;text-align:center;font-family:var(--f-display);font-size:32px;font-weight:700;line-height:58px}
+.js .slide [data-step]:not(.in) .lvl i{transform:scaleY(0)}
+.js .slide [data-step]:not(.in) .lvl b{opacity:0}
+.lvl i,.lvl b{transition:transform .5s var(--ease) calc(var(--d,0ms) + var(--k)*170ms + 200ms),opacity .4s var(--ease) calc(var(--d,0ms) + var(--k)*170ms + 300ms)}
+
+/* ---------- flow ---------- */
+.flow{position:relative;height:600px;flex:none}
+.flow svg{position:absolute;left:0;top:0;width:1664px;height:600px;overflow:visible}
+.flow .path{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.fc{position:absolute;width:288px;height:225px;display:flex;flex-direction:column;gap:6px;padding:20px;box-sizing:border-box;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.fc.tint{background:var(--tint);border-color:var(--tintline)}
+.fc.inv{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.js .slide .fc.in{animation:lit .9s var(--ease) var(--d) backwards}
+@keyframes lit{0%{box-shadow:0 0 0 0 rgba(11,110,95,.55)}100%{box-shadow:0 0 0 16px rgba(11,110,95,0)}}
+.chev{position:absolute;width:0;height:0;border-top:9px solid transparent;border-bottom:9px solid transparent;border-left:13px solid var(--accent)}
+.flabel{position:absolute;left:0;font-family:var(--f-mono);font-size:24px;font-weight:600;letter-spacing:1px;color:var(--muted)}
+
+/* ---------- gantt ---------- */
+.g-row{display:grid;grid-template-columns:170px 440px 1fr;gap:24px;align-items:center;border-top:1px solid var(--line);padding:7px 0}
+.g-track{position:relative;height:36px;background:linear-gradient(90deg,transparent 33.6%,#CCD6D3 33.6%,#CCD6D3 33.8%,transparent 33.8%,transparent 66.2%,#CCD6D3 66.2%,#CCD6D3 66.4%,transparent 66.4%)}
+.g-bar{position:absolute;top:9px;height:18px;background:var(--accent);border-radius:4px}
+.g-ms{position:absolute;top:5px;width:26px;height:26px}
+.g-ms i{position:absolute;inset:3px;background:var(--accent);transform:rotate(45deg)}
+.g-ms.open i{background:var(--paper);border:2px solid var(--accent);box-sizing:border-box}
+.g-ms.ws i{inset:0;transform:none;border-radius:4px;background:var(--ink)}
+
+/* ---------- risks ---------- */
+.rk{display:grid;grid-template-columns:600px 64px 1fr;align-items:stretch}
+.rk-risk{display:flex;align-items:center;gap:18px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 24px;font-size:26px;line-height:1.35}
+.rk-link{display:flex;align-items:center;justify-content:center}
+.rk-fix{display:flex;align-items:center;gap:18px;background:var(--tint);border:1px solid var(--tintline);border-radius:12px;padding:12px 24px;font-size:26px;line-height:1.35}
+
+/* ---------- presenter chrome ---------- */
+#bar{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:7;display:flex;align-items:center;gap:4px;padding:6px;border-radius:14px;
+  background:rgba(14,30,37,.92);border:1px solid var(--chromeline);box-shadow:0 12px 30px -10px rgba(0,0,0,.6);
+  transition:opacity .3s var(--ease),transform .3s var(--ease);max-width:calc(100% - 32px);box-sizing:border-box;flex-wrap:nowrap}
+#bar.idle{opacity:0;transform:translate(-50%,8px);pointer-events:none}
+#bar button{display:flex;align-items:center;gap:8px;border:0;background:transparent;border-radius:9px;padding:8px 10px;cursor:pointer;font-size:14px;color:var(--chrometext);white-space:nowrap}
+#bar button:hover{background:#1A323B}
+#bar button[aria-pressed="true"]{background:#173B3A;color:var(--mint)}
+#bar kbd{font-family:var(--f-mono);font-size:11px;color:var(--chromesub);border:1px solid var(--chromeline);border-radius:4px;padding:1px 5px}
+#count{font-family:var(--f-mono);font-size:14px;color:var(--chrometext);padding:0 8px;min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+#pips{display:flex;gap:4px;padding:0 6px 0 0}
+#pips i{width:6px;height:6px;border-radius:50%;background:#2B4650;transition:background .2s}
+#pips i.on{background:var(--mint)}
+.sep{width:1px;height:22px;background:var(--chromeline);margin:0 4px}
+
+#notes{flex:none;width:min(440px,36vw);background:var(--chrome2);border-left:1px solid var(--chromeline);display:flex;flex-direction:column;box-sizing:border-box;padding:24px 28px;gap:16px;overflow:auto}
+#notes h2{margin:0;font-family:var(--f-display);font-size:20px;font-weight:700;color:#F4F6F5;text-wrap:balance}
+#notes .meta{font-family:var(--f-mono);font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--chromesub);display:flex;justify-content:space-between;gap:12px}
+#notes .txt{font-size:18px;line-height:1.6;color:var(--chrometext);max-width:62ch}
+#notes .next{margin-top:auto;border-top:1px solid var(--chromeline);padding-top:14px;font-size:14px;color:var(--chromesub)}
+#notes .next b{color:var(--chrometext);font-weight:600}
+
+#overview{position:fixed;inset:0;z-index:20;background:rgba(5,13,17,.97);overflow:auto;padding:max(24px,env(safe-area-inset-top,0px)) 24px max(32px,env(safe-area-inset-bottom,0px));box-sizing:border-box}
+#overview header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;max-width:1500px;margin:0 auto 20px}
+#overview header h2{margin:0;font-family:var(--f-display);font-size:22px;color:#F4F6F5}
+#overview header p{margin:0;font-size:13px;color:var(--chromesub)}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;max-width:1500px;margin:0 auto}
+.tb{display:flex;flex-direction:column;gap:8px;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.tb .frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:8px;outline:1px solid var(--chromeline);max-width:100%}
+.tb .frame>.slide{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;visibility:visible;opacity:1;transition:none}
+.tb .cap{display:flex;gap:10px;font-size:13px;color:var(--chromesub)}
+.tb .cap span:first-child{font-family:var(--f-mono);color:var(--mint)}
+.tb.cur .frame{outline:3px solid var(--mint)}
+.tb:hover .frame{outline-color:#4C6A73}
+.tb:focus-visible{outline:none}.tb:focus-visible .frame{outline:3px solid #F4F6F5}
+
+#toast{position:absolute;left:50%;top:22px;transform:translateX(-50%);z-index:8;background:rgba(14,30,37,.94);border:1px solid var(--chromeline);border-radius:10px;padding:10px 16px;font-size:14px;color:var(--chrometext);transition:opacity .5s var(--ease);max-width:calc(100% - 32px);box-sizing:border-box;text-align:center;pointer-events:none}
+#toast.gone{opacity:0}
+#black{position:absolute;inset:0;background:#000;z-index:5;opacity:0;pointer-events:none;transition:opacity .3s}
+#black.on{opacity:1;pointer-events:auto}
+
+@media (max-width:820px),(orientation:portrait){
+  #app.notes-open{flex-direction:column}
+  #app.notes-open #notes{width:auto;max-height:42%;border-left:0;border-top:1px solid var(--chromeline)}
+  #bar .lbl,#bar kbd,#pips{display:none}
+  #bar button{padding:8px}
+}
+@media (prefers-reduced-motion:reduce){
+  .slide,.slide.active,.slide.past{transform:none!important}
+  .js .slide [data-step]{transform:none!important;--dur:.25s;transition-delay:0ms!important}
+  .js .slide [data-step]:not(.in).fx-open{clip-path:inset(0 0 0 0 round 12px)}
+  .js .slide [data-step]:not(.in).fx-draw{stroke-dashoffset:0;opacity:0}
+  .sub-grow,.sub-pop,.sub-rise,.sub-draw,.lvl i,.lvl b{transition-duration:.25s!important;transition-delay:0ms!important}
+  .js .slide [data-step]:not(.in) .sub-grow,.js .slide [data-step]:not(.in) .sub-pop,.js .slide [data-step]:not(.in) .sub-rise{transform:none}
+  .js .slide [data-step]:not(.in) .lvl i{transform:none;opacity:0}
+  .dots,.wspin,.wcore,.wo,.seg,.fc,.ping::after{animation:none!important}
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-trust" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></symbol>
+  <symbol id="i-warning" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M18 17V9M13 17V5M8 17v-3"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-verified" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="i-notes" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 9h8M8 13h8M8 17h5"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></symbol>
+</svg>
+
+<div id="app">
+<main id="viewport" aria-roledescription="presentation" aria-label="CÜTAM Cyberbiosecurity Project presentation">
+<div id="progress" aria-hidden="true"><i></i></div>
+<div id="stage">
+
+<!-- 01 COVER -->
+<section class="slide dark" data-title="CÜTAM Cyberbiosecurity Project" style="padding:128px;justify-content:space-between;gap:0">
+  <div class="motif" aria-hidden="true"><div class="dots"></div>
+    <svg viewBox="0 0 600 600"><g class="wspin">
+      <path class="wo" pathLength="1" style="--k:0" d="M137.8 59.6 A290 290 0 0 1 462.2 59.6 L385.0 174.0 A152 152 0 0 0 215.0 174.0 Z"/>
+      <path class="wo" pathLength="1" style="--k:1" d="M478.5 71.5 A290 290 0 0 1 578.8 379.9 L446.1 341.9 A152 152 0 0 0 393.6 180.2 Z"/>
+      <path class="wo" pathLength="1" style="--k:2" d="M572.5 399.2 A290 290 0 0 1 310.1 589.8 L305.3 451.9 A152 152 0 0 0 442.8 352.0 Z"/>
+      <path class="wo" pathLength="1" style="--k:3" d="M289.9 589.8 A290 290 0 0 1 27.5 399.2 L157.2 352.0 A152 152 0 0 0 294.7 451.9 Z"/>
+      <path class="wo" pathLength="1" style="--k:4" d="M21.2 379.9 A290 290 0 0 1 121.5 71.5 L206.4 180.2 A152 152 0 0 0 153.9 341.9 Z"/>
+    </g><circle class="wcore" cx="300" cy="300" r="128"/></svg>
+  </div>
+  <p class="eb fx-fade" data-step="0">Health Security Partners · Targeted Implementation Grant</p>
+  <div class="col" style="gap:32px;width:1260px">
+    <h1 class="fx-rise" data-step="0" style="--d:120ms;--dur:.8s;font-family:var(--f-display);font-size:88px;font-weight:800;line-height:1.05;letter-spacing:-1px">CÜTAM Cyberbiosecurity<br>Project</h1>
+    <p class="fx-rise" data-step="0" style="--d:260ms;font-family:var(--f-display);font-size:40px;font-weight:500;line-height:1.25">Implementation presentation to the HSP programme team</p>
+    <p class="fx-rise t28" data-step="0" style="--d:380ms;line-height:1.45;color:var(--dsub);width:1060px">NIST CSF 2.0-Based Cyberbiosecurity Assessment and Gap-Driven Training Program for CÜTAM, Sivas Cumhuriyet University</p>
+  </div>
+  <div class="row fx-fade" data-step="0" style="--d:560ms;justify-content:space-between;align-items:end;width:1260px">
+    <div class="col" style="gap:8px">
+      <p class="t30" style="font-weight:600">Prof. Dr. Ahmet Altun, Project Lead</p>
+      <p class="t24" style="color:var(--dsub)">Department of Pharmacology, Faculty of Medicine, Sivas Cumhuriyet University</p>
+    </div>
+    <p class="mono t24" style="color:var(--dsub)">October 2026</p>
+  </div>
+  <aside class="note">Good afternoon, and thank you for making time for this call. I am Ahmet Altun, Professor of Pharmacology at Sivas Cumhuriyet University and lead of this project. Over the next twenty-five minutes I will walk you through how we will implement the grant at CÜTAM, our Advanced Technology Research and Application Center. I will cover the project and the Center, our method and timeline, the team and workshop programme, and finally the outputs, risks and the support we would value from HSP.</aside>
+</section>
+
+<!-- 02 THANKS -->
+<section class="slide" data-title="Thank you for your trust and guidance" data-foot>
+  <div class="head"><p class="eb">Thank you</p><h2 class="h2">Thank you for your trust and guidance</h2></div>
+  <div class="row" style="gap:72px;align-items:start">
+    <div class="col" style="flex:1.1;gap:36px">
+      <p class="t30 fx-rise" data-step="1" style="line-height:1.5">This project began at the HSP workshop <i>Securing Biotechnology from Cybertheft at Universities</i> in September 2024. Your award now lets us turn that learning into lasting practice at CÜTAM.</p>
+      <div class="card col fx-rise" data-step="1" style="--d:200ms;gap:18px;padding:32px">
+        <h3 class="h3 t28">What HSP has already made possible</h3>
+        <div class="col" style="gap:18px" data-step="1" data-stagger="220" data-d0="450" data-fx="fx-left">
+          <div class="row" style="gap:16px;align-items:center"><svg class="ic" width="32" height="32" viewBox="0 0 24 24" style="color:var(--accent)"><circle cx="12" cy="12" r="10"/><path class="sub-draw" pathLength="1" d="m8.5 12.5 2.5 2.5 4.5-5"/></svg><p class="t26 muted">Phase 1 assessment cleared to start right away</p></div>
+          <div class="row" style="gap:16px;align-items:center"><svg class="ic" width="32" height="32" viewBox="0 0 24 24" style="color:var(--accent)"><circle cx="12" cy="12" r="10"/><path class="sub-draw" pathLength="1" d="m8.5 12.5 2.5 2.5 4.5-5"/></svg><p class="t26 muted">Workshop approved for 16–17 November 2026</p></div>
+          <div class="row" style="gap:16px;align-items:center"><svg class="ic" width="32" height="32" viewBox="0 0 24 24" style="color:var(--accent)"><circle cx="12" cy="12" r="10"/><path class="sub-draw" pathLength="1" d="m8.5 12.5 2.5 2.5 4.5-5"/></svg><p class="t26 muted">Participant approval expedited to fit our timeline</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="col f1">
+      <p class="mono t24 faint fx-fade" data-step="2" style="letter-spacing:2px;text-transform:uppercase;padding-bottom:16px">Today's agenda</p>
+      <div class="col" data-step="2" data-stagger="140" data-d0="100" data-fx="fx-rise">
+        <div class="row" style="gap:28px;align-items:start;border-top:1px solid var(--rule);padding:20px 0"><p style="font-family:var(--f-display);font-size:44px;font-weight:700;line-height:1;color:var(--accent);width:76px">01</p><div class="col" style="gap:4px"><p class="t30" style="font-weight:600;line-height:1.3">Project and CÜTAM</p><p class="t24 muted">The Center, the problem, our objectives</p></div></div>
+        <div class="row" style="gap:28px;align-items:start;border-top:1px solid var(--rule);padding:20px 0"><p style="font-family:var(--f-display);font-size:44px;font-weight:700;line-height:1;color:var(--accent);width:76px">02</p><div class="col" style="gap:4px"><p class="t30" style="font-weight:600;line-height:1.3">Method and process</p><p class="t24 muted">NIST CSF 2.0, Phase 1, process flow, timeline</p></div></div>
+        <div class="row" style="gap:28px;align-items:start;border-top:1px solid var(--rule);padding:20px 0"><p style="font-family:var(--f-display);font-size:44px;font-weight:700;line-height:1;color:var(--accent);width:76px">03</p><div class="col" style="gap:4px"><p class="t30" style="font-weight:600;line-height:1.3">Team and workshop</p><p class="t24 muted">Speakers, programme, exercises, evaluation</p></div></div>
+        <div class="row" style="gap:28px;align-items:start;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:20px 0"><p style="font-family:var(--f-display);font-size:44px;font-weight:700;line-height:1;color:var(--accent);width:76px">04</p><div class="col" style="gap:4px"><p class="t30" style="font-weight:600;line-height:1.3">Outputs and risks</p><p class="t24 muted">Deliverables, sustainability, risks, next steps</p></div></div>
+      </div>
+    </div>
+  </div>
+  <aside class="note">First, I want to thank Corinne, Gina and the whole HSP team. This project grew directly out of the HSP workshop on securing biotechnology from cybertheft that I attended in September 2024, so it is very meaningful for us to now put that learning into practice. HSP has already helped us a great deal: you cleared Phase 1 to begin right away, secured approval for a mid-November workshop and offered to expedite participant approvals. Today's presentation has four parts, and I will pause after each one for your questions.</aside>
+</section>
+
+<!-- 03 CUTAM -->
+<section class="slide" data-title="CÜTAM: a shared research and service hub" data-foot>
+  <div class="head"><p class="eb">01 · Project and CÜTAM</p><h2 class="h2">CÜTAM: a shared research and service hub</h2></div>
+  <div class="row" style="gap:24px" data-step="1" data-stagger="160" data-fx="fx-rise">
+    <div class="f1 col" style="gap:6px;padding-top:20px;position:relative"><i class="sub-grow" style="position:absolute;left:0;top:0;right:0;height:3px;background:var(--accent)"></i><p class="num" style="font-family:var(--f-display);font-size:72px;font-weight:700;line-height:1.05;color:var(--accent)">2011</p><p class="t24 muted lh4">Founding national R&amp;D infrastructure project</p></div>
+    <div class="f1 col" style="gap:6px;padding-top:20px;position:relative"><i class="sub-grow" style="position:absolute;left:0;top:0;right:0;height:3px;background:var(--accent)"></i><p class="num" style="font-family:var(--f-display);font-size:72px;font-weight:700;line-height:1.05;color:var(--accent)">2015</p><p class="t24 muted lh4">Laboratory infrastructure operational</p></div>
+    <div class="f1 col" style="gap:6px;padding-top:20px;position:relative"><i class="sub-grow" style="position:absolute;left:0;top:0;right:0;height:3px;background:var(--accent)"></i><p class="num" style="font-family:var(--f-display);font-size:72px;font-weight:700;line-height:1.05;color:var(--accent)"><span data-count="7">7</span></p><p class="t24 muted lh4">Analytical disciplines under one roof</p></div>
+    <div class="f1 col" style="gap:6px;padding-top:20px;position:relative"><i class="sub-grow" style="position:absolute;left:0;top:0;right:0;height:3px;background:var(--accent)"></i><p class="num" style="font-family:var(--f-display);font-size:72px;font-weight:700;line-height:1.05;color:var(--accent)"><span data-count="3">3</span></p><p class="t24 muted lh4">User groups: researchers, public institutions, regional industry</p></div>
+  </div>
+  <div class="row" style="gap:24px;align-items:stretch" data-step="2" data-stagger="130" data-fx="fx-rise">
+    <div class="card f1 col" style="gap:12px"><h3 class="h3 t28">Analytical services</h3><p class="t24 muted lh4">Chromatography and mass spectrometry, spectroscopy, microscopy, molecular biology and NGS, cell-based assays.</p></div>
+    <div class="card f1 col" style="gap:12px"><h3 class="h3 t28">External client samples</h3><p class="t24 muted lh4">Industry and public clients send samples in person or by courier; results go back by email.</p></div>
+    <div class="card f1 col" style="gap:12px"><h3 class="h3 t28">Instrument workstations</h3><p class="t24 muted lh4">Computers connected to instruments such as HPLC and GC-MS hold research and client data.</p></div>
+    <div class="card f1 col" style="gap:12px"><h3 class="h3 t28">Analysis software and AI/ML</h3><p class="t24 muted lh4">Instrument and bioinformatics software; any AI or machine-learning tools are reviewed under the NIST AI RMF.</p></div>
+  </div>
+  <aside class="note">Sivas Cumhuriyet University is a public research university in Sivas, and CÜTAM is its central research infrastructure, founded through a national R&amp;D infrastructure project in 2011 and operational since 2015. The Center brings seven analytical disciplines together and serves university researchers, public institutions and regional industry. That last point matters for this project: CÜTAM receives external client samples and returns results by email, so it holds other organisations' data as well as our own. Its instruments run through connected data workstations, and where analysis uses AI or machine-learning tools we will review them against the NIST AI Risk Management Framework.</aside>
+</section>
+
+<!-- 04 PROBLEM -->
+<section class="slide dark" data-title="CÜTAM has never had a formal, standards-based cybersecurity assessment." data-foot style="gap:56px">
+  <p class="eb">01 · The cyberbiosecurity problem at CÜTAM</p>
+  <h2 class="h2 fx-rise" data-step="0" style="--d:80ms;font-size:72px;width:1500px">CÜTAM has never had a formal, standards-based cybersecurity assessment.</h2>
+  <div class="row" style="gap:56px;align-items:start">
+    <div class="f1 col fx-rise" data-step="1" style="gap:16px;padding-top:28px;position:relative"><i class="sub-grow" style="position:absolute;left:0;top:0;right:0;height:2px;background:var(--dteal);--sd:0ms"></i><svg class="ic" width="48" height="48" style="color:var(--mint)"><use href="#i-trust"/></svg><h3 class="h3" style="font-size:32px">Third-party trust</h3><p class="t26 lh45" style="color:var(--dmuted)">Industry clients' samples, results and service agreements pass through CÜTAM's systems.</p></div>
+    <div class="f1 col fx-rise" data-step="2" style="gap:16px;padding-top:28px;position:relative"><i class="sub-grow" style="position:absolute;left:0;top:0;right:0;height:2px;background:var(--dteal);--sd:0ms"></i><svg class="ic" width="48" height="48" style="color:var(--mint)"><use href="#i-settings"/></svg><h3 class="h3" style="font-size:32px">Connected instruments</h3><p class="t26 lh45" style="color:var(--dmuted)">High-value instruments feed data workstations linked to the network and to removable media.</p></div>
+    <div class="f1 col fx-rise" data-step="3" style="gap:16px;padding-top:28px;position:relative"><i class="sub-grow" style="position:absolute;left:0;top:0;right:0;height:2px;background:var(--dteal);--sd:0ms"></i><svg class="ic" width="48" height="48" style="color:var(--mint)"><use href="#i-warning"/></svg><h3 class="h3" style="font-size:32px">Informal practice</h3><p class="t26 lh45" style="color:var(--dmuted)">Incident response, access control and staff training grew informally, with no framework or risk baseline.</p></div>
+  </div>
+  <aside class="note">This is the core problem the grant addresses. Despite operating advanced instrumentation and handling both university research data and third-party industry samples, CÜTAM has never undergone a formal, standards-based cybersecurity assessment. Our incident response, access controls and training have developed informally, without reference to a recognised framework or a documented risk baseline. Because clients trust us with their samples and results, and because our instruments depend on connected workstations, this is a cyberbiosecurity question and not only an IT question.</aside>
+</section>
+
+<!-- 05 OBJECTIVES -->
+<section class="slide" data-title="Five objectives, one per award condition" data-foot style="gap:48px">
+  <div class="head"><p class="eb">01 · Project objectives</p><h2 class="h2">Five objectives, one per award condition</h2></div>
+  <div class="row" style="gap:24px;align-items:stretch" data-step="1" data-stagger="150" data-fx="fx-rise">
+    <div class="card f1 col" style="gap:14px;border-top:4px solid var(--accent)"><p class="mono t24 acc" style="font-weight:600">01</p><h3 class="h3" style="font-size:32px">Baseline</h3><p class="t24 muted lh45">Asset and data inventory with a risk assessment (CSF Identify; AI RMF for AI/ML tools).</p></div>
+    <div class="card f1 col" style="gap:14px;border-top:4px solid var(--accent)"><p class="mono t24 acc" style="font-weight:600">02</p><h3 class="h3" style="font-size:32px">Direction</h3><p class="t24 muted lh45">Current Profile, Target Profile and a prioritized gap-analysis action plan.</p></div>
+    <div class="card f1 col" style="gap:14px;border-top:4px solid var(--accent)"><p class="mono t24 acc" style="font-weight:600">03</p><h3 class="h3" style="font-size:32px">Response</h3><p class="t24 muted lh45">Draft incident response and risk mitigation protocol (Respond, Recover).</p></div>
+    <div class="card f1 col" style="gap:14px;border-top:4px solid var(--accent)"><p class="mono t24 acc" style="font-weight:600">04</p><h3 class="h3" style="font-size:32px">Skills</h3><p class="t24 muted lh45">A gap-driven two-day workshop with hands-on MFA and hardware security keys.</p></div>
+    <div class="card f1 col" style="gap:14px;border-top:4px solid var(--accent)"><p class="mono t24 acc" style="font-weight:600">05</p><h3 class="h3" style="font-size:32px">Continuity</h3><p class="t24 muted lh45">Competency check, a reusable TR/EN training manual and an annual profile review.</p></div>
+  </div>
+  <p class="t30 lh45 fx-rise" data-step="2" style="width:1400px">By December, CÜTAM will have a <b>documented cybersecurity baseline</b>, a <b>trained personnel cohort</b> and a defined process to review both profiles every year.</p>
+  <aside class="note">Our five objectives map one-to-one onto the activities in the award letter. First, a documented baseline through an asset and data inventory and risk assessment. Second, a Current Profile, a Target Profile and a prioritized action plan. Third, a draft incident response and risk mitigation protocol. Fourth and fifth, a gap-driven workshop followed by a competency check, with a reusable bilingual manual and an annual review so the work continues after December.</aside>
+</section>
+
+<!-- 06 CSF -->
+<section class="slide" data-title="Why NIST CSF 2.0" data-foot>
+  <div class="head"><p class="eb">02 · Method and process</p><h2 class="h2">Why NIST CSF 2.0</h2></div>
+  <div class="row" style="gap:64px;align-items:start">
+    <svg width="600" height="600" viewBox="0 0 600 600" style="flex:none;overflow:visible" role="img" aria-label="NIST CSF 2.0 wheel: Govern at the centre, surrounded by Identify, Protect, Detect, Respond and Recover">
+      <path class="seg" data-step="1" style="--d:420ms;--dur:.8s" d="M137.8 59.6 A290 290 0 0 1 462.2 59.6 L385.0 174.0 A152 152 0 0 0 215.0 174.0 Z"/>
+      <path class="seg" data-step="1" style="--d:660ms;--dur:.8s" d="M478.5 71.5 A290 290 0 0 1 578.8 379.9 L446.1 341.9 A152 152 0 0 0 393.6 180.2 Z"/>
+      <path class="seg" data-step="1" style="--d:900ms;--dur:.8s" d="M572.5 399.2 A290 290 0 0 1 310.1 589.8 L305.3 451.9 A152 152 0 0 0 442.8 352.0 Z"/>
+      <path class="seg" data-step="1" style="--d:1140ms;--dur:.8s" d="M289.9 589.8 A290 290 0 0 1 27.5 399.2 L157.2 352.0 A152 152 0 0 0 294.7 451.9 Z"/>
+      <path class="seg" data-step="1" style="--d:1380ms;--dur:.8s" d="M21.2 379.9 A290 290 0 0 1 121.5 71.5 L206.4 180.2 A152 152 0 0 0 153.9 341.9 Z"/>
+      <circle class="wcenter fx-pop" data-step="1" style="--dur:.7s" cx="300" cy="300" r="132"/>
+      <text class="wl fx-fade" data-step="1" style="--d:200ms" x="300" y="318" text-anchor="middle" font-size="52" font-weight="800">GV</text>
+      <text class="wl fx-fade" data-step="1" style="--d:620ms" x="300" y="94" text-anchor="middle" font-size="40">ID</text>
+      <text class="wl fx-fade" data-step="1" style="--d:860ms" x="510" y="246" text-anchor="middle" font-size="40">PR</text>
+      <text class="wl fx-fade" data-step="1" style="--d:1100ms" x="430" y="493" text-anchor="middle" font-size="40">DE</text>
+      <text class="wl fx-fade" data-step="1" style="--d:1340ms" x="170" y="493" text-anchor="middle" font-size="40">RS</text>
+      <text class="wl fx-fade" data-step="1" style="--d:1580ms" x="90" y="246" text-anchor="middle" font-size="40">RC</text>
+    </svg>
+    <div class="f1 col" style="gap:24px">
+      <p class="fx-rise num" data-step="2" style="font-family:var(--f-display);font-size:36px;font-weight:700;line-height:1.2;color:var(--accent)"><span data-count="6">6</span> functions · <span data-count="22">22</span> categories · <span data-count="106">106</span> subcategories</p>
+      <div class="col">
+        <div class="row fx-left" data-step="1" style="--d:120ms;gap:20px;align-items:center;border-top:1px solid var(--rule);padding:12px 0"><p class="mono t26 acc" style="font-weight:600;width:60px">GV</p><p class="t26 muted" style="line-height:1.35"><b style="color:var(--ink)">Govern</b> · strategy, roles, policy and supply-chain risk</p></div>
+        <div class="row fx-left" data-step="1" style="--d:500ms;gap:20px;align-items:center;border-top:1px solid var(--rule);padding:12px 0"><p class="mono t26 acc" style="font-weight:600;width:60px">ID</p><p class="t26 muted" style="line-height:1.35"><b style="color:var(--ink)">Identify</b> · assets, data and current risks understood</p></div>
+        <div class="row fx-left" data-step="1" style="--d:740ms;gap:20px;align-items:center;border-top:1px solid var(--rule);padding:12px 0"><p class="mono t26 acc" style="font-weight:600;width:60px">PR</p><p class="t26 muted" style="line-height:1.35"><b style="color:var(--ink)">Protect</b> · access, data security, platforms, awareness</p></div>
+        <div class="row fx-left" data-step="1" style="--d:980ms;gap:20px;align-items:center;border-top:1px solid var(--rule);padding:12px 0"><p class="mono t26 acc" style="font-weight:600;width:60px">DE</p><p class="t26 muted" style="line-height:1.35"><b style="color:var(--ink)">Detect</b> · possible attacks found and analysed</p></div>
+        <div class="row fx-left" data-step="1" style="--d:1220ms;gap:20px;align-items:center;border-top:1px solid var(--rule);padding:12px 0"><p class="mono t26 acc" style="font-weight:600;width:60px">RS</p><p class="t26 muted" style="line-height:1.35"><b style="color:var(--ink)">Respond</b> · incidents managed and contained</p></div>
+        <div class="row fx-left" data-step="1" style="--d:1460ms;gap:20px;align-items:center;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:12px 0"><p class="mono t26 acc" style="font-weight:600;width:60px">RC</p><p class="t26 muted" style="line-height:1.35"><b style="color:var(--ink)">Recover</b> · affected assets and operations restored</p></div>
+      </div>
+      <p class="t26 fx-rise" data-step="3" style="line-height:1.5">Outcome-based and widely recognised, it gives HSP, university leadership and lab staff <b>one shared language</b>, and its Profiles show where we are and where we need to be.</p>
+    </div>
+  </div>
+  <aside class="note">We chose the NIST Cybersecurity Framework 2.0 because it is outcome-based, widely recognised and suitable for an organisation of CÜTAM's size. It has six functions, 22 categories and 106 subcategories, with Govern at the centre of the wheel. For CÜTAM the Govern function is especially relevant because it now includes cybersecurity supply chain risk management, which covers how we protect our clients' samples and data. The framework also gives HSP, our university leadership and laboratory staff one common language for discussing risk.</aside>
+</section>
+
+<!-- 07 PROFILES -->
+<section class="slide" data-title="From profiles to a prioritized action plan" data-foot style="gap:40px">
+  <div class="head"><p class="eb">02 · Method and process</p><h2 class="h2">From profiles to a prioritized action plan</h2></div>
+  <div class="row" style="gap:16px;align-items:stretch">
+    <div class="card f1 col fx-rise" data-step="1" style="gap:10px"><h3 class="h3" style="font-size:32px">Current Profile</h3><p class="t24 muted lh4">Where CÜTAM is today, scored with evidence</p></div>
+    <svg width="44" height="24" viewBox="0 0 44 24" style="align-self:center;flex:none;overflow:visible" aria-hidden="true"><path class="fx-draw" data-step="2" pathLength="1" style="--dur:.45s" d="M2 12H38M30 4l9 8-9 8" fill="none" stroke="#0B6E5F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="card f1 col fx-left" data-step="2" style="--d:300ms;gap:10px"><h3 class="h3" style="font-size:32px">Target Profile</h3><p class="t24 muted lh4">Where it should be, set by risk and legal duties such as KVKK</p></div>
+    <svg width="44" height="24" viewBox="0 0 44 24" style="align-self:center;flex:none;overflow:visible" aria-hidden="true"><path class="fx-draw" data-step="3" pathLength="1" style="--dur:.45s" d="M2 12H38M30 4l9 8-9 8" fill="none" stroke="#0B6E5F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="card tint f1 col fx-left" data-step="3" style="--d:300ms;gap:10px"><h3 class="h3" style="font-size:32px">Gap</h3><p class="t24 muted lh4">Target minus Current, ranked by impact and cost</p></div>
+    <svg width="44" height="24" viewBox="0 0 44 24" style="align-self:center;flex:none;overflow:visible" aria-hidden="true"><path class="fx-draw" data-step="4" pathLength="1" style="--dur:.45s" d="M2 12H38M30 4l9 8-9 8" fill="none" stroke="#0B6E5F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="card inv f1 col fx-left" data-step="4" style="--d:300ms;gap:10px"><h3 class="h3" style="font-size:32px;color:var(--paper)">Action plan</h3><p class="t24 lh4" style="color:var(--dmuted)">An owner and a deadline for each action; priority gaps set the training scope</p></div>
+  </div>
+  <div class="row" style="gap:24px;align-items:stretch">
+    <div class="card col fx-rise" data-step="5" style="flex:1.25;gap:18px">
+      <h3 class="h3 t28">How we score</h3>
+      <div class="row" style="gap:10px">
+        <div class="lvl" style="--k:0"><i style="background:#E3EAE8"></i><b style="color:var(--ink)">0</b></div>
+        <div class="lvl" style="--k:1"><i style="background:#B9D6CF"></i><b style="color:var(--ink)">1</b></div>
+        <div class="lvl" style="--k:2"><i style="background:#7DB5A8"></i><b style="color:var(--ink)">2</b></div>
+        <div class="lvl" style="--k:3"><i style="background:#2F7F70"></i><b style="color:var(--paper)">3</b></div>
+        <div class="lvl" style="--k:4"><i style="background:#0B5A4E"></i><b style="color:var(--paper)">4</b></div>
+        <p class="mono sub-pop" style="--sd:1150ms;width:96px;height:60px;box-sizing:border-box;border:2px dashed #7A8B91;border-radius:8px;text-align:center;font-size:24px;font-weight:600;line-height:56px;color:var(--muted)">N/A</p>
+      </div>
+      <p class="t24 muted lh4">Each of the <span class="num" data-count="106">106</span> subcategories gets a Current and a Target score. Every gap of 1 or more enters the action plan; <span class="num" data-count="31">31</span> project-priority subcategories are scored first.</p>
+      <p class="t24 lh4 faint" style="font-style:italic">The 0–4 maturity scale is our project convention; NIST CSF 2.0 does not prescribe one.</p>
+    </div>
+    <div class="f1 col" style="gap:20px" data-step="6" data-stagger="180" data-fx="fx-rise">
+      <div class="card f1 col" style="gap:8px;padding:24px 28px;border-left:4px solid var(--accent)"><h3 class="h3 t28">GV.SC · supply-chain risk</h3><p class="t24 muted lh4">Particular attention to how client samples, data and service agreements are protected.</p></div>
+      <div class="card f1 col" style="gap:8px;padding:24px 28px;border-left:4px solid var(--accent)"><h3 class="h3 t28">NIST AI RMF</h3><p class="t24 muted lh4">Applied wherever instrument data analysis uses AI or machine-learning tools.</p></div>
+    </div>
+  </div>
+  <aside class="note">The assessment follows the standard CSF logic. We describe where CÜTAM is today in a Current Profile, define where it should be in a Target Profile informed by risk and by obligations such as Türkiye's personal data protection law, and the difference becomes a gap list ranked by impact and cost. Each action then gets an owner and a deadline, and the priority gaps define the training scope. For transparency: the 0 to 4 maturity scale is our own convention, since NIST does not prescribe one. Throughout, we give particular attention to supply chain risk, GV.SC, and we apply the AI Risk Management Framework wherever analysis uses AI or machine-learning tools.</aside>
+</section>
+
+<!-- 08 PHASE 1 -->
+<section class="slide" data-title="Phase 1: evidence first, then scores" data-foot style="gap:40px">
+  <div class="head"><p class="eb">02 · Phase 1 assessment · October</p><h2 class="h2">Phase 1: evidence first, then scores</h2></div>
+  <div class="row" style="gap:24px;align-items:stretch">
+    <div class="card col fx-rise" data-step="1" style="flex:1.2;gap:12px">
+      <p class="mono t24 acc" style="font-weight:600">STEP 1 · COLLECT</p>
+      <h3 class="h3" style="font-size:30px">Data Collection Form</h3>
+      <div class="col" style="gap:4px;padding-top:6px" data-step="1" data-stagger="60" data-d0="250" data-fx="fx-left">
+        <div class="row" style="gap:16px"><p class="mono t24 acc" style="width:110px">VTF-1</p><p class="t24 muted" style="line-height:1.3">General information</p></div>
+        <div class="row" style="gap:16px"><p class="mono t24 acc" style="width:110px">VTF-2</p><p class="t24 muted" style="line-height:1.3">Stakeholders</p></div>
+        <div class="row" style="gap:16px"><p class="mono t24 acc" style="width:110px">VTF-3</p><p class="t24 muted" style="line-height:1.3">Hardware</p></div>
+        <div class="row" style="gap:16px"><p class="mono t24 acc" style="width:110px">VTF-4</p><p class="t24 muted" style="line-height:1.3">Software, incl. AI/ML</p></div>
+        <div class="row" style="gap:16px"><p class="mono t24 acc" style="width:110px">VTF-5</p><p class="t24 muted" style="line-height:1.3">Data</p></div>
+        <div class="row" style="gap:16px"><p class="mono t24 acc" style="width:110px">VTF-6</p><p class="t24 muted" style="line-height:1.3">Interview questions</p></div>
+        <div class="row" style="gap:16px"><p class="mono t24 acc" style="width:110px">VTF-7</p><p class="t24 muted" style="line-height:1.3">Users</p></div>
+        <div class="row" style="gap:16px"><p class="mono t24 acc" style="width:110px">VTF-8</p><p class="t24 muted" style="line-height:1.3">Third parties (GV.SC)</p></div>
+        <div class="row" style="gap:16px"><p class="mono t24 acc" style="width:110px">VTF-9</p><p class="t24 muted" style="line-height:1.3">Documents</p></div>
+        <div class="row" style="gap:16px"><p class="mono t24 acc" style="width:110px">VTF-10</p><p class="t24 muted" style="line-height:1.3">Incident history</p></div>
+      </div>
+    </div>
+    <div class="card f1 col fx-rise" data-step="2" style="gap:12px">
+      <p class="mono t24 acc" style="font-weight:600">STEP 2 · INTERVIEW</p>
+      <h3 class="h3" style="font-size:30px">Stakeholder interviews</h3>
+      <p class="t24 muted lh4"><span class="num" data-count="50">50</span> structured questions (S1–S50), each mapped to a CSF subcategory, put to:</p>
+      <ul class="t24 muted lh4" style="padding-left:30px">
+        <li>CÜTAM management and quality manager</li>
+        <li>Technical and laboratory staff</li>
+        <li>University IT and data-protection contact</li>
+        <li>Procurement</li>
+        <li>One industry client and one instrument service company</li>
+      </ul>
+    </div>
+    <div class="card f1 col fx-rise" data-step="3" style="gap:12px">
+      <p class="mono t24 acc" style="font-weight:600">STEP 3 · SCORE</p>
+      <h3 class="h3 num" style="font-size:30px"><span data-count="106">106</span> subcategories</h3>
+      <p class="t24 muted lh4">Current and Target scored 0–4 or N/A, with evidence behind every score. The form produces function summaries, a radar chart and a draft action plan.</p>
+      <div style="flex:1"></div>
+      <div class="col sub-rise" style="--sd:500ms;gap:8px;background:var(--tint);border-radius:10px;padding:20px">
+        <div class="row" style="gap:12px;align-items:center"><svg class="ic" width="28" height="28" style="color:var(--accent)"><use href="#i-lock"/></svg><p class="t24" style="font-weight:600">Restricted handling</p></div>
+        <p class="t24 muted lh4">No passwords, IP addresses or serial numbers in any form; the white paper describes gaps at a general level.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="note">Phase 1 is built so that every score rests on evidence. Step one is a ten-sheet data collection form covering hardware, software including AI tools, data flows, users, third parties and documents, which we aim to complete by 16 October. Step two is a set of fifty structured interview questions, each linked to a CSF subcategory, put to management, technical staff, university IT, procurement, and also one industry client and one instrument service company. Step three is scoring all 106 subcategories for Current and Target state. Because these documents describe vulnerabilities, we keep them restricted, and the white paper we share with HSP will describe gaps only at a general level.</aside>
+</section>
+
+<!-- 09 FLOW -->
+<section class="slide" data-title="The assessment drives the training" data-foot style="gap:36px">
+  <div class="head"><p class="eb">02 · End-to-end process</p><h2 class="h2">The assessment drives the training</h2></div>
+  <div class="flow">
+    <svg viewBox="0 0 1664 600" aria-hidden="true">
+      <path class="path fx-draw" data-step="1" pathLength="1" style="--dur:1.6s;--tf:linear" d="M144 154 H1520"/>
+      <path class="path fx-draw" data-step="2" pathLength="1" style="--dur:2.4s;--tf:linear" d="M1520 264 V300 H-28 V490 H1520"/>
+    </svg>
+    <p class="flabel fx-fade" data-step="1" style="top:0">PHASE 1 · OCTOBER · REMOTE INSTITUTIONAL ASSESSMENT</p>
+    <p class="flabel fx-fade" data-step="2" style="top:322px;--d:500ms">PHASE 2 · NOVEMBER–DECEMBER · TRAINING AND REPORTING</p>
+    <i class="chev fx-fade" data-step="1" style="left:309px;top:145px;--d:330ms;--dur:.2s"></i>
+    <i class="chev fx-fade" data-step="1" style="left:653px;top:145px;--d:730ms;--dur:.2s"></i>
+    <i class="chev fx-fade" data-step="1" style="left:997px;top:145px;--d:1130ms;--dur:.2s"></i>
+    <i class="chev fx-fade" data-step="1" style="left:1341px;top:145px;--d:1530ms;--dur:.2s"></i>
+    <i class="chev fx-fade" data-step="2" style="left:-14px;top:481px;--d:1380ms;--dur:.2s"></i>
+    <i class="chev fx-fade" data-step="2" style="left:309px;top:481px;--d:1590ms;--dur:.2s"></i>
+    <i class="chev fx-fade" data-step="2" style="left:653px;top:481px;--d:1840ms;--dur:.2s"></i>
+    <i class="chev fx-fade" data-step="2" style="left:997px;top:481px;--d:2090ms;--dur:.2s"></i>
+    <i class="chev fx-fade" data-step="2" style="left:1341px;top:481px;--d:2340ms;--dur:.2s"></i>
+    <div class="fc fx-lit" data-step="1" style="left:0;top:44px;--d:0ms"><p class="mono t24 acc">01 · OCT</p><p class="h3" style="font-size:26px">Kick-off and scope</p><p class="t24 muted" style="line-height:1.35">With HSP; stakeholders agreed</p></div>
+    <div class="fc fx-lit" data-step="1" style="left:344px;top:44px;--d:400ms"><p class="mono t24 acc">02 · 16 OCT</p><p class="h3" style="font-size:26px">Inventory and risk</p><p class="t24 muted" style="line-height:1.35">CSF Identify; AI RMF</p></div>
+    <div class="fc fx-lit" data-step="1" style="left:688px;top:44px;--d:800ms"><p class="mono t24 acc">03 · 23 OCT</p><p class="h3" style="font-size:26px">Profiles and gaps</p><p class="t24 muted" style="line-height:1.35">Current, Target, action plan</p></div>
+    <div class="fc fx-lit" data-step="1" style="left:1032px;top:44px;--d:1200ms"><p class="mono t24 acc">04 · 28 OCT</p><p class="h3" style="font-size:26px">Incident protocol</p><p class="t24 muted" style="line-height:1.35">Draft for Respond, Recover</p></div>
+    <div class="fc tint fx-lit" data-step="1" style="left:1376px;top:44px;--d:1600ms"><p class="mono t24 acc">05 · 30 OCT</p><p class="h3" style="font-size:26px">Leadership briefing</p><p class="t24 muted" style="line-height:1.35">Priority gaps set scope</p></div>
+    <div class="fc fx-lit" data-step="2" style="left:0;top:380px;--d:1410ms"><p class="mono t24 acc">06 · 6 NOV</p><p class="h3" style="font-size:26px">Curriculum tailored</p><p class="t24 muted" style="line-height:1.35">Sessions mapped to gaps</p></div>
+    <div class="fc inv fx-lit" data-step="2" style="left:344px;top:380px;--d:1650ms"><p class="mono t24" style="color:var(--mint)">07 · 16–17 NOV</p><p class="h3" style="font-size:26px">Two-day workshop</p><p class="t24" style="line-height:1.35;color:var(--dmuted)">Hands-on training</p></div>
+    <div class="fc fx-lit" data-step="2" style="left:688px;top:380px;--d:1900ms"><p class="mono t24 acc">08 · 17 NOV</p><p class="h3" style="font-size:26px">Competency check</p><p class="t24 muted" style="line-height:1.35">Post-test, practical check</p></div>
+    <div class="fc fx-lit" data-step="2" style="left:1032px;top:380px;--d:2150ms"><p class="mono t24 acc">09 · 4 DEC</p><p class="h3" style="font-size:26px">Manual and white paper</p><p class="t24 muted" style="line-height:1.35">TR/EN, portal, video</p></div>
+    <div class="fc tint fx-lit" data-step="2" style="left:1376px;top:380px;--d:2400ms"><p class="mono t24 acc">10 · 11 DEC</p><p class="h3" style="font-size:26px">Final report</p><p class="t24 muted" style="line-height:1.35">Narrative and financial</p></div>
+  </div>
+  <aside class="note">This is the whole process on one page. Phase 1 in October runs from the kick-off through inventory and risk assessment, the two profiles and the action plan, and the draft incident response protocol, and ends with a briefing to university leadership on 30 October where we choose the priority gaps. Phase 2 starts by tailoring the curriculum to those gaps, then delivers the two-day workshop and competency check on 16 and 17 November. December is for the bilingual manual, portal, final white paper and video, and the final report, which we target for 11 December.</aside>
+</section>
+
+<!-- 10 TIMELINE -->
+<section class="slide" data-title="Ten milestones, October to December" data-foot style="gap:36px">
+  <div class="head"><p class="eb">02 · Timeline · grant period 25 Sep – 31 Dec 2026</p><h2 class="h2">Ten milestones, October to December</h2></div>
+  <div class="col">
+    <div class="g-row" style="border-top:0;padding:0 0 8px;align-items:end">
+      <p class="mono t24 faint">DATE</p><p class="mono t24 faint">MILESTONE</p>
+      <div class="row mono t24" style="font-weight:600"><p style="flex:31;border-left:1px solid #9FB0AB;padding-left:10px">OCT</p><p style="flex:30;border-left:1px solid #9FB0AB;padding-left:10px">NOV</p><p style="flex:31;border-left:1px solid #9FB0AB;padding-left:10px">DEC</p></div>
+    </div>
+    <div class="g-row fx-fade" data-step="1" style="--d:0ms"><p class="mono t24 acc" style="font-weight:600">5–16 Oct</p><p class="t24">Inventory and risk assessment</p><div class="g-track"><i class="g-bar sub-grow" style="left:4.35%;width:13%"></i></div></div>
+    <div class="g-row fx-fade" data-step="1" style="--d:160ms"><p class="mono t24 acc" style="font-weight:600">16–23 Oct</p><p class="t24">Profiles, gap analysis, action plan</p><div class="g-track"><i class="g-bar sub-grow" style="left:16.3%;width:8.65%"></i></div></div>
+    <div class="g-row fx-fade" data-step="1" style="--d:320ms"><p class="mono t24 acc" style="font-weight:600">23 Oct</p><p class="t24">Phase 1 findings; licence and key orders</p><div class="g-track"><span class="g-ms sub-pop ping" style="left:23.2%"><i></i></span></div></div>
+    <div class="g-row fx-fade" data-step="1" style="--d:480ms"><p class="mono t24 acc" style="font-weight:600">28 Oct</p><p class="t24">Incident response protocol draft</p><div class="g-track"><span class="g-ms sub-pop ping" style="left:28.6%"><i></i></span></div></div>
+    <div class="g-row fx-fade" data-step="1" style="--d:640ms"><p class="mono t24 acc" style="font-weight:600">30 Oct</p><p class="t24">Findings to university leadership</p><div class="g-track"><span class="g-ms sub-pop ping" style="left:30.8%"><i></i></span></div></div>
+    <div class="g-row fx-fade" data-step="2" style="--d:0ms"><p class="mono t24 acc" style="font-weight:600">6 / 9 Nov</p><p class="t24">Participant list and materials to HSP</p><div class="g-track"><span class="g-ms sub-pop ping" style="left:38.4%"><i></i></span><span class="g-ms open sub-pop" style="left:41.65%;--sd:320ms"><i></i></span></div></div>
+    <div class="g-row fx-fade" data-step="2" style="--d:200ms"><p class="mono t24 acc" style="font-weight:600">12 Nov</p><p class="t24">Procurement and installation done</p><div class="g-track"><span class="g-ms sub-pop ping" style="left:44.9%"><i></i></span></div></div>
+    <div class="g-row fx-fade" data-step="2" style="--d:400ms;background:var(--tint)"><p class="mono t24 acc" style="font-weight:600">16–17 Nov</p><p class="t24" style="font-weight:600">Two-day workshop</p><div class="g-track"><span class="g-ms ws sub-pop ping" style="left:49.7%"><i></i></span></div></div>
+    <div class="g-row fx-fade" data-step="3" style="--d:0ms"><p class="mono t24 acc" style="font-weight:600">4 Dec</p><p class="t24">Manual, portal, white paper, video</p><div class="g-track"><span class="g-ms sub-pop ping" style="left:68.8%"><i></i></span></div></div>
+    <div class="g-row fx-fade" data-step="3" style="--d:200ms;border-bottom:1px solid var(--line)"><p class="mono t24 acc" style="font-weight:600">11 / 17 Dec</p><p class="t24">Final report to HSP</p><div class="g-track"><span class="g-ms sub-pop ping" style="left:76.4%"><i></i></span><span class="g-ms open sub-pop" style="left:82.9%;--sd:320ms"><i></i></span></div></div>
+  </div>
+  <p class="t24 lh4 faint">Filled diamond: target date. Outline diamond: latest acceptable date. Bars: work periods. All spending completed before 31 December.</p>
+  <aside class="note">Here are the dates we are working to. Phase 1 findings and the software licence and hardware key orders are due on 23 October, the incident response draft on 28 October, and the leadership briefing on 30 October. We will send the participant list and training materials to HSP on 6 November, ahead of the 9 November latest date, and all procurement and installation will be finished by 12 November so the hands-on session works on the day. After the workshop on 16 and 17 November, the manual, portal, white paper and video follow on 4 December, and we aim to submit the final report on 11 December, well before the 17 December limit.</aside>
+</section>
+
+<!-- 11 TO TRAINING -->
+<section class="slide" data-title="Phase 1 findings will steer the training" data-foot style="gap:40px">
+  <div class="head"><p class="eb">02 · From findings to training</p><h2 class="h2">Phase 1 findings will steer the training</h2></div>
+  <div class="col t26" style="border-radius:4px;overflow:hidden">
+    <div class="row" style="background:var(--ink);color:var(--paper);font-weight:600;padding:14px 20px;gap:20px"><p style="width:38%">Anticipated gap area (to be confirmed)</p><p style="width:16%">CSF</p><p class="f1">Where the workshop addresses it</p></div>
+    <div class="col" data-step="1" data-stagger="150" data-fx="fx-left">
+      <div class="row" style="background:var(--card);padding:14px 20px;gap:20px;line-height:1.35"><p style="width:38%">Third-party client samples, data and agreements</p><p class="acc" style="width:16%">GV.SC</p><p class="f1">Information security in laboratories; Exercise 1, asset mapping</p></div>
+      <div class="row" style="background:var(--paper);padding:14px 20px;gap:20px;line-height:1.35"><p style="width:38%">Credential and access management</p><p class="acc" style="width:16%">PR.AA</p><p class="f1">Exercise 3, MFA and hardware security keys</p></div>
+      <div class="row" style="background:var(--card);padding:14px 20px;gap:20px;line-height:1.35"><p style="width:38%">Instrument-connected workstations</p><p class="acc" style="width:16%">ID.AM, PR.PS</p><p class="f1">Exercise 1, asset mapping; research data integrity</p></div>
+      <div class="row" style="background:var(--paper);padding:14px 20px;gap:20px;line-height:1.35"><p style="width:38%">Incident reporting and recovery</p><p class="acc" style="width:16%">RS, RC</p><p class="f1">Policies and SOPs; Exercise 2, incident response tabletop</p></div>
+      <div class="row" style="background:var(--card);padding:14px 20px;gap:20px;line-height:1.35"><p style="width:38%">AI and machine-learning tools in analysis</p><p class="acc" style="width:16%">AI RMF</p><p class="f1">AI in life sciences: risks and responsible use</p></div>
+    </div>
+  </div>
+  <div class="row" style="gap:12px;align-items:stretch" data-step="2" data-stagger="260" data-fx="fx-fade">
+    <div class="f1 col" style="gap:4px;padding-top:14px;position:relative"><i class="sub-grow" style="position:absolute;left:0;top:0;right:0;height:3px;background:var(--accent);--sd:0ms"></i><p class="mono t24 acc" style="font-weight:600">23 OCT</p><p class="t24 muted" style="line-height:1.35">Findings and action plan ready</p></div>
+    <div class="f1 col" style="gap:4px;padding-top:14px;position:relative"><i class="sub-grow" style="position:absolute;left:0;top:0;right:0;height:3px;background:var(--accent);--sd:0ms"></i><p class="mono t24 acc" style="font-weight:600">30 OCT</p><p class="t24 muted" style="line-height:1.35">Leadership selects priority gaps</p></div>
+    <div class="f1 col" style="gap:4px;padding-top:14px;position:relative"><i class="sub-grow" style="position:absolute;left:0;top:0;right:0;height:3px;background:var(--accent);--sd:0ms"></i><p class="mono t24 acc" style="font-weight:600">BY 6 NOV</p><p class="t24 muted" style="line-height:1.35">Materials adapted and sent to HSP</p></div>
+    <div class="f1 col" style="gap:4px;padding-top:14px;position:relative"><i class="sub-grow" style="position:absolute;left:0;top:0;right:0;height:3px;background:var(--accent);--sd:0ms"></i><p class="mono t24 acc" style="font-weight:600">AFTER APPROVAL</p><p class="t24 muted" style="line-height:1.35">Any updates shared with HSP</p></div>
+  </div>
+  <aside class="note">The workshop is not a generic cybersecurity course: its emphasis is set by what Phase 1 actually finds. The assessment has not started yet, so the gap areas in this table are the ones we anticipate from CÜTAM's operating profile, and they will be confirmed or replaced by the results. Each anticipated area already has a home in the programme, from supply chain risk to access management, connected instruments, incident response and AI tools. As you kindly agreed on 1 October, if the findings change the content after approval, we will share the revised materials with you.</aside>
+</section>
+
+<!-- 12 TEAM -->
+<section class="slide" data-title="Project team and workshop speakers" data-foot style="gap:40px">
+  <div class="row" style="justify-content:space-between;align-items:end;gap:40px">
+    <div class="head"><p class="eb">03 · Team and workshop</p><h2 class="h2">Project team and workshop speakers</h2></div>
+    <p class="fx-fade num" data-step="0" style="--d:200ms;font-family:var(--f-display);font-size:36px;font-weight:700;color:var(--accent);white-space:nowrap;padding-bottom:6px"><span data-count="5">5</span> speakers · <span data-count="2">2</span> days</p>
+  </div>
+  <div class="col" data-step="1" data-stagger="170" data-fx="fx-rise">
+    <div class="row" style="gap:40px;align-items:start;background:var(--tint);border-top:1px solid var(--tintline);padding:16px 24px"><div class="col" style="width:640px;gap:2px"><p class="h3 t28" style="line-height:1.25">Prof. Dr. Ahmet Altun</p><p class="t24 muted" style="line-height:1.35">Sivas Cumhuriyet University · Project Lead</p></div><p class="f1 t24 lh4">Opening and pre-test; Securing Biotechnology from Cybertheft at Universities; Exercise 3 (MFA); co-facilitates Exercises 1 and 2; competency check and closing</p></div>
+    <div class="row" style="gap:40px;align-items:start;border-top:1px solid var(--rule);padding:16px 24px"><div class="col" style="width:640px;gap:2px"><p class="h3 t28" style="line-height:1.25">Prof. Dr. Ayşen Gargılı Keleş</p><p class="t24 muted" style="line-height:1.35">Marmara University; founder and chair, Biosafety and Biosecurity Association of Türkiye</p></div><p class="f1 t24 lh4">Fundamentals of Cyberbiosecurity: Biosafety and Biosecurity in the Digital Laboratory (75 minutes)</p></div>
+    <div class="row" style="gap:40px;align-items:start;border-top:1px solid var(--rule);padding:16px 24px"><div class="col" style="width:640px;gap:2px"><p class="h3 t28" style="line-height:1.25">Prof. Dr. Gökçe Merey</p><p class="t24 muted" style="line-height:1.35">Workshop speaker · three sessions</p></div><p class="f1 t24 lh4">Information Security and Cyber Risks in Laboratories; Exercise 1, asset mapping; AI in Life Sciences</p></div>
+    <div class="row" style="gap:40px;align-items:start;border-top:1px solid var(--rule);padding:16px 24px"><div class="col" style="width:640px;gap:2px"><p class="h3 t28" style="line-height:1.25">Asst. Prof. Dr. Gamze Nur Müjdeci</p><p class="t24 muted" style="line-height:1.35">Hitit University</p></div><p class="f1 t24 lh4">Laboratory Cyberbiosecurity Policies and SOPs, with Exercise 2, incident response tabletop</p></div>
+    <div class="row" style="gap:40px;align-items:start;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:16px 24px"><div class="col" style="width:640px;gap:2px"><p class="h3 t28" style="line-height:1.25">Assoc. Prof. Dr. Ahmet Şevki Taşkıran</p><p class="t24 muted" style="line-height:1.35">Sivas Cumhuriyet University</p></div><p class="f1 t24 lh4">Research Security in International Collaboration; Protecting Research Data Integrity</p></div>
+  </div>
+  <div class="row fx-fade" data-step="2" style="gap:14px;align-items:center"><svg class="ic" width="32" height="32" style="color:var(--accent)"><use href="#i-users"/></svg><p class="t24 muted lh4">The full project team list, with HSP training received in the past year, goes to HSP on the HSP template.</p></div>
+  <aside class="note">Five speakers will deliver the workshop. Professor Ayşen Gargılı Keleş from Marmara University, founder and chair of the Biosafety and Biosecurity Association of Türkiye, opens the content with the fundamentals of cyberbiosecurity in the digital laboratory. Professor Gökçe Merey leads three sessions on information security, asset mapping and AI in the life sciences, Dr Gamze Nur Müjdeci from Hitit University leads the policies and SOPs session with the incident response tabletop, and Dr Ahmet Şevki Taşkıran from our university covers research security and data integrity. I will open and close, give one lecture, run the hands-on MFA session and co-facilitate two exercises, which leaves me time to coordinate the event. We will send the complete project team list, including HSP training history, on your template.</aside>
+</section>
+
+<!-- 13 DAY1 -->
+<section class="slide" data-title="Day 1 · Foundations and laboratory risks" data-foot style="gap:32px">
+  <div class="head"><p class="eb">03 · Programme · Monday 16 November 2026</p><h2 class="h2">Day 1 · Foundations and laboratory risks</h2></div>
+  <div class="col" style="position:relative">
+    <div class="row fx-rise" data-step="1" style="--d:0ms;gap:32px;border-top:1px solid var(--rule);padding:9px 0;"><div class="col" style="width:200px"><p class="mono t24" style="font-weight:600;line-height:1.4">09:00–09:30</p><p class="mono t24" style="line-height:1.4;color:var(--faint)">OPENING</p></div><div class="f1 col"><p class="t26" style="font-weight:600;line-height:1.3">Registration, Welcome and Pre-Test</p><p class="t24 muted lh4">Prof. Dr. Ahmet Altun, Project Lead</p></div></div>
+    <div class="row fx-rise" data-step="1" style="--d:110ms;gap:32px;border-top:1px solid var(--rule);padding:9px 0;"><div class="col" style="width:200px"><p class="mono t24" style="font-weight:600;line-height:1.4">09:30–10:45</p><p class="mono t24" style="line-height:1.4;color:var(--faint)">LECTURE</p></div><div class="f1 col"><p class="t26" style="font-weight:600;line-height:1.3">Fundamentals of Cyberbiosecurity: Biosafety and Biosecurity in the Digital Laboratory</p><p class="t24 muted lh4">Prof. Dr. Ayşen Gargılı Keleş</p></div></div>
+    <div class="row fx-fade" data-step="1" style="--d:220ms;gap:32px;border-top:1px dashed var(--rule);padding:2px 0;"><p class="mono t24 faint" style="width:200px;line-height:1.3">10:45–11:00</p><p class="t24 faint" style="line-height:1.3;font-style:italic">Coffee break</p></div>
+    <div class="row fx-rise" data-step="1" style="--d:330ms;gap:32px;border-top:1px solid var(--rule);padding:9px 0;"><div class="col" style="width:200px"><p class="mono t24" style="font-weight:600;line-height:1.4">11:00–12:00</p><p class="mono t24" style="line-height:1.4;color:var(--faint)">LECTURE</p></div><div class="f1 col"><p class="t26" style="font-weight:600;line-height:1.3">Information Security and Cyber Risks in Biotechnology and Research Laboratories</p><p class="t24 muted lh4">Prof. Dr. Gökçe Merey</p></div></div>
+    <div class="row fx-fade" data-step="1" style="--d:440ms;gap:32px;border-top:1px solid var(--rule);padding:2px 0;background:#E8EEEC;"><p class="mono t24 faint" style="width:200px;line-height:1.3">12:00–13:00</p><p class="t24 faint" style="line-height:1.3;font-style:italic">Lunch</p></div>
+    <div class="row fx-rise" data-step="2" style="--d:0ms;gap:32px;border-top:1px solid var(--rule);padding:9px 0;"><div class="col" style="width:200px"><p class="mono t24" style="font-weight:600;line-height:1.4">13:00–14:30</p><p class="mono t24" style="line-height:1.4;color:var(--accent);font-weight:600">EXERCISE</p></div><div class="f1 col"><p class="t26" style="font-weight:600;line-height:1.3">Interactive Exercise 1. Laboratory Asset Mapping and Risk Identification</p><p class="t24 muted lh4">Prof. Dr. Gökçe Merey · co-facilitated by Prof. Dr. Ahmet Altun</p></div></div>
+    <div class="row fx-fade" data-step="2" style="--d:110ms;gap:32px;border-top:1px dashed var(--rule);padding:2px 0;"><p class="mono t24 faint" style="width:200px;line-height:1.3">14:30–14:45</p><p class="t24 faint" style="line-height:1.3;font-style:italic">Coffee break</p></div>
+    <div class="row fx-rise" data-step="2" style="--d:220ms;gap:32px;border-top:1px solid var(--rule);padding:9px 0;"><div class="col" style="width:200px"><p class="mono t24" style="font-weight:600;line-height:1.4">14:45–15:30</p><p class="mono t24" style="line-height:1.4;color:var(--faint)">LECTURE</p></div><div class="f1 col"><p class="t26" style="font-weight:600;line-height:1.3">Securing Biotechnology from Cybertheft at Universities</p><p class="t24 muted lh4">Prof. Dr. Ahmet Altun, Project Lead</p></div></div>
+    <div class="row fx-rise" data-step="2" style="--d:330ms;gap:32px;border-top:1px solid var(--rule);padding:9px 0;border-bottom:1px solid var(--rule);"><div class="col" style="width:200px"><p class="mono t24" style="font-weight:600;line-height:1.4">15:30–16:30</p><p class="mono t24" style="line-height:1.4;color:var(--faint)">LECTURE</p></div><div class="f1 col"><p class="t26" style="font-weight:600;line-height:1.3">Research Security in International Collaboration: Perspectives from UK Practice</p><p class="t24 muted lh4">Assoc. Prof. Dr. Ahmet Şevki Taşkıran</p></div></div>
+  </div>
+  <aside class="note">Day one, Monday 16 November, builds the foundations. We start at nine with registration and the pre-test, then Professor Gargılı Keleş links biosafety and biosecurity to the digital laboratory in a 75-minute session. Professor Merey follows with information security risks in research laboratories, and after lunch leads the first exercise, in which small groups map CÜTAM's own assets and risks. The afternoon closes with my lecture on securing biotechnology from cybertheft and Dr Taşkıran's session on research security in international collaboration, drawing on UK practice.</aside>
+</section>
+
+<!-- 14 DAY2 -->
+<section class="slide" data-title="Day 2 · Policy, AI and hands-on protection" data-foot style="gap:32px">
+  <div class="head"><p class="eb">03 · Programme · Tuesday 17 November 2026</p><h2 class="h2">Day 2 · Policy, AI and hands-on protection</h2></div>
+  <div class="col" style="position:relative">
+    <div class="row fx-rise" data-step="1" style="--d:0ms;gap:32px;border-top:1px solid var(--rule);padding:9px 0;"><div class="col" style="width:200px"><p class="mono t24" style="font-weight:600;line-height:1.4">09:00–10:15</p><p class="mono t24" style="line-height:1.4;color:var(--faint)">LECTURE</p></div><div class="f1 col"><p class="t26" style="font-weight:600;line-height:1.3">Artificial Intelligence in Life Sciences: Opportunities, Risks and Responsible Use</p><p class="t24 muted lh4">Prof. Dr. Gökçe Merey</p></div></div>
+    <div class="row fx-fade" data-step="1" style="--d:110ms;gap:32px;border-top:1px dashed var(--rule);padding:2px 0;"><p class="mono t24 faint" style="width:200px;line-height:1.3">10:15–10:30</p><p class="t24 faint" style="line-height:1.3;font-style:italic">Coffee break</p></div>
+    <div class="row fx-rise" data-step="1" style="--d:220ms;gap:32px;border-top:1px solid var(--rule);padding:9px 0;"><div class="col" style="width:200px"><p class="mono t24" style="font-weight:600;line-height:1.4">10:30–12:00</p><p class="mono t24" style="line-height:1.4;color:var(--accent);font-weight:600">EXERCISE</p></div><div class="f1 col"><p class="t26" style="font-weight:600;line-height:1.3">Laboratory Cyberbiosecurity Policies and SOPs, with Exercise 2: Incident Response Tabletop</p><p class="t24 muted lh4">Asst. Prof. Dr. Gamze Nur Müjdeci · co-facilitated by Prof. Dr. Ahmet Altun</p></div></div>
+    <div class="row fx-fade" data-step="1" style="--d:330ms;gap:32px;border-top:1px solid var(--rule);padding:2px 0;background:#E8EEEC;"><p class="mono t24 faint" style="width:200px;line-height:1.3">12:00–13:00</p><p class="t24 faint" style="line-height:1.3;font-style:italic">Lunch</p></div>
+    <div class="row fx-rise" data-step="2" style="--d:0ms;gap:32px;border-top:1px solid var(--rule);padding:9px 0;"><div class="col" style="width:200px"><p class="mono t24" style="font-weight:600;line-height:1.4">13:00–14:30</p><p class="mono t24" style="line-height:1.4;color:var(--amber);font-weight:600">HANDS-ON</p></div><div class="f1 col"><p class="t26" style="font-weight:600;line-height:1.3">Interactive Exercise 3. Multi-Factor Authentication and Hardware Security Keys</p><p class="t24 muted lh4">Prof. Dr. Ahmet Altun, Project Lead</p></div></div>
+    <div class="row fx-fade" data-step="2" style="--d:110ms;gap:32px;border-top:1px dashed var(--rule);padding:2px 0;"><p class="mono t24 faint" style="width:200px;line-height:1.3">14:30–14:45</p><p class="t24 faint" style="line-height:1.3;font-style:italic">Coffee break</p></div>
+    <div class="row fx-rise" data-step="2" style="--d:220ms;gap:32px;border-top:1px solid var(--rule);padding:9px 0;"><div class="col" style="width:200px"><p class="mono t24" style="font-weight:600;line-height:1.4">14:45–15:45</p><p class="mono t24" style="line-height:1.4;color:var(--faint)">LECTURE</p></div><div class="f1 col"><p class="t26" style="font-weight:600;line-height:1.3">Protecting Research Data Integrity in Experimental Laboratories: From Raw Data to Publication</p><p class="t24 muted lh4">Assoc. Prof. Dr. Ahmet Şevki Taşkıran</p></div></div>
+    <div class="row fx-rise" data-step="2" style="--d:330ms;gap:32px;border-top:1px solid var(--rule);padding:9px 0;border-bottom:1px solid var(--rule);"><div class="col" style="width:200px"><p class="mono t24" style="font-weight:600;line-height:1.4">15:45–16:30</p><p class="mono t24" style="line-height:1.4;color:var(--accent);font-weight:600">ASSESSMENT</p></div><div class="f1 col"><p class="t26" style="font-weight:600;line-height:1.3">Competency Check, Post-Test and Closing</p><p class="t24 muted lh4">Prof. Dr. Ahmet Altun, Project Lead</p></div></div>
+  </div>
+  <aside class="note">Day two, Tuesday 17 November, moves from understanding to action. Professor Merey opens with AI in the life sciences and responsible use, then Dr Müjdeci leads the session on laboratory policies and SOPs, which includes the incident response tabletop on CÜTAM's draft protocol. After lunch every participant sets up multi-factor authentication on their own account, and the hardware keys are configured for the highest-access users. Dr Taşkıran then covers research data integrity from raw data to publication, and we close with the competency check, the post-test and handover of the training manual.</aside>
+</section>
+
+<!-- 15 HANDSON -->
+<section class="slide" data-title="Three exercises on CÜTAM's own systems" data-foot>
+  <div class="head"><p class="eb">03 · Hands-on components</p><h2 class="h2">Three exercises on CÜTAM's own systems</h2></div>
+  <div class="row" style="gap:24px;align-items:stretch">
+    <div class="card f1 col fx-rise" data-step="1" style="gap:16px;padding:32px">
+      <svg class="ic sub-pop" width="44" height="44" style="color:var(--accent);--sd:200ms"><use href="#i-search"/></svg>
+      <p class="mono t24 acc" style="font-weight:600">EXERCISE 1 · DAY 1, 13:00</p>
+      <h3 class="h3" style="font-size:32px">Asset mapping and risk identification</h3>
+      <p class="t24 muted lh45">Small groups map CÜTAM's laboratory systems, data flows and connected instruments, then identify and rank the risks.</p>
+      <div style="flex:1"></div>
+      <p class="t24 lh4" style="border-top:1px solid var(--line);padding-top:14px">Prof. Dr. Gökçe Merey, with Prof. Dr. Ahmet Altun</p>
+    </div>
+    <div class="card f1 col fx-rise" data-step="2" style="gap:16px;padding:32px">
+      <svg class="ic sub-pop" width="44" height="44" style="color:var(--accent);--sd:200ms"><use href="#i-warning"/></svg>
+      <p class="mono t24 acc" style="font-weight:600">EXERCISE 2 · DAY 2, 10:30</p>
+      <h3 class="h3" style="font-size:32px">Incident response tabletop</h3>
+      <p class="t24 muted lh45">Groups work through a simulated incident, such as suspected unauthorised access to a client dataset, using CÜTAM's draft protocol.</p>
+      <div style="flex:1"></div>
+      <p class="t24 lh4" style="border-top:1px solid var(--line);padding-top:14px">Asst. Prof. Dr. Gamze Nur Müjdeci, with Prof. Dr. Ahmet Altun</p>
+    </div>
+    <div class="card f1 col fx-rise" data-step="3" style="gap:16px;padding:32px;border-top:4px solid var(--amber)">
+      <svg class="ic sub-pop" width="44" height="44" style="color:var(--amber);--sd:200ms"><use href="#i-key"/></svg>
+      <p class="mono t24" style="font-weight:600;color:var(--amber)">EXERCISE 3 · DAY 2, 13:00</p>
+      <h3 class="h3" style="font-size:32px">MFA and hardware security keys</h3>
+      <p class="t24 muted lh45">Each participant sets up MFA on their own account; YubiKeys are configured for the five users with the highest system access.</p>
+      <div style="flex:1"></div>
+      <p class="t24 lh4" style="border-top:1px solid var(--line);padding-top:14px">Prof. Dr. Ahmet Altun, Project Lead</p>
+    </div>
+  </div>
+  <p class="t26 lh45 fx-rise" data-step="4">Participants bring a <b>laptop and a smartphone</b>. Licences and keys are installed by <b>12 November</b>, so the hands-on session runs on live accounts.</p>
+  <aside class="note">A large share of the workshop is practical, and every exercise uses CÜTAM's real context rather than a generic case. In the first exercise small groups map the Center's own laboratory systems, data flows and connected instruments and rank the risks they find. The tabletop exercise walks through a simulated incident, for example suspected unauthorised access to a client dataset, using the draft protocol we will have prepared in October. In the third exercise each participant enables multi-factor authentication on their own account, and the five users with the highest access receive hardware security keys.</aside>
+</section>
+
+<!-- 16 EVALUATION -->
+<section class="slide" data-title="Measuring learning, not just attendance" data-foot>
+  <div class="head"><p class="eb">03 · Evaluation</p><h2 class="h2">Measuring learning, not just attendance</h2></div>
+  <div class="row" style="gap:16px;align-items:stretch">
+    <div class="card f1 col fx-rise" data-step="1" style="gap:12px;padding:32px"><p class="mono t24 acc" style="font-weight:600">DAY 1 · 09:00</p><h3 class="h3" style="font-size:36px">Pre-test</h3><p class="t24 muted lh45">Taken at registration; sets each participant's starting point.</p></div>
+    <svg width="44" height="24" viewBox="0 0 44 24" style="align-self:center;flex:none;overflow:visible" aria-hidden="true"><path class="fx-draw" data-step="2" pathLength="1" style="--dur:.45s" d="M2 12H38M30 4l9 8-9 8" fill="none" stroke="#0B6E5F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="card f1 col fx-left" data-step="2" style="--d:300ms;gap:12px;padding:32px"><p class="mono t24 acc" style="font-weight:600">16–17 NOVEMBER</p><h3 class="h3" style="font-size:36px">Training</h3><p class="t24 muted lh45">Lectures, three exercises and the hands-on MFA session.</p></div>
+    <svg width="44" height="24" viewBox="0 0 44 24" style="align-self:center;flex:none;overflow:visible" aria-hidden="true"><path class="fx-draw" data-step="3" pathLength="1" style="--dur:.45s" d="M2 12H38M30 4l9 8-9 8" fill="none" stroke="#0B6E5F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="card inv col fx-left" data-step="3" style="--d:300ms;flex:1.4;gap:12px;padding:32px"><p class="mono t24" style="font-weight:600;color:var(--mint)">DAY 2 · 15:45</p><h3 class="h3" style="font-size:36px;color:var(--paper)">Post-test and competency check</h3>
+      <ul class="t24 lh45" style="color:var(--dmuted);padding-left:30px" data-step="3" data-stagger="160" data-d0="650" data-fx="fx-fade">
+        <li>Phishing recognition quiz</li>
+        <li>Written incident-reporting scenario</li>
+        <li>MFA and security-key set-up verified</li>
+      </ul></div>
+  </div>
+  <div class="row" style="gap:24px;align-items:stretch" data-step="4" data-stagger="200" data-fx="fx-rise">
+    <div class="f1 row" style="gap:20px;align-items:start;padding-top:20px;position:relative"><i class="sub-grow" style="position:absolute;left:0;top:0;right:0;height:3px;background:var(--accent);--sd:0ms"></i><svg class="ic" width="40" height="40" style="color:var(--accent)"><use href="#i-chat"/></svg><div class="col" style="gap:6px"><h3 class="h3 t28">Feedback form</h3><p class="t24 muted lh45">Completed by every participant at the closing session.</p></div></div>
+    <div class="f1 row" style="gap:20px;align-items:start;padding-top:20px;position:relative"><i class="sub-grow" style="position:absolute;left:0;top:0;right:0;height:3px;background:var(--accent);--sd:0ms"></i><svg class="ic" width="40" height="40" style="color:var(--accent)"><use href="#i-send"/></svg><div class="col" style="gap:6px"><h3 class="h3 t28">Shared with HSP</h3><p class="t24 muted lh45">Tests and form go to HSP in advance for feedback; results go into the final report.</p></div></div>
+  </div>
+  <aside class="note">We want to show that participants can apply what they learned, not only that they attended. Everyone takes a pre-test at registration on day one and a post-test at the close of day two. The final session also includes a practical competency check: a phishing recognition quiz, a written incident-reporting scenario and verification that multi-factor authentication and security keys are set up correctly. Together with the feedback form, these results will be reported to HSP, and we will send you the tests and the form in advance for your feedback.</aside>
+</section>
+
+<!-- 17 PARTICIPANTS -->
+<section class="slide" data-title="A selected cohort, approved by HSP" data-foot>
+  <div class="head"><p class="eb">03 · Participants</p><h2 class="h2">A selected cohort, approved by HSP</h2></div>
+  <div class="row" style="gap:80px;align-items:start">
+    <div class="col fx-rise" data-step="1" style="width:600px;gap:12px">
+      <p class="num" style="font-family:var(--f-display);font-size:160px;font-weight:800;line-height:1;letter-spacing:-4px;color:var(--accent)"><span data-count="20">20</span>–<span data-count="25">25</span></p>
+      <p class="t30" style="font-weight:600">selected participants, plus 3–5 reserves</p>
+      <p class="t24 muted lh45" style="padding-top:12px">CÜTAM technical and administrative staff, research staff and graduate researchers who use CÜTAM instruments or data systems, drawn from the Phase 1 user list (VTF-7).</p>
+    </div>
+    <div class="f1 col" data-step="2" data-stagger="140" data-fx="fx-left">
+      <div class="row" style="gap:28px;border-top:1px solid var(--rule);padding:20px 0"><p class="mono t24 acc" style="width:190px;font-weight:600">APPROVAL</p><p class="f1 t26 lh4">List on the HSP template: target 6 November, latest 9 November</p></div>
+      <div class="row" style="gap:28px;border-top:1px solid var(--rule);padding:20px 0"><p class="mono t24 acc" style="width:190px;font-weight:600">VENUE</p><p class="f1 t26 lh4">Sivas Cumhuriyet University campus, Sivas</p></div>
+      <div class="row" style="gap:28px;border-top:1px solid var(--rule);padding:20px 0"><p class="mono t24 acc" style="width:190px;font-weight:600">LANGUAGE</p><p class="f1 t26 lh4">Delivered in Turkish; materials in Turkish and English</p></div>
+      <div class="row" style="gap:28px;border-top:1px solid var(--rule);padding:20px 0"><p class="mono t24 acc" style="width:190px;font-weight:600">BRING</p><p class="f1 t26 lh4">Laptop and smartphone for the hands-on MFA session</p></div>
+      <div class="row" style="gap:28px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:20px 0"><p class="mono t24 acc" style="width:190px;font-weight:600">CERTIFICATE</p><p class="f1 t26 lh4">Joint HSP–SCU certificate of completion (proposed, subject to HSP approval)</p></div>
+    </div>
+  </div>
+  <aside class="note">We will train a focused cohort of 20 to 25 people, so that the hands-on work stays manageable in one room. Participants are CÜTAM technical and administrative staff, research staff and graduate researchers who use the Center's instruments or data systems, selected from the user list we compile in Phase 1, and we will add three to five reserves in case someone cannot attend. The list goes to you on the HSP template by 6 November, three days ahead of the 9 November deadline. We would also like to propose a joint HSP and Sivas Cumhuriyet University certificate of completion, subject of course to your approval.</aside>
+</section>
+
+<!-- 18 DELIVERABLES -->
+<section class="slide" data-title="Six deliverables for HSP and CÜTAM" data-foot>
+  <div class="head"><p class="eb">04 · Outputs and risks</p><h2 class="h2">Six deliverables for HSP and CÜTAM</h2></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px">
+    <div class="card col fx-rise" data-step="1" style="gap:10px"><p class="mono t24 acc" style="font-weight:600">23 OCT · FINAL 4 DEC</p><h3 class="h3" style="font-size:30px">Profile report and white paper</h3><p class="t24 muted lh4">Current and Target Profiles with gap analysis, drafted in October and finalised as the white paper.</p></div>
+    <div class="card col fx-rise" data-step="1" style="--d:150ms;gap:10px"><p class="mono t24 acc" style="font-weight:600">23 OCT</p><h3 class="h3" style="font-size:30px">Prioritized action plan</h3><p class="t24 muted lh4">Every gap with an owner and a deadline, ranked by impact and cost.</p></div>
+    <div class="card col fx-rise" data-step="1" style="--d:300ms;gap:10px"><p class="mono t24 acc" style="font-weight:600">28 OCT</p><h3 class="h3" style="font-size:30px">Incident response protocol</h3><p class="t24 muted lh4">Draft on CSF Respond and Recover: whom to contact, what to record, how to escalate.</p></div>
+    <div class="card col fx-rise" data-step="2" style="gap:10px"><p class="mono t24 acc" style="font-weight:600">12 NOV</p><h3 class="h3" style="font-size:30px">MFA and hardware keys</h3><p class="t24 muted lh4">MFA in place for participants; keys for the five highest-access users.</p></div>
+    <div class="card col fx-rise" data-step="2" style="--d:150ms;gap:10px"><p class="mono t24 acc" style="font-weight:600">4 DEC</p><h3 class="h3" style="font-size:30px">Training manual (TR/EN)</h3><p class="t24 muted lh4">Reusable manual and online portal for onboarding new CÜTAM staff.</p></div>
+    <div class="card col fx-rise" data-step="2" style="--d:300ms;gap:10px"><p class="mono t24 acc" style="font-weight:600">4 DEC</p><h3 class="h3" style="font-size:30px">Workshop video</h3><p class="t24 muted lh4">Documentation for the HSP cohort and a sustainability record.</p></div>
+  </div>
+  <p class="t26 lh45 fx-rise" data-step="3">All six are documented in the <b>final narrative report</b>, targeted for 11 December.</p>
+  <aside class="note">These are the six concrete things the project will leave behind. In October, the profile report and the prioritized action plan, followed by the draft incident response protocol. By 12 November, MFA in place for participants and hardware keys for the five users with the highest system access. In December, the bilingual training manual with its online portal, the final white paper and the workshop video, all of which will be documented in our final report.</aside>
+</section>
+
+<!-- 19 SUSTAIN -->
+<section class="slide" data-title="Built to last beyond the grant period" data-foot>
+  <div class="head"><p class="eb">04 · Impact and sustainability</p><h2 class="h2">Built to last beyond the grant period</h2></div>
+  <div class="row" style="gap:32px;align-items:stretch">
+    <div class="card f1 col fx-rise" data-step="1" style="gap:22px;padding:36px">
+      <h3 class="h3" style="font-size:32px">How we will measure impact</h3>
+      <div class="col" style="gap:22px" data-step="1" data-stagger="150" data-d0="250" data-fx="fx-left">
+        <div class="row" style="gap:18px;align-items:start"><svg class="ic" width="36" height="36" style="color:var(--accent)"><use href="#i-chart"/></svg><p class="f1 t26 lh4 muted">Change from pre-test to post-test for every participant</p></div>
+        <div class="row" style="gap:18px;align-items:start"><svg class="ic" width="36" height="36" style="color:var(--accent)"><use href="#i-check"/></svg><p class="f1 t26 lh4 muted">Competency check results on MFA, phishing and incident reporting</p></div>
+        <div class="row" style="gap:18px;align-items:start"><svg class="ic" width="36" height="36" style="color:var(--accent)"><use href="#i-chat"/></svg><p class="f1 t26 lh4 muted">Participant feedback from the closing session</p></div>
+        <div class="row" style="gap:18px;align-items:start"><svg class="ic" width="36" height="36" style="color:var(--accent)"><use href="#i-activity"/></svg><p class="f1 t26 lh4 muted">Current Profile re-scored at each annual review</p></div>
+      </div>
+    </div>
+    <div class="card inv f1 col fx-rise" data-step="2" style="gap:22px;padding:36px">
+      <h3 class="h3" style="font-size:32px;color:var(--paper)">How the work continues</h3>
+      <div class="col" style="gap:22px" data-step="2" data-stagger="150" data-d0="250" data-fx="fx-left">
+        <div class="row" style="gap:18px;align-items:start"><svg class="ic" width="36" height="36" style="color:var(--mint)"><use href="#i-clock"/></svg><p class="f1 t26 lh4" style="color:var(--dmuted)">Annual refresher training built on this workshop's structure</p></div>
+        <div class="row" style="gap:18px;align-items:start"><svg class="ic" width="36" height="36" style="color:var(--mint)"><use href="#i-verified"/></svg><p class="f1 t26 lh4" style="color:var(--dmuted)">Annual review of the Current and Target Profiles, committed by CÜTAM management</p></div>
+        <div class="row" style="gap:18px;align-items:start"><svg class="ic" width="36" height="36" style="color:var(--mint)"><use href="#i-book"/></svg><p class="f1 t26 lh4" style="color:var(--dmuted)">The training manual used to onboard new CÜTAM staff</p></div>
+        <div class="row" style="gap:18px;align-items:start"><svg class="ic" width="36" height="36" style="color:var(--mint)"><use href="#i-globe"/></svg><p class="f1 t26 lh4" style="color:var(--dmuted)">The model extended to other research centres of the University</p></div>
+      </div>
+    </div>
+  </div>
+  <aside class="note">We will measure impact at the individual level, through the change from pre-test to post-test, the competency check and participant feedback, and at the institutional level, by re-scoring the Current Profile every year. Sustainability is built into the design. CÜTAM management has committed in its letter of support to an annual review of both profiles, and the workshop structure becomes the basis for annual refresher sessions. The manual will be used to onboard new staff without repeating the full external training, and our Rector sees this project as a pilot model that can be extended to other research centres of the University.</aside>
+</section>
+
+<!-- 20 RISKS -->
+<section class="slide" data-title="Key risks, each with a plan" data-foot style="gap:36px">
+  <div class="head"><p class="eb">04 · Risks and mitigation</p><h2 class="h2">Key risks, each with a plan</h2></div>
+  <div class="col" style="gap:10px">
+    <div class="rk mono t24 faint" style="letter-spacing:1px"><p>RISK</p><p></p><p class="fx-fade" data-step="2">HOW WE MANAGE IT</p></div>
+    <div class="rk"><div class="rk-risk fx-left" data-step="1" style="--d:0ms"><svg class="ic" width="30" height="30" style="color:var(--amber)"><use href="#i-warning"/></svg><p>Participant list reaches HSP late</p></div><div class="rk-link"><svg width="44" height="24" viewBox="0 0 44 24" style="overflow:visible" aria-hidden="true"><path class="fx-draw" data-step="2" pathLength="1" style="--d:0ms;--dur:.35s" d="M4 12H38M31 5l7 7-7 7" fill="none" stroke="#0B6E5F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="rk-fix fx-open" data-step="2" style="--d:180ms;--dur:.7s"><svg class="ic" width="30" height="30" style="color:var(--accent)"><use href="#i-check"/></svg><p>Submit on the HSP template by 6 November; 9 November is the latest date</p></div></div>
+    <div class="rk"><div class="rk-risk fx-left" data-step="1" style="--d:110ms"><svg class="ic" width="30" height="30" style="color:var(--amber)"><use href="#i-warning"/></svg><p>Procurement or installation slips past 12 November</p></div><div class="rk-link"><svg width="44" height="24" viewBox="0 0 44 24" style="overflow:visible" aria-hidden="true"><path class="fx-draw" data-step="2" pathLength="1" style="--d:200ms;--dur:.35s" d="M4 12H38M31 5l7 7-7 7" fill="none" stroke="#0B6E5F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="rk-fix fx-open" data-step="2" style="--d:380ms;--dur:.7s"><svg class="ic" width="30" height="30" style="color:var(--accent)"><use href="#i-check"/></svg><p>Licence and key orders placed by 23 October; all vendors checked against the prohibited-entity list</p></div></div>
+    <div class="rk"><div class="rk-risk fx-left" data-step="1" style="--d:220ms"><svg class="ic" width="30" height="30" style="color:var(--amber)"><use href="#i-warning"/></svg><p>Hardware key delivery is delayed</p></div><div class="rk-link"><svg width="44" height="24" viewBox="0 0 44 24" style="overflow:visible" aria-hidden="true"><path class="fx-draw" data-step="2" pathLength="1" style="--d:400ms;--dur:.35s" d="M4 12H38M31 5l7 7-7 7" fill="none" stroke="#0B6E5F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="rk-fix fx-open" data-step="2" style="--d:580ms;--dur:.7s"><svg class="ic" width="30" height="30" style="color:var(--accent)"><use href="#i-check"/></svg><p>Order from a distributor in Türkiye during October</p></div></div>
+    <div class="rk"><div class="rk-risk fx-left" data-step="1" style="--d:330ms"><svg class="ic" width="30" height="30" style="color:var(--amber)"><use href="#i-warning"/></svg><p>An approved participant cannot attend</p></div><div class="rk-link"><svg width="44" height="24" viewBox="0 0 44 24" style="overflow:visible" aria-hidden="true"><path class="fx-draw" data-step="2" pathLength="1" style="--d:600ms;--dur:.35s" d="M4 12H38M31 5l7 7-7 7" fill="none" stroke="#0B6E5F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="rk-fix fx-open" data-step="2" style="--d:780ms;--dur:.7s"><svg class="ic" width="30" height="30" style="color:var(--accent)"><use href="#i-check"/></svg><p>Submit 3–5 reserves with the main list</p></div></div>
+    <div class="rk"><div class="rk-risk fx-left" data-step="1" style="--d:440ms"><svg class="ic" width="30" height="30" style="color:var(--amber)"><use href="#i-warning"/></svg><p>Findings arrive close to the materials deadline</p></div><div class="rk-link"><svg width="44" height="24" viewBox="0 0 44 24" style="overflow:visible" aria-hidden="true"><path class="fx-draw" data-step="2" pathLength="1" style="--d:800ms;--dur:.35s" d="M4 12H38M31 5l7 7-7 7" fill="none" stroke="#0B6E5F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="rk-fix fx-open" data-step="2" style="--d:980ms;--dur:.7s"><svg class="ic" width="30" height="30" style="color:var(--accent)"><use href="#i-check"/></svg><p>Findings due 23 October; materials adapted by 6 November; later updates shared with HSP</p></div></div>
+    <div class="rk"><div class="rk-risk fx-left" data-step="1" style="--d:550ms"><svg class="ic" width="30" height="30" style="color:var(--amber)"><use href="#i-warning"/></svg><p>Sensitive vulnerability details are exposed</p></div><div class="rk-link"><svg width="44" height="24" viewBox="0 0 44 24" style="overflow:visible" aria-hidden="true"><path class="fx-draw" data-step="2" pathLength="1" style="--d:1000ms;--dur:.35s" d="M4 12H38M31 5l7 7-7 7" fill="none" stroke="#0B6E5F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="rk-fix fx-open" data-step="2" style="--d:1180ms;--dur:.7s"><svg class="ic" width="30" height="30" style="color:var(--accent)"><use href="#i-check"/></svg><p>Restricted distribution; no passwords, IP addresses or serial numbers recorded; white paper kept general</p></div></div>
+  </div>
+  <aside class="note">We have identified the main risks early and each one has a concrete response. The most important is timing: procurement and installation must be complete by 12 November, so licence and key orders go out by 23 October, and every vendor is checked against HSP's prohibited-entity list. The participant list is planned for 6 November with reserves included, so a late change does not leave a seat unapproved. Finally, because the assessment documents describe vulnerabilities, we keep them restricted and the white paper we share will describe gaps only at a general level.</aside>
+</section>
+
+<!-- 21 SUPPORT -->
+<section class="slide" data-title="Our requests to HSP and next steps" data-foot>
+  <div class="head"><p class="eb">04 · Working together</p><h2 class="h2">Our requests to HSP and next steps</h2></div>
+  <div class="row" style="gap:48px;align-items:start">
+    <div class="f1 col" style="gap:20px">
+      <p class="mono t24 fx-fade" data-step="1" style="font-weight:600;letter-spacing:1px;color:var(--muted)">WHERE HSP SUPPORT HELPS MOST</p>
+      <div class="col" style="gap:20px" data-step="1" data-stagger="160" data-d0="120" data-fx="fx-rise">
+        <div class="card row" style="gap:20px;align-items:start;padding:20px 24px"><p style="font-family:var(--f-display);font-size:32px;font-weight:700;line-height:1.2;color:var(--accent);width:44px">1</p><p class="f1 t26 lh4">Expedited approval of the participant and project team lists</p></div>
+        <div class="card row" style="gap:20px;align-items:start;padding:20px 24px"><p style="font-family:var(--f-display);font-size:32px;font-weight:700;line-height:1.2;color:var(--accent);width:44px">2</p><p class="f1 t26 lh4">Feedback on training materials, pre- and post-tests and the feedback form</p></div>
+        <div class="card row" style="gap:20px;align-items:start;padding:20px 24px"><p style="font-family:var(--f-display);font-size:32px;font-weight:700;line-height:1.2;color:var(--accent);width:44px">3</p><p class="f1 t26 lh4">A decision on the proposed joint HSP–SCU certificate of completion</p></div>
+        <div class="card row" style="gap:20px;align-items:start;padding:20px 24px"><p style="font-family:var(--f-display);font-size:32px;font-weight:700;line-height:1.2;color:var(--accent);width:44px">4</p><p class="f1 t26 lh4">Date and format of the November cohort meeting</p></div>
+      </div>
+    </div>
+    <div class="f1 col">
+      <p class="mono t24 fx-fade" data-step="2" style="font-weight:600;letter-spacing:1px;color:var(--muted);padding-bottom:20px">OUR NEXT STEPS</p>
+      <div class="col" data-step="2" data-stagger="150" data-d0="120" data-fx="fx-left">
+        <div class="row" style="gap:24px;border-top:1px solid var(--rule);padding:16px 0"><p class="mono t24 acc" style="width:160px;font-weight:600">THIS MONTH</p><p class="f1 t26 lh4">Project team list, with HSP training status, on the HSP template</p></div>
+        <div class="row" style="gap:24px;border-top:1px solid var(--rule);padding:16px 0"><p class="mono t24 acc" style="width:160px;font-weight:600">5–16 OCT</p><p class="f1 t26 lh4">Phase 1 data collection and stakeholder interviews</p></div>
+        <div class="row" style="gap:24px;border-top:1px solid var(--rule);padding:16px 0"><p class="mono t24 acc" style="width:160px;font-weight:600">23 OCT</p><p class="f1 t26 lh4">Findings and action plan; licence and key orders</p></div>
+        <div class="row" style="gap:24px;border-top:1px solid var(--rule);padding:16px 0"><p class="mono t24 acc" style="width:160px;font-weight:600">30 OCT</p><p class="f1 t26 lh4">Findings presented to university leadership</p></div>
+        <div class="row" style="gap:24px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:16px 0"><p class="mono t24 acc" style="width:160px;font-weight:600">6 NOV</p><p class="f1 t26 lh4">Participant list and training materials to HSP</p></div>
+      </div>
+    </div>
+  </div>
+  <aside class="note">There are four areas where your support would help us most. First, expedited approval of the participant and project team lists, which you have already kindly offered. Second, your feedback on our training materials, tests and feedback form, third, a decision on the proposed joint certificate, and fourth, the date and format of the November cohort meeting so we can prepare our contribution. On our side, the next steps are the project team list this month, Phase 1 data collection and interviews until 16 October, findings and orders on 23 October, the leadership briefing on 30 October and the participant list on 6 November.</aside>
+</section>
+
+<!-- 22 CLOSING -->
+<section class="slide dark" data-title="Thank you" style="padding:128px;justify-content:space-between;gap:0">
+  <div class="motif" aria-hidden="true"><div class="dots"></div>
+    <svg viewBox="0 0 600 600"><g class="wspin">
+      <path class="wo" pathLength="1" style="--k:0" d="M137.8 59.6 A290 290 0 0 1 462.2 59.6 L385.0 174.0 A152 152 0 0 0 215.0 174.0 Z"/>
+      <path class="wo" pathLength="1" style="--k:1" d="M478.5 71.5 A290 290 0 0 1 578.8 379.9 L446.1 341.9 A152 152 0 0 0 393.6 180.2 Z"/>
+      <path class="wo" pathLength="1" style="--k:2" d="M572.5 399.2 A290 290 0 0 1 310.1 589.8 L305.3 451.9 A152 152 0 0 0 442.8 352.0 Z"/>
+      <path class="wo" pathLength="1" style="--k:3" d="M289.9 589.8 A290 290 0 0 1 27.5 399.2 L157.2 352.0 A152 152 0 0 0 294.7 451.9 Z"/>
+      <path class="wo" pathLength="1" style="--k:4" d="M21.2 379.9 A290 290 0 0 1 121.5 71.5 L206.4 180.2 A152 152 0 0 0 153.9 341.9 Z"/>
+    </g><circle class="wcore" cx="300" cy="300" r="128"/></svg>
+  </div>
+  <p class="eb fx-fade" data-step="0">Questions and discussion</p>
+  <div class="col" style="gap:32px;width:1180px">
+    <h1 class="fx-rise" data-step="0" style="--d:120ms;--dur:.8s;font-family:var(--f-display);font-size:96px;font-weight:800;line-height:1.05;letter-spacing:-1px">Thank you</h1>
+    <p class="fx-rise" data-step="0" style="--d:260ms;font-family:var(--f-display);font-size:40px;font-weight:500;line-height:1.3">We look forward to delivering this project with you and to sharing the results with the HSP cohort.</p>
+  </div>
+  <div class="col fx-fade" data-step="0" style="--d:480ms;gap:8px;width:1180px">
+    <p class="t30" style="font-weight:600">Prof. Dr. Ahmet Altun, Project Lead</p>
+    <p class="t24" style="color:var(--dsub)">aaltun@cumhuriyet.edu.tr · Department of Pharmacology, Faculty of Medicine, Sivas Cumhuriyet University</p>
+  </div>
+  <aside class="note">Thank you very much for your time and for your trust in our team. We see this grant as the start of a lasting practice at CÜTAM rather than a one-off event, and we are grateful to have HSP as a partner in it. I look forward to your questions and suggestions, and to sharing our results with the HSP cohort in November.</aside>
+</section>
+
+</div><!-- /stage -->
+<div id="black" aria-hidden="true"></div>
+<div id="toast" role="status">Click or press <b>→</b> to advance · <b>N</b> notes · <b>O</b> overview · <b>F</b> full screen</div>
+<nav id="bar" aria-label="Presentation controls">
+  <button id="bPrev" type="button" aria-label="Previous step"><svg class="ic" width="20" height="20"><use href="#i-prev"/></svg></button>
+  <span id="count" aria-live="polite">01 / 22</span>
+  <span id="pips" aria-hidden="true"></span>
+  <button id="bNext" type="button" aria-label="Next step"><svg class="ic" width="20" height="20"><use href="#i-next"/></svg></button>
+  <span class="sep"></span>
+  <button id="bOver" type="button" aria-pressed="false"><svg class="ic" width="18" height="18"><use href="#i-grid"/></svg><span class="lbl">Overview</span><kbd>O</kbd></button>
+  <button id="bNotes" type="button" aria-pressed="false"><svg class="ic" width="18" height="18"><use href="#i-notes"/></svg><span class="lbl">Notes</span><kbd>N</kbd></button>
+  <button id="bFull" type="button"><svg class="ic" width="18" height="18"><use href="#i-full"/></svg><span class="lbl">Full screen</span><kbd>F</kbd></button>
+</nav>
+</main>
+<aside id="notes" hidden aria-label="Speaker notes">
+  <div class="meta"><span id="nPos">Slide 1 of 22</span><span id="nStep">Step 0 of 0</span></div>
+  <h2 id="nTitle"></h2>
+  <div class="txt" id="nText"></div>
+  <div class="next" id="nNext"></div>
+</aside>
+</div>
+<div id="overview" hidden role="dialog" aria-label="All slides">
+  <header><h2>All slides</h2><p>Arrow keys to move · Enter to open · O or Esc to close</p></header>
+  <div id="grid"></div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var root=document.documentElement; root.classList.add("js");
+var stage=document.getElementById("stage"), vp=document.getElementById("viewport");
+var slides=[].slice.call(stage.querySelectorAll(".slide"));
+var N=slides.length, cur=0, step=0;
+var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+var pad=function(n){return (n<10?"0":"")+n};
+
+/* footers */
+slides.forEach(function(s,i){
+  if(!s.hasAttribute("data-foot"))return;
+  var l=document.createElement("p");l.className="foot l";l.textContent="CÜTAM Cyberbiosecurity Project · HSP Implementation Presentation";
+  var r=document.createElement("p");r.className="foot r";r.textContent=pad(i+1)+" / "+pad(N);
+  s.insertBefore(l,s.querySelector(".note"));s.insertBefore(r,s.querySelector(".note"));
+});
+/* stagger groups hand their step to each child */
+[].forEach.call(stage.querySelectorAll("[data-stagger]"),function(g){
+  var st=g.getAttribute("data-step"),gap=+g.getAttribute("data-stagger"),d0=+(g.getAttribute("data-d0")||0),fx=g.getAttribute("data-fx")||"fx-rise";
+  g.removeAttribute("data-step");
+  [].forEach.call(g.children,function(c,i){c.setAttribute("data-step",st);c.classList.add(fx);c.style.setProperty("--d",(d0+i*gap)+"ms");});
+});
+var maxStep=slides.map(function(s){var m=0;[].forEach.call(s.querySelectorAll("[data-step]"),function(e){m=Math.max(m,+e.getAttribute("data-step"))});return m});
+
+/* counters */
+function ease(t){return 1-Math.pow(1-t,3)}
+function runCount(el,delay){
+  var to=+el.getAttribute("data-count"); if(reduce){el.textContent=to;return}
+  el.textContent="0"; var t0=null, dur=to>50?1300:900;
+  setTimeout(function(){requestAnimationFrame(function tick(t){if(t0===null)t0=t;var p=Math.min(1,(t-t0)/dur);el.textContent=Math.round(to*ease(p));if(p<1&&el.isConnected)requestAnimationFrame(tick)})},delay);
+}
+function ownerStep(el){var o=el.closest("[data-step]");return o?+o.getAttribute("data-step"):0}
+function ownerDelay(el){var o=el.closest("[data-step]");return o?(parseFloat(getComputedStyle(o).getPropertyValue("--d"))||0):0}
+
+function setStep(s,k,animate){
+  [].forEach.call(s.querySelectorAll("[data-step]"),function(e){e.classList.toggle("in",+e.getAttribute("data-step")<=k)});
+  [].forEach.call(s.querySelectorAll("[data-count]"),function(c){
+    var os=ownerStep(c);
+    if(animate&&os===k)runCount(c,ownerDelay(c)+120);
+    else if(os<=k)c.textContent=c.getAttribute("data-count");
+  });
+}
+function instantly(s,fn){s.classList.add("instant");fn();void s.offsetWidth;requestAnimationFrame(function(){requestAnimationFrame(function(){s.classList.remove("instant")})})}
+
+function render(){
+  slides.forEach(function(s,j){s.classList.toggle("active",j===cur);s.classList.toggle("past",j<cur);s.setAttribute("aria-hidden",j===cur?"false":"true")});
+  document.getElementById("count").textContent=pad(cur+1)+" / "+pad(N);
+  var pips=document.getElementById("pips"),h="";for(var i=1;i<=maxStep[cur];i++)h+='<i class="'+(i<=step?"on":"")+'"></i>';pips.innerHTML=h;
+  var total=0,done=0;for(var j=0;j<N;j++){total+=maxStep[j]+1;if(j<cur)done+=maxStep[j]+1}done+=step+1;
+  document.querySelector("#progress i").style.width=(done/total*100)+"%";
+  updateNotes();
+  try{history.replaceState(null,"","#"+(cur+1))}catch(e){}
+}
+function goSlide(i,atEnd){
+  if(i<0||i>=N)return;
+  var s=slides[i]; cur=i;
+  if(atEnd){step=maxStep[i];instantly(s,function(){setStep(s,step,false)});}
+  else{step=0;instantly(s,function(){setStep(s,-1,false)});requestAnimationFrame(function(){requestAnimationFrame(function(){if(slides[cur]===s&&step===0)setStep(s,0,true)})});}
+  render();
+}
+function next(){ if(step<maxStep[cur]){step++;setStep(slides[cur],step,true);render()} else if(cur<N-1)goSlide(cur+1,false) }
+function prev(){ if(step>0){step--;var s=slides[cur];instantly(s,function(){setStep(s,step,false)});render()} else if(cur>0)goSlide(cur-1,true) }
+
+/* fit stage */
+function fit(){var r=vp.getBoundingClientRect(),sc=Math.min(r.width/1920,r.height/1080);stage.style.transform="translate("+((r.width-1920*sc)/2)+"px,"+((r.height-1080*sc)/2)+"px) scale("+sc+")"}
+window.addEventListener("resize",fit); if(window.ResizeObserver)new ResizeObserver(fit).observe(vp);
+
+/* notes */
+var app=document.getElementById("app"),notes=document.getElementById("notes");
+function updateNotes(){
+  if(notes.hidden)return;
+  var s=slides[cur];
+  document.getElementById("nPos").textContent="Slide "+(cur+1)+" of "+N;
+  document.getElementById("nStep").textContent=maxStep[cur]?("Step "+step+" of "+maxStep[cur]):"No steps";
+  document.getElementById("nTitle").textContent=s.getAttribute("data-title");
+  var n=s.querySelector(".note");document.getElementById("nText").innerHTML=n?n.innerHTML:"";
+  document.getElementById("nNext").innerHTML=step<maxStep[cur]?"Next: <b>step "+(step+1)+" on this slide</b>":(cur<N-1?"Next slide: <b></b>":"End of presentation");
+  var b=document.querySelector("#nNext b");if(b&&step>=maxStep[cur]&&cur<N-1)b.textContent=slides[cur+1].getAttribute("data-title");
+}
+function toggleNotes(){notes.hidden=!notes.hidden;app.classList.toggle("notes-open",!notes.hidden);document.getElementById("bNotes").setAttribute("aria-pressed",String(!notes.hidden));updateNotes();fit()}
+
+/* overview */
+var ov=document.getElementById("overview"),grid=document.getElementById("grid"),built=false,sel=0;
+function buildOverview(){
+  slides.forEach(function(s,i){
+    var b=document.createElement("button");b.type="button";b.className="tb";b.setAttribute("aria-label","Slide "+(i+1)+": "+s.getAttribute("data-title"));
+    var f=document.createElement("div");f.className="frame";var c=s.cloneNode(true);
+    c.classList.remove("active","past");c.classList.add("instant");c.removeAttribute("aria-hidden");
+    [].forEach.call(c.querySelectorAll("[data-step]"),function(e){e.classList.add("in")});
+    [].forEach.call(c.querySelectorAll("[data-count]"),function(e){e.textContent=e.getAttribute("data-count")});
+    f.appendChild(c);b.appendChild(f);
+    var cap=document.createElement("div");cap.className="cap";cap.innerHTML="<span>"+pad(i+1)+"</span><span></span>";cap.lastChild.textContent=s.getAttribute("data-title");b.appendChild(cap);
+    b.addEventListener("click",function(){closeOverview();goSlide(i,false)});
+    grid.appendChild(b);
+  });built=true;
+}
+function scaleThumbs(){[].forEach.call(grid.querySelectorAll(".frame"),function(f){f.firstChild.style.transform="scale("+(f.clientWidth/1920)+")"})}
+function openOverview(){if(!built)buildOverview();ov.hidden=false;document.getElementById("bOver").setAttribute("aria-pressed","true");sel=cur;markSel();scaleThumbs();grid.children[sel].focus({preventScroll:true});grid.children[sel].scrollIntoView({block:"center"})}
+function closeOverview(){ov.hidden=true;document.getElementById("bOver").setAttribute("aria-pressed","false");vp.focus({preventScroll:true})}
+function markSel(){[].forEach.call(grid.children,function(b,i){b.classList.toggle("cur",i===cur)})}
+window.addEventListener("resize",function(){if(!ov.hidden)scaleThumbs()});
+function cols(){var a=grid.children[0],b=grid.children[1];if(!b)return 1;var t=a.getBoundingClientRect().top,n=0;[].some.call(grid.children,function(c){if(c.getBoundingClientRect().top>t+2)return true;n++});return n||1}
+
+/* fullscreen */
+function toggleFull(){
+  var d=document,el=d.documentElement;
+  try{ if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d)}
+  else{var p=(el.requestFullscreen||el.webkitRequestFullscreen);if(p){var r=p.call(el);if(r&&r.catch)r.catch(function(){toast("Full screen is not available in this view")})}else toast("Full screen is not available in this view")} }catch(e){toast("Full screen is not available in this view")}
+}
+
+/* toast + idle bar */
+var tEl=document.getElementById("toast"),tT;
+function toast(msg){if(msg)tEl.textContent=msg;tEl.classList.remove("gone");clearTimeout(tT);tT=setTimeout(function(){tEl.classList.add("gone")},msg?2600:5200)}
+if(window.matchMedia&&matchMedia('(pointer:coarse)').matches)tEl.innerHTML='Tap or swipe to advance · use the bar below for notes and overview';
+toast();
+var bar=document.getElementById("bar"),idleT;
+function wake(){bar.classList.remove("idle");clearTimeout(idleT);idleT=setTimeout(function(){if(!bar.matches(":hover")&&!bar.contains(document.activeElement))bar.classList.add("idle")},2600)}
+document.addEventListener("mousemove",wake);document.addEventListener("touchstart",wake,{passive:true});wake();
+
+/* input */
+var black=document.getElementById("black");
+document.addEventListener("keydown",function(e){
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  var k=e.key;
+  if(!ov.hidden){
+    var n=cols();
+    if(k==="ArrowRight"){sel=Math.min(N-1,sel+1)}else if(k==="ArrowLeft"){sel=Math.max(0,sel-1)}
+    else if(k==="ArrowDown"){sel=Math.min(N-1,sel+n)}else if(k==="ArrowUp"){sel=Math.max(0,sel-n)}
+    else if(k==="Enter"||k===" "){e.preventDefault();var i=sel;closeOverview();goSlide(i,false);return}
+    else if(k==="o"||k==="O"||k==="Escape"){e.preventDefault();closeOverview();return}
+    else return;
+    e.preventDefault();grid.children[sel].focus();return;
+  }
+  if(e.target.closest&&e.target.closest("#bar button")&&(k===" "||k==="Enter"))return;
+  switch(k){
+    case "ArrowRight":case "ArrowDown":case "PageDown":case " ":case "Enter":e.preventDefault();if(black.classList.contains("on"))black.classList.remove("on");else next();break;
+    case "ArrowLeft":case "ArrowUp":case "PageUp":case "Backspace":e.preventDefault();prev();break;
+    case "Home":e.preventDefault();goSlide(0,false);break;
+    case "End":e.preventDefault();goSlide(N-1,true);break;
+    case "f":case "F":e.preventDefault();toggleFull();break;
+    case "n":case "N":e.preventDefault();toggleNotes();break;
+    case "o":case "O":e.preventDefault();openOverview();break;
+    case "b":case "B":case ".":e.preventDefault();black.classList.toggle("on");break;
+    case "Escape":if(!notes.hidden)toggleNotes();break;
+  }
+});
+vp.tabIndex=-1;
+vp.addEventListener("click",function(e){
+  if(e.target.closest("#bar"))return;
+  if(black.classList.contains("on")){black.classList.remove("on");return}
+  if(window.getSelection&&String(getSelection()).length)return;
+  if(e.shiftKey)prev();else next();
+});
+var tx=null,ty=null,swiped=false;
+vp.addEventListener("touchstart",function(e){var t=e.changedTouches[0];tx=t.clientX;ty=t.clientY;swiped=false},{passive:true});
+vp.addEventListener("touchend",function(e){if(tx===null)return;var t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){swiped=true;e.preventDefault();if(dx<0)next();else prev()}tx=null},{passive:false});
+document.getElementById("bPrev").addEventListener("click",function(e){e.stopPropagation();prev()});
+document.getElementById("bNext").addEventListener("click",function(e){e.stopPropagation();next()});
+document.getElementById("bOver").addEventListener("click",function(e){e.stopPropagation();openOverview()});
+document.getElementById("bNotes").addEventListener("click",function(e){e.stopPropagation();toggleNotes()});
+document.getElementById("bFull").addEventListener("click",function(e){e.stopPropagation();toggleFull()});
+
+/* start */
+fit();
+var h=parseInt((location.hash||"").replace("#",""),10);
+goSlide(h>=1&&h<=N?h-1:0,false);
+if(window.innerHeight>window.innerWidth&&window.innerWidth<700)setTimeout(function(){toast("Turn your phone sideways for a larger view")},5600);
+vp.focus({preventScroll:true});
+window.__deck={next:next,prev:prev,go:goSlide,state:function(){return{cur:cur,step:step,max:maxStep[cur]}},maxStep:maxStep};
+})();
+</script>
+
+</body></html>

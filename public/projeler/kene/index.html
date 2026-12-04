@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kene Tespiti ve Görüntü İşleme Labı | Canlı Takip Paneli</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Chart.js for real-time graphics -->
+    <script src="vendor/chart.umd.min.js"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css?v=web1">
+</head>
+<body>
+<div style="display:flex;align-items:center;padding:.6rem 1.2rem;background:#E03E24;color:#fff;font:500 .92rem Outfit,system-ui,sans-serif">
+  <a href="/#projeler" style="color:#fff;font-weight:700;text-decoration:none">← Ahmet Altun · Projeler</a>
+</div>
+    <div class="app-container">
+        <!-- Top Navigation / Header -->
+        <header class="app-header">
+            <div class="logo-group">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-bug-slash"></i>
+                </div>
+                <div>
+                    <h1>Kene Tespiti & Görüntü İşleme Labı</h1>
+                    <p class="subtitle">AI & Bilgisayarlı Görü Tabanlı Kene Teşhis ve Canlı Süreç İzleme Platformu</p>
+                </div>
+            </div>
+
+            <div class="header-status">
+                <div class="status-pill" id="sysStatusPill">
+                    <span class="status-dot green"></span>
+                    <span id="sysStatusText">Sistem Hazır</span>
+                </div>
+                <div class="dataset-counter">
+                    <i class="fa-solid fa-database"></i>
+                    <span id="hdrTotalCount">0 Görsel</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Navigation Tabs -->
+        <nav class="nav-tabs">
+            <button class="tab-btn active" data-tab="tab-predict">
+                <i class="fa-solid fa-microscope"></i> Kene Teşhis & İşleme Labı
+            </button>
+            <button class="tab-btn" data-tab="tab-live">
+                <i class="fa-solid fa-terminal"></i> Canlı Süreç & Takip Paneli
+                <span class="badge-live pulse">CANLI</span>
+            </button>
+            <button class="tab-btn" data-tab="tab-dataset">
+                <i class="fa-solid fa-chart-pie"></i> Veri Seti & Model Metrikleri
+            </button>
+            <button class="tab-btn" data-tab="tab-science">
+                <i class="fa-solid fa-flask-vial"></i> Model Bilimi & Detaylar
+            </button>
+        </nav>
+
+        <!-- TAB 1: KENE TEŞHİS & GÖRÜNTÜ İŞLEME LABI -->
+        <main class="tab-content active" id="tab-predict">
+            <div class="grid-layout">
+                <!-- Left: Image Upload Card -->
+                <div class="card upload-card">
+                    <div class="card-header">
+                        <h2><i class="fa-solid fa-cloud-arrow-up"></i> Görsel Yükle & Analiz Et</h2>
+                        <span class="tooltip-icon" title="Kene veya şüpheli böcek fotoğrafını yükleyin"><i class="fa-solid fa-circle-info"></i></span>
+                    </div>
+                    
+                    <div class="drop-zone" id="dropZone">
+                        <input type="file" id="fileInput" accept="image/*" class="file-input">
+                        <div class="drop-content" id="dropContent">
+                            <div class="upload-icon-wrapper">
+                                <i class="fa-solid fa-file-image"></i>
+                            </div>
+                            <h3>Sürükleyip Bırakın veya Görsel Seçin</h3>
+                            <p>PNG, JPG, JPEG veya BMP formatları desteklenir</p>
+                            <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">
+                                <i class="fa-solid fa-folder-open"></i> Dosya Seç
+                            </button>
+                        </div>
+                        <div class="preview-wrapper hidden" id="previewWrapper">
+                            <img id="imagePreview" src="" alt="Yüklenen Görsel">
+                            <button class="btn-remove" id="btnRemoveImage" title="Görseli Kaldır">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="upload-actions">
+                        <button class="btn btn-accent btn-block" id="btnAnalyze" disabled>
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> Görseli İşle & Teşhis Et
+                        </button>
+                    </div>
+
+                    <!-- Quick Sample Images -->
+                    <div class="sample-images-section">
+                        <h4>Örnek Kene Türleri ile Test Et:</h4>
+                        <div class="sample-chips">
+                            <button class="chip" onclick="loadSampleImage('Hyalomma marginatum.JPG')">Hyalomma marginatum</button>
+                            <button class="chip" onclick="loadSampleImage('Ixodes ricinus disi.JPG')">Ixodes ricinus</button>
+                            <button class="chip" onclick="loadSampleImage('Rhipicephalus bursa.JPG')">Rhipicephalus bursa</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Diagnosis & Processing Results -->
+                <div class="card results-card">
+                    <div class="card-header">
+                        <h2><i class="fa-solid fa-heart-pulse"></i> Teşhis Raporu & İşleme Detayları</h2>
+                        <div class="confidence-badge hidden" id="resultBadge">--</div>
+                    </div>
+
+                    <!-- Default Placeholder before analysis -->
+                    <div class="placeholder-state" id="placeholderState">
+                        <i class="fa-solid fa-microscope placeholder-icon"></i>
+                        <h3>Analiz Bekleniyor</h3>
+                        <p>Lütfen soldaki panelden bir görsel yükleyip 'Teşhis Et' butonuna basınız.</p>
+                    </div>
+
+                    <!-- Loading State -->
+                    <div class="loading-state hidden" id="loadingState">
+                        <div class="spinner"></div>
+                        <h3>Görüntü İşleme & AI Analizi Yapılıyor...</h3>
+                        <p>HOG Özellik Haritası, Kontur Yapısı ve Derin Öğrenme Ağları Çalıştırılıyor.</p>
+                    </div>
+
+                    <!-- Full Diagnostic Output -->
+                    <div class="diagnostic-output hidden" id="diagnosticOutput">
+                        <!-- Main Banner Alert -->
+                        <div class="alert-banner" id="alertBanner">
+                            <div class="banner-icon" id="bannerIcon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                            <div class="banner-content">
+                                <h3 id="bannerTitle">KENE TESPİT EDİLDİ</h3>
+                                <p id="bannerMsg">Görsel yüksek olasılıkla kenedir.</p>
+                            </div>
+                            <div class="confidence-circle" id="confidenceCircle">
+                                <span class="conf-val" id="confValue">%98</span>
+                                <span class="conf-lbl">Güven</span>
+                            </div>
+                        </div>
+
+                        <!-- Species & Taxonomy Box -->
+                        <div class="species-box">
+                            <div class="species-info">
+                                <i class="fa-solid fa-dna"></i>
+                                <div>
+                                    <span class="label-tiny">Tahmin Edilen Tür / Cins</span>
+                                    <h4 id="speciesText">Hyalomma marginatum</h4>
+                                </div>
+                            </div>
+                            <div class="meta-info">
+                                <span id="imgDimensions">224x224 px</span>
+                            </div>
+                        </div>
+
+                        <!-- Sınıf olasılıkları -->
+                        <div class="class-probs" id="classProbs"></div>
+
+                        <!-- Interactive Visual Filters Tabs -->
+                        <div class="visual-filters-section">
+                            <div class="filter-buttons">
+                                <button class="vfilter-btn active" data-filter="original">Orijinal</button>
+                                <button class="vfilter-btn" data-filter="grayscale">Gri Tonlama</button>
+                                <button class="vfilter-btn" data-filter="hog">HOG Kenar Haritası</button>
+                                <button class="vfilter-btn" data-filter="edges">Canny Kenarları</button>
+                                <button class="vfilter-btn" data-filter="contour">Kontur & Segmentasyon</button>
+                            </div>
+                            <div class="filter-display-box">
+                                <img id="filterImage" src="" alt="İşlenmiş Görsel">
+                                <div class="filter-desc" id="filterDesc">Orijinal RGB Görseli</div>
+                            </div>
+                        </div>
+
+                        <!-- Morphological Stats Grid -->
+                        <div class="morphology-grid">
+                            <div class="m-card">
+                                <span class="m-title"><i class="fa-solid fa-shapes"></i> Kontur Sayısı</span>
+                                <span class="m-val" id="morphContours">0</span>
+                            </div>
+                            <div class="m-card">
+                                <span class="m-title"><i class="fa-solid fa-maximize"></i> En/Boy Oranı</span>
+                                <span class="m-val" id="morphAspect">1.0</span>
+                            </div>
+                            <div class="m-card">
+                                <span class="m-title"><i class="fa-solid fa-circle"></i> Yuvarlaklık İndeksi</span>
+                                <span class="m-val" id="morphCircularity">0.85</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- TAB 2: CANLI SÜREÇ & TAKİP PANELİ -->
+        <main class="tab-content" id="tab-live">
+            <div class="live-dashboard-grid">
+                <!-- Top Control Panel -->
+                <div class="card control-card">
+                    <div class="card-header">
+                        <h2><i class="fa-solid fa-sliders"></i> Canlı İşlem Yönetimi</h2>
+                    </div>
+                    <div class="action-buttons-row">
+                        <button class="btn btn-secondary" id="btnDownloadOthers">
+                            <i class="fa-solid fa-cloud-arrow-down"></i> 1. Diğer Böcekleri İndir
+                        </button>
+                        <button class="btn btn-success" id="btnStartTraining">
+                            <i class="fa-solid fa-play"></i> 2. Modeli Eğit (PyTorch, 3 Sınıf)
+                        </button>
+                    </div>
+
+                    <!-- Progress Cards -->
+                    <div class="progress-section">
+                        <div class="progress-box">
+                            <div class="p-header">
+                                <span><i class="fa-solid fa-spinner fa-spin hidden" id="spinIcon"></i> Veri İndirme / İşleme Süreci</span>
+                                <span id="pDownloadLabel">Beklemede</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" id="pDownloadFill" style="width: 0%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="progress-box">
+                            <div class="p-header">
+                                <span>Model Eğitimi (Epok İlerlemesi)</span>
+                                <span id="pTrainLabel">0 / 5 Epok</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill green" id="pTrainFill" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Epoch Live Graph -->
+                <div class="card chart-card">
+                    <div class="card-header">
+                        <h2><i class="fa-solid fa-chart-line"></i> Canlı Model Metrikleri (Loss & Accuracy)</h2>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="trainingChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Full Terminal Stream Console -->
+                <div class="card terminal-card">
+                    <div class="card-header terminal-header">
+                        <div class="terminal-title">
+                            <span class="term-dot red"></span>
+                            <span class="term-dot yellow"></span>
+                            <span class="term-dot green"></span>
+                            <span class="term-text">Bash Terminal Stream (logs/process.log)</span>
+                        </div>
+                        <div class="terminal-actions">
+                            <button class="btn-term-action" id="btnClearLogs" title="Logları Temizle">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                            <button class="btn-term-action" id="btnCopyLogs" title="Kopyala">
+                                <i class="fa-solid fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="terminal-body" id="terminalConsole">
+                        <div class="term-line system">[SİSTEM] Canlı log yayını bağlantısı kuruluyor...</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- TAB 3: VERİ SETİ & MODEL METRİKLERİ -->
+        <main class="tab-content" id="tab-dataset">
+            <div class="dataset-dashboard-grid">
+                <!-- Summary Metrics Cards -->
+                <div class="metrics-row">
+                    <div class="stat-card">
+                        <div class="stat-icon red"><i class="fa-solid fa-bug"></i></div>
+                        <div>
+                            <span class="stat-lbl">Kene Görsel Sayısı</span>
+                            <h3 class="stat-num" id="dsTickCount">0</h3>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon blue"><i class="fa-solid fa-spider"></i></div>
+                        <div>
+                            <span class="stat-lbl">Diğer Böcek Görselleri</span>
+                            <h3 class="stat-num" id="dsOtherCount">0</h3>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon yellow"><i class="fa-solid fa-microscope"></i></div>
+                        <div>
+                            <span class="stat-lbl">Akar (Mite) Görselleri</span>
+                            <h3 class="stat-num" id="dsMiteCount">0</h3>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon gray"><i class="fa-solid fa-image"></i></div>
+                        <div>
+                            <span class="stat-lbl">Alakasız Görseller</span>
+                            <h3 class="stat-num" id="dsUnrelatedCount">0</h3>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon green"><i class="fa-solid fa-database"></i></div>
+                        <div>
+                            <span class="stat-lbl">Toplam Veri Büyüklüğü</span>
+                            <h3 class="stat-num" id="dsTotalCount">0</h3>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon yellow"><i class="fa-solid fa-brain"></i></div>
+                        <div>
+                            <span class="stat-lbl">Model Doğruluk Oranı</span>
+                            <h3 class="stat-num" id="dsAccuracy">%98.4</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Model Performance Panel -->
+                <div class="card dataset-card">
+                    <div class="card-header">
+                        <h2><i class="fa-solid fa-gauge-high"></i> Model Performansı (Test Seti, 4 Sınıflı)</h2>
+                    </div>
+                    <div class="metrics-row">
+                        <div class="stat-card">
+                            <div class="stat-icon green"><i class="fa-solid fa-bullseye"></i></div>
+                            <div>
+                                <span class="stat-lbl">4 Sınıflı Doğruluk</span>
+                                <h3 class="stat-num" id="perfAccuracy">--</h3>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon red"><i class="fa-solid fa-bug"></i></div>
+                            <div>
+                                <span class="stat-lbl">Kene Precision</span>
+                                <h3 class="stat-num" id="perfTickPrecision">--</h3>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon blue"><i class="fa-solid fa-crosshairs"></i></div>
+                            <div>
+                                <span class="stat-lbl">Kene Recall</span>
+                                <h3 class="stat-num" id="perfTickRecall">--</h3>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon yellow"><i class="fa-solid fa-scale-balanced"></i></div>
+                            <div>
+                                <span class="stat-lbl">Kene F1 Skoru</span>
+                                <h3 class="stat-num" id="perfTickF1">--</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="threshold-grid">
+                        <div class="m-card">
+                            <span class="m-title"><i class="fa-solid fa-arrow-up-9-1"></i> Karar Eşiği (Yüksek) — t_high</span>
+                            <span class="m-val" id="perfThreshHigh">--</span>
+                        </div>
+                        <div class="m-card">
+                            <span class="m-title"><i class="fa-solid fa-arrow-down-1-9"></i> Karar Eşiği (Düşük) — t_low</span>
+                            <span class="m-val" id="perfThreshLow">--</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card dataset-card">
+                    <div class="card-header">
+                        <h2><i class="fa-solid fa-chart-pie"></i> Sınıf Dağılımı (Kene / Akar / Diğer Böcek / Alakasız)</h2>
+                    </div>
+                    <div class="chart-and-table">
+                        <div class="chart-box"><canvas id="classChart"></canvas></div>
+                        <div class="table-box">
+                            <table class="data-table">
+                                <thead><tr><th>Sınıf</th><th>Train</th><th>Dev</th><th>Test</th><th>Toplam</th><th>Oran</th></tr></thead>
+                                <tbody id="classSummaryBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card dataset-card">
+                    <div class="card-header">
+                        <h2><i class="fa-solid fa-microscope"></i> Akar (Mite) Dağılımı — Takson Bazında</h2>
+                    </div>
+                    <div class="chart-and-table">
+                        <div class="chart-box"><canvas id="miteChart"></canvas></div>
+                        <div class="table-box">
+                            <table class="data-table">
+                                <thead><tr><th>Takson</th><th>Train</th><th>Dev</th><th>Test</th><th>Toplam</th><th>Oran</th></tr></thead>
+                                <tbody id="miteTaxaBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card dataset-card">
+                    <div class="card-header">
+                        <h2><i class="fa-solid fa-spider"></i> Diğer Böcek Dağılımı — Grup Bazında</h2>
+                    </div>
+                    <div class="chart-and-table">
+                        <div class="chart-box"><canvas id="otherChart"></canvas></div>
+                        <div class="table-box">
+                            <table class="data-table">
+                                <thead><tr><th>Grup</th><th>Train</th><th>Dev</th><th>Test</th><th>Toplam</th><th>Oran</th></tr></thead>
+                                <tbody id="otherGroupsBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Breakdown Tables & Charts -->
+                <div class="card dataset-card">
+                    <div class="card-header">
+                        <h2><i class="fa-solid fa-layer-group"></i> Kene Cinslerine Göre Dağılım</h2>
+                    </div>
+                    <div class="chart-and-table">
+                        <div class="chart-box">
+                            <canvas id="genusChart"></canvas>
+                        </div>
+                        <div class="table-box">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Cins / Tür Adı</th>
+                                        <th>Örnek Sayısı</th>
+                                        <th>Oran</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="genusTableBody">
+                                    <!-- Dynamic rows -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detailed Breakdown Tables -->
+                <div class="card dataset-card">
+                    <div class="card-header">
+                        <h2><i class="fa-solid fa-table-cells"></i> Eğitim / Doğrulama / Test Dağılımları</h2>
+                    </div>
+                    <div class="breakdown-tabs">
+                        <button class="breakdown-tab-btn active" data-breakdown="split">Split Dağılımı</button>
+                        <button class="breakdown-tab-btn" data-breakdown="genus-split">Cins × Split</button>
+                        <button class="breakdown-tab-btn" data-breakdown="domain-split">Domain × Split</button>
+                        <button class="breakdown-tab-btn" data-breakdown="class-dist">Sınıf Dağılımı (4-Sınıf)</button>
+                    </div>
+                    <div class="breakdown-content">
+                        <div class="breakdown-panel active" id="bd-split">
+                            <table class="data-table">
+                                <thead><tr><th>Split</th><th>Toplam</th><th>Kene</th><th>Mite</th><th>Diğer Böcek</th><th>Alakasız</th></tr></thead>
+                                <tbody id="splitTableBody"></tbody>
+                            </table>
+                        </div>
+                        <div class="breakdown-panel" id="bd-genus-split">
+                            <table class="data-table">
+                                <thead><tr><th>Cins</th><th>Train</th><th>Dev</th><th>Test</th><th>Toplam</th></tr></thead>
+                                <tbody id="genusSplitTableBody"></tbody>
+                            </table>
+                        </div>
+                        <div class="breakdown-panel" id="bd-domain-split">
+                            <table class="data-table">
+                                <thead><tr><th>Domain</th><th>Train</th><th>Dev</th><th>Test</th><th>Toplam</th></tr></thead>
+                                <tbody id="domainSplitTableBody"></tbody>
+                            </table>
+                        </div>
+                        <div class="breakdown-panel" id="bd-class-dist">
+                            <table class="data-table">
+                                <thead><tr><th>Sınıf</th><th>Train</th><th>Dev</th><th>Test</th><th>Toplam</th><th>Oran</th></tr></thead>
+                                <tbody id="classDistTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- TAB 4: MODEL BİLİMİ & DETAYLAR -->
+        <main class="tab-content" id="tab-science">
+            <div class="grid-layout">
+                <div class="card science-card">
+                    <div class="card-header">
+                        <h2><i class="fa-solid fa-brain"></i> Model Mimarisi & Hiperparametreler</h2>
+                    </div>
+                    <div class="science-grid">
+                        <div class="sci-item"><span class="sci-label">Mimari</span><span class="sci-value" id="sciArchitecture">ResNet18 (Pretrained ImageNet)</span></div>
+                        <div class="sci-item"><span class="sci-label">Çıkış Sınıfları</span><span class="sci-value" id="sciClasses">4 (diger_bocek, mite, kene, alakasiz)</span></div>
+                        <div class="sci-item"><span class="sci-label">Giriş Boyutu</span><span class="sci-value" id="sciInputSize">224×224 RGB</span></div>
+                        <div class="sci-item"><span class="sci-label">Optimizasyon</span><span class="sci-value" id="sciOptimizer">AdamW (lr=1e-4, weight_decay=1e-4)</span></div>
+                        <div class="sci-item"><span class="sci-label">Loss Fonksiyonu</span><span class="sci-value" id="sciLoss">CrossEntropyLoss (label smoothing=0.1)</span></div>
+                        <div class="sci-item"><span class="sci-label">Scheduler</span><span class="sci-value" id="sciScheduler">CosineAnnealingLR (T_max=10)</span></div>
+                        <div class="sci-item"><span class="sci-label">Batch Size</span><span class="sci-value" id="sciBatchSize">64</span></div>
+                        <div class="sci-item"><span class="sci-label">Epoch Sayısı</span><span class="sci-value" id="sciEpochs">10</span></div>
+                        <div class="sci-item"><span class="sci-label">Donanım</span><span class="sci-value" id="sciDevice">MPS (Apple Silicon GPU)</span></div>
+                        <div class="sci-item"><span class="sci-label">Data Augmentation</span><span class="sci-value" id="sciAug">RandomResizedCrop, HorizontalFlip, ColorJitter, GaussianBlur, MixUp(0.2), CutMix(0.1)</span></div>
+                        <div class="sci-item"><span class="sci-label">Sınıf Dengesi</span><span class="sci-value" id="sciBalance">WeightedRandomSampler (inverse frequency)</span></div>
+                    </div>
+                </div>
+
+                <div class="card science-card">
+                    <div class="card-header"><h2><i class="fa-solid fa-chart-line"></i> Eğitim Geçmişi & Eğrileri</h2></div>
+                    <div class="chart-and-table">
+                        <div class="chart-box"><canvas id="trainingHistoryChart"></canvas></div>
+                        <div class="table-box">
+                            <table class="data-table"><thead><tr><th>Epoch</th><th>Süre (sn)</th><th>Train Loss</th><th>Train Acc</th><th>Dev Loss</th><th>Dev Acc</th></tr></thead><tbody id="historyTableBody"></tbody></table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card science-card">
+                    <div class="card-header"><h2><i class="fa-solid fa-magnifying-glass-chart"></i> Test Seti Detaylı Metrikler (4-Sınıf)</h2></div>
+                    <div class="metrics-grid">
+                        <div class="metric-card"><h3>Confusion Matrix</h3><div class="confusion-matrix" id="confusionMatrix"></div></div>
+                        <div class="metric-card"><h3>Sınıf Bazında Metrikler</h3><table class="data-table compact"><thead><tr><th>Sınıf</th><th>Precision</th><th>Recall</th><th>F1-Score</th><th>Support</th></tr></thead><tbody id="perClassMetricsBody"></tbody></table></div>
+                    </div>
+                    <div class="domain-metrics"><h3>Domain Bazında Test Doğruluğu</h3><table class="data-table"><thead><tr><th>Domain</th><th>Örnek</th><th>Accuracy</th></tr></thead><tbody id="domainMetricsBody"></tbody></table></div>
+                </div>
+
+                <div class="card science-card">
+                    <div class="card-header"><h2><i class="fa-solid fa-gears"></i> Karar Eşikleri & Çıkarım Stratejisi</h2></div>
+                    <div class="threshold-detail">
+                        <div class="thresh-item"><span class="thresh-label">t_high (Yüksek Güven)</span><span class="thresh-value" id="threshHigh">--</span><span class="thresh-desc">≥ t_high → "KENE" (Tehlikeli)</span></div>
+                        <div class="thresh-item"><span class="thresh-label">t_low (Düşük Güven)</span><span class="thresh-value" id="threshLow">--</span><span class="thresh-desc">≤ t_low → "KENE DEĞİL" (Güvenli)</span></div>
+                        <div class="thresh-item"><span class="thresh-label">Şüpheli Bölge</span><span class="thresh-value" id="threshSuspect">t_low < p < t_high</span><span class="thresh-desc">→ "ŞÜPHELİ" (İnsan incelemesi gerekli)</span></div>
+                    </div>
+                    <div class="inference-flow"><h4>Çıkarım Akışı</h4><ol><li>Görsel → ResNet18 → 4-sınıf logits</li><li>Softmax → sınıf olasılıkları [p_diger, p_mite, p_kene, p_irrelevant]</li><li>p_kene ≥ t_high → <strong>KENE</strong> (Cins tahmini + Risk uyarısı)</li><li>p_mite en yüksek sınıf ve ≥ 0.60 → <strong>MİTE (Akar)</strong>; ≥ 0.30 → <strong>MİTE ŞÜPHELİ</strong></li><li>max(t_low, 0.20) ≤ p_kene < t_high → <strong>ŞÜPHELİ</strong> (Yetersiz güven)</li><li>Diğer durumlar → <strong>KENE DEĞİL</strong> (Güvenli)</li></ol></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="vendor/ort.min.js"></script>
+    <script src="kene-static.js?v=web2"></script>
+    <script async src="vendor/opencv.js"></script>
+    <script src="main.js?v=web1"></script>
+</body>
+</html>

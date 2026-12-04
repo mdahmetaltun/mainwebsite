@@ -1,0 +1,66 @@
+{
+ "v": 4,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-10-23T09:00:00Z"
+ },
+ "lists": "css",
+ "title": "Alıştırma 3 · MFA ve donanım anahtarları · Sivas 2026",
+ "order": [
+  "cover",
+  "film",
+  "change",
+  "evidence",
+  "factors",
+  "ladder",
+  "fido",
+  "fatigue",
+  "k-go",
+  "agenda",
+  "prep",
+  "s1",
+  "s2",
+  "recovery",
+  "s3a",
+  "s3b",
+  "s4",
+  "trouble",
+  "policy",
+  "verify",
+  "takeaways",
+  "refs"
+ ],
+ "sections": {
+  "s1": {
+   "description": "Neden?",
+   "start": "cover"
+  },
+  "s2": {
+   "description": "Doğrulayıcılar",
+   "start": "factors"
+  },
+  "s3": {
+   "description": "Uygulama",
+   "start": "k-go"
+  },
+  "s4": {
+   "description": "Doğrulama ve kapanış",
+   "start": "trouble"
+  }
+ },
+ "faces": {
+  "sora": {
+   "family": "Sora",
+   "href": "https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap"
+  },
+  "ibm-plex-sans": {
+   "family": "IBM Plex Sans",
+   "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+  },
+  "ibm-plex-mono": {
+   "family": "IBM Plex Mono",
+   "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+  }
+ },
+ "designSystems": []
+}

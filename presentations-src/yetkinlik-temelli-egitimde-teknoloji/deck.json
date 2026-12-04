@@ -1,0 +1,99 @@
+{
+ "v": 4,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-09-28T01:10:00Z"
+ },
+ "title": "Yetkinlik Temelli Eğitimde Teknolojik Yöntemler",
+ "cover": "cover",
+ "order": [
+  "cover",
+  "agenda",
+  "d1",
+  "timeline",
+  "generations",
+  "definition",
+  "contrast",
+  "frameworks",
+  "turkey",
+  "d2",
+  "miller",
+  "dreyfus",
+  "epa",
+  "wba",
+  "programmatic",
+  "feedback",
+  "practice",
+  "d3",
+  "barriers",
+  "lmic",
+  "gap",
+  "d4",
+  "techmap",
+  "eportfolio",
+  "mobile",
+  "analytics",
+  "ai",
+  "gamification",
+  "d5",
+  "glance",
+  "mapping",
+  "flow",
+  "measure",
+  "badges",
+  "reports",
+  "learning",
+  "demo",
+  "d6",
+  "decisions",
+  "roadmap",
+  "evaluation",
+  "statement",
+  "refs1",
+  "refs2",
+  "refs3",
+  "refs4",
+  "thanks"
+ ],
+ "sections": {
+  "s0": {
+   "description": "Açılış ve konuşmanın akışı",
+   "start": "cover"
+  },
+  "s1": {
+   "description": "Tarihsel arka plan: süreye dayalı eğitimden yetkinliğe",
+   "start": "d1"
+  },
+  "s2": {
+   "description": "Bilimsel temeller: ölçme ve öğrenme kuramları",
+   "start": "d2"
+  },
+  "s3": {
+   "description": "Hazır olmayan sistemlerde uygulama engelleri",
+   "start": "d3"
+  },
+  "s4": {
+   "description": "Teknolojik yöntemler: literatür ne söylüyor",
+   "start": "d4"
+  },
+  "s5": {
+   "description": "Skill Tracker: kuramdan uygulamaya",
+   "start": "d5"
+  },
+  "s6": {
+   "description": "Sonuç, araştırma gündemi ve kaynakça",
+   "start": "d6"
+  }
+ },
+ "faces": {
+  "quicksand": {
+   "family": "Quicksand",
+   "href": "https://fonts.googleapis.com/css2?family=Quicksand:wght@500..700&display=swap"
+  },
+  "nunito-sans": {
+   "family": "Nunito Sans",
+   "href": "https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+  }
+ },
+ "designSystems": []
+}

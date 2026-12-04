@@ -1,0 +1,68 @@
+{
+ "v": 4,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-10-21T11:30:00Z"
+ },
+ "lists": "css",
+ "title": "AI RMF · Research Laboratories · v2",
+ "order": [
+  "cover",
+  "film",
+  "bridge",
+  "megasyn",
+  "uses",
+  "different",
+  "glance",
+  "trust",
+  "k-core",
+  "core",
+  "fn-govern",
+  "fn-map",
+  "fn-measure",
+  "fn-manage",
+  "genai",
+  "confab",
+  "target",
+  "cyberai",
+  "case",
+  "register",
+  "five",
+  "next",
+  "refs",
+  "thanks"
+ ],
+ "sections": {
+  "s1": {
+   "description": "Why AI risk in laboratories needs its own framework",
+   "start": "cover"
+  },
+  "s2": {
+   "description": "AI RMF: trustworthiness and the four functions",
+   "start": "glance"
+  },
+  "s3": {
+   "description": "Generative AI risks, AI as a target, and the Cyber AI Profile",
+   "start": "genai"
+  },
+  "s4": {
+   "description": "Applying it in a laboratory",
+   "start": "case"
+  }
+ },
+ "faces": {
+  "source-serif-4": {
+   "family": "Source Serif 4",
+   "href": "https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400..700&display=swap"
+  },
+  "ibm-plex-sans": {
+   "family": "IBM Plex Sans",
+   "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+  },
+  "ibm-plex-mono": {
+   "family": "IBM Plex Mono",
+   "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+  }
+ },
+ "designSystems": []
+}

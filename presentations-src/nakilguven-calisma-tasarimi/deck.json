@@ -1,0 +1,71 @@
+{
+ "v": 5,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-11-22T10:45:00Z"
+ },
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "NakilGüven – Çalışma Tasarımı Sunumu",
+ "order": [
+  "cover",
+  "sorun",
+  "cozum",
+  "soru",
+  "kapsam",
+  "yolharitasi",
+  "tasarim",
+  "ortam",
+  "nedenkume",
+  "kura1",
+  "kura2",
+  "kura3",
+  "zaman",
+  "olcum",
+  "kayit",
+  "varsayim",
+  "orneklem",
+  "kalkanlar",
+  "sinirliliklar",
+  "kapanis"
+ ],
+ "sections": {
+  "s1": {
+   "description": "Sorun ve önerilen çözüm: devir teslimde bilgi kaybı ve NakilGüven uygulaması",
+   "start": "cover"
+  },
+  "s2": {
+   "description": "Çalışmanın dört aşaması ve dördüncü aşamanın küme randomize tasarımı",
+   "start": "yolharitasi"
+  },
+  "s3": {
+   "description": "Tabakalı blok randomizasyon adım adım",
+   "start": "kura1"
+  },
+  "s4": {
+   "description": "Uygulama süreci, ölçümler ve örneklem büyüklüğü",
+   "start": "zaman"
+  },
+  "s5": {
+   "description": "Yanlılığa karşı önlemler, sınırlılıklar ve kapanış",
+   "start": "kalkanlar"
+  }
+ },
+ "cover": "cover",
+ "faces": {
+  "rubik": {
+   "family": "Rubik",
+   "href": "https://fonts.googleapis.com/css2?family=Rubik:wght@500..800&display=swap"
+  },
+  "inter": {
+   "family": "Inter",
+   "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+  }
+ },
+ "designSystems": []
+}

@@ -1,0 +1,105 @@
+{
+ "v": 5,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-11-26T18:05:04Z"
+ },
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "CÜTAM Cyberbiosecurity Project — Final Presentation to HSP",
+ "cover": "cover",
+ "order": [
+  "cover",
+  "glance",
+  "agenda",
+  "context",
+  "objectives",
+  "method",
+  "approach",
+  "profile",
+  "baseline",
+  "categories",
+  "govern",
+  "identify",
+  "protect",
+  "drr",
+  "gaps",
+  "gap1",
+  "gap2",
+  "gap3",
+  "gap4",
+  "gap5",
+  "gap6",
+  "gap7",
+  "gap8",
+  "inconsist",
+  "openscore",
+  "verify",
+  "actions90",
+  "roadmap",
+  "mapping",
+  "workshop",
+  "programme",
+  "pictures",
+  "day1",
+  "exercises",
+  "tabletop",
+  "day2",
+  "learning",
+  "items",
+  "themes",
+  "feedback",
+  "ratings",
+  "sessions",
+  "actions",
+  "wishes",
+  "selfvs",
+  "chain",
+  "deliverables",
+  "lessons",
+  "next",
+  "thanks"
+ ],
+ "sections": {
+  "s1": {
+   "description": "Context, objectives and design",
+   "start": "cover"
+  },
+  "s2": {
+   "description": "The CÜTAM assessment: profile, findings by function, priority gaps and action plan",
+   "start": "approach"
+  },
+  "s3": {
+   "description": "The gap-driven workshop, in pictures",
+   "start": "mapping"
+  },
+  "s4": {
+   "description": "Learning, feedback and intentions",
+   "start": "learning"
+  },
+  "s5": {
+   "description": "Deliverables, lessons and next steps",
+   "start": "deliverables"
+  }
+ },
+ "faces": {
+  "sora": {
+   "family": "Sora",
+   "href": "https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap"
+  },
+  "inter": {
+   "family": "Inter",
+   "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+  },
+  "ibm-plex-mono": {
+   "family": "IBM Plex Mono",
+   "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&display=swap"
+  }
+ },
+ "designSystems": []
+}

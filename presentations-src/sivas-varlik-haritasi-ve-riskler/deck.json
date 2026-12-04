@@ -1,0 +1,63 @@
+{
+ "v": 4,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-10-23T09:00:00Z"
+ },
+ "lists": "css",
+ "title": "Alıştırma 1 · Varlık haritası ve riskler · Sivas 2026",
+ "order": [
+  "cover",
+  "k-list",
+  "outputs",
+  "flow",
+  "k-cats",
+  "cats",
+  "lab",
+  "steps",
+  "demo-list",
+  "demo-flow",
+  "demo-risk",
+  "teams",
+  "board",
+  "work",
+  "share",
+  "compare",
+  "home",
+  "refs",
+  "close"
+ ],
+ "sections": {
+  "s1": {
+   "description": "Giriş",
+   "start": "cover"
+  },
+  "s2": {
+   "description": "Örnek laboratuvar ve örnek çözüm",
+   "start": "lab"
+  },
+  "s3": {
+   "description": "Ekip çalışması",
+   "start": "teams"
+  },
+  "s4": {
+   "description": "Sunum ve kapanış",
+   "start": "share"
+  }
+ },
+ "faces": {
+  "sora": {
+   "family": "Sora",
+   "href": "https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap"
+  },
+  "ibm-plex-sans": {
+   "family": "IBM Plex Sans",
+   "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+  },
+  "ibm-plex-mono": {
+   "family": "IBM Plex Mono",
+   "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+  }
+ },
+ "designSystems": []
+}

@@ -1,0 +1,120 @@
+{
+ "v": 5,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-11-25T09:00:00Z"
+ },
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "İntiharın Nörobiyofarmakolojisi · UİPRK 2026",
+ "cover": "cover",
+ "order": [
+  "cover",
+  "plan",
+  "soru",
+  "tez",
+  "epid",
+  "bosluk",
+  "kalitsallik",
+  "diyatez",
+  "bilesen",
+  "hiaa",
+  "postmortem",
+  "rafe",
+  "kopru",
+  "serofarm",
+  "ssrizaman",
+  "ara1",
+  "hpa",
+  "kortizol",
+  "nr3c1",
+  "epigen",
+  "ara2",
+  "gecis",
+  "nmda",
+  "bdnf",
+  "ketaminpkpd",
+  "ketamin",
+  "esketamin",
+  "bagimsiz",
+  "inflamasyon",
+  "mikroglia",
+  "kinurenin",
+  "kinolinik",
+  "antiinf",
+  "psychache",
+  "opioid",
+  "bupfarm",
+  "buprenorfin",
+  "matris",
+  "lityum",
+  "lityumfarm",
+  "klozapin",
+  "klozapinfarm",
+  "ketaminklinik",
+  "farmprofil",
+  "paradoks",
+  "farmakovijilans",
+  "sinir",
+  "biyobelirtec",
+  "ozet1",
+  "ozet2",
+  "ozet3",
+  "mesaj",
+  "tesekkur"
+ ],
+ "sections": {
+  "s1": {
+   "description": "Giriş: intihar depresyonun semptomu mu, kendi biyolojisi olan bir fenotip mi?",
+   "start": "cover"
+  },
+  "s2": {
+   "description": "Neden ayrı bir nörobiyoloji: epidemiyoloji, açıklama boşluğu, kalıtsallık (kısa) ve stres-diyatez modeli",
+   "start": "epid"
+  },
+  "s3": {
+   "description": "Serotonerjik sistem: BOS 5-HIAA, postmortem bulgular, TPH2, sinaps farmakolojisi ve SSRI zaman şeması",
+   "start": "hiaa"
+  },
+  "s4": {
+   "description": "HPA ekseni, kortizol disregülasyonu ve erken yaşam stresinin epigenetik izleri",
+   "start": "hpa"
+  },
+  "s5": {
+   "description": "Glutamat ve nöroplastisite: NMDA, BDNF/TrkB, ketamin PK–PD ve esketamin",
+   "start": "gecis"
+  },
+  "s6": {
+   "description": "Nöroinflamasyon ve kinürenin yolağı: sitokinler, mikroglia, kinolinik asit",
+   "start": "inflamasyon"
+  },
+  "s7": {
+   "description": "Endojen opioid sistemi, ruhsal acı ve buprenorfin farmakolojisi",
+   "start": "psychache"
+  },
+  "s8": {
+   "description": "Mekanizmadan tedaviye: yolak-ilaç matrisi, lityum, klozapin, ketamin, ilaç profili ve farmakovijilans",
+   "start": "matris"
+  },
+  "s9": {
+   "description": "Biyobelirteçler, klinik mesajlar ve kapanış",
+   "start": "biyobelirtec"
+  }
+ },
+ "faces": {
+  "bricolage-grotesque": {
+   "family": "Bricolage Grotesque",
+   "href": "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap"
+  },
+  "instrument-sans": {
+   "family": "Instrument Sans",
+   "href": "https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap"
+  }
+ },
+ "designSystems": []
+}

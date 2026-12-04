@@ -1,0 +1,124 @@
+/* Sunum oynatıcısı: 1920×1080 slaytları ekrana sığdırır.
+   Varsayılanlar :where() ile sıfır özgüllükte, böylece destenin kendi CSS'i her zaman kazanır. */
+html, body { margin: 0; height: 100%; }
+body.ds-body { background: #0c0b0b; overflow: hidden; }
+
+#ds-stage {
+  position: absolute; left: 50%; top: 50%;
+  width: 1920px; height: 1080px;
+  transform-origin: center center;
+  overflow: hidden;
+  background: #fff;
+}
+#ds-stage > section {
+  position: absolute; left: 0; top: 0;
+  width: 1920px; height: 1080px;
+  margin: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  z-index: 1;
+}
+#ds-stage > section:not(.ds-cur):not(.ds-leaving) { display: none !important; }
+#ds-stage > section.ds-leaving { z-index: 0; pointer-events: none; }
+
+/* Slides biçiminin varsayılanları */
+:where(#ds-stage section) { display: block; }
+:where(#ds-stage section) :where(h1, h2, h3, p, ul, ol, figure, blockquote) { margin: 0; }
+:where(#ds-stage section) h1 { font-size: 96px; font-weight: 600; }
+:where(#ds-stage section) h2 { font-size: 64px; font-weight: 600; }
+:where(#ds-stage section) h3 { font-size: 44px; font-weight: 600; }
+:where(#ds-stage section) p { font-size: 32px; }
+:where(#ds-stage section) div { position: relative; }
+:where(#ds-stage section) img, :where(#ds-stage section) video { display: block; }
+:where(#ds-stage section) aside { display: none; }
+:where(#ds-stage section) a { color: inherit; }
+:where(.ds-inline #ds-stage section *) { box-sizing: border-box; }
+
+/* Şekiller ve simgeler */
+x-shape { display: block; }
+x-shape[kind="rounded"] { border-radius: 24px; }
+x-shape[kind="ellipse"] { border-radius: 50%; }
+x-shape[kind="diamond"] { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+x-shape[kind="arrow-right"] { clip-path: polygon(0 30%, 60% 30%, 60% 0, 100% 50%, 60% 100%, 60% 70%, 0 70%); }
+x-shape[kind="arrow-left"] { clip-path: polygon(100% 30%, 40% 30%, 40% 0, 0 50%, 40% 100%, 40% 70%, 100% 70%); }
+x-shape[kind="arrow-down"] { clip-path: polygon(30% 0, 70% 0, 70% 60%, 100% 60%, 50% 100%, 0 60%, 30% 60%); }
+x-shape[kind="arrow-up"] { clip-path: polygon(30% 100%, 70% 100%, 70% 40%, 100% 40%, 50% 0, 0 40%, 30% 40%); }
+x-icon { display: inline-block; width: 48px; height: 48px; flex: none; }
+x-icon > svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+iframe.ds-embed { border: 0; background: transparent; color-scheme: normal; }
+
+/* Zamanlı girişler (data-build-in) */
+@keyframes ds-fade  { from { opacity: 0; } }
+@keyframes ds-rise  { from { opacity: 0; translate: 0 48px; } }
+@keyframes ds-drop  { from { opacity: 0; translate: 0 -48px; } }
+@keyframes ds-left  { from { opacity: 0; translate: -72px 0; } }
+@keyframes ds-right { from { opacity: 0; translate: 72px 0; } }
+@keyframes ds-scale { from { opacity: 0; scale: 0.86; } }
+@keyframes ds-pop   { 0% { opacity: 0; scale: 0.6; } 70% { opacity: 1; scale: 1.06; } 100% { scale: 1; } }
+.ds-step-wait { opacity: 0 !important; }
+
+/* Slayt geçişleri */
+@keyframes ds-in-fade { from { opacity: 0; } }
+@keyframes ds-in-next { from { translate: 1920px 0; } }
+@keyframes ds-in-prev { from { translate: -1920px 0; } }
+@keyframes ds-out-next { to { translate: -1920px 0; } }
+@keyframes ds-out-prev { to { translate: 1920px 0; } }
+#ds-stage > section.ds-t-fade { animation: ds-in-fade 0.45s ease both; }
+#ds-stage > section.ds-t-push-next { animation: ds-in-next 0.55s cubic-bezier(0.3, 0.7, 0.2, 1) both; }
+#ds-stage > section.ds-t-push-prev { animation: ds-in-prev 0.55s cubic-bezier(0.3, 0.7, 0.2, 1) both; }
+#ds-stage > section.ds-leaving.ds-o-push-next { animation: ds-out-next 0.55s cubic-bezier(0.3, 0.7, 0.2, 1) both; }
+#ds-stage > section.ds-leaving.ds-o-push-prev { animation: ds-out-prev 0.55s cubic-bezier(0.3, 0.7, 0.2, 1) both; }
+
+/* Kapak görüntüsü için: hareketsiz, son hali */
+.ds-still #ds-stage *, .ds-still #ds-stage *::before, .ds-still #ds-stage *::after { animation: none !important; transition: none !important; }
+.ds-still .ds-ui, .ds-still .ds-notes, .ds-still .ds-hint, .ds-still .ds-progress { display: none !important; }
+
+/* Kontroller */
+.ds-ui {
+  position: fixed; left: 50%; bottom: 18px; z-index: 50;
+  translate: -50% 0;
+  display: flex; align-items: center; gap: 4px;
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(18, 14, 12, 0.78);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  color: #f6ece1;
+  font: 500 14px/1 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.6);
+  transition: opacity 0.35s, translate 0.35s;
+}
+.ds-idle .ds-ui { opacity: 0; translate: -50% 12px; pointer-events: none; }
+.ds-ui a, .ds-ui button {
+  all: unset; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 36px; min-width: 36px; padding: 0 10px; box-sizing: border-box;
+  border-radius: 999px; color: inherit;
+}
+.ds-ui a:hover, .ds-ui button:hover { background: rgba(255, 255, 255, 0.12); }
+.ds-ui a:focus-visible, .ds-ui button:focus-visible { outline: 2px solid #ff6a4d; outline-offset: 1px; }
+.ds-ui button[aria-pressed="true"] { background: rgba(255, 106, 77, 0.3); }
+.ds-ui svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ds-count { min-width: 64px; text-align: center; font-variant-numeric: tabular-nums; opacity: 0.85; }
+.ds-sep { width: 1px; height: 20px; background: rgba(255, 255, 255, 0.18); margin: 0 4px; }
+.ds-progress { position: fixed; left: 0; bottom: 0; height: 3px; background: #e03e24; z-index: 49; transition: width 0.35s ease; }
+.ds-notes {
+  position: fixed; left: 50%; bottom: 70px; z-index: 50; translate: -50% 0;
+  width: min(760px, calc(100vw - 32px)); max-height: 34vh; overflow: auto;
+  padding: 16px 20px; box-sizing: border-box; border-radius: 14px;
+  background: rgba(18, 14, 12, 0.9); color: #f6ece1;
+  font: 400 16px/1.5 ui-sans-serif, system-ui, -apple-system, sans-serif;
+  white-space: pre-wrap;
+}
+.ds-notes[hidden] { display: none; }
+.ds-hint {
+  position: fixed; top: 16px; left: 50%; translate: -50% 0; z-index: 50;
+  padding: 8px 14px; border-radius: 999px;
+  background: rgba(18, 14, 12, 0.75); color: #f6ece1;
+  font: 500 13px/1.2 ui-sans-serif, system-ui, sans-serif;
+  transition: opacity 0.6s;
+}
+.ds-hint.is-gone { opacity: 0; pointer-events: none; }
+@media (max-width: 560px) { .ds-hide-sm { display: none !important; } }
+@media (prefers-reduced-motion: reduce) {
+  #ds-stage * , #ds-stage > section { animation-duration: 0.01ms !important; animation-delay: 0ms !important; }
+}

@@ -1,0 +1,82 @@
+{
+ "v": 4,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-10-06T06:45:00Z"
+ },
+ "lists": "css",
+ "title": "Skill Tracker – SHAPE 2026",
+ "order": [
+  "cover",
+  "cbme",
+  "miller",
+  "gap",
+  "lit-tools",
+  "turkey",
+  "ucep",
+  "paper",
+  "lit-intl",
+  "bridge",
+  "st-overview",
+  "st-steps",
+  "st-approve",
+  "st-longitudinal",
+  "st-badges",
+  "st-attitude",
+  "st-ai",
+  "st-load",
+  "data-video",
+  "data-kpi",
+  "data-courses",
+  "data-faculty",
+  "data-students",
+  "data-badges",
+  "data-network",
+  "panel",
+  "peer-model",
+  "fd-module",
+  "scale",
+  "fl-v2",
+  "rl-structure",
+  "rl-roadmap",
+  "rl-barriers",
+  "steps5",
+  "refs",
+  "refs2",
+  "refs3",
+  "thanks"
+ ],
+ "sections": {
+  "s1": {
+   "description": "Sorun: ölçme sistemleri bilgiye odaklı; beceri ve tutum ölçümü zor ve artan öğrenci sayısıyla daha da zorlaşıyor",
+   "start": "cover"
+  },
+  "s2": {
+   "description": "Skill Tracker: becerileri ve tutumları kanıta dayalı, boylamsal ve ölçeklenebilir biçimde izlemek",
+   "start": "st-overview"
+  },
+  "s3": {
+   "description": "Panelin üç ekseni: akran değerlendirmesi, hizmet içi eğitim, yaygınlaştırma ve federe öğrenme",
+   "start": "panel"
+  },
+  "s4": {
+   "description": "Kısıtlı kaynaklı kurumlar için yapılanma, hareket planı, engeller ve öneriler",
+   "start": "rl-structure"
+  },
+  "s2b": {
+   "description": "Sahadan veriler: üç fakültede, iki meslekte Skill Tracker kullanımı",
+   "start": "data-video"
+  }
+ },
+ "faces": {
+  "source-serif-4": {
+   "family": "Source Serif 4",
+   "href": "https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400..700&display=swap"
+  },
+  "ibm-plex-sans": {
+   "family": "IBM Plex Sans",
+   "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+  }
+ },
+ "designSystems": []
+}

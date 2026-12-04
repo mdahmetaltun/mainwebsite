@@ -1,0 +1,112 @@
+{
+ "v": 4,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-11-05T07:10:00Z"
+ },
+ "lists": "css",
+ "title": "Skill Tracker – Bahçeşehir Tıp (5 Kasım 2026)",
+ "order": [
+  "cover",
+  "cbme",
+  "miller",
+  "gap",
+  "lit-tools",
+  "turkey",
+  "ucep",
+  "paper",
+  "lit-intl",
+  "bridge",
+  "st-overview",
+  "m-arch",
+  "data-video",
+  "data-kpi",
+  "data-courses",
+  "data-faculty",
+  "data-students",
+  "data-badges",
+  "data-network",
+  "st-steps",
+  "m-rubric",
+  "m-evidence",
+  "st-approve",
+  "m-assess",
+  "st-longitudinal",
+  "st-badges",
+  "st-attitude",
+  "st-ai",
+  "m-coach",
+  "ed-flow",
+  "st-load",
+  "m-stats",
+  "calib",
+  "inst-panel",
+  "ucep-map",
+  "m-study",
+  "m-comm",
+  "m-privacy",
+  "m-access",
+  "m-gov",
+  "m-tenant",
+  "m-org",
+  "m-setup",
+  "rl-roadmap",
+  "fl-v2",
+  "panel",
+  "peer-model",
+  "fd-module",
+  "scale",
+  "rl-structure",
+  "rl-barriers",
+  "steps5",
+  "refs",
+  "refs2",
+  "refs3",
+  "thanks"
+ ],
+ "sections": {
+  "s1": {
+   "description": "Neden: klinik beceri ve tutum ölçümündeki boşluk",
+   "start": "cover"
+  },
+  "s2": {
+   "description": "Skill Tracker: üç bileşen, tek akış ve sahadan veriler",
+   "start": "st-overview"
+  },
+  "s3": {
+   "description": "Değerlendirme çekirdeği: beceri, kıstas, kanıt, onay ve portfolyo",
+   "start": "st-steps"
+  },
+  "s4": {
+   "description": "Tutum, rozet ve yapay zekâ gelişim koçu",
+   "start": "st-badges"
+  },
+  "s5": {
+   "description": "Eğitici ve kurum: iş akışı, analitik, panel, çalışma ve iletişim araçları",
+   "start": "ed-flow"
+  },
+  "s6": {
+   "description": "Güven: hasta mahremiyeti, erişim, denetim ve kurum izolasyonu",
+   "start": "m-privacy"
+  },
+  "s7": {
+   "description": "Bahçeşehir Tıp için kurulum ve kademeli geçiş planı",
+   "start": "m-org"
+  },
+  "s8": {
+   "description": "Ek: önceki panel sunumundan gizli slaytlar ve kaynaklar",
+   "start": "panel"
+  }
+ },
+ "faces": {
+  "source-serif-4": {
+   "family": "Source Serif 4",
+   "href": "https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400..700&display=swap"
+  },
+  "ibm-plex-sans": {
+   "family": "IBM Plex Sans",
+   "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+  }
+ },
+ "designSystems": []
+}

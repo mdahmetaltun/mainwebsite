@@ -1,0 +1,71 @@
+{
+ "v": 4,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-11-06T08:20:00Z"
+ },
+ "lists": "css",
+ "title": "Fikirden Yazılıma – İYC Kayseri Tıp Akademisi (6 Kasım 2026)",
+ "order": [
+  "acilis",
+  "cover",
+  "soru",
+  "kayseri",
+  "harita",
+  "engel",
+  "secim",
+  "newyork",
+  "donus",
+  "yonetim",
+  "ikidil",
+  "ogrenme",
+  "sorun",
+  "fikir",
+  "st-akis",
+  "st-rozet",
+  "st-koc",
+  "st-panel",
+  "saha",
+  "cok-yonlu",
+  "wla",
+  "dersler",
+  "son"
+ ],
+ "sections": {
+  "s1": {
+   "description": "Açılış: bir hekim neden yazılım yazar?",
+   "start": "acilis"
+  },
+  "s2": {
+   "description": "Kökler: Kayseri, öğretmen bir aile, Türkiye’yi gezen bir çocuk ve zorluklar",
+   "start": "kayseri"
+  },
+  "s3": {
+   "description": "Yol ayrımı: tıp, farmakoloji, araştırma ve New York",
+   "start": "secim"
+  },
+  "s4": {
+   "description": "Yönetici masası: ihtiyaç, iki dil sorunu ve öğrenme",
+   "start": "yonetim"
+  },
+  "s5": {
+   "description": "Skill Tracker: sorundan şirkete, uygulamadan sahaya",
+   "start": "sorun"
+  },
+  "s6": {
+   "description": "Çok yönlülük, dünya masası ve gençlere üç ders",
+   "start": "cok-yonlu"
+  }
+ },
+ "faces": {
+  "sora": {
+   "family": "Sora",
+   "href": "https://fonts.googleapis.com/css2?family=Sora:wght@400..800&display=swap"
+  },
+  "plus-jakarta-sans": {
+   "family": "Plus Jakarta Sans",
+   "href": "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap"
+  }
+ },
+ "designSystems": []
+}

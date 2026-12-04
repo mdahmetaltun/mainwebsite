@@ -1,0 +1,8 @@
+node_modules
+dist
+.deploy.env
+.netrc.deploy
+.DS_Store
+server-backup-*
+.deploy-cache.json
+.claude/

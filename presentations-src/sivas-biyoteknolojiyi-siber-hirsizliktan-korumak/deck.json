@@ -1,0 +1,81 @@
+{
+ "v": 4,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-10-23T09:00:00Z"
+ },
+ "lists": "css",
+ "title": "Biyoteknolojiyi Siber Hırsızlıktan Korumak · Sivas 2026",
+ "order": [
+  "cover",
+  "film",
+  "apt29",
+  "k-steal",
+  "why",
+  "zoom",
+  "actors",
+  "cases",
+  "triad",
+  "k-chain",
+  "chain",
+  "k-social",
+  "se-stat",
+  "se-levers",
+  "se-channels",
+  "se-mail",
+  "se-chat",
+  "se-academic",
+  "se-defence",
+  "exfil",
+  "k-def",
+  "controls",
+  "vendors",
+  "trusted",
+  "turkey",
+  "monday",
+  "takeaways",
+  "refs",
+  "thanks"
+ ],
+ "sections": {
+  "s1": {
+   "description": "Neden hedefiz?",
+   "start": "cover"
+  },
+  "s2": {
+   "description": "Vakalar",
+   "start": "cases"
+  },
+  "s3": {
+   "description": "Saldırının anatomisi",
+   "start": "k-chain"
+  },
+  "s6": {
+   "description": "Sosyal mühendislik",
+   "start": "k-social"
+  },
+  "s4": {
+   "description": "Savunma",
+   "start": "exfil"
+  },
+  "s5": {
+   "description": "Kapanış",
+   "start": "takeaways"
+  }
+ },
+ "faces": {
+  "sora": {
+   "family": "Sora",
+   "href": "https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap"
+  },
+  "ibm-plex-sans": {
+   "family": "IBM Plex Sans",
+   "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+  },
+  "ibm-plex-mono": {
+   "family": "IBM Plex Mono",
+   "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+  }
+ },
+ "designSystems": []
+}

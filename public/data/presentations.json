@@ -1,0 +1,651 @@
+[
+ {
+  "slug": "saglikta-yapay-zeka",
+  "title": "Sağlıkta Yapay Zeka Uygulamaları: Beceri Eğitiminde Kullanımı",
+  "title_en": "AI in Healthcare: Its Use in Skills Training",
+  "event": "ERÜ Sağlık Bilimleri Fakültesi, Kayseri",
+  "event_en": "Erciyes University Faculty of Health Sciences, Kayseri",
+  "date": "2026-10",
+  "lang": "tr",
+  "tags": [
+   "Yapay zeka",
+   "Tıp eğitimi"
+  ],
+  "tags_en": [
+   "AI",
+   "Medical education"
+  ],
+  "kind": "web",
+  "url": "/sunumlar/saglikta-yapay-zeka/",
+  "cover": "/sunumlar/saglikta-yapay-zeka/cover.jpg",
+  "featured": true
+ },
+ {
+  "slug": "intiharin-norobiyofarmakolojisi",
+  "title": "İntiharın Nörobiyofarmakolojisi",
+  "title_en": "The Neurobiopharmacology of Suicide",
+  "event": "UİPRK 2026",
+  "event_en": "UİPRK 2026",
+  "date": "2026-11",
+  "lang": "tr",
+  "tags": [
+   "Farmakoloji"
+  ],
+  "tags_en": [
+   "Pharmacology"
+  ],
+  "kind": "deck",
+  "url": "/sunumlar/intiharin-norobiyofarmakolojisi/",
+  "cover": "/sunumlar/intiharin-norobiyofarmakolojisi/cover.jpg",
+  "featured": true,
+  "slides": 53
+ },
+ {
+  "slug": "intiharin-norobiyofarmakolojisi-kisa",
+  "title": "İntiharın Nörobiyofarmakolojisi (kısa sürüm)",
+  "title_en": "The Neurobiopharmacology of Suicide (short version)",
+  "event": "UİPRK 2026",
+  "event_en": "UİPRK 2026",
+  "date": "2026-11",
+  "lang": "tr",
+  "tags": [
+   "Farmakoloji"
+  ],
+  "tags_en": [
+   "Pharmacology"
+  ],
+  "kind": "deck",
+  "url": "/sunumlar/intiharin-norobiyofarmakolojisi-kisa/",
+  "cover": "/sunumlar/intiharin-norobiyofarmakolojisi-kisa/cover.jpg",
+  "slides": 37
+ },
+ {
+  "slug": "astim-mekanizmalari",
+  "title": "Astımın Mekanizmaları ve İlaçların Hedefleri",
+  "title_en": "Mechanisms of Asthma and Drug Targets",
+  "event": "Farmakoloji dersi",
+  "event_en": "Pharmacology lecture",
+  "date": "2026-11",
+  "lang": "tr",
+  "tags": [
+   "Farmakoloji"
+  ],
+  "tags_en": [
+   "Pharmacology"
+  ],
+  "kind": "deck",
+  "url": "/sunumlar/astim-mekanizmalari/",
+  "cover": "/sunumlar/astim-mekanizmalari/cover.jpg",
+  "featured": true,
+  "slides": 13
+ },
+ {
+  "slug": "nakilguven-calisma-tasarimi",
+  "title": "NakilGüven: Çalışma Tasarımı",
+  "title_en": "NakilGüven: Study Design",
+  "event": "Araştırma projesi",
+  "event_en": "Research project",
+  "date": "2026-11",
+  "lang": "tr",
+  "tags": [
+   "Araştırma"
+  ],
+  "tags_en": [
+   "Research"
+  ],
+  "kind": "deck",
+  "url": "/sunumlar/nakilguven-calisma-tasarimi/",
+  "cover": "/sunumlar/nakilguven-calisma-tasarimi/cover.jpg",
+  "featured": true,
+  "slides": 20
+ },
+ {
+  "slug": "fikirden-yazilima-iyc-kayseri",
+  "title": "Fikirden Yazılıma: Bir Hekimin Teknoloji Yolculuğu",
+  "title_en": "From Idea to Software: A Physician's Technology Journey",
+  "event": "İYC Kayseri Tıp Akademisi",
+  "event_en": "İYC Kayseri Medical Academy",
+  "date": "2026-11",
+  "lang": "tr",
+  "tags": [
+   "Tıp eğitimi",
+   "Yapay zeka"
+  ],
+  "tags_en": [
+   "Medical education",
+   "AI"
+  ],
+  "kind": "deck",
+  "url": "/sunumlar/fikirden-yazilima-iyc-kayseri/",
+  "cover": "/sunumlar/fikirden-yazilima-iyc-kayseri/cover.jpg",
+  "featured": true,
+  "slides": 23
+ },
+ {
+  "slug": "skill-tracker-bahcesehir",
+  "title": "Skill Tracker: Bahçeşehir Üniversitesi Tıp Fakültesi",
+  "title_en": "Skill Tracker: Bahçeşehir University School of Medicine",
+  "event": "Bahçeşehir Üniversitesi Tıp Fakültesi",
+  "event_en": "Bahçeşehir University School of Medicine",
+  "date": "2026-11",
+  "lang": "tr",
+  "tags": [
+   "Tıp eğitimi"
+  ],
+  "tags_en": [
+   "Medical education"
+  ],
+  "kind": "deck",
+  "url": "/sunumlar/skill-tracker-bahcesehir/",
+  "cover": "/sunumlar/skill-tracker-bahcesehir/cover.jpg",
+  "featured": true,
+  "slides": 38
+ },
+ {
+  "slug": "anamnez-analiz",
+  "title": "Anamnez Analiz: Tanıtım",
+  "title_en": "Anamnez Analiz: Introduction",
+  "event": "Ürün tanıtımı",
+  "event_en": "Product introduction",
+  "date": "2026-11",
+  "lang": "tr",
+  "tags": [
+   "Tıp eğitimi",
+   "Yapay zeka"
+  ],
+  "tags_en": [
+   "Medical education",
+   "AI"
+  ],
+  "kind": "deck",
+  "url": "/sunumlar/anamnez-analiz/",
+  "cover": "/sunumlar/anamnez-analiz/cover.jpg",
+  "featured": true,
+  "slides": 13
+ },
+ {
+  "slug": "skill-tracker-shape-2026",
+  "title": "Skill Tracker · SHAPE 2026",
+  "title_en": "Skill Tracker · SHAPE 2026",
+  "event": "SHAPE 2026",
+  "event_en": "SHAPE 2026",
+  "date": "2026-10",
+  "lang": "tr",
+  "tags": [
+   "Tıp eğitimi"
+  ],
+  "tags_en": [
+   "Medical education"
+  ],
+  "kind": "deck",
+  "url": "/sunumlar/skill-tracker-shape-2026/",
+  "cover": "/sunumlar/skill-tracker-shape-2026/cover.jpg",
+  "featured": true,
+  "slides": 32
+ },
+ {
+  "slug": "skill-tracker-shape-2026-yeni-arayuz",
+  "title": "Skill Tracker · SHAPE 2026 (yeni arayüz)",
+  "title_en": "Skill Tracker · SHAPE 2026 (new interface)",
+  "event": "SHAPE 2026",
+  "event_en": "SHAPE 2026",
+  "date": "2026-10",
+  "lang": "tr",
+  "tags": [
+   "Tıp eğitimi"
+  ],
+  "tags_en": [
+   "Medical education"
+  ],
+  "kind": "deck",
+  "url": "/sunumlar/skill-tracker-shape-2026-yeni-arayuz/",
+  "cover": "/sunumlar/skill-tracker-shape-2026-yeni-arayuz/cover.jpg",
+  "slides": 36
+ },
+ {
+  "slug": "skill-tracker-shape-2026-15-dk",
+  "title": "Skill Tracker · SHAPE 2026 (15 dakikalık sürüm)",
+  "title_en": "Skill Tracker · SHAPE 2026 (15-minute version)",
+  "event": "SHAPE 2026",
+  "event_en": "SHAPE 2026",
+  "date": "2026-10",
+  "lang": "tr",
+  "tags": [
+   "Tıp eğitimi"
+  ],
+  "tags_en": [
+   "Medical education"
+  ],
+  "kind": "deck",
+  "url": "/sunumlar/skill-tracker-shape-2026-15-dk/",
+  "cover": "/sunumlar/skill-tracker-shape-2026-15-dk/cover.jpg",
+  "slides": 21
+ },
+ {
+  "slug": "yetkinlik-temelli-egitimde-teknoloji",
+  "title": "Yetkinlik Temelli Eğitimde Teknolojik Yöntemler",
+  "title_en": "Technological Methods in Competency-Based Education",
+  "event": "Tıp eğitimi semineri",
+  "event_en": "Medical education seminar",
+  "date": "2026-09",
+  "lang": "tr",
+  "tags": [
+   "Tıp eğitimi"
+  ],
+  "tags_en": [
+   "Medical education"
+  ],
+  "kind": "deck",
+  "url": "/sunumlar/yetkinlik-temelli-egitimde-teknoloji/",
+  "cover": "/sunumlar/yetkinlik-temelli-egitimde-teknoloji/cover.jpg",
+  "featured": true,
+  "slides": 47
+ },
+ {
+  "slug": "skill-tracker-teknolojik-yontemler",
+  "title": "Skill Tracker: Teknolojik Yöntemler",
+  "title_en": "Skill Tracker: Technological Methods",
+  "event": "Tıp eğitimi semineri",
+  "event_en": "Medical education seminar",
+  "date": "2026-09",
+  "lang": "tr",
+  "tags": [
+   "Tıp eğitimi"
+  ],
+  "tags_en": [
+   "Medical education"
+  ],
+  "kind": "deck",
+  "url": "/sunumlar/skill-tracker-teknolojik-yontemler/",
+  "cover": "/sunumlar/skill-tracker-teknolojik-yontemler/cover.jpg",
+  "slides": 14
+ },
+ {
+  "slug": "sivas-acilis-ve-on-test",
+  "title": "Açılış ve Ön Test",
+  "title_en": "Opening and Pre-test",
+  "event": "Siber Biyogüvenlik Çalıştayı, Sivas",
+  "event_en": "Cyberbiosecurity Workshop, Sivas",
+  "date": "2026-11",
+  "lang": "tr",
+  "tags": [
+   "Siber biyogüvenlik"
+  ],
+  "tags_en": [
+   "Cyberbiosecurity"
+  ],
+  "kind": "deck",
+  "url": "/sunumlar/sivas-acilis-ve-on-test/",
+  "cover": "/sunumlar/sivas-acilis-ve-on-test/cover.jpg",
+  "slides": 14
+ },
+ {
+  "slug": "sivas-varlik-haritasi-ve-riskler",
+  "title": "Alıştırma 1: Varlık Haritası ve Riskler",
+  "title_en": "Exercise 1: Asset Map and Risks",
+  "event": "Siber Biyogüvenlik Çalıştayı, Sivas",
+  "event_en": "Cyberbiosecurity Workshop, Sivas",
+  "date": "2026-11",
+  "lang": "tr",
+  "tags": [
+   "Siber biyogüvenlik"
+  ],
+  "tags_en": [
+   "Cyberbiosecurity"
+  ],
+  "kind": "deck",
+  "url": "/sunumlar/sivas-varlik-haritasi-ve-riskler/",
+  "cover": "/sunumlar/sivas-varlik-haritasi-ve-riskler/cover.jpg",
+  "slides": 19
+ },
+ {
+  "slug": "sivas-biyoteknolojiyi-siber-hirsizliktan-korumak",
+  "title": "Biyoteknolojiyi Siber Hırsızlıktan Korumak",
+  "title_en": "Protecting Biotechnology from Cybertheft",
+  "event": "Siber Biyogüvenlik Çalıştayı, Sivas",
+  "event_en": "Cyberbiosecurity Workshop, Sivas",
+  "date": "2026-11",
+  "lang": "tr",
+  "tags": [
+   "Siber biyogüvenlik"
+  ],
+  "tags_en": [
+   "Cyberbiosecurity"
+  ],
+  "kind": "deck",
+  "url": "/sunumlar/sivas-biyoteknolojiyi-siber-hirsizliktan-korumak/",
+  "cover": "/sunumlar/sivas-biyoteknolojiyi-siber-hirsizliktan-korumak/cover.jpg",
+  "featured": true,
+  "slides": 29
+ },
+ {
+  "slug": "sivas-mfa-ve-donanim-anahtarlari",
+  "title": "Alıştırma 3: MFA ve Donanım Anahtarları",
+  "title_en": "Exercise 3: MFA and Hardware Keys",
+  "event": "Siber Biyogüvenlik Çalıştayı, Sivas",
+  "event_en": "Cyberbiosecurity Workshop, Sivas",
+  "date": "2026-11",
+  "lang": "tr",
+  "tags": [
+   "Siber biyogüvenlik"
+  ],
+  "tags_en": [
+   "Cyberbiosecurity"
+  ],
+  "kind": "deck",
+  "url": "/sunumlar/sivas-mfa-ve-donanim-anahtarlari/",
+  "cover": "/sunumlar/sivas-mfa-ve-donanim-anahtarlari/cover.jpg",
+  "slides": 22
+ },
+ {
+  "slug": "sivas-yeterlik-kontrolu-ve-kapanis",
+  "title": "Yeterlik Kontrolü ve Kapanış",
+  "title_en": "Competency Check and Closing",
+  "event": "Siber Biyogüvenlik Çalıştayı, Sivas",
+  "event_en": "Cyberbiosecurity Workshop, Sivas",
+  "date": "2026-11",
+  "lang": "tr",
+  "tags": [
+   "Siber biyogüvenlik"
+  ],
+  "tags_en": [
+   "Cyberbiosecurity"
+  ],
+  "kind": "deck",
+  "url": "/sunumlar/sivas-yeterlik-kontrolu-ve-kapanis/",
+  "cover": "/sunumlar/sivas-yeterlik-kontrolu-ve-kapanis/cover.jpg",
+  "slides": 14
+ },
+ {
+  "slug": "sivas-on-test-son-test-sonuclari",
+  "title": "Ön Test / Son Test Sonuçları",
+  "title_en": "Pre-test / Post-test Results (Turkish)",
+  "event": "Siber Biyogüvenlik Çalıştayı, Sivas",
+  "event_en": "Cyberbiosecurity Workshop, Sivas",
+  "date": "2026-11",
+  "lang": "tr",
+  "tags": [
+   "Siber biyogüvenlik"
+  ],
+  "tags_en": [
+   "Cyberbiosecurity"
+  ],
+  "kind": "deck",
+  "url": "/sunumlar/sivas-on-test-son-test-sonuclari/",
+  "cover": "/sunumlar/sivas-on-test-son-test-sonuclari/cover.jpg",
+  "featured": true,
+  "slides": 10
+ },
+ {
+  "slug": "sivas-pre-post-test-results",
+  "title": "Ön Test / Son Test Sonuçları (İngilizce)",
+  "title_en": "Pre-test / Post-test Results",
+  "event": "Siber Biyogüvenlik Çalıştayı, Sivas",
+  "event_en": "Cyberbiosecurity Workshop, Sivas",
+  "date": "2026-11",
+  "lang": "en",
+  "tags": [
+   "Siber biyogüvenlik"
+  ],
+  "tags_en": [
+   "Cyberbiosecurity"
+  ],
+  "kind": "deck",
+  "url": "/sunumlar/sivas-pre-post-test-results/",
+  "cover": "/sunumlar/sivas-pre-post-test-results/cover.jpg",
+  "slides": 10
+ },
+ {
+  "slug": "corum-kurumsal-siber-guvenlik-altyapisi",
+  "title": "Kurumsal Siber Güvenlik Altyapısı",
+  "title_en": "Institutional Cybersecurity Infrastructure (Turkish)",
+  "event": "Siber güvenlik eğitimi, Çorum",
+  "event_en": "Cybersecurity training, Çorum",
+  "date": "2026-11",
+  "lang": "tr",
+  "tags": [
+   "Siber biyogüvenlik"
+  ],
+  "tags_en": [
+   "Cyberbiosecurity"
+  ],
+  "kind": "deck",
+  "url": "/sunumlar/corum-kurumsal-siber-guvenlik-altyapisi/",
+  "cover": "/sunumlar/corum-kurumsal-siber-guvenlik-altyapisi/cover.jpg",
+  "featured": true,
+  "slides": 27
+ },
+ {
+  "slug": "corum-csf-2-cekirdek-fonksiyonlar",
+  "title": "CSF 2.0: Çekirdek Fonksiyonlar ve Profiller",
+  "title_en": "CSF 2.0: Core Functions and Profiles (Turkish)",
+  "event": "Siber güvenlik eğitimi, Çorum",
+  "event_en": "Cybersecurity training, Çorum",
+  "date": "2026-11",
+  "lang": "tr",
+  "tags": [
+   "Siber biyogüvenlik"
+  ],
+  "tags_en": [
+   "Cyberbiosecurity"
+  ],
+  "kind": "deck",
+  "url": "/sunumlar/corum-csf-2-cekirdek-fonksiyonlar/",
+  "cover": "/sunumlar/corum-csf-2-cekirdek-fonksiyonlar/cover.jpg",
+  "slides": 26
+ },
+ {
+  "slug": "corum-ai-rmf-arastirma-laboratuvarlari",
+  "title": "AI RMF: Araştırma Laboratuvarları",
+  "title_en": "AI RMF: Research Laboratories (Turkish)",
+  "event": "Siber güvenlik eğitimi, Çorum",
+  "event_en": "Cybersecurity training, Çorum",
+  "date": "2026-11",
+  "lang": "tr",
+  "tags": [
+   "Siber biyogüvenlik",
+   "Yapay zeka"
+  ],
+  "tags_en": [
+   "Cyberbiosecurity",
+   "AI"
+  ],
+  "kind": "deck",
+  "url": "/sunumlar/corum-ai-rmf-arastirma-laboratuvarlari/",
+  "cover": "/sunumlar/corum-ai-rmf-arastirma-laboratuvarlari/cover.jpg",
+  "slides": 24
+ },
+ {
+  "slug": "corum-helixlab-csf-alistirmasi",
+  "title": "HelixLab CSF Alıştırması",
+  "title_en": "HelixLab CSF Exercise (Turkish)",
+  "event": "Siber güvenlik eğitimi, Çorum",
+  "event_en": "Cybersecurity training, Çorum",
+  "date": "2026-11",
+  "lang": "tr",
+  "tags": [
+   "Siber biyogüvenlik"
+  ],
+  "tags_en": [
+   "Cyberbiosecurity"
+  ],
+  "kind": "deck",
+  "url": "/sunumlar/corum-helixlab-csf-alistirmasi/",
+  "cover": "/sunumlar/corum-helixlab-csf-alistirmasi/cover.jpg",
+  "slides": 18
+ },
+ {
+  "slug": "institutional-cybersecurity-infrastructure",
+  "title": "Kurumsal Siber Güvenlik Altyapısı (İngilizce)",
+  "title_en": "Institutional Cybersecurity Infrastructure",
+  "event": "Siber güvenlik eğitimi (İngilizce sürüm)",
+  "event_en": "Cybersecurity training (English version)",
+  "date": "2026-10",
+  "lang": "en",
+  "tags": [
+   "Siber biyogüvenlik"
+  ],
+  "tags_en": [
+   "Cyberbiosecurity"
+  ],
+  "kind": "deck",
+  "url": "/sunumlar/institutional-cybersecurity-infrastructure/",
+  "cover": "/sunumlar/institutional-cybersecurity-infrastructure/cover.jpg",
+  "slides": 27
+ },
+ {
+  "slug": "csf-2-core-functions-and-profiles",
+  "title": "CSF 2.0: Çekirdek Fonksiyonlar ve Profiller (İngilizce)",
+  "title_en": "CSF 2.0: Core Functions and Profiles",
+  "event": "Siber güvenlik eğitimi (İngilizce sürüm)",
+  "event_en": "Cybersecurity training (English version)",
+  "date": "2026-10",
+  "lang": "en",
+  "tags": [
+   "Siber biyogüvenlik"
+  ],
+  "tags_en": [
+   "Cyberbiosecurity"
+  ],
+  "kind": "deck",
+  "url": "/sunumlar/csf-2-core-functions-and-profiles/",
+  "cover": "/sunumlar/csf-2-core-functions-and-profiles/cover.jpg",
+  "slides": 26
+ },
+ {
+  "slug": "ai-rmf-research-laboratories",
+  "title": "AI RMF: Araştırma Laboratuvarları (İngilizce)",
+  "title_en": "AI RMF: Research Laboratories",
+  "event": "Siber güvenlik eğitimi (İngilizce sürüm)",
+  "event_en": "Cybersecurity training (English version)",
+  "date": "2026-10",
+  "lang": "en",
+  "tags": [
+   "Siber biyogüvenlik",
+   "Yapay zeka"
+  ],
+  "tags_en": [
+   "Cyberbiosecurity",
+   "AI"
+  ],
+  "kind": "deck",
+  "url": "/sunumlar/ai-rmf-research-laboratories/",
+  "cover": "/sunumlar/ai-rmf-research-laboratories/cover.jpg",
+  "slides": 24
+ },
+ {
+  "slug": "helixlab-csf-exercise",
+  "title": "HelixLab CSF Alıştırması (İngilizce)",
+  "title_en": "HelixLab CSF Exercise",
+  "event": "Siber güvenlik eğitimi (İngilizce sürüm)",
+  "event_en": "Cybersecurity training (English version)",
+  "date": "2026-10",
+  "lang": "en",
+  "tags": [
+   "Siber biyogüvenlik"
+  ],
+  "tags_en": [
+   "Cyberbiosecurity"
+  ],
+  "kind": "deck",
+  "url": "/sunumlar/helixlab-csf-exercise/",
+  "cover": "/sunumlar/helixlab-csf-exercise/cover.jpg",
+  "slides": 18
+ },
+ {
+  "slug": "hsp-ankara-turkiye-siber-guvenlik-mevzuati",
+  "title": "Türkiye'de Siber Güvenlik Mevzuatı ve Yönetişim",
+  "title_en": "Cybersecurity Regulations & Governance in Türkiye",
+  "event": "HSP Ankara 2026",
+  "event_en": "HSP Ankara 2026",
+  "date": "2026-10",
+  "lang": "en",
+  "tags": [
+   "Siber biyogüvenlik"
+  ],
+  "tags_en": [
+   "Cyberbiosecurity"
+  ],
+  "kind": "deck",
+  "url": "/sunumlar/hsp-ankara-turkiye-siber-guvenlik-mevzuati/",
+  "cover": "/sunumlar/hsp-ankara-turkiye-siber-guvenlik-mevzuati/cover.jpg",
+  "featured": true,
+  "slides": 26
+ },
+ {
+  "slug": "hsp-ankara-zafiyetler-ve-oneriler",
+  "title": "Zafiyetler ve Boşluklar İçin Öneriler",
+  "title_en": "Vulnerabilities & Recommendations for Gaps",
+  "event": "HSP Ankara 2026",
+  "event_en": "HSP Ankara 2026",
+  "date": "2026-10",
+  "lang": "en",
+  "tags": [
+   "Siber biyogüvenlik"
+  ],
+  "tags_en": [
+   "Cyberbiosecurity"
+  ],
+  "kind": "deck",
+  "url": "/sunumlar/hsp-ankara-zafiyetler-ve-oneriler/",
+  "cover": "/sunumlar/hsp-ankara-zafiyetler-ve-oneriler/cover.jpg",
+  "slides": 26
+ },
+ {
+  "slug": "cutam-hsp-uygulama-sunumu",
+  "title": "CÜTAM Siberbiyogüvenlik Projesi: Uygulama Sunumu",
+  "title_en": "CÜTAM Cyberbiosecurity Project: Implementation Presentation",
+  "event": "Health Security Partners (HSP)",
+  "event_en": "Health Security Partners (HSP)",
+  "date": "2026-10",
+  "lang": "en",
+  "tags": [
+   "Siber biyogüvenlik"
+  ],
+  "tags_en": [
+   "Cyberbiosecurity"
+  ],
+  "kind": "deck",
+  "url": "/sunumlar/cutam-hsp-uygulama-sunumu/",
+  "cover": "/sunumlar/cutam-hsp-uygulama-sunumu/cover.jpg",
+  "slides": 22
+ },
+ {
+  "slug": "cutam-hsp-interaktif",
+  "title": "CÜTAM Siberbiyogüvenlik Projesi: HSP Sunumu (interaktif)",
+  "title_en": "CÜTAM Cyberbiosecurity Project: HSP Presentation (interactive)",
+  "event": "Health Security Partners (HSP)",
+  "event_en": "Health Security Partners (HSP)",
+  "date": "2026-10",
+  "lang": "en",
+  "tags": [
+   "Siber biyogüvenlik"
+  ],
+  "tags_en": [
+   "Cyberbiosecurity"
+  ],
+  "kind": "web",
+  "url": "/sunumlar/cutam-hsp-interaktif/",
+  "cover": "/sunumlar/cutam-hsp-interaktif/cover.jpg"
+ },
+ {
+  "slug": "cutam-hsp-final-sunumu",
+  "title": "CÜTAM Siberbiyogüvenlik Projesi: Final Sunumu",
+  "title_en": "CÜTAM Cyberbiosecurity Project: Final Presentation",
+  "event": "Health Security Partners (HSP)",
+  "event_en": "Health Security Partners (HSP)",
+  "date": "2026-11",
+  "lang": "en",
+  "tags": [
+   "Siber biyogüvenlik"
+  ],
+  "tags_en": [
+   "Cyberbiosecurity"
+  ],
+  "kind": "deck",
+  "url": "/sunumlar/cutam-hsp-final-sunumu/",
+  "cover": "/sunumlar/cutam-hsp-final-sunumu/cover.jpg",
+  "featured": true,
+  "slides": 50
+ }
+]

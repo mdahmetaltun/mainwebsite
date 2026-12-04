@@ -1,0 +1,58 @@
+{
+ "v": 4,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-11-11T00:35:00Z"
+ },
+ "lists": "css",
+ "title": "Anamnez Analiz — Tanıtım",
+ "cover": "cover",
+ "order": [
+  "cover",
+  "sorun",
+  "cozum",
+  "senaryolar",
+  "akis",
+  "madde",
+  "inceleme",
+  "kanit",
+  "iletisim",
+  "guven",
+  "sistem",
+  "duzey",
+  "kapanis"
+ ],
+ "sections": {
+  "s1": {
+   "description": "Neden: görüşme değerlendirmesinin yükü ve uygulamanın yanıtı",
+   "start": "cover"
+  },
+  "s2": {
+   "description": "Ne değerlendirilir: iki senaryo ve rubrikleri",
+   "start": "senaryolar"
+  },
+  "s3": {
+   "description": "Nasıl çalışır: analiz akışı ve madde puanlama mantığı",
+   "start": "akis"
+  },
+  "s4": {
+   "description": "Eğitici deneyimi: inceleme masası, kanıt ve iletişim analizleri",
+   "start": "inceleme"
+  },
+  "s5": {
+   "description": "Güvenilirlik, puan düzeyleri ve kapanış",
+   "start": "guven"
+  }
+ },
+ "faces": {
+  "source-serif-4": {
+   "family": "Source Serif 4",
+   "href": "https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600&display=swap"
+  },
+  "ibm-plex-sans": {
+   "family": "IBM Plex Sans",
+   "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+  }
+ },
+ "designSystems": []
+}

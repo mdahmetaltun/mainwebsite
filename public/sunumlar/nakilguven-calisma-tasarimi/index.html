@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NakilGüven: Çalışma Tasarımı · Ahmet Altun</title>
+<meta name="description" content="Araştırma projesi">
+<meta property="og:title" content="NakilGüven: Çalışma Tasarımı">
+<meta property="og:description" content="Araştırma projesi">
+<meta property="og:image" content="/sunumlar/nakilguven-calisma-tasarimi/cover.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500..800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="/sunumlar/_player/player.css">
+<style>
+:root {
+  --dark: #0B3D44;
+  --ink: #14212B;
+  --soft: #4A5864;
+  --light: #F5F2EB;
+  --light2: #ECE7DC;
+  --card: #FBFAF6;
+  --teal: #0F7F8A;
+  --tealTxt: #0B6670;
+  --orange: #E56A1F;
+  --orangeTxt: #B44A0C;
+  --grey: #8C98A3;
+  --mint: #8FD3DA;
+  --peach: #FFC9A3;
+}
+body { font-family: 'Inter', Arial, sans-serif; color: var(--ink); }
+section { padding: 128px; background: var(--light); box-sizing: border-box; }
+section.dark { background: var(--dark); color: #F5F2EB; }
+section.alt { background: var(--light2); }
+section.accent { background: var(--orange); color: #1C1208; }
+
+h1, h2, h3 { font-family: 'Rubik', 'Inter', Arial, sans-serif; margin: 0; }
+h1 { font-size: 96px; font-weight: 800; line-height: 1.06; letter-spacing: -2px; }
+h2 { font-size: 64px; font-weight: 700; line-height: 1.1; letter-spacing: -1px; }
+h3 { font-size: 32px; font-weight: 700; line-height: 1.2; }
+p { font-size: 32px; line-height: 1.4; margin: 0; }
+.eyebrow { font-size: 24px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--tealTxt); margin-bottom: 20px; }
+.dark .eyebrow { color: var(--mint); }
+.lead { font-size: 32px; color: var(--soft); }
+.dark .lead { color: #BFD8D5; }
+.small { font-size: 24px; color: var(--soft); line-height: 1.35; }
+.dark .small { color: #BFD8D5; }
+.hl { color: var(--tealTxt); }
+.dark .hl { color: var(--mint); }
+.or { color: var(--orangeTxt); }
+
+/* ---------- motion ---------- */
+@keyframes rise { from { opacity: 0; transform: translateY(48px); } }
+@keyframes fadein { from { opacity: 0; } }
+@keyframes pop { from { opacity: 0; transform: scale(0.6); } }
+@keyframes fromleft { from { opacity: 0; transform: translateX(-160px); } }
+@keyframes fromright { from { opacity: 0; transform: translateX(160px); } }
+@keyframes drive { from { transform: translateX(-1100px); } }
+@keyframes fly { from { opacity: 0; transform: translateX(-640px); } }
+@keyframes flyfall { 0% { opacity: 0; transform: translate(-560px, -120px); } 45% { opacity: 1; transform: translate(-120px, -260px); } 100% { opacity: 0.55; transform: translate(0px, 0px); } }
+@keyframes growup { from { transform: scaleY(0); } }
+@keyframes growx { from { transform: scaleX(0); } }
+@keyframes tint { from { background-color: #FBFAF6; border-color: #0F7F8A; } }
+@keyframes glow { from { box-shadow: 0 0 0 0 rgba(229,106,31,0); } to { box-shadow: 0 0 0 14px rgba(229,106,31,0.18); } }
+
+.rise { animation: rise 0.7s cubic-bezier(.16,1,.3,1) both; animation-delay: calc(var(--i, 0) * 120ms); }
+.fade { animation: fadein 0.8s ease-out both; animation-delay: calc(var(--i, 0) * 120ms); }
+.pop { animation: pop 0.55s ease-out both; animation-delay: calc(var(--i, 0) * 110ms); }
+.fromleft { animation: fromleft 0.8s cubic-bezier(.16,1,.3,1) both; animation-delay: calc(var(--i, 0) * 120ms); }
+.fromright { animation: fromright 0.8s cubic-bezier(.16,1,.3,1) both; animation-delay: calc(var(--i, 0) * 120ms); }
+
+@property --n { syntax: '<integer>'; inherits: false; initial-value: 0 }
+@keyframes count { from { --n: 0 } }
+.n { animation: count 1.2s ease-out both }
+
+/* fragments */
+.fragment { opacity: 0; transform: translateY(30px); transition: opacity .5s ease-out, transform .5s ease-out; }
+.fragment.visible { opacity: 1; transform: translateY(0px); }
+
+/* ---------- shared pieces ---------- */
+.pill { font-size: 26px; font-weight: 700; background: #FBFAF6; color: var(--dark); padding: 10px 22px; border-radius: 40px; border: 3px solid var(--teal); white-space: nowrap; }
+.pill.lost { background: #F6DADA; color: #A32020; border-color: #C83A3A; }
+.card { background: var(--card); border: 1px solid #DDD6C8; border-radius: 24px; padding: 32px; box-shadow: 0 6px 28px rgba(20,33,43,0.06); }
+.dark .card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); box-shadow: none; }
+.num { font-family: 'Rubik', 'Inter', Arial, sans-serif; font-weight: 800; line-height: 1; letter-spacing: -2px; }
+.badge { width: 64px; height: 64px; border-radius: 50%; background: var(--teal); color: #F5F2EB; font-family: 'Rubik', Arial, sans-serif; font-size: 32px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+
+/* cover */
+.cover-bed { animation: drive 2.2s cubic-bezier(.16,1,.3,1) both; animation-delay: 0.2s; }
+.cover-pill { animation: fly 1.8s cubic-bezier(.16,1,.3,1) both; animation-delay: calc(0.3s + var(--i, 0) * 140ms); }
+
+/* problem slide */
+.fly { animation: fly 0.9s cubic-bezier(.16,1,.3,1) both; animation-delay: calc(0.5s + var(--i, 0) * 260ms); }
+.flyfall { animation: flyfall 1.6s ease-in-out both; animation-delay: calc(0.5s + var(--i, 0) * 260ms); }
+
+/* phones */
+.phone { width: 300px; height: 653px; object-fit: contain; }
+
+/* road map */
+.step-circle { width: 168px; height: 168px; border-radius: 50%; background: #FBFAF6; border: 8px solid #C9D3D8; color: #8C98A3; font-family: 'Rubik', Arial, sans-serif; font-size: 80px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.step-circle.on { background: var(--orange); border-color: var(--orange); color: #1C1208; animation: pop 0.6s ease-out both, glow 1.2s ease-in-out 0.9s 2 alternate both; }
+
+/* unit tiles */
+.tile { height: 118px; border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 4px solid var(--teal); background: var(--teal); color: #F5F2EB; }
+.tile .t1 { font-size: 30px; font-weight: 800; color: #F5F2EB; }
+.tile .t2 { font-size: 24px; font-weight: 600; color: #D4F1F3; }
+.tile.pilot { background: #FBFAF6; border-color: var(--orange); color: var(--ink); }
+.tile.pilot .t1 { color: var(--ink); }
+.tile.pilot .t2 { color: var(--orangeTxt); }
+.tile.out { background: transparent; border: 3px dashed #B8C0C6; }
+.tile.out .t1 { color: #8C98A3; }
+.tile.out .t2 { color: #8C98A3; }
+
+/* randomization chips */
+.chip { position: absolute; width: 150px; height: 124px; box-sizing: border-box; border-radius: 20px; border: 4px solid var(--teal); background: #FBFAF6; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 6px 18px rgba(20,33,43,0.10); }
+.chip .c1 { font-size: 28px; font-weight: 800; color: var(--ink); }
+.chip .c2 { font-size: 24px; font-weight: 500; color: var(--soft); }
+.chip.A { background: var(--teal); border-color: #0A5E66; animation: tint 0.6s ease-out both; animation-delay: calc(0.4s + var(--i, 0) * 260ms); }
+.chip.A .c1 { color: #F5F2EB; }
+.chip.A .c2 { color: #D4F1F3; }
+.chip.B { background: #7E8A95; border-color: #5B6770; animation: tint 0.6s ease-out both; animation-delay: calc(0.4s + var(--i, 0) * 260ms); }
+.chip.B .c1 { color: #F5F2EB; }
+.chip.B .c2 { color: #E8ECEF; }
+.bracket { position: absolute; height: 176px; box-sizing: border-box; border: 4px dashed var(--orange); border-radius: 24px; animation: fadein 0.6s ease-out both; animation-delay: calc(0.6s + var(--i, 0) * 150ms); }
+.lane-label { position: absolute; left: 128px; width: 200px; }
+.lane-line { position: absolute; left: 340px; width: 1452px; height: 4px; background: #D7DCE0; }
+
+/* timeline */
+.seg { position: absolute; height: 120px; box-sizing: border-box; border-radius: 18px; padding: 16px 20px; transform-origin: left center; animation: growx 0.8s cubic-bezier(.16,1,.3,1) both; animation-delay: calc(0.3s + var(--i, 0) * 260ms); }
+.seg .s1 { font-size: 28px; font-weight: 800; white-space: nowrap; }
+.seg .s2 { font-size: 24px; font-weight: 500; white-space: nowrap; }
+
+/* bars */
+.bar { width: 200px; border-radius: 16px 16px 0 0; transform-origin: center bottom; animation: growup 1s cubic-bezier(.16,1,.3,1) both; animation-delay: calc(0.4s + var(--i, 0) * 250ms); }
+
+/* clusters */
+.cluster { width: 150px; height: 150px; box-sizing: border-box; border-radius: 50%; border: 4px dashed var(--teal); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; padding: 26px; }
+.cluster.g { border-color: #8C98A3; }
+.dot { width: 24px; height: 24px; border-radius: 50%; background: var(--teal); }
+.cluster.g .dot { background: #8C98A3; }
+
+/* shields */
+.shield { display: flex; flex-direction: column; gap: 12px; }
+.shield x-icon { width: 56px; height: 56px; color: var(--tealTxt); }
+</style>
+</head>
+<body class="ds-body" data-back="/#sunumlar">
+<div id="ds-stage">
+<section id="cover" class="dark" data-transition="fade">
+<p class="eyebrow rise" style="--i:0">Doktora tez önerisi · Hemşirelik</p>
+<h1 class="rise" style="--i:1; color:#F5F2EB; width:1560px">Hastane içi nakillerde <span style="color:#8FD3DA">hemşire devir teslimi</span>, iletişim ve hasta güvenliği</h1>
+<p class="rise" style="--i:3; font-size:40px; font-weight:600; color:#FFC9A3; margin-top:28px">Bir mobil uygulama ve onu sınayacak çalışma tasarımı</p>
+<p class="rise small" style="--i:4; margin-top:14px">Kübra Nur Uçar · Danışman: Prof. Dr. Şerife Karagözoğlu · Sivas Cumhuriyet Üniversitesi</p>
+<div style="position:absolute; left:0; top:944px; width:1920px; height:6px; background:#2A5E66"></div>
+<div style="position:absolute; left:128px; top:780px; width:260px; height:164px; box-sizing:border-box; border:4px solid #3F7279; border-bottom:none; border-radius:18px 18px 0 0; display:flex; justify-content:center; padding-top:16px"><p style="font-size:24px; font-weight:700; letter-spacing:3px; color:#8FD3DA">SERVİS</p></div>
+<div style="position:absolute; left:1462px; top:780px; width:330px; height:164px; box-sizing:border-box; border:4px solid #3F7279; border-bottom:none; border-radius:18px 18px 0 0; display:flex; justify-content:center; padding-top:16px"><p style="font-size:24px; font-weight:700; letter-spacing:3px; color:#8FD3DA">YOĞUN BAKIM</p></div>
+<div class="cover-bed" style="position:absolute; left:1150px; top:766px; width:300px; height:178px">
+<svg aria-label="Hasta yatağında bir hasta yoğun bakıma taşınıyor" width="320" height="190" viewBox="0 0 320 190" style="width:300px; height:178px"><rect x="20" y="70" width="270" height="34" rx="10" fill="#F5F2EB" stroke="#14212B" stroke-width="5"/><rect x="30" y="54" width="70" height="22" rx="10" fill="#D7DCE0" stroke="#14212B" stroke-width="4"/><path d="M100 70 Q170 40 280 70" fill="#8FD3DA"/><circle cx="70" cy="44" r="20" fill="#E9C4A6" stroke="#14212B" stroke-width="4"/><rect x="12" y="30" width="10" height="110" rx="4" fill="#F5F2EB"/><rect x="288" y="50" width="10" height="90" rx="4" fill="#F5F2EB"/><rect x="40" y="104" width="230" height="10" fill="#F5F2EB"/><circle cx="60" cy="160" r="18" fill="#0B3D44" stroke="#F5F2EB" stroke-width="6"/><circle cx="250" cy="160" r="18" fill="#0B3D44" stroke="#F5F2EB" stroke-width="6"/><rect x="56" y="112" width="8" height="34" fill="#F5F2EB"/><rect x="246" y="112" width="8" height="34" fill="#F5F2EB"/><rect x="300" y="0" width="6" height="70" fill="#F5F2EB"/><rect x="292" y="6" width="22" height="30" rx="5" fill="#BFE6EA" stroke="#14212B" stroke-width="3"/></svg>
+</div>
+<p class="pill cover-pill" style="--i:0; position:absolute; left:470px; top:690px">Alerji</p>
+<p class="pill cover-pill" style="--i:1; position:absolute; left:640px; top:670px">İzolasyon</p>
+<p class="pill cover-pill" style="--i:2; position:absolute; left:850px; top:695px">İnfüzyon</p>
+<p class="pill cover-pill" style="--i:3; position:absolute; left:1040px; top:660px">Düşme riski</p>
+<aside>Bu sunum, tez çalışmasını konuyu hiç bilmeyen birine anlatmak için hazırlandı. Odak, dördüncü aşamanın çalışma tasarımı. Hasta bir birimden diğerine giderken yanında taşıdığı bilgiler de el değiştirir; çalışma bu anla ilgileniyor.</aside>
+</section>
+<section id="sorun" data-transition="fade">
+<p class="eyebrow rise" style="--i:0">01 · Sorun</p>
+<h2 class="rise" style="--i:1; width:1500px">Devir teslim, hasta bilgisinin <span class="hl">el değiştirdiği</span> andır</h2>
+<div class="fromleft" style="--i:2; position:absolute; left:128px; top:430px; width:220px; height:340px; display:flex; flex-direction:column; align-items:center">
+<svg aria-label="Devir eden hemşire" width="160" height="200" viewBox="0 0 160 200" style="width:200px; height:250px"><path d="M28 196 C28 140 46 118 80 118 C114 118 132 140 132 196 Z" fill="#0F7F8A"/><path d="M68 118 L80 140 L92 118 Z" fill="#F5F2EB"/><rect x="96" y="150" width="20" height="26" rx="4" fill="#F5F2EB"/><circle cx="80" cy="78" r="34" fill="#E9C4A6"/><path d="M46 74 C46 46 62 36 80 36 C98 36 114 46 114 74 C108 60 96 54 80 54 C64 54 52 60 46 74 Z" fill="#3B2A22"/><path d="M54 44 L106 44 L100 26 L60 26 Z" fill="#F5F2EB" stroke="#D7DCE0" stroke-width="2"/><rect x="76" y="29" width="8" height="12" fill="#C83A3A"/><rect x="74" y="31" width="12" height="8" fill="#C83A3A"/><circle cx="68" cy="80" r="3.5" fill="#14212B"/><circle cx="92" cy="80" r="3.5" fill="#14212B"/><path d="M70 94 Q80 101 90 94" stroke="#14212B" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+<p style="font-size:28px; font-weight:800; color:#0B6670; margin-top:8px">Devir eden</p>
+</div>
+<div class="fromright" style="--i:2; position:absolute; left:1572px; top:430px; width:220px; height:340px; display:flex; flex-direction:column; align-items:center">
+<svg aria-label="Devir alan hemşire" width="160" height="200" viewBox="0 0 160 200" style="width:200px; height:250px"><path d="M28 196 C28 140 46 118 80 118 C114 118 132 140 132 196 Z" fill="#3B4A9C"/><path d="M68 118 L80 140 L92 118 Z" fill="#F5F2EB"/><rect x="96" y="150" width="20" height="26" rx="4" fill="#F5F2EB"/><circle cx="80" cy="78" r="34" fill="#D9A988"/><path d="M46 74 C46 46 62 36 80 36 C98 36 114 46 114 74 C108 60 96 54 80 54 C64 54 52 60 46 74 Z" fill="#2A1E18"/><path d="M54 44 L106 44 L100 26 L60 26 Z" fill="#F5F2EB" stroke="#D7DCE0" stroke-width="2"/><rect x="76" y="29" width="8" height="12" fill="#C83A3A"/><rect x="74" y="31" width="12" height="8" fill="#C83A3A"/><circle cx="68" cy="80" r="3.5" fill="#14212B"/><circle cx="92" cy="80" r="3.5" fill="#14212B"/><path d="M70 94 Q80 101 90 94" stroke="#14212B" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+<p style="font-size:28px; font-weight:800; color:#3B4A9C; margin-top:8px">Devir alan</p>
+</div>
+<p class="pill fly" style="--i:0; position:absolute; left:1180px; top:420px">Alerji: Penisilin</p>
+<p class="pill fly" style="--i:1; position:absolute; left:1180px; top:490px">Temas izolasyonu</p>
+<p class="pill lost flyfall" style="--i:2; position:absolute; left:720px; top:780px">Heparin 1000 IU/sa</p>
+<p class="pill fly" style="--i:3; position:absolute; left:1180px; top:560px">Santral kateter</p>
+<p class="pill lost flyfall" style="--i:4; position:absolute; left:500px; top:800px">Düşme riski</p>
+<p class="pill fly" style="--i:5; position:absolute; left:1180px; top:630px">Açlık (NPO)</p>
+<p class="fade" style="--i:14; position:absolute; left:560px; top:720px; width:400px; font-size:24px; font-weight:800; color:#A32020">aktarılmayan bilgi</p>
+<p class="rise" style="--i:16; position:absolute; left:128px; top:888px; width:1500px; font-size:32px; font-weight:700">Tek bir <span class="or">eksik ya da yanlış bilgi</span> bile hastaya zarar verebilir.</p>
+<aside>Devir eden hemşire hastanın alerjisini, izolasyon durumunu, devam eden infüzyonları ve riskleri devir alana aktarır. Bu bilgilerden biri düşerse, örneğin infüzyon hızı ya da düşme riski, hasta yeni biriminde zarar görebilir.</aside>
+</section>
+<section id="cozum" data-transition="fade">
+<p class="eyebrow rise" style="--i:0">02 · Önerilen çözüm</p>
+<h2 class="rise" style="--i:1; width:1500px"><span class="hl">NakilGüven</span>: devri adım adım yapılandıran mobil uygulama</h2>
+<div style="display:flex; gap:48px; margin-top:44px">
+<div class="rise" style="--i:3; flex:1; display:flex; gap:24px; align-items:flex-start">
+<img class="phone" src="/sunumlar/_media/8a6154f3bc889280.png" alt="Nakil öncesi değerlendirme ekranı: kimlik ve transfer bilgileri" style="width:220px; height:479px">
+<div style="display:flex; flex-direction:column; gap:12px; margin-top:20px"><p class="badge">1</p><h3>Yapılandırılmış aktarım</h3><p class="small">ISBAR sırasıyla, zorunlu alanlarla</p></div>
+</div>
+<div class="rise" style="--i:5; flex:1; display:flex; gap:24px; align-items:flex-start">
+<img class="phone" src="/sunumlar/_media/d5842eeca31ae3a3.png" alt="Özellikli durum kartı ekranı: kırmızı bayraklar listesi" style="width:220px; height:479px">
+<div style="display:flex; flex-direction:column; gap:12px; margin-top:20px"><p class="badge">2</p><h3>Kırmızı bayraklar</h3><p class="small">Özellikli durumlar otomatik çıkar</p></div>
+</div>
+<div class="rise" style="--i:7; flex:1; display:flex; gap:24px; align-items:flex-start">
+<img class="phone" src="/sunumlar/_media/9a62c1052570a08d.png" alt="Teslim alma ekranı: kırmızı bayrakların teyidi" style="width:220px; height:479px">
+<div style="display:flex; flex-direction:column; gap:12px; margin-top:20px"><p class="badge" style="background:#3B4A9C">3</p><h3>Teyit kilidi</h3><p class="small">Devir alan tek tek teyit etmeden teslim kapanmaz</p><x-icon name="Lock" class="pop" style="--i:10; width:64px; height:64px; color:#3B4A9C" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></x-icon></div>
+</div>
+</div>
+<p class="rise" style="--i:12; margin-top:40px; font-size:28px; font-weight:700; color:#0B6670">Her yönde kullanılır: yoğun bakıma kabul · yoğun bakımdan servise çıkış · servisler arası</p>
+<aside>Uygulama üç şey yapıyor. Devir eden hemşire bilgileri ISBAR sırasıyla giriyor. Sistem bu girişlerden kırmızı bayrakları, yani aktarılmazsa zarar doğurabilecek bilgileri otomatik çıkarıyor. Devir alan hemşire bu bayrakları tek tek sesli tekrar ederek teyit etmeden devir kapanmıyor. Uygulama nakil yönünden bağımsız; yoğun bakıma kabulde, yoğun bakımdan çıkışta ve servisler arasında aynı mantıkla çalışıyor.</aside>
+</section>
+<section id="soru" class="accent" data-transition="fade">
+<p class="eyebrow rise" style="--i:0; color:#1C1208">Araştırma sorusu</p>
+<h1 class="rise" style="--i:1; width:1500px; color:#1C1208">Bu uygulama, devirde kaybolan bilgiyi gerçekten azaltıyor mu?</h1>
+<p class="rise" style="--i:3; margin-top:48px; width:1300px; font-size:40px; font-weight:600; color:#1C1208">Bunu inanarak değil, karşılaştırarak öğrenmek için bir çalışma tasarımı gerekiyor.</p>
+<aside>Bir uygulamanın faydalı olduğunu düşünmek yetmez. Uygulamayı kullananlarla kullanmayanları adil bir şekilde karşılaştırmak gerekir. Sunumun geri kalanı bu karşılaştırmanın nasıl kurulduğunu anlatıyor.</aside>
+</section>
+<section id="kapsam" class="alt" data-transition="fade">
+<p class="eyebrow rise" style="--i:0">Kapsam</p>
+<h2 class="rise" style="--i:1">Uygulama her yönde çalışır, <span class="hl">çalışma bir yönü test eder</span></h2>
+<div style="display:flex; gap:32px; margin-top:48px">
+<div class="card pop" style="--i:2; flex:1; padding:28px; display:flex; flex-direction:column; gap:10px"><h3>Acil servis</h3><p style="font-size:32px; font-weight:800; color:#8C98A3">↓</p><h3>Yoğun bakım</h3><p style="font-size:24px; font-weight:800; color:#4A5864; margin-top:6px">Uygulama destekler</p></div>
+<div class="card pop" style="--i:3; flex:1; padding:28px; display:flex; flex-direction:column; gap:10px"><h3>Servis</h3><p style="font-size:32px; font-weight:800; color:#8C98A3">↓</p><h3>Yoğun bakım</h3><p style="font-size:24px; font-weight:800; color:#4A5864; margin-top:6px">Uygulama destekler</p></div>
+<div class="card" style="--i:4; flex:1; padding:28px; display:flex; flex-direction:column; gap:10px; border:4px solid #E56A1F; box-shadow:0 0 0 14px rgba(229,106,31,0.18); animation:pop 0.55s ease-out both, glow 1.2s ease-out 1.1s both"><h3>Yoğun bakım</h3><p style="font-size:32px; font-weight:800; color:#E56A1F">↓</p><h3>Servis</h3><p style="font-size:24px; font-weight:800; color:#B44A0C; margin-top:6px">Bu çalışmada test edilir</p></div>
+<div class="card pop" style="--i:5; flex:1; padding:28px; display:flex; flex-direction:column; gap:10px"><h3>Servis</h3><p style="font-size:32px; font-weight:800; color:#8C98A3">↓</p><h3>Diğer birimler</h3><p style="font-size:24px; font-weight:800; color:#4A5864; margin-top:6px">Sonraki genişleme</p></div>
+</div>
+<p class="eyebrow rise" style="--i:7; margin-top:48px; color:#B44A0C">Neden yoğun bakımdan servise?</p>
+<div style="display:flex; gap:48px">
+<div class="rise" style="--i:8; flex:1; display:flex; gap:20px; align-items:flex-start"><x-icon name="Book" style="width:56px; height:56px; color:#0B6670; flex:none" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></x-icon><div><h3>Tek tip belge</h3><p style="font-size:26px; color:#4A5864; margin-top:6px">Kontrol grubunda her ünitede aynı form: Hasta Transfer Formu (HB.FR.11).</p></div></div>
+<div class="rise" style="--i:9; flex:1; display:flex; gap:20px; align-items:flex-start"><x-icon name="Users" style="width:56px; height:56px; color:#0B6670; flex:none" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></x-icon><div><h3>Doğru kişi, doğru grup</h3><p style="font-size:26px; color:#4A5864; margin-top:6px">Kurayla atanan yoğun bakım hemşiresi devri yapan kişidir.</p></div></div>
+<div class="rise" style="--i:10; flex:1; display:flex; gap:20px; align-items:flex-start"><x-icon name="Activity" style="width:56px; height:56px; color:#0B6670; flex:none" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></x-icon><div><h3>Nesnel ek sonuç</h3><p style="font-size:26px; color:#4A5864; margin-top:6px">72 saat içinde yoğun bakıma geri dönüş iki grupta da sistemden alınır.</p></div></div>
+</div>
+<aside>Devir iki yönlü olabilir ve uygulama her yönde kullanılacak şekilde tasarlanıyor: acilden ya da servisten yoğun bakıma kabulde, yoğun bakımdan servise çıkışta ve ileride diğer birimler arasında. Etkinliği ise tek bir yönde, yoğun bakımdan servise nakillerde test ediyoruz. Üç nedeni var. Bu yönde hastane tek tip bir form kullanıyor, böylece kontrol grubunun belgesi her ünitede aynı. Kura yoğun bakım ünitesine çekildiği için uygulamayı kullanan kişi, yani devri yapan yoğun bakım hemşiresi, tam olarak kurayla atanan kişi oluyor. Ayrıca 72 saat içinde yoğun bakıma geri dönüşü iki grupta da sistemden alarak nesnel bir ek sonuç elde ediyoruz.</aside>
+</section>
+<section id="yolharitasi" data-transition="fade">
+<p class="eyebrow rise" style="--i:0">03 · Yol haritası</p>
+<h2 class="rise" style="--i:1">Çalışma <span class="hl">dört aşamada</span> ilerliyor</h2>
+<div style="position:absolute; left:260px; top:494px; width:1400px; height:8px; background:#D7DCE0; border-radius:4px"></div>
+<div class="fade" style="--i:2; position:absolute; left:260px; top:494px; width:1400px; height:8px; background:#0F7F8A; border-radius:4px; transform-origin:left center; animation:growx 1.4s cubic-bezier(.16,1,.3,1) both; animation-delay:0.3s"></div>
+<div style="position:absolute; left:128px; top:414px; width:1664px; display:flex; justify-content:space-between">
+<div class="pop" style="--i:2; width:340px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:14px"><p class="step-circle" style="border-color:#0F7F8A; color:#0B6670">1</p><h3>İhtiyaç analizi</h3><p class="small">Hemşirelerle görüşmeler, uzman paneliyle içerik geçerliği</p></div>
+<div class="pop" style="--i:4; width:340px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:14px"><p class="step-circle" style="border-color:#0F7F8A; color:#0B6670">2</p><h3>Tasarım ve test</h3><p class="small">3 tur kullanılabilirlik testi, hedef SUS ≥ 70</p></div>
+<div class="pop" style="--i:6; width:340px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:14px"><p class="step-circle" style="border-color:#0F7F8A; color:#0B6670">3</p><h3>Pilot</h3><p class="small">Acil Yoğun Bakım’da yaklaşık 20 devir</p></div>
+<div class="pop" style="--i:8; width:340px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:14px"><p class="step-circle on">4</p><h3>Etkinlik çalışması</h3><p class="small" style="color:#B44A0C; font-weight:700">Küme randomize kontrollü çalışma</p></div>
+</div>
+<p class="rise" style="--i:12; position:absolute; left:128px; top:860px; width:1664px; text-align:center; font-size:32px; font-weight:700; color:#B44A0C">Bu sunum dördüncü aşamanın tasarımına odaklanıyor</p>
+<aside>İlk üç aşama uygulamayı hazırlıyor: ihtiyaçları belirliyor, uygulamayı tasarlayıp hemşirelerle test ediyor ve küçük bir pilotla deniyor. Dördüncü aşama asıl soruyu yanıtlıyor: uygulama işe yarıyor mu?</aside>
+</section>
+<section id="tasarim" class="dark" data-transition="fade">
+<p class="eyebrow rise" style="--i:0">04 · Çalışma tasarımı</p>
+<h1 class="rise" style="--i:1; width:1500px; color:#F5F2EB">Küme randomize <span style="color:#8FD3DA">kontrollü</span> çalışma</h1>
+<div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:36px; margin-top:64px">
+<div class="card rise" style="--i:3"><p class="num" style="font-size:72px; color:#8FD3DA">Küme</p><p style="font-size:28px; color:#DCE9E7; margin-top:16px">Kura hastaya değil, bütün bir yoğun bakım ünitesine çekilir.</p></div>
+<div class="card rise" style="--i:5"><p class="num" style="font-size:72px; color:#8FD3DA">Randomize</p><p style="font-size:28px; color:#DCE9E7; margin-top:16px">Hangi ünitenin uygulamayı kullanacağına yazı-tura karar verir, araştırmacı değil.</p></div>
+<div class="card rise" style="--i:7"><p class="num" style="font-size:72px; color:#FFC9A3">Kontrollü</p><p style="font-size:28px; color:#DCE9E7; margin-top:16px">Uygulamayı kullanmayan üniteler karşılaştırma grubudur.</p></div>
+</div>
+<aside>Üç kelimeyi tek tek açıyoruz. Küme: kura bütün bir yoğun bakım ünitesine çekilir. Randomize: atamayı şans belirler, böylece gruplar adil kurulur. Kontrollü: uygulamayı kullanmayan üniteler aynı dönemde karşılaştırma grubu olarak izlenir.</aside>
+</section>
+<section id="ortam" data-transition="fade">
+<p class="eyebrow rise" style="--i:0">05 · Araştırmanın yeri</p>
+<h2 class="rise" style="--i:1">Tokat Devlet Hastanesi: <span class="hl">15 yoğun bakım ünitesi</span></h2>
+<div style="display:flex; gap:56px; margin-top:48px">
+<div style="width:1100px; display:grid; grid-template-columns:1fr 1fr 1fr 1fr 1fr; gap:18px">
+<div class="tile pop" style="--i:2"><p class="t1">GYB-1</p><p class="t2">küme</p></div>
+<div class="tile pop" style="--i:3"><p class="t1">GYB-2</p><p class="t2">küme</p></div>
+<div class="tile pop" style="--i:4"><p class="t1">GYB-3</p><p class="t2">küme</p></div>
+<div class="tile pop" style="--i:5"><p class="t1">GYB-4</p><p class="t2">küme</p></div>
+<div class="tile pop" style="--i:6"><p class="t1">GYB-5</p><p class="t2">küme</p></div>
+<div class="tile pop" style="--i:7"><p class="t1">GYB-6</p><p class="t2">küme</p></div>
+<div class="tile pop" style="--i:8"><p class="t1">GYB-7</p><p class="t2">küme</p></div>
+<div class="tile pop" style="--i:9"><p class="t1">GYB-8</p><p class="t2">küme</p></div>
+<div class="tile pop" style="--i:10"><p class="t1">GYB-9</p><p class="t2">küme</p></div>
+<div class="tile pop" style="--i:11"><p class="t1">Koroner YB</p><p class="t2">küme</p></div>
+<div class="tile pop" style="--i:12"><p class="t1">KVC YB</p><p class="t2">küme</p></div>
+<div class="tile pilot pop" style="--i:13"><p class="t1">Acil YB</p><p class="t2">pilot</p></div>
+<div class="tile out pop" style="--i:14"><p class="t1">Çocuk YB</p><p class="t2">kapsam dışı</p></div>
+<div class="tile out pop" style="--i:15"><p class="t1">Yenidoğan 1</p><p class="t2">kapsam dışı</p></div>
+<div class="tile out pop" style="--i:16"><p class="t1">Yenidoğan 3</p><p class="t2">kapsam dışı</p></div>
+</div>
+<div style="flex:1; display:flex; flex-direction:column; gap:36px">
+<div class="rise" style="--i:14"><p class="num n" style="font-size:120px; color:#0B6670">11</p><p style="font-size:28px; font-weight:700">erişkin ünite = 11 küme</p></div>
+<div class="rise" style="--i:16"><p style="font-family:'Rubik', Arial, sans-serif; font-size:56px; font-weight:800; line-height:1.1; color:#B44A0C">Yoğun bakım → servis</p><p style="font-size:28px; font-weight:700; margin-top:12px">değerlendirilecek nakiller</p><p class="small">Ünite bazında aylık çıkış sayıları HBYS’den alınacak; örneklem planı bu sayılarla teyit edilecek.</p></div>
+</div>
+</div>
+<p class="rise" style="--i:18; margin-top:40px; font-size:28px; font-weight:600; color:#0B6670">Her ünite kendi hemşire ekibiyle çalışıyor; hemşireler üniteler arasında rutin rotasyon yapmıyor.</p>
+<aside>Hastanede 15 yoğun bakım ünitesi var. Erişkin hasta alan 11 ünite çalışmanın kümelerini oluşturuyor. Acil Yoğun Bakım pilot için ayrıldı; çocuk ve yenidoğan üniteleri kapsam dışında. Değerlendireceğimiz nakiller bu ünitelerden servislere yapılan çıkışlar; ünite bazındaki aylık sayılar hastane bilgi sisteminden alınacak. Her ünitenin kendi ekibi olması, üniteyi kura birimi yapmamızı mümkün kılıyor.</aside>
+</section>
+<section id="nedenkume" class="alt" data-transition="fade">
+<p class="eyebrow rise" style="--i:0">06 · Neden ünite düzeyinde kura?</p>
+<h2 class="rise" style="--i:1">Kurayı <span class="hl">kime</span> çektiğimiz sonucu belirler</h2>
+<div style="display:flex; gap:48px; margin-top:48px">
+<div class="card fromleft" style="--i:2; flex:1; display:flex; flex-direction:column; gap:20px">
+<div style="display:flex; justify-content:space-between; align-items:center"><h3>Hasta düzeyinde kura</h3><p style="font-size:28px; font-weight:800; color:#A32020">Uygun değil</p></div>
+<div style="display:flex; align-items:center; gap:28px">
+<div style="display:grid; grid-template-columns:84px 84px; gap:12px">
+<p class="pop" style="--i:4; width:84px; height:84px; border-radius:18px; background:#0F7F8A; color:#F5F2EB; font-size:36px; font-weight:800; display:flex; align-items:center; justify-content:center">A</p>
+<p class="pop" style="--i:5; width:84px; height:84px; border-radius:18px; background:#7E8A95; color:#F5F2EB; font-size:36px; font-weight:800; display:flex; align-items:center; justify-content:center">B</p>
+<p class="pop" style="--i:6; width:84px; height:84px; border-radius:18px; background:#7E8A95; color:#F5F2EB; font-size:36px; font-weight:800; display:flex; align-items:center; justify-content:center">B</p>
+<p class="pop" style="--i:7; width:84px; height:84px; border-radius:18px; background:#0F7F8A; color:#F5F2EB; font-size:36px; font-weight:800; display:flex; align-items:center; justify-content:center">A</p>
+</div>
+<p style="font-size:56px; color:#4A5864">→</p>
+<svg aria-label="Aynı hemşire hem A hem B hastalarını devrediyor" width="160" height="200" viewBox="0 0 160 200" style="width:150px; height:188px"><circle cx="80" cy="100" r="78" fill="none" stroke="#C83A3A" stroke-width="5" stroke-dasharray="10 8"/><path d="M28 196 C28 140 46 118 80 118 C114 118 132 140 132 196 Z" fill="#3B4A9C"/><circle cx="80" cy="78" r="34" fill="#D9A988"/><path d="M46 74 C46 46 62 36 80 36 C98 36 114 46 114 74 C108 60 96 54 80 54 C64 54 52 60 46 74 Z" fill="#2A1E18"/><circle cx="68" cy="80" r="3.5" fill="#14212B"/><circle cx="92" cy="80" r="3.5" fill="#14212B"/></svg>
+</div>
+<p class="fade" style="--i:9; font-size:28px; font-weight:600; color:#A32020">Aynı hemşire iki yöntemi de uygular; alışkanlık kontrol grubuna sızar, fark kaybolur.</p>
+</div>
+<div class="card fromright" style="--i:4; flex:1; display:flex; flex-direction:column; gap:20px; border:4px solid #2E8A55">
+<div style="display:flex; justify-content:space-between; align-items:center"><h3>Ünite düzeyinde kura</h3><p style="font-size:28px; font-weight:800; color:#1F6E40">Seçilen yol</p></div>
+<div style="display:flex; gap:24px">
+<div class="pop" style="--i:7; flex:1; border:4px solid #0F7F8A; border-radius:20px; padding:20px; display:flex; flex-direction:column; align-items:center; gap:8px"><x-icon name="Users" style="width:72px; height:72px; color:#0B6670" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></x-icon><p style="font-size:26px; font-weight:800; color:#0B6670">Ünite A · uygulama</p></div>
+<div class="pop" style="--i:8; flex:1; border:4px solid #7E8A95; border-radius:20px; padding:20px; display:flex; flex-direction:column; align-items:center; gap:8px"><x-icon name="Users" style="width:72px; height:72px; color:#5B6770" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></x-icon><p style="font-size:26px; font-weight:800; color:#4A5864">Ünite B · rutin</p></div>
+</div>
+<p class="fade" style="--i:10; font-size:28px; font-weight:600; color:#1F6E40">Her ünitenin kendi ekibi var; yöntemler birbirine karışmaz.</p>
+</div>
+</div>
+<p class="rise" style="--i:12; margin-top:40px; text-align:center; font-size:32px; font-weight:800; color:#0B6670">Randomizasyon birimi = yoğun bakım ünitesi (küme)</p>
+<aside>Kurayı hastaya çekseydik, aynı yoğun bakım hemşiresi bir hastayı uygulamayla, diğerini uygulamasız devredecekti. Uygulamayla kazandığı alışkanlık diğer hastaya da taşınır ve iki grup arasındaki fark kaybolur. Üniteleri kuraya soktuğumuzda her ünitenin kendi ekibi olduğu için yöntemler karışmaz.</aside>
+</section>
+<section id="kura1" data-transition="magic">
+<p class="eyebrow">07 · Tabakalı blok randomizasyon</p>
+<h2>Üniteler <span class="hl">kurayla</span> iki gruba ayrılıyor</h2>
+<p class="rise" style="--i:1; margin-top:20px; font-size:28px; font-weight:700"><span class="or">Adım 1/3</span> · Üniteleri bakım seviyesine göre iki tabakaya ayır</p>
+<div class="lane-label" style="top:440px"><h3 style="color:#0B6670">3. seviye</h3><p class="small">tabaka · 8 ünite</p></div>
+<div class="lane-label" style="top:710px"><h3 style="color:#0B6670">2. seviye</h3><p class="small">tabaka · 3 ünite</p></div>
+<div class="lane-line" style="top:570px"></div>
+<div class="lane-line" style="top:840px"></div>
+<div id="gyb1" class="chip  pop" style="--i:0; left:360px; top:420px"><p class="c1">GYB-1</p><p class="c2">18 nakil/ay</p></div>
+<div id="gyb2" class="chip  pop" style="--i:1; left:540px; top:420px"><p class="c1">GYB-2</p><p class="c2">53 nakil/ay</p></div>
+<div id="gyb3" class="chip  pop" style="--i:2; left:720px; top:420px"><p class="c1">GYB-3</p><p class="c2">29 nakil/ay</p></div>
+<div id="gyb4" class="chip  pop" style="--i:3; left:900px; top:420px"><p class="c1">GYB-4</p><p class="c2">29 nakil/ay</p></div>
+<div id="gyb7" class="chip  pop" style="--i:4; left:1080px; top:420px"><p class="c1">GYB-7</p><p class="c2">24 nakil/ay</p></div>
+<div id="gyb8" class="chip  pop" style="--i:5; left:1260px; top:420px"><p class="c1">GYB-8</p><p class="c2">27 nakil/ay</p></div>
+<div id="gyb9" class="chip  pop" style="--i:6; left:1440px; top:420px"><p class="c1">GYB-9</p><p class="c2">14 nakil/ay</p></div>
+<div id="kvc" class="chip  pop" style="--i:7; left:1620px; top:420px"><p class="c1">KVC YB</p><p class="c2">18 nakil/ay</p></div>
+<div id="gyb5" class="chip  pop" style="--i:8; left:360px; top:690px"><p class="c1">GYB-5</p><p class="c2">16 nakil/ay</p></div>
+<div id="gyb6" class="chip  pop" style="--i:9; left:540px; top:690px"><p class="c1">GYB-6</p><p class="c2">18 nakil/ay</p></div>
+<div id="kor" class="chip  pop" style="--i:10; left:720px; top:690px"><p class="c1">Koroner</p><p class="c2">86 nakil/ay</p></div>
+<aside>Önce üniteleri bakım seviyesine göre iki tabakaya ayırıyoruz: 3. seviye 8 ünite, 2. seviye 3 ünite. Böylece ağır hasta bakan üniteler iki gruba dengeli dağılır.</aside>
+</section>
+<section id="kura2" data-transition="magic">
+<p class="eyebrow">07 · Tabakalı blok randomizasyon</p>
+<h2>Üniteler <span class="hl">kurayla</span> iki gruba ayrılıyor</h2>
+<p class="rise" style="--i:1; margin-top:20px; font-size:28px; font-weight:700"><span class="or">Adım 2/3</span> · Her tabakada hasta kabulüne göre sırala, yan yana ikisini bir blok yap</p>
+<div class="lane-label" style="top:440px"><h3 style="color:#0B6670">3. seviye</h3><p class="small">tabaka · 8 ünite</p></div>
+<div class="lane-label" style="top:710px"><h3 style="color:#0B6670">2. seviye</h3><p class="small">tabaka · 3 ünite</p></div>
+<div class="lane-line" style="top:570px"></div>
+<div class="lane-line" style="top:840px"></div>
+<div id="gyb1" class="chip  " style="--i:0; left:1262px; top:420px"><p class="c1">GYB-1</p><p class="c2">18 nakil/ay</p></div>
+<div id="gyb2" class="chip  " style="--i:1; left:360px; top:420px"><p class="c1">GYB-2</p><p class="c2">53 nakil/ay</p></div>
+<div id="gyb3" class="chip  " style="--i:2; left:522px; top:420px"><p class="c1">GYB-3</p><p class="c2">29 nakil/ay</p></div>
+<div id="gyb4" class="chip  " style="--i:3; left:730px; top:420px"><p class="c1">GYB-4</p><p class="c2">29 nakil/ay</p></div>
+<div id="gyb7" class="chip  " style="--i:4; left:1100px; top:420px"><p class="c1">GYB-7</p><p class="c2">24 nakil/ay</p></div>
+<div id="gyb8" class="chip  " style="--i:5; left:892px; top:420px"><p class="c1">GYB-8</p><p class="c2">27 nakil/ay</p></div>
+<div id="gyb9" class="chip  " style="--i:6; left:1632px; top:420px"><p class="c1">GYB-9</p><p class="c2">14 nakil/ay</p></div>
+<div id="kvc" class="chip  " style="--i:7; left:1470px; top:420px"><p class="c1">KVC YB</p><p class="c2">18 nakil/ay</p></div>
+<div id="gyb5" class="chip  " style="--i:8; left:730px; top:690px"><p class="c1">GYB-5</p><p class="c2">16 nakil/ay</p></div>
+<div id="gyb6" class="chip  " style="--i:9; left:522px; top:690px"><p class="c1">GYB-6</p><p class="c2">18 nakil/ay</p></div>
+<div id="kor" class="chip  " style="--i:10; left:360px; top:690px"><p class="c1">Koroner</p><p class="c2">86 nakil/ay</p></div>
+<div id="br0" class="bracket" style="--i:0; left:348px; top:394px; width:336px"></div>
+<div id="br1" class="bracket" style="--i:1; left:718px; top:394px; width:336px"></div>
+<div id="br2" class="bracket" style="--i:2; left:1088px; top:394px; width:336px"></div>
+<div id="br3" class="bracket" style="--i:3; left:1458px; top:394px; width:336px"></div>
+<div id="br4" class="bracket" style="--i:4; left:348px; top:664px; width:336px"></div>
+<div id="br5" class="bracket" style="--i:5; left:718px; top:664px; width:174px; border-color:#3B4A9C; border-style:dotted"></div>
+<p class="fade" style="--i:6; position:absolute; left:906px; top:720px; width:520px; font-size:26px; font-weight:700; color:#3B4A9C">Bloğa girmeyen ünite ayrıca kurayla atanır</p>
+<aside>Her tabakada üniteleri aylık hasta kabul sayısına göre sıralıyoruz ve yan yana iki üniteyi bir blok yapıyoruz. Böylece her blokta birbirine benzeyen iki ünite yer alıyor. 2. seviyede tek kalan ünite ayrıca kurayla atanacak.</aside>
+</section>
+<section id="kura3" data-transition="fade">
+<p class="eyebrow">07 · Tabakalı blok randomizasyon</p>
+<h2>Üniteler <span class="hl">kurayla</span> iki gruba ayrılıyor</h2>
+<p class="rise" style="--i:1; margin-top:20px; font-size:28px; font-weight:700"><span class="or">Adım 3/3</span> · Her blokta yazı-tura: biri uygulama (A), diğeri kontrol (B)</p>
+<div class="lane-label" style="top:440px"><h3 style="color:#0B6670">3. seviye</h3><p class="small">tabaka · 8 ünite</p></div>
+<div class="lane-label" style="top:710px"><h3 style="color:#0B6670">2. seviye</h3><p class="small">tabaka · 3 ünite</p></div>
+<div class="lane-line" style="top:570px"></div>
+<div class="lane-line" style="top:840px"></div>
+<div id="gyb1" class="chip B " style="--i:5; left:1262px; top:420px"><p class="c1">GYB-1</p><p class="c2">B · kontrol</p></div>
+<div id="gyb2" class="chip A " style="--i:0; left:360px; top:420px"><p class="c1">GYB-2</p><p class="c2">A · uygulama</p></div>
+<div id="gyb3" class="chip B " style="--i:1; left:522px; top:420px"><p class="c1">GYB-3</p><p class="c2">B · kontrol</p></div>
+<div id="gyb4" class="chip B " style="--i:2; left:730px; top:420px"><p class="c1">GYB-4</p><p class="c2">B · kontrol</p></div>
+<div id="gyb7" class="chip A " style="--i:4; left:1100px; top:420px"><p class="c1">GYB-7</p><p class="c2">A · uygulama</p></div>
+<div id="gyb8" class="chip A " style="--i:3; left:892px; top:420px"><p class="c1">GYB-8</p><p class="c2">A · uygulama</p></div>
+<div id="gyb9" class="chip A " style="--i:7; left:1632px; top:420px"><p class="c1">GYB-9</p><p class="c2">A · uygulama</p></div>
+<div id="kvc" class="chip B " style="--i:6; left:1470px; top:420px"><p class="c1">KVC YB</p><p class="c2">B · kontrol</p></div>
+<div id="gyb5" class="chip A " style="--i:10; left:730px; top:690px"><p class="c1">GYB-5</p><p class="c2">A · uygulama</p></div>
+<div id="gyb6" class="chip A " style="--i:9; left:522px; top:690px"><p class="c1">GYB-6</p><p class="c2">A · uygulama</p></div>
+<div id="kor" class="chip B " style="--i:8; left:360px; top:690px"><p class="c1">Koroner</p><p class="c2">B · kontrol</p></div>
+<div id="br0" class="bracket"  style="--i:0; left:348px; top:394px; width:336px"></div>
+<div id="br1" class="bracket"  style="--i:1; left:718px; top:394px; width:336px"></div>
+<div id="br2" class="bracket"  style="--i:2; left:1088px; top:394px; width:336px"></div>
+<div id="br3" class="bracket"  style="--i:3; left:1458px; top:394px; width:336px"></div>
+<div id="br4" class="bracket"  style="--i:4; left:348px; top:664px; width:336px"></div>
+<div id="br5" class="bracket"  style="--i:5; left:718px; top:664px; width:174px; border-color:#3B4A9C; border-style:dotted"></div>
+<div class="rise" style="--i:14; position:absolute; left:128px; top:880px; width:1664px; display:flex; align-items:center; gap:24px">
+<x-icon name="Lock" style="width:56px; height:56px; color:#3B4A9C" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></x-icon>
+<p style="font-size:26px; font-weight:600">Sonuç <b>6 ünite ↔ 5 ünite</b>. Kura dizisini ekip dışından bir istatistikçi bilgisayarla üretir ve <b>ön test bittikten sonra</b> açıklar. Ekrandaki atama örnektir.</p>
+</div>
+<aside>Her blokta yazı-tura atılıyor: ünitelerden biri uygulama grubuna, diğeri kontrol grubuna düşüyor. Sonuçta bir grupta altı, diğerinde beş ünite oluyor. Kura dizisini ekip dışından bir istatistikçi üretiyor ve sonuç ön test tamamlandıktan sonra açıklanıyor. Ekrandaki atama yalnızca örnek; gerçek kura sonucu değil.</aside>
+</section>
+<section id="zaman" data-transition="fade">
+<p class="eyebrow rise" style="--i:0">08 · Aşama 4 nasıl işleyecek?</p>
+<h2 class="rise" style="--i:1">Önce ölç, sonra kurayı aç, <span class="hl">sonra uygula</span></h2>
+<div class="rise" style="--i:2; position:absolute; left:128px; top:450px; width:210px"><h3 style="color:#0B6670">Uygulama grubu</h3></div>
+<div class="rise" style="--i:2; position:absolute; left:128px; top:660px; width:210px"><h3 style="color:#4A5864">Kontrol grubu</h3></div>
+<div class="seg" style="--i:0; left:360px; top:430px; width:364px; background:#3B4A9C"><p class="s1" style="color:#F5F2EB">Ön test · 6 hafta</p><p class="s2" style="color:#F5F2EB">ölçekler + 10 devir kaydı/ünite</p></div>
+<div class="seg" style="--i:0; left:360px; top:640px; width:364px; background:#3B4A9C"><p class="s1" style="color:#F5F2EB">Ön test · 6 hafta</p><p class="s2" style="color:#F5F2EB">ölçekler + 10 devir kaydı/ünite</p></div>
+<div class="pop" style="--i:6; position:absolute; left:710px; top:560px; width:110px; display:flex; flex-direction:column; align-items:center"><x-icon name="Key" style="width:64px; height:64px; color:#B44A0C" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg></x-icon><p style="font-size:24px; font-weight:800; color:#B44A0C; text-align:center">kura açılır</p></div>
+<div class="seg" style="--i:8; left:792px; top:430px; width:118px; background:#E56A1F"><p class="s1" style="color:#1C1208"></p></div>
+<div class="fade" style="--i:9; position:absolute; left:704px; top:346px; width:300px; text-align:center"><p style="font-size:26px; font-weight:800; color:#B44A0C">Eğitim</p><p style="font-size:24px; font-weight:600; color:#B44A0C">+ 2 hafta alışma</p></div>
+<div class="seg" style="--i:10; left:916px; top:430px; width:735px; background:#0F7F8A"><p class="s1" style="color:#F5F2EB">12 hafta NakilGüven ile devir</p><p class="s2" style="color:#F5F2EB">uygulama kaydından ünite başına 26 devir</p></div>
+<div class="seg" style="--i:11; left:792px; top:640px; width:859px; background:#C9D1D6"><p class="s1" style="color:#14212B">Rutin devir teslim devam eder</p><p class="s2" style="color:#14212B">kağıt formdan ünite başına 26 devir</p></div>
+<div class="seg" style="--i:12; left:1657px; top:430px; width:117px; background:#0B3D44"><p class="s1" style="color:#F5F2EB"></p></div>
+<div class="fade" style="--i:13; position:absolute; left:1568px; top:346px; width:300px; text-align:center"><p style="font-size:26px; font-weight:800; color:#0B3D44">Son test</p><p style="font-size:24px; font-weight:600; color:#0B3D44">ölçekler, SUS-TR</p></div>
+<div class="seg" style="--i:12; left:1657px; top:640px; width:117px; background:#5B6770"><p class="s1" style="color:#F5F2EB"></p></div>
+<div class="fade" style="--i:13; position:absolute; left:1568px; top:556px; width:300px; text-align:center"><p style="font-size:26px; font-weight:800; color:#4A5864">Son test</p><p style="font-size:24px; font-weight:600; color:#4A5864">ölçekler</p></div>
+<div class="fade" style="--i:3; position:absolute; left:360px; top:820px; width:1420px; height:3px; background:#14212B"></div>
+<p class="fade" style="--i:4; position:absolute; left:310px; top:832px; width:100px; text-align:center; font-size:24px; font-weight:700; color:#4A5864">hf 0</p>
+<p class="fade" style="--i:4; position:absolute; left:680px; top:832px; width:100px; text-align:center; font-size:24px; font-weight:700; color:#4A5864">hf 6</p>
+<p class="fade" style="--i:4; position:absolute; left:866px; top:832px; width:100px; text-align:center; font-size:24px; font-weight:700; color:#4A5864">hf 8</p>
+<p class="fade" style="--i:4; position:absolute; left:1607px; top:832px; width:100px; text-align:center; font-size:24px; font-weight:700; color:#4A5864">hf 20</p>
+<p class="fade" style="--i:4; position:absolute; left:1730px; top:832px; width:100px; text-align:center; font-size:24px; font-weight:700; color:#4A5864">hf 22</p>
+<p class="rise" style="--i:15; position:absolute; left:128px; top:884px; width:1664px; font-size:28px; font-weight:700">Toplam <span class="hl">110</span> ön test ve <span class="hl">286</span> son test devir kaydı · günün her saatinden rastgele · <span class="hl">197</span> hemşire</p>
+<aside>Önce altı hafta boyunca bütün ünitelerde başlangıç ölçümü yapılıyor: hemşire ölçekleri ve ünite başına 10 devir kaydı. Kura ancak bundan sonra açılıyor. Uygulama grubundaki üniteler eğitim alıyor, iki hafta alışıyor, ardından 12 hafta boyunca devirleri uygulamayla yapıyor. Kontrol grubu aynı dönemde rutin şekilde devam ediyor ve kağıt devir formları aynı kuralla seçilip inceleniyor. Sonunda ölçekler yeniden uygulanıyor.</aside>
+</section>
+<section id="olcum" class="alt" data-transition="fade">
+<p class="eyebrow rise" style="--i:0">09 · Ne ölçüyoruz?</p>
+<h2 class="rise" style="--i:1">Yazıya geçmeyen bilgi, <span class="hl">kaybolmuş bilgidir</span></h2>
+<div style="display:flex; gap:56px; margin-top:44px">
+<div class="card rise" style="--i:2; width:720px; display:flex; flex-direction:column; gap:6px; padding:28px 36px">
+<div style="display:flex; align-items:center; gap:16px; margin-bottom:8px"><x-icon name="Book" style="width:48px; height:48px; color:#0B6670" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></x-icon><h3>Devir belgesinde var mı?</h3><p class="small" style="margin-left:auto">8 / 24 madde</p></div>
+<div class="fade" style="--i:4; display:flex; justify-content:space-between; border-bottom:2px solid #E4DED2; padding:6px 0"><p style="font-size:26px">Hasta kimliği</p><p style="font-size:24px; font-weight:800; color:#1F6E40">var</p></div>
+<div class="fade" style="--i:5; display:flex; justify-content:space-between; border-bottom:2px solid #E4DED2; padding:6px 0"><p style="font-size:26px">Alerji durumu</p><p style="font-size:24px; font-weight:800; color:#1F6E40">var</p></div>
+<div class="fade" style="--i:6; display:flex; justify-content:space-between; border-bottom:2px solid #E4DED2; padding:6px 0"><p style="font-size:26px">İzolasyon gereksinimi</p><p style="font-size:24px; font-weight:800; color:#1F6E40">var</p></div>
+<div class="fade" style="--i:7; display:flex; justify-content:space-between; border-bottom:2px solid #E4DED2; padding:6px 0"><p style="font-size:26px">Son vital bulgular</p><p style="font-size:24px; font-weight:800; color:#1F6E40">var</p></div>
+<div class="fade" style="--i:8; display:flex; justify-content:space-between; border-bottom:2px solid #E4DED2; padding:6px 0"><p style="font-size:26px">Devam eden infüzyon (doz, hız)</p><p style="font-size:24px; font-weight:800; color:#A32020">hatalı</p></div>
+<div class="fade" style="--i:9; display:flex; justify-content:space-between; border-bottom:2px solid #E4DED2; padding:6px 0"><p style="font-size:26px">Düşme riski</p><p style="font-size:24px; font-weight:800; color:#1F6E40">var</p></div>
+<div class="fade" style="--i:10; display:flex; justify-content:space-between; border-bottom:2px solid #E4DED2; padding:6px 0"><p style="font-size:26px">İnvaziv girişimler</p><p style="font-size:24px; font-weight:800; color:#1F6E40">var</p></div>
+<div class="fade" style="--i:11; display:flex; justify-content:space-between; padding:6px 0"><p style="font-size:26px">Açlık (NPO) durumu</p><p style="font-size:24px; font-weight:800; color:#A32020">yok</p></div>
+</div>
+<div style="flex:1; display:flex; flex-direction:column; gap:28px">
+<div class="rise" style="--i:12"><p class="eyebrow" style="color:#B44A0C">Birincil sonuç</p><p style="font-family:'Rubik', Arial, sans-serif; font-size:44px; font-weight:700; line-height:1.15">Kritik bilgi kaybı: 24 maddeden en az biri devir belgesinde yok ya da yanlış</p></div>
+<div class="rise" style="--i:14"><p class="eyebrow">Neden belge?</p><p style="font-size:28px; color:#4A5864">Söylenip yazılmayan bilgi bir sonraki vardiyaya ulaşmaz ve sonradan doğrulanamaz. Hasta güvenliğini taşıyan, kayda geçen bilgidir.</p></div>
+</div>
+</div>
+<aside>Ölçtüğümüz şey, devirde kritik bilginin belgeye geçip geçmediği ve doğru geçip geçmediği. Sözlü söylenip yazılmayan bilgi devri alan hemşirenin hafızasında kalır; vardiya değişince ya da başka bir hemşire bakınca kaybolur. Bu yüzden 24 kritik maddenin her biri için belgede var, yok ya da hatalı diye işaretleme yapıyoruz. Tek bir madde bile eksik ya da yanlışsa o devirde kritik bilgi kaybı var sayılıyor.</aside>
+</section>
+<section id="kayit" data-transition="fade">
+<p class="eyebrow rise" style="--i:0">10 · Bir devir nasıl değerlendirilir?</p>
+<h2 class="rise" style="--i:1">Devir anında kimse izlemez, <span class="hl">kayıt sonradan incelenir</span></h2>
+<div style="display:flex; align-items:center; gap:28px; margin-top:56px">
+<div style="width:500px; display:flex; flex-direction:column; gap:24px">
+<div class="card fromleft" style="--i:3; border-left:10px solid #0F7F8A; padding:24px 28px"><p class="small" style="font-weight:700; color:#0B6670">Uygulama grubu</p><h3>NakilGüven devir kaydı</h3></div>
+<div class="card fromleft" style="--i:4; border-left:10px solid #8C98A3; padding:24px 28px"><p class="small" style="font-weight:700">Kontrol grubu</p><h3>Hasta Transfer Formu</h3></div>
+</div>
+<div class="fade" style="--i:7; width:90px; height:56px"><x-shape kind="arrow-right" style="width:90px; height:56px; background:#E56A1F"></x-shape></div>
+<div class="card pop" style="--i:8; width:430px; padding:28px; display:flex; flex-direction:column; gap:10px"><x-icon name="Search" style="width:56px; height:56px; color:#0B6670" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></x-icon><h3>Referansla karşılaştır</h3><p class="small">Hasta dosyası · hekim istemi · HBYS · yoğun bakım çıkış kaydı</p></div>
+<div class="fade" style="--i:10; width:90px; height:56px"><x-shape kind="arrow-right" style="width:90px; height:56px; background:#E56A1F"></x-shape></div>
+<div class="card pop" style="--i:11; flex:1; padding:28px; display:flex; flex-direction:column; gap:10px"><x-icon name="Check" style="width:56px; height:56px; color:#0B6670" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></x-icon><h3>24 madde işaretlenir</h3><p class="small">var · yok · hatalı · uygulanamaz</p><p style="font-size:26px; font-weight:800; color:#B44A0C">→ kritik bilgi kaybı var / yok</p></div>
+</div>
+<div style="display:flex; gap:20px; margin-top:64px; flex-wrap:wrap">
+<p class="pill rise" style="--i:13; font-size:24px">Devir anında gözlemci yok</p>
+<p class="pill rise" style="--i:14; font-size:24px">Gece ve hafta sonu dahil</p>
+<p class="pill rise" style="--i:15; font-size:24px">Kayıtlar rastgele seçilir</p>
+<p class="pill rise" style="--i:16; font-size:24px">%20’si yeniden kodlanır</p>
+</div>
+<aside>Araştırmacı devir sırasında ünitede bulunmuyor, işleyişe karışmıyor. Her hafta yoğun bakımların servise çıkış listesinden uygun nakiller çıkarılıyor ve rastgele kayıtlar seçiliyor; böylece gece ve hafta sonu devirleri de giriyor. Uygulama grubunda uygulamanın devir kaydı, kontrol grubunda hastanenin Hasta Transfer Formu alınıyor ve hasta dosyası, hekim istemi ve yoğun bakımın çıkış kaydıyla karşılaştırılıyor. Belge hiç yoksa bütün maddeler yok sayılıyor. Kayıtların yüzde 20’si dört hafta sonra yeniden kodlanarak tutarlılık ölçülüyor.</aside>
+</section>
+<section id="varsayim" data-transition="fade">
+<p class="eyebrow rise" style="--i:0">11 · Beklenen etki</p>
+<h2 class="rise" style="--i:1">Hedef: kritik bilgi kaybını <span class="hl">yarıya indirmek</span></h2>
+<div style="display:flex; align-items:flex-end; gap:96px; margin-top:56px; height:560px; padding-left:120px">
+<div style="display:flex; flex-direction:column; align-items:center; gap:14px">
+<p class="num n" style="font-size:96px; color:#4A5864">40</p><p style="font-size:28px; font-weight:700; color:#4A5864; margin-top:-8px">% devir</p>
+<div class="bar" style="--i:0; height:360px; background:#8C98A3"></div>
+<p style="font-size:32px; font-weight:800">Kontrol</p>
+</div>
+<div style="display:flex; flex-direction:column; align-items:center; gap:14px">
+<p class="num n" style="font-size:96px; color:#0B6670">20</p><p style="font-size:28px; font-weight:700; color:#0B6670; margin-top:-8px">% devir</p>
+<div class="bar" style="--i:1; height:180px; background:#0F7F8A"></div>
+<p style="font-size:32px; font-weight:800">Uygulama</p>
+</div>
+<div class="rise" style="--i:6; width:640px; padding-bottom:60px"><p style="font-size:32px; font-weight:600">Bu oranlar ölçülmüş değerler değil, örneklemi hesaplamak için kullanılan <b>planlama varsayımıdır</b>.</p><p class="small" style="margin-top:16px">Pilot ve ön test verileriyle gözden geçirilecek.</p></div>
+</div>
+<aside>Örneklem hesabı için kontrol grubunda devirlerin yüzde 40’ında, uygulama grubunda yüzde 20’sinde kritik bilgi kaybı olacağını varsaydık. Bu bir hedef ve planlama varsayımı; ölçülmüş bir sonuç değil. Pilot ve ön test verileri geldiğinde gözden geçirilecek.</aside>
+</section>
+<section id="orneklem" data-transition="fade">
+<p class="eyebrow rise" style="--i:0">12 · Kaç devir kaydı incelemeliyiz?</p>
+<h2 class="rise" style="--i:1">Aynı ünitedeki devirler birbirine benzer, <span class="hl">bu yüzden sayıyı büyütüyoruz</span></h2>
+<div class="cluster pop" style="--i:2; position:absolute; left:128px; top:330px"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+<div class="cluster pop" style="--i:3; position:absolute; left:296px; top:330px"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+<div class="cluster pop" style="--i:4; position:absolute; left:464px; top:330px"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+<div class="cluster pop" style="--i:5; position:absolute; left:632px; top:330px"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+<div class="cluster pop" style="--i:6; position:absolute; left:800px; top:330px"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+<div class="cluster pop" style="--i:7; position:absolute; left:968px; top:330px"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+<div class="cluster g pop" style="--i:8; position:absolute; left:212px; top:500px"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+<div class="cluster g pop" style="--i:9; position:absolute; left:380px; top:500px"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+<div class="cluster g pop" style="--i:10; position:absolute; left:548px; top:500px"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+<div class="cluster g pop" style="--i:11; position:absolute; left:716px; top:500px"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+<div class="cluster g pop" style="--i:12; position:absolute; left:884px; top:500px"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+<p class="fade" style="--i:14; position:absolute; left:128px; top:680px; width:1100px; font-size:26px; font-weight:600; color:#4A5864">Her daire bir ünite · noktalar incelenen devir kayıtları · sayılar servise çıkış verileriyle teyit edilecek</p>
+<div class="card rise" style="--i:8; position:absolute; left:1260px; top:300px; width:532px; display:flex; flex-direction:column; gap:14px">
+<p style="font-size:28px; font-weight:600">Bağımsız olsaydı grup başına</p>
+<p style="font-family:'Rubik', Arial, sans-serif; font-size:56px; font-weight:800; color:#14212B">81 × 1,63</p>
+<p class="small">tasarım etkisi (ICC 0,02 · ünite büyüklüğü değişkenliği)</p>
+<p style="font-size:30px; font-weight:800; color:#0B6670">→ ünite başına 26 son test devri</p>
+</div>
+<div style="position:absolute; left:128px; top:760px; width:1664px; display:flex; gap:120px; align-items:flex-end">
+<div><p class="num n" style="font-size:120px; color:#0B6670">396</p><p style="font-size:28px; font-weight:700">toplam devir kaydı</p></div>
+<div><p class="num n" style="font-size:120px; color:#B44A0C">%83</p><p style="font-size:28px; font-weight:700">istatistiksel güç</p></div>
+<div><p class="num n" style="font-size:120px; color:#14212B">197</p><p style="font-size:28px; font-weight:700">hemşire (tam sayım)</p></div>
+</div>
+<aside>Hastalar ünitelerin içinde kümelendiği için aynı ünitedeki devirler birbirine benzer. Kayıtlar bağımsız olsaydı grup başına 81 devir yeterdi; küme etkisini hesaba katan tasarım etkisi 1,63. Bu nedenle ünite başına 26 son test devri planlandı: 286 son test, 110 ön test, toplam 396 devir ve yaklaşık yüzde 83 güç. Hemşire ölçekleri için tüm yoğun bakım hemşireleri, 197 kişi, tam sayımla alınıyor.</aside>
+</section>
+<section id="kalkanlar" class="alt" data-transition="fade">
+<p class="eyebrow rise" style="--i:0">13 · Yanlılığa karşı</p>
+<h2 class="rise" style="--i:1">Sonucu çarpıtabilecek şeylere <span class="hl">altı kalkan</span></h2>
+<div style="display:grid; grid-template-columns:repeat(3, 500px); gap:32px; margin-top:48px">
+<div class="card shield rise" style="--i:2; width:500px; box-sizing:border-box"><x-icon name="Users" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></x-icon><h3>Kura dışarıda</h3><p style="font-size:26px; color:#4A5864">Sıra, ekip dışındaki bir istatistikçi tarafından üretilir.</p></div>
+<div class="card shield rise" style="--i:3; width:500px; box-sizing:border-box"><x-icon name="Lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></x-icon><h3>Kura sonra açılır</h3><p style="font-size:26px; color:#4A5864">Atama ön test bitene kadar gizli kalır.</p></div>
+<div class="card shield rise" style="--i:4; width:500px; box-sizing:border-box"><x-icon name="Search" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></x-icon><h3>Aynı form, aynı kaynak</h3><p style="font-size:26px; color:#4A5864">İki grupta aynı seçim kuralı ve referans kayıtlar; %20’si yeniden kodlanır.</p></div>
+<div class="card shield rise" style="--i:5; width:500px; box-sizing:border-box"><x-icon name="Settings" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></x-icon><h3>Katmanlı eşleştirme</h3><p style="font-size:26px; color:#4A5864">Benzer büyüklükteki üniteler çift olarak kuraya girer.</p></div>
+<div class="card shield rise" style="--i:6; width:500px; box-sizing:border-box"><x-icon name="Chart" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></x-icon><h3>Kümeye uygun analiz</h3><p style="font-size:26px; color:#4A5864">GEE, küçük örneklem düzeltmesi, ortak maddelerle duyarlılık analizi.</p></div>
+<div class="card shield rise" style="--i:7; width:500px; box-sizing:border-box"><x-icon name="Check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></x-icon><h3>Önceden kayıt</h3><p style="font-size:26px; color:#4A5864">ClinicalTrials.gov kaydı ve CONSORT küme uzantısı.</p></div>
+</div>
+<aside>Altı önlem var. Kurayı dışarıdan bir istatistikçi üretiyor ve ön test bitene kadar açılmıyor. Her iki grupta kayıtlar aynı kuralla seçiliyor, aynı formla ve aynı referans kayıtlarla değerlendiriliyor; yüzde 20’si yeniden kodlanıyor. Üniteler büyüklüklerine göre eşleştirilerek kuraya giriyor. Analiz kümelemeyi hesaba katıyor; uygulamanın zorunlu alanlarının etkisini ayırmak için yalnızca kağıt formda da bulunan maddelerle ayrıca analiz yapılıyor. Çalışma önceden kaydediliyor ve CONSORT küme uzantısına göre raporlanıyor.</aside>
+</section>
+<section id="sinirliliklar" data-transition="fade">
+<p class="eyebrow rise" style="--i:0">14 · Açıkça söylüyoruz</p>
+<h2 class="rise" style="--i:1">Tasarımın <span class="or">sınırlılıkları</span></h2>
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:56px 80px; margin-top:64px">
+<div class="rise" style="--i:2; display:flex; gap:28px; align-items:flex-start"><div class="badge" style="background:#E56A1F; flex:none">1</div><div><h3>Alan servis hemşireleri ortak</h3><p style="font-size:28px; color:#4A5864; margin-top:6px">Servisler iki gruptan da hasta alır; uygulamayı gören servis hemşiresi kontrol grubundan da benzer bilgi isteyebilir.</p></div></div>
+<div class="rise" style="--i:3; display:flex; gap:28px; align-items:flex-start"><div class="badge" style="background:#E56A1F; flex:none">2</div><div><h3>Söylenen ama yazılmayan görünmez</h3><p style="font-size:28px; color:#4A5864; margin-top:6px">Ölçülen, kayda geçen bilgidir; sözlü aktarılıp yazılmayan bilgi “yok” sayılır.</p></div></div>
+<div class="rise" style="--i:4; display:flex; gap:28px; align-items:flex-start"><div class="badge" style="background:#E56A1F; flex:none">3</div><div><h3>Zorunlu alanlar</h3><p style="font-size:28px; color:#4A5864; margin-top:6px">Uygulama alanları doldurtur; bu yüzden doğruluk kayıtlarla denetlenir, ortak maddelerle ayrıca analiz edilir.</p></div></div>
+<div class="rise" style="--i:5; display:flex; gap:28px; align-items:flex-start"><div class="badge" style="background:#E56A1F; flex:none">4</div><div><h3>Tek hastane, kör olmayan değerlendirici</h3><p style="font-size:28px; color:#4A5864; margin-top:6px">Belge biçimi grubu belli eder; standart form, referans kayıtlar ve yeniden kodlama bu riski azaltır.</p></div></div>
+</div>
+<aside>Her tasarımın sınırları var. Servis hemşireleri iki gruptan da hasta teslim aldığı için bir miktar etkileşim olabilir. Ölçtüğümüz şey kayda geçen bilgi; sözlü söylenip yazılmayan bilgi yok sayılıyor ve bunu açıkça belirtiyoruz. Uygulamanın zorunlu alanları belgeyi kendiliğinden tamamlayabilir; bu yüzden yalnızca dolu olup olmadığına değil doğru olup olmadığına bakıyoruz ve kağıt formda da bulunan maddelerle ayrıca analiz yapıyoruz. Son olarak çalışma tek hastanede ve belge biçimi grubu belli ettiği için değerlendirici kör değil.</aside>
+</section>
+<section id="kapanis" class="dark" data-transition="fade">
+<p class="eyebrow rise" style="--i:0; color:#8FD3DA">NakilGüven</p>
+<h1 class="rise" style="--i:1; margin-top:24px; max-width:1500px">Bilgi kaybolmadan, <span style="color:#FFC9A3">hasta güvenle teslim.</span></h1>
+<p class="lead fade" style="--i:4; margin-top:56px; color:#F5F2EB">Teşekkürler</p>
+<div class="fade" style="--i:6; position:absolute; left:128px; bottom:128px">
+<p style="font-size:32px; font-weight:700; color:#F5F2EB">Kübra Nur Uçar</p>
+<p style="font-size:28px; color:#8FD3DA">Danışman: Prof. Dr. Şerife Karagözoğlu · Sivas Cumhuriyet Üniversitesi, Sağlık Bilimleri Enstitüsü, Hemşirelik</p>
+</div>
+<aside>Özetle: hastanın bir üniteden ötekine giderken bilgisinin de eksiksiz gitmesini istiyoruz. Uygulamanın bunu sağlayıp sağlamadığını yoğun bakım üniteleri düzeyinde küme randomize bir çalışmayla test edeceğiz. Teşekkürler.</aside>
+</section>
+</div>
+<script src="/sunumlar/_player/player.js?v=2"></script>
+</body>
+</html>

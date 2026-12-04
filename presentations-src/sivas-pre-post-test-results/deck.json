@@ -1,0 +1,53 @@
+{
+ "v": 5,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-11-24T10:05:00Z"
+ },
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "Siberbiyogüvenlik Çalıştayı – Ön Test / Son Test Sonuçları",
+ "cover": "en-cover",
+ "order": [
+  "en-cover",
+  "en-summary",
+  "en-method",
+  "en-overall",
+  "en-questions",
+  "en-themes",
+  "en-profile",
+  "en-findings",
+  "en-recs",
+  "en-thanks"
+ ],
+ "sections": {
+  "s1": {
+   "description": "Türkçe: sonuçlar, grafikler, bulgular ve öneriler",
+   "start": "tr-cover"
+  },
+  "s2": {
+   "description": "English: results, charts, findings and recommendations",
+   "start": "en-cover"
+  }
+ },
+ "faces": {
+  "inter": {
+   "family": "Inter",
+   "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+  },
+  "sora": {
+   "family": "Sora",
+   "href": "https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap"
+  },
+  "ibm-plex-mono": {
+   "family": "IBM Plex Mono",
+   "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&display=swap"
+  }
+ },
+ "designSystems": []
+}

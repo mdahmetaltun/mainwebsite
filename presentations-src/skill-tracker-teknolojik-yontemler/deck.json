@@ -1,0 +1,54 @@
+{
+ "v": 4,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-09-28T00:20:00Z"
+ },
+ "title": "Skill Tracker — Teknolojik Yöntemler",
+ "cover": "cover",
+ "order": [
+  "cover",
+  "problem",
+  "levers",
+  "glance",
+  "flow",
+  "measure",
+  "badges",
+  "reports",
+  "learning",
+  "demo",
+  "decisions",
+  "roadmap",
+  "statement",
+  "thanks"
+ ],
+ "sections": {
+  "s1": {
+   "description": "Sorun: yetkinlik tanımlı ama kanıt zinciri yok; teknolojinin üç kaldıracı",
+   "start": "cover"
+  },
+  "s2": {
+   "description": "Skill Tracker: akış, ölçme, rozetler, raporlar ve öğrenme araçları",
+   "start": "glance"
+  },
+  "s3": {
+   "description": "Canlı demo: öğrenci, eğitmen ve rapor ekranları",
+   "start": "demo"
+  },
+  "s4": {
+   "description": "Hazır olmayan sistemler için tasarım kararları ve dönüşüm yol haritası",
+   "start": "decisions"
+  }
+ },
+ "faces": {
+  "quicksand": {
+   "family": "Quicksand",
+   "href": "https://fonts.googleapis.com/css2?family=Quicksand:wght@500..700&display=swap"
+  },
+  "nunito-sans": {
+   "family": "Nunito Sans",
+   "href": "https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&display=swap"
+  }
+ },
+ "designSystems": []
+}

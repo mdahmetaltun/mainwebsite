@@ -1,0 +1,72 @@
+{
+ "v": 5,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-11-18T10:59:41Z"
+ },
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "Astımın Mekanizmaları ve İlaçların Hedefleri",
+ "order": [
+  "cover",
+  "overview",
+  "kaskad",
+  "kaskad-ilac",
+  "mast",
+  "mast-ilac",
+  "duzkas",
+  "duzkas-ilac",
+  "mukus",
+  "tip2",
+  "ozet",
+  "kopru",
+  "kaynaklar"
+ ],
+ "cover": "cover",
+ "sections": {
+  "s0": {
+   "description": "Açılış ve astımın dört temel problemi",
+   "start": "cover"
+  },
+  "s1": {
+   "description": "İnflamasyon: araşidonik asit kaskadı ve steroid, zileuton, montelukast",
+   "start": "kaskad"
+  },
+  "s2": {
+   "description": "Mast hücresi ve histamin: omalizumab, stabilizatörler, H1 antagonistleri",
+   "start": "mast"
+  },
+  "s3": {
+   "description": "Bronkokonstriksiyon: düz kas sinyali ve bronkodilatörler",
+   "start": "duzkas"
+  },
+  "s4": {
+   "description": "Mukus hipersekresyonu ve tip 2 inflamasyon biyolojikleri",
+   "start": "mukus"
+  },
+  "s5": {
+   "description": "Özet, klinik köprü ve kaynaklar",
+   "start": "ozet"
+  }
+ },
+ "faces": {
+  "bricolage-grotesque": {
+   "family": "Bricolage Grotesque",
+   "href": "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400..800&display=swap"
+  },
+  "inter": {
+   "family": "Inter",
+   "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+  },
+  "jetbrains-mono": {
+   "family": "JetBrains Mono",
+   "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap"
+  }
+ },
+ "designSystems": []
+}

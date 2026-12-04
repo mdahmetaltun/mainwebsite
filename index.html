@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ahmet Altun</title>
+    <meta name="description" content="Ahmet Altun — Sivas Cumhuriyet Üniversitesi. Çalışmalar, yayınlar ve projeler." />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try { var th = localStorage.getItem('theme'); if (th === 'dark' || th === 'light') document.documentElement.dataset.theme = th; } catch (e) {}
+    </script>
+    <meta name="theme-color" content="#FBF5EC" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1D1512" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="https://ahmetaltun.cumhuriyet.edu.tr/" />
+
+    <!-- Favicons -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ahmetaltun.cumhuriyet.edu.tr/" />
+    <meta property="og:title" content="Ahmet Altun" />
+    <meta property="og:description" content="Çalışmalar, yayınlar ve projeler." />
+    <meta property="og:image" content="https://ahmetaltun.cumhuriyet.edu.tr/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Ahmet Altun kişisel web sitesi" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://ahmetaltun.cumhuriyet.edu.tr/twitter-image.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap"
+    />
+  </head>
+  <body>
+    <a class="skip" href="#icerik">İçeriğe geç</a>
+
+    <header class="masthead">
+      <a class="wordmark" href="#top" aria-label="Ana sayfa">
+        <svg viewBox="0 0 256 256" aria-hidden="true" class="wordmark-mark"><path fill="#2A1A14" d="M56 0H200A56 56 0 0 1 256 56V200A56 56 0 0 1 200 256H56A56 56 0 0 1 0 200V56A56 56 0 0 1 56 0Z"/><g transform="translate(26 22) scale(.8)"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="26"><path stroke="#FBF5EC" d="M30 212 L96 36 L162 212"/><path stroke="#E03E24" d="M66 150 H126"/></g><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="42"><path stroke="#2A1A14" d="M110 226 L166 88 L222 226"/></g><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="26"><path stroke="#E03E24" d="M110 226 L166 88 L222 226"/><path stroke="#EDAE1F" d="M136 172 H196"/></g></g></svg>
+        <span>Ahmet Altun</span>
+      </a>
+      <nav aria-label="Bölümler">
+        <a href="#hakkimda">Hakkımda</a>
+        <a href="#yayinlar">Yayınlar</a>
+        <a href="#projeler">Projeler</a>
+        <a href="#sunumlar">Sunumlar</a>
+      </nav>
+    </header>
+
+    <main id="icerik">
+      <section class="hero" id="top">
+        <canvas class="hero-field" aria-hidden="true"></canvas>
+        <div class="hero-copy">
+          <p class="hero-place">Prof. Dr., Tıbbi Farmakoloji<br />Sivas Cumhuriyet Üniversitesi Tıp Fakültesi</p>
+          <h1 class="hero-name"><span>Ahmet</span><span>Al<span class="hero-accent-green">tu</span>n</span></h1>
+          <p class="hero-role"><span class="sr"></span><span class="role-word" aria-hidden="true"></span></p>
+          <p class="hero-lede">
+            Opioid toleransından kanser farmakolojisine ve yapay zeka destekli tıp eğitimine uzanan araştırmalarım, yayınlarım ve projelerim.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-solid" href="#yayinlar">Yayınları gör</a>
+            <a class="btn btn-line" href="#projeler">Projeler</a>
+          </div>
+        </div>
+        <figure class="hero-mol" aria-label="Araştırmalarımdaki moleküllerin üç boyutlu modeli">
+          <canvas aria-hidden="true"></canvas>
+          <figcaption>
+            <div class="mol-picker" role="group" aria-label="Molekül seç"></div>
+            <p class="mol-caption" aria-live="polite"></p>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="about" id="hakkimda" aria-labelledby="hakkimda-baslik">
+        <figure class="portrait" data-bind="portrait"></figure>
+        <div class="about-body">
+          <h2 id="hakkimda-baslik">Hakkımda</h2>
+          <p class="about-lead" data-bind="about"></p>
+          <dl class="facts" data-bind="facts"></dl>
+          <div class="about-cols">
+            <div>
+              <h3>Araştırma alanları</h3>
+              <ul class="areas" role="list" data-bind="areas"></ul>
+            </div>
+            <div>
+              <h3>Ödüller</h3>
+              <ol class="awards" data-bind="awards"></ol>
+              <h3>Görevler</h3>
+              <ul class="roles" role="list" data-bind="roles"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="band" aria-hidden="true"><div class="band-track"></div></div>
+
+      <section class="reel" aria-labelledby="reel-baslik" data-bind="reel" hidden>
+        <div class="reel-head">
+          <p class="reel-eyebrow" id="reel-baslik">Öne çıkan projeler</p>
+          <a class="reel-all" href="#projeler">Tüm projeler →</a>
+        </div>
+        <div class="reel-stage">
+          <div class="reel-track"></div>
+        </div>
+      </section>
+
+      <section class="reel reel-rev" aria-labelledby="reel-sunum-baslik" data-bind="reel-talks" hidden>
+        <div class="reel-head">
+          <p class="reel-eyebrow" id="reel-sunum-baslik">Öne çıkan sunumlar</p>
+          <a class="reel-all" href="#sunumlar">Tüm sunumlar →</a>
+        </div>
+        <div class="reel-stage">
+          <div class="reel-track"></div>
+        </div>
+      </section>
+
+      <section class="pubs" id="yayinlar" aria-labelledby="yayinlar-baslik">
+        <div class="pubs-head">
+          <h2 id="yayinlar-baslik">Yayınlar</h2>
+          <p class="pubs-sum" data-bind="pubsum"></p>
+        </div>
+        <figure class="strata">
+          <div class="strata-plot" data-bind="strata"></div>
+          <figcaption>
+            Her nokta bir makale. Yükseklik yılı, büyüklük atıf sayısını gösterir.
+            <span class="key"><i class="dot intl"></i>Uluslararası</span>
+            <span class="key"><i class="dot natl"></i>Ulusal</span>
+          </figcaption>
+          <div class="strata-tip" role="status" aria-live="polite" hidden></div>
+        </figure>
+
+        <h3 class="pubs-sub">En çok atıf alanlar</h3>
+        <ol class="top-cited" data-bind="top"></ol>
+
+        <div class="pub-tools">
+          <h3 class="pubs-sub">Tüm makaleler</h3>
+          <label class="search">
+            <span class="sr">Makalelerde ara</span>
+            <input type="search" placeholder="Başlık, dergi ya da yıl ara" data-bind="pubq" />
+          </label>
+        </div>
+        <ol class="pub-list" data-bind="publist"></ol>
+        <button type="button" class="btn btn-line pub-more" data-bind="pubmore" hidden>Tümünü göster</button>
+        <p class="pub-note">Liste AVESİS özgeçmişi ve Google Scholar profilinden derlendi, atıf sayıları OpenAlex verisidir. Güncel liste için
+          <a href="https://scholar.google.com/citations?user=7vHNVaIAAAAJ" target="_blank" rel="noopener">Google Scholar profilime</a> bakabilirsiniz.</p>
+      </section>
+
+      <section class="projects" id="projeler" aria-labelledby="projeler-baslik">
+        <div class="projects-head">
+          <h2 id="projeler-baslik">Projeler</h2>
+          <p class="projects-count" aria-live="polite"></p>
+        </div>
+        <div class="featured-list" data-bind="featured" hidden></div>
+        <div class="filters" role="group" aria-label="Projeleri etikete göre süz"></div>
+        <ul class="project-list" role="list"></ul>
+        <p class="projects-empty" hidden>Bu etikette henüz proje yok. Başka bir etiket seçin.</p>
+      </section>
+
+      <section class="talks" id="sunumlar" aria-labelledby="sunumlar-baslik">
+        <div class="projects-head">
+          <h2 id="sunumlar-baslik">Sunumlar</h2>
+          <p class="projects-count talks-count" aria-live="polite"></p>
+        </div>
+        <p class="talks-lede">Konferans, ders ve çalıştaylarda yaptığım sunumlar. Her biri tarayıcıda tam ekran açılır; ok tuşlarıyla ilerleyebilirsiniz.</p>
+        <div class="filters talk-filters" role="group" aria-label="Sunumları etikete göre süz"></div>
+        <ul class="talk-grid" role="list" data-bind="talks"></ul>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <img class="foot-logo" src="/img/logo-reversed.svg" alt="Ahmet Altun, Prof. Dr., Tıbbi Farmakoloji" width="420" height="96" loading="lazy" />
+      <p>© <span data-bind="year"></span> Ahmet Altun</p>
+      <ul class="foot-social" role="list" data-bind="footsocial"></ul>
+    </footer>
+
+    <dialog class="project-dialog" aria-labelledby="dlg-title">
+      <form method="dialog" class="dlg-close-form">
+        <button class="dlg-close" aria-label="Kapat">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </form>
+      <div class="dlg-body"></div>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

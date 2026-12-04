@@ -1,0 +1,161 @@
+{
+  "name": "Prof. Dr. Ahmet Altun",
+  "role": "Tıbbi Farmakoloji",
+  "roles_short": [
+    "tıp doktoru",
+    "farmakolog",
+    "araştırmacı",
+    "eğitimci",
+    "girişimci",
+    "editör"
+  ],
+  "photo": "/img/ahmet-altun.jpg",
+  "about": "Sivas Cumhuriyet Üniversitesi Tıp Fakültesi'nden 2005'te mezun oldum ve Tıbbi Farmakoloji uzmanlığımı aynı fakültede tamamladım. 2010–2012 yıllarında New York'ta Memorial Sloan Kettering Cancer Center'da, Prof. Dr. Peter Besmer'in laboratuvarında tirozin kinaz inhibitörleri üzerine post-doktora araştırmacısı olarak çalıştım. 2023'ten beri profesörüm; 2015–2024 arasında Tıp Fakültesi Dekan Yardımcılığı yaptım. Opioid toleransı, kanser farmakolojisi ve yapay zeka destekli tıp eğitimi üzerine çalışıyorum.",
+  "facts": [
+    {
+      "label": "Unvan",
+      "value": "Profesör, 2023",
+      "label_en": "Title",
+      "value_en": "Professor, 2023"
+    },
+    {
+      "label": "Bölüm",
+      "value": "Tıbbi Farmakoloji ABD",
+      "label_en": "Department",
+      "value_en": "Medical Pharmacology"
+    },
+    {
+      "label": "Post-doktora",
+      "value": "MSKCC, New York",
+      "label_en": "Postdoc",
+      "value_en": "MSKCC, New York"
+    },
+    {
+      "label": "Scholar atıf",
+      "value": "1.089",
+      "label_en": "Scholar citations",
+      "value_en": "1,089"
+    },
+    {
+      "label": "h-indeksi",
+      "value": "19",
+      "label_en": "h-index",
+      "value_en": "19"
+    },
+    {
+      "label": "Araştırma projesi",
+      "value": "45+",
+      "label_en": "Research projects",
+      "value_en": "45+"
+    }
+  ],
+  "areas": [
+    "Opioid analjezi ve tolerans",
+    "Kanser farmakolojisi",
+    "Tirozin kinaz inhibitörleri",
+    "Anjiyogenez",
+    "Epilepsi ve TRP kanalları",
+    "Klinik toksikoloji",
+    "Yapay zeka ve tıp eğitimi"
+  ],
+  "awards": [
+    {
+      "year": "2025",
+      "title": "Young Laureate",
+      "by": "World Laureates Association"
+    },
+    {
+      "year": "2025",
+      "title": "Best Study and Presentation",
+      "by": "World Laureates Association"
+    },
+    {
+      "year": "2023",
+      "title": "En İyi Sunum Ödülü",
+      "by": "Türk Farmakoloji Derneği",
+      "title_en": "Best Presentation Award",
+      "by_en": "Turkish Pharmacological Society"
+    },
+    {
+      "year": "2017",
+      "title": "En İyi Çalışma Ödülü",
+      "by": "5. İlaç Tasarımı Kongresi",
+      "title_en": "Best Study Award",
+      "by_en": "5th Drug Design Congress"
+    }
+  ],
+  "roles": [
+    "EPHAR Yönetim Kurulu Üyesi",
+    "T.C. Sağlık Bakanlığı SKS Kalite Değerlendiricisi",
+    "SCÜ Kalite Koordinatör Yardımcısı",
+    "World Journal of Clinical Oncology Editörü",
+    "SCÜ Tıp Fakültesi Simülasyon Merkezi Sorumlusu",
+    "SEGA Software Kurucusu"
+  ],
+  "links": [
+    {
+      "label": "LinkedIn",
+      "handle": "Ahmet Altun",
+      "href": "https://www.linkedin.com/in/ahmet-altun-9ab799296/",
+      "icon": "linkedin",
+      "kind": "social"
+    },
+    {
+      "label": "Instagram",
+      "handle": "@prof.ahmetaltun",
+      "href": "https://www.instagram.com/prof.ahmetaltun/",
+      "icon": "instagram",
+      "kind": "social"
+    },
+    {
+      "label": "E-posta",
+      "handle": "md.ahmetaltun@gmail.com",
+      "href": "mailto:md.ahmetaltun@gmail.com",
+      "icon": "mail",
+      "kind": "social",
+      "label_en": "Email"
+    },
+    {
+      "label": "Google Scholar",
+      "href": "https://scholar.google.com/citations?user=7vHNVaIAAAAJ",
+      "icon": "scholar"
+    },
+    {
+      "label": "ORCID",
+      "href": "https://orcid.org/0000-0002-2191-0110",
+      "icon": "orcid"
+    },
+    {
+      "label": "Scopus",
+      "href": "https://www.scopus.com/authid/detail.uri?authorId=23110432000",
+      "icon": "scopus"
+    }
+  ],
+  "role_en": "Medical Pharmacology",
+  "roles_short_en": [
+    "medical doctor",
+    "pharmacologist",
+    "researcher",
+    "educator",
+    "entrepreneur",
+    "editor"
+  ],
+  "about_en": "I graduated from Sivas Cumhuriyet University School of Medicine in 2005 and completed my specialty in Medical Pharmacology at the same faculty. From 2010 to 2012 I worked as a postdoctoral researcher on tyrosine kinase inhibitors at Memorial Sloan Kettering Cancer Center in New York, in Prof. Peter Besmer's laboratory. I have been a professor since 2023 and served as Vice Dean of the School of Medicine from 2015 to 2024. My work spans opioid tolerance, cancer pharmacology and AI-assisted medical education.",
+  "areas_en": [
+    "Opioid analgesia and tolerance",
+    "Cancer pharmacology",
+    "Tyrosine kinase inhibitors",
+    "Angiogenesis",
+    "Epilepsy and TRP channels",
+    "Clinical toxicology",
+    "AI and medical education"
+  ],
+  "roles_en": [
+    "Board Member, EPHAR",
+    "Healthcare Quality Evaluator (SKS), Ministry of Health of Türkiye",
+    "Vice Quality Coordinator, Sivas Cumhuriyet University",
+    "Editor, World Journal of Clinical Oncology",
+    "Coordinator, Medical Simulation Center, SCU School of Medicine",
+    "Founder, SEGA Software"
+  ]
+}

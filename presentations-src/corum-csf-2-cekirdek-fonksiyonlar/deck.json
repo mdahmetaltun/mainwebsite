@@ -1,0 +1,70 @@
+{
+ "v": 4,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-10-21T22:21:31Z"
+ },
+ "lists": "css",
+ "title": "CSF 2.0 · Çekirdek Fonksiyonlar ve Profiller · v2 · TR",
+ "order": [
+  "cover",
+  "film",
+  "spafford",
+  "oxford",
+  "why",
+  "timeline",
+  "k-six",
+  "fivesix",
+  "six",
+  "f-GV",
+  "f-ID",
+  "f-PR",
+  "f-DE",
+  "f-RS",
+  "f-RC",
+  "anatomy",
+  "drill",
+  "tiers",
+  "profiles",
+  "radar",
+  "kinds",
+  "steps",
+  "turkiye",
+  "keep",
+  "refs",
+  "thanks"
+ ],
+ "sections": {
+  "s1": {
+   "description": "Laboratuvarlar neden ortak bir siber güvenlik çerçevesine ihtiyaç duyar",
+   "start": "cover"
+  },
+  "s2": {
+   "description": "CSF 2.0 ve her biri bir laboratuvar örneğiyle altı fonksiyonu",
+   "start": "fivesix"
+  },
+  "s3": {
+   "description": "Çekirdeğin yapısı, Kademeler ve Profiller",
+   "start": "anatomy"
+  },
+  "s4": {
+   "description": "Türkiye’deki yükümlülükler, çıkarımlar ve kaynaklar",
+   "start": "turkiye"
+  }
+ },
+ "faces": {
+  "source-serif-4": {
+   "family": "Source Serif 4",
+   "href": "https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400..700&display=swap"
+  },
+  "ibm-plex-sans": {
+   "family": "IBM Plex Sans",
+   "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+  },
+  "ibm-plex-mono": {
+   "family": "IBM Plex Mono",
+   "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+  }
+ },
+ "designSystems": []
+}

@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CÜTAM Cyberbiosecurity Project: Final Presentation · Ahmet Altun</title>
+<meta name="description" content="Health Security Partners (HSP)">
+<meta property="og:title" content="CÜTAM Cyberbiosecurity Project: Final Presentation">
+<meta property="og:description" content="Health Security Partners (HSP)">
+<meta property="og:image" content="/sunumlar/cutam-hsp-final-sunumu/cover.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&amp;display=swap">
+<link rel="stylesheet" href="/sunumlar/_player/player.css">
+<style>
+:root{--navy:#1D2554;--navy2:#2A2F6E;--blue:#5B47FF;--violet:#7C6BFF;--deep:#3A2BB8;--sky:#8AF5E6;--mint:#19E3C8;--teal:#0FB09C;--amber:#FFB627;--pink:#FF3D8B;--paper:#F4F6FB;--ink:#1D2554;--muted:#56627A;--line:#DCE2EE;--card:#FBFBFD}
+section{padding:112px 128px 176px;background:var(--paper);color:var(--ink);font-family:'Inter',Arial,sans-serif;display:flex;flex-direction:column;gap:28px}
+section.dark{background:var(--navy);color:#F2F5FB}
+section.cover{background:linear-gradient(135deg,#1D2554 0%,#2A2F6E 60%,#3A2BB8 100%);color:#F2F5FB;justify-content:center;gap:24px;padding:128px}
+h1{font-family:'Sora',Arial,sans-serif;font-size:96px;line-height:1.04;font-weight:700;letter-spacing:-2px;margin:0}
+h2{font-family:'Sora',Arial,sans-serif;font-size:56px;line-height:1.1;font-weight:700;letter-spacing:-1px;margin:0;max-width:1600px}
+h3{font-family:'Sora',Arial,sans-serif;font-size:32px;line-height:1.18;font-weight:600;margin:0}
+p{font-size:28px;line-height:1.4;margin:0}
+.kicker{font-family:'IBM Plex Mono',monospace;font-size:24px;letter-spacing:3px;text-transform:uppercase;font-weight:600;color:var(--blue)}
+.cover .kicker,.dark .kicker{color:var(--sky)}
+.head{display:flex;flex-direction:column;gap:10px}
+.ctitle{max-width:1040px;font-size:104px}
+.sub{font-size:32px;color:#C9D6EE;line-height:1.35}
+.meta{font-size:26px;color:#AFC0DD}
+.rule{width:220px;height:10px;background:var(--pink);border-radius:5px}
+.flags{position:absolute;right:128px;top:96px;display:flex;gap:24px}
+.flags svg{border-radius:6px;box-shadow:0 4px 18px rgba(0,0,0,.25)}
+.kap{position:absolute;right:150px;top:270px;width:520px;height:520px}
+.kapg{position:absolute;right:-160px;top:-40px;width:1100px;height:1100px}
+.logobar{display:flex;align-items:center;gap:36px;background:#FBFBFD;border-radius:28px;padding:20px 40px;align-self:flex-start}
+.logobar img.r{width:88px;height:88px;object-fit:contain}
+.logobar img.w{width:196px;height:90px;object-fit:contain}
+.foot{position:absolute;left:128px;bottom:56px;width:1664px;display:flex;align-items:center;justify-content:space-between}
+.foot p{font-size:24px;color:var(--muted)}
+.dark .foot p{color:#9AA8C2}
+.logos{display:flex;align-items:center;gap:20px;background:#FBFBFD;border-radius:999px;padding:8px 26px}
+.logos img.r{width:50px;height:50px;object-fit:contain}
+.logos img.w{width:112px;height:52px;object-fit:contain}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.stat{padding:30px 30px;display:flex;flex-direction:column;gap:12px;border-radius:20px;color:#FBFBFD}
+.stat .num{font-family:'Sora',Arial,sans-serif;font-size:76px;font-weight:700;line-height:1}
+.stat .lbl{font-size:24px;line-height:1.35;color:rgba(251,251,253,.9)}
+.c1{background:var(--blue)}.c2{background:var(--teal)}.c3{background:var(--amber);color:var(--navy)}.c4{background:var(--navy)}.c5{background:var(--pink)}
+.stat.c3 .lbl{color:rgba(29,37,84,.85)}
+.band-photo{height:300px;border-radius:22px;overflow:hidden}
+.band-photo img{width:1664px;height:300px;object-fit:cover;object-position:50% 45%}
+.cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:40px}
+.cards5{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
+.card{background:var(--card);border-radius:22px;padding:32px 28px;display:flex;flex-direction:column;gap:16px;box-shadow:0 8px 30px rgba(29,37,84,.08)}
+.card .no{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Sora',Arial,sans-serif;font-size:28px;font-weight:700;color:#FBFBFD}
+.card .no.c3{color:var(--navy)}
+.card p{font-size:24px;color:var(--muted);line-height:1.42}
+.row{display:flex;gap:48px;align-items:flex-start}
+.col{display:flex;flex-direction:column;gap:20px;flex:1}
+.pill{display:flex;align-items:flex-start;gap:20px;background:var(--card);border-radius:18px;padding:24px 28px;box-shadow:0 4px 20px rgba(29,37,84,.06)}
+.pill .b{width:18px;height:18px;border-radius:50%;margin-top:10px;flex:none}
+.pill p{font-size:26px;line-height:1.4}
+.ph{border-radius:22px;overflow:hidden}
+.ph img{object-fit:cover;display:block}
+.ph.full{position:absolute;left:0;top:0;width:1920px;height:1080px;border-radius:0}
+.shade{position:absolute;left:0;top:0;width:1920px;height:1080px;background:linear-gradient(90deg,rgba(29,37,84,.94) 0%,rgba(29,37,84,.80) 55%,rgba(29,37,84,.35) 100%)}
+.shade.strong{background:linear-gradient(90deg,rgba(29,37,84,.95) 0%,rgba(29,37,84,.86) 60%,rgba(29,37,84,.55) 100%)}
+.wnums{position:relative;display:flex;gap:56px;margin-top:40px}
+.wnums .big{font-family:'Sora',Arial,sans-serif;font-size:120px;font-weight:700;line-height:1;color:var(--sky)}
+.wnums .lab{font-size:28px;color:#DDE5F5}
+.wsub{position:relative;font-size:28px;color:#C9D6EE;max-width:1300px;margin-top:20px}
+table.t{border-collapse:collapse;width:100%;font-size:26px}
+table.t th{text-align:left;background:var(--navy);color:#FBFBFD;font-weight:600;padding:16px 22px;font-size:24px}
+table.t td{background:var(--card);border-bottom:1px solid var(--line);padding:16px 22px;vertical-align:top}
+table.prog td{padding:12px 20px;font-size:25px}
+table.prog td.dt{font-family:'IBM Plex Mono',monospace;font-size:24px;color:var(--muted);white-space:nowrap}
+table.prog td.sp{color:var(--muted)}
+table.prog tr.exr td{background:#EEEBFF}
+table.dl td{padding:8px 20px;font-size:24px;line-height:1.3}
+table.dl th{padding:12px 20px}
+table.map td{padding:15px 22px}
+.chip{display:inline-block;border-radius:999px;padding:5px 16px;font-size:24px;font-weight:600}
+.chip.done{background:#D5F5EF;color:#0A6E62}
+.chip.prog{background:#FFEFC8;color:#7A5200}
+.chip.res{background:#FFE0EC;color:#9C1F52}
+.note{font-size:24px;color:var(--muted);line-height:1.4}
+.flow{display:flex;align-items:stretch;gap:14px;margin-top:24px}
+.step{flex:1;background:var(--card);border-radius:22px;padding:28px 24px;display:flex;flex-direction:column;gap:12px;box-shadow:0 8px 30px rgba(29,37,84,.08);border-top:10px solid var(--blue)}
+.step:nth-child(3){border-top-color:var(--teal)}.step:nth-child(5){border-top-color:var(--amber)}.step:nth-child(7){border-top-color:var(--pink)}.step:nth-child(9){border-top-color:var(--deep)}
+.step .when{font-family:'IBM Plex Mono',monospace;font-size:24px;color:var(--blue);font-weight:600}
+.step p{font-size:24px;color:var(--muted);line-height:1.4}
+.arrow{align-self:center;font-size:40px;color:#9AA3B8;font-family:'Sora',Arial,sans-serif}
+.chartbox{background:var(--card);border-radius:24px;padding:28px 0 18px;box-shadow:0 8px 32px rgba(29,37,84,.08)}
+.key{display:inline-block;width:20px;height:20px;border-radius:50%;vertical-align:-2px}
+.key.ring{background:transparent;border:4px solid #9AA3B8;width:14px;height:14px}
+.ggrid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.gcard{background:var(--card);border-radius:20px;padding:24px 24px 22px;display:flex;flex-direction:column;gap:10px;box-shadow:0 6px 24px rgba(29,37,84,.07)}
+.gbar{height:8px;width:64px;border-radius:4px}
+.gcard .gnum{font-family:'IBM Plex Mono',monospace;font-size:24px;color:var(--muted)}
+.gcard h3{font-size:28px}
+.gcard p{font-size:24px;color:var(--muted);line-height:1.38}
+.gcard .ref{font-family:'IBM Plex Mono',monospace;font-size:24px;color:var(--blue)}
+.mosaic{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.mosaic figure{margin:0;display:flex;flex-direction:column;gap:12px}
+.mosaic img{width:100%;height:560px;object-fit:cover;border-radius:20px}
+.mosaic figcaption{font-size:24px;color:var(--muted);line-height:1.35}
+.excol{flex:1;display:flex;flex-direction:column;gap:14px}
+.excol p{font-size:24px;color:var(--muted);line-height:1.4}
+.counts3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cnt{background:var(--card);border-radius:20px;padding:24px 26px;display:flex;flex-direction:column;gap:6px;box-shadow:0 6px 24px rgba(29,37,84,.07)}
+.cnt .n{font-family:'Sora',Arial,sans-serif;font-size:64px;font-weight:700;line-height:1;color:var(--blue)}
+.cnt .l{font-size:24px;color:var(--muted)}
+table.fb td{padding:13px 22px}
+.quote{background:var(--navy);color:#F2F5FB;border-radius:22px;padding:30px 32px;display:flex;flex-direction:column;gap:12px}
+.quote.alt{background:#EEEBFF;color:var(--ink)}
+.quote .qk{font-family:'IBM Plex Mono',monospace;font-size:24px;letter-spacing:2px;text-transform:uppercase;color:var(--sky)}
+.quote.alt .qk{color:var(--blue)}
+.quote p{font-size:27px}
+.bar{display:flex;flex-direction:column;gap:6px}
+.bl{font-size:25px}
+.bt{display:flex;align-items:center;gap:14px}
+.bf{height:30px;border-radius:8px}
+.bv{font-family:'Sora',Arial,sans-serif;font-size:28px;font-weight:700}
+.ch{color:var(--blue)}
+ul.pts{margin:0;padding-left:34px;display:flex;flex-direction:column;gap:18px}
+ul.pts li{font-size:27px;line-height:1.38}
+.thanks{font-family:'Sora',Arial,sans-serif;font-size:150px;font-weight:700;line-height:1;letter-spacing:-3px;margin:0}
+.stat,.card,.gcard,.cnt,.pill,.step,.quote{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+.stat:nth-child(2),.card:nth-child(2),.gcard:nth-child(2),.cnt:nth-child(2),.pill:nth-child(2),.step:nth-child(3),.quote:nth-child(2){animation-delay:.12s}
+.stat:nth-child(3),.card:nth-child(3),.gcard:nth-child(3),.cnt:nth-child(3),.pill:nth-child(3),.step:nth-child(5){animation-delay:.24s}
+.stat:nth-child(4),.card:nth-child(4),.gcard:nth-child(4),.step:nth-child(7){animation-delay:.36s}
+.card:nth-child(5),.gcard:nth-child(5),.step:nth-child(9){animation-delay:.48s}
+.gcard:nth-child(6){animation-delay:.56s}.gcard:nth-child(7){animation-delay:.64s}.gcard:nth-child(8){animation-delay:.72s}
+.head{animation:slidein .55s cubic-bezier(.2,.8,.2,1) both}
+.chartbox,.mosaic,.band-photo{animation:zoom .8s cubic-bezier(.2,.8,.2,1) both .15s}
+.cover .ctitle,.thanks{animation:rise .8s cubic-bezier(.2,.8,.2,1) both .2s}
+.cover .sub{animation:rise .8s cubic-bezier(.2,.8,.2,1) both .35s}
+.rule{animation:grow .7s cubic-bezier(.2,.8,.2,1) both .5s;transform-origin:left center}
+.wnums div{animation:rise .6s cubic-bezier(.2,.8,.2,1) both .3s}
+@keyframes rise{from{opacity:0;transform:translateY(36px)}}
+@keyframes slidein{from{opacity:0;transform:translateX(-40px)}}
+@keyframes zoom{from{opacity:0;transform:scale(.95)}}
+@keyframes grow{from{transform:scaleX(0)}}
+.chart{display:block;border-radius:18px;background:#FFFFFF;box-shadow:0 8px 30px rgba(29,37,84,.08)}
+.split{display:flex;gap:44px;align-items:flex-start}
+.side{flex:1;display:flex;flex-direction:column;gap:18px}
+.side p{font-size:26px;line-height:1.4}
+.side .mini{font-size:24px;color:var(--muted)}
+.stats.sm .stat{padding:22px 26px;gap:8px}
+.stats.sm .num{font-size:56px}
+.stats.sm .lbl{font-size:24px}
+.stats5{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.sc{border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:6px;background:var(--card);box-shadow:0 4px 18px rgba(29,37,84,.06);border-top:8px solid var(--line)}
+.sc h3{font-size:28px}
+.sc p{font-size:24px;color:var(--muted);line-height:1.35}
+.sc.s0{border-top-color:#D9306F}.sc.s1{border-top-color:#F2A6C2}.sc.s2{border-top-color:#9BE3D8}.sc.s3{border-top-color:#0FB09C}.sc.s4{border-top-color:#1D2554}
+table.t.sm td{padding:10px 18px;font-size:24px;line-height:1.3}
+table.t.sm th{padding:12px 18px;font-size:24px}
+table.t td.num,table.t th.num{text-align:right;white-space:nowrap}
+ul.pts.sm{gap:12px}
+ul.pts.sm li{font-size:25px;line-height:1.36}
+.gcols{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:24px}
+.gbox{background:var(--card);border-radius:22px;padding:28px 30px;display:flex;flex-direction:column;gap:14px;box-shadow:0 8px 30px rgba(29,37,84,.08)}
+.gbox .lab{font-family:'IBM Plex Mono',monospace;font-size:24px;letter-spacing:2px;text-transform:uppercase;color:var(--blue);font-weight:600}
+.gbox.res .lab{color:var(--teal)}.gbox.nx .lab{color:#B07400}
+.gbox p{font-size:27px;line-height:1.4}
+.gbox p.mini{font-size:24px;color:var(--muted)}
+.refs{display:flex;flex-wrap:wrap;gap:10px}
+.refs p{font-family:'IBM Plex Mono',monospace;font-size:24px;background:#EEEBFF;color:var(--deep);border-radius:10px;padding:4px 14px;font-weight:600}
+.gnum{display:flex;align-items:baseline;gap:22px}
+.gnum .n{font-family:'Sora',Arial,sans-serif;font-size:120px;font-weight:800;line-height:.9;color:var(--pink)}
+.gnum p.of{font-family:'IBM Plex Mono',monospace;font-size:24px;color:var(--muted)}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pgrid figure{margin:0;display:flex;flex-direction:column;gap:8px}
+.pgrid img{width:100%;height:268px;object-fit:cover;border-radius:16px;display:block}
+.pgrid figcaption{font-size:24px;color:var(--muted);line-height:1.3}
+.pgrid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.pgrid4 img{width:100%;height:420px;object-fit:cover;border-radius:18px;display:block}
+.icard{background:var(--card);border-radius:20px;padding:22px 24px;display:flex;flex-direction:column;gap:10px;box-shadow:0 6px 24px rgba(29,37,84,.07)}
+.icard h3{font-size:27px}
+.icard p{font-size:24px;color:var(--muted);line-height:1.35}
+.icard p.tr{color:var(--deep);font-weight:600}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chips p{font-family:'IBM Plex Mono',monospace;font-size:24px;border-radius:12px;padding:8px 16px;background:var(--card);box-shadow:0 3px 12px rgba(29,37,84,.06)}
+ol.nums{margin:0;padding-left:40px;display:flex;flex-direction:column;gap:14px}
+ol.nums li{font-size:25px;line-height:1.36}
+.fact{display:flex;flex-direction:column;gap:4px}
+.fact .big{font-family:'Sora',Arial,sans-serif;font-size:64px;font-weight:700;line-height:1;color:var(--blue)}
+.fact p{font-size:24px;color:var(--muted)}
+.icard,.gbox,.sc{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+.chart{animation:zoom .8s cubic-bezier(.2,.8,.2,1) both .1s}
+</style>
+</head>
+<body class="ds-body" data-back="/#sunumlar">
+<div id="ds-stage">
+<section id="cover" class="cover" data-transition="fade">
+<div class="kapg"><svg aria-label="Kapsid logo" viewBox="0 0 256 256" width="1100" height="1100" style="width:1100px;height:1100px"><g opacity="0.07"><animateTransform attributeName="transform" type="rotate" from="0 128 128" to="360 128 128" dur="140s" repeatCount="indefinite"/><path fill="#FFFFFF" d="M125.60 81.60 L125.60 42.16 L57.28 81.60 Z"/><path fill="#FFFFFF" d="M130.40 81.60 L198.72 81.60 L130.40 42.16 Z"/><path fill="#FFFFFF" d="M132.16 86.40 L167.84 148.20 L203.52 86.40 Z"/><path fill="#FFFFFF" d="M171.12 152.12 L205.27 171.84 L205.27 92.96 Z"/><path fill="#FFFFFF" d="M168.72 156.28 L134.56 215.44 L202.87 176.00 Z"/><path fill="#FFFFFF" d="M163.68 155.40 L92.32 155.40 L128.00 217.20 Z"/><path fill="#FFFFFF" d="M87.28 156.28 L53.13 176.00 L121.44 215.44 Z"/><path fill="#FFFFFF" d="M84.88 152.12 L50.73 92.96 L50.73 171.84 Z"/><path fill="#FFFFFF" d="M88.16 148.20 L123.84 86.40 L52.48 86.40 Z"/><path fill="#FFFFFF" d="M128.00 88.80 L112.24 116.10 L143.76 116.10 Z"/><path fill="#FFFFFF" d="M147.92 123.30 L132.16 150.60 L163.68 150.60 Z"/><path fill="#FFFFFF" d="M108.08 123.30 L92.32 150.60 L123.84 150.60 Z"/><path fill="#FFFFFF" d="M143.76 120.90 L112.24 120.90 L128.00 148.20 Z"/></g></svg></div>
+<div class="kap"><svg aria-label="Kapsid logo" viewBox="0 0 256 256" width="520" height="520" style="width:520px;height:520px"><g opacity="1"><animateTransform attributeName="transform" type="rotate" from="0 128 128" to="360 128 128" dur="140s" repeatCount="indefinite"/><path fill="#8AF5E6" d="M125.60 81.60 L125.60 42.16 L57.28 81.60 Z"/><path fill="#19E3C8" d="M130.40 81.60 L198.72 81.60 L130.40 42.16 Z"/><path fill="#7C6BFF" d="M132.16 86.40 L167.84 148.20 L203.52 86.40 Z"/><path fill="#0FB09C" d="M171.12 152.12 L205.27 171.84 L205.27 92.96 Z"/><path fill="#5B47FF" d="M168.72 156.28 L134.56 215.44 L202.87 176.00 Z"/><path fill="#FF3D8B" d="M163.68 155.40 L92.32 155.40 L128.00 217.20 Z"/><path fill="#3A2BB8" d="M87.28 156.28 L53.13 176.00 L121.44 215.44 Z"/><path fill="#5B47FF" d="M84.88 152.12 L50.73 92.96 L50.73 171.84 Z"/><path fill="#19E3C8" d="M88.16 148.20 L123.84 86.40 L52.48 86.40 Z"/><path fill="#8AF5E6" d="M128.00 88.80 L112.24 116.10 L143.76 116.10 Z"/><path fill="#FF7AB0" d="M147.92 123.30 L132.16 150.60 L163.68 150.60 Z"/><path fill="#7C6BFF" d="M108.08 123.30 L92.32 150.60 L123.84 150.60 Z"/><path fill="#FFB627" d="M143.76 120.90 L112.24 120.90 L128.00 148.20 Z"/><line x1="128" y1="31" x2="128" y2="21" stroke="#8AF5E6" stroke-width="5" stroke-linecap="round"/><circle cx="128" cy="21" r="6" fill="#FFB627"/><line x1="213.74" y1="80.5" x2="222.4" y2="75.5" stroke="#8AF5E6" stroke-width="5" stroke-linecap="round"/><circle cx="222.4" cy="75.5" r="6" fill="#FF3D8B"/><line x1="213.74" y1="179.5" x2="222.4" y2="184.5" stroke="#8AF5E6" stroke-width="5" stroke-linecap="round"/><circle cx="222.4" cy="184.5" r="6" fill="#FFB627"/><line x1="128" y1="229" x2="128" y2="239" stroke="#8AF5E6" stroke-width="5" stroke-linecap="round"/><circle cx="128" cy="239" r="6" fill="#FF3D8B"/><line x1="42.26" y1="179.5" x2="33.6" y2="184.5" stroke="#8AF5E6" stroke-width="5" stroke-linecap="round"/><circle cx="33.6" cy="184.5" r="6" fill="#FFB627"/><line x1="42.26" y1="80.5" x2="33.6" y2="75.5" stroke="#8AF5E6" stroke-width="5" stroke-linecap="round"/><circle cx="33.6" cy="75.5" r="6" fill="#FF3D8B"/></g></svg></div>
+<div class="flags"><svg aria-label="Flag of Türkiye" viewBox="0 -30000 90000 60000" width="120" height="80" style="display:block;width:120px;height:80px"><path fill="#E30A17" d="m0-30000h90000v60000H0z"/><path fill="#FBFBF8" d="m41750 0 13568-4408-8386 11541V-7133l8386 11541zm925 8021a15000 15000 0 1 1 0-16042 12000 12000 0 1 0 0 16042z"/></svg><svg aria-label="Flag of the United States" viewBox="0 0 150 100" width="120" height="80" style="display:block;width:120px;height:80px"><rect width="150" height="100" fill="#FBFBF8"/><path fill="#B22234" d="M0 0.000h150v7.692h-150zM0 15.385h150v7.692h-150zM0 30.769h150v7.692h-150zM0 46.154h150v7.692h-150zM0 61.538h150v7.692h-150zM0 76.923h150v7.692h-150zM0 92.308h150v7.692h-150z"/><rect width="60.00" height="53.85" fill="#3C3B6E"/><path fill="#FBFBF8" d="M5.00,2.30L5.69,4.43L7.93,4.43L6.12,5.75L6.81,7.88L5.00,6.56L3.19,7.88L3.88,5.75L2.07,4.43L4.31,4.43ZM15.00,2.30L15.69,4.43L17.93,4.43L16.12,5.75L16.81,7.88L15.00,6.56L13.19,7.88L13.88,5.75L12.07,4.43L14.31,4.43ZM25.00,2.30L25.69,4.43L27.93,4.43L26.12,5.75L26.81,7.88L25.00,6.56L23.19,7.88L23.88,5.75L22.07,4.43L24.31,4.43ZM35.00,2.30L35.69,4.43L37.93,4.43L36.12,5.75L36.81,7.88L35.00,6.56L33.19,7.88L33.88,5.75L32.07,4.43L34.31,4.43ZM45.00,2.30L45.69,4.43L47.93,4.43L46.12,5.75L46.81,7.88L45.00,6.56L43.19,7.88L43.88,5.75L42.07,4.43L44.31,4.43ZM55.00,2.30L55.69,4.43L57.93,4.43L56.12,5.75L56.81,7.88L55.00,6.56L53.19,7.88L53.88,5.75L52.07,4.43L54.31,4.43ZM10.00,7.69L10.69,9.82L12.93,9.82L11.12,11.13L11.81,13.26L10.00,11.95L8.19,13.26L8.88,11.13L7.07,9.82L9.31,9.82ZM20.00,7.69L20.69,9.82L22.93,9.82L21.12,11.13L21.81,13.26L20.00,11.95L18.19,13.26L18.88,11.13L17.07,9.82L19.31,9.82ZM30.00,7.69L30.69,9.82L32.93,9.82L31.12,11.13L31.81,13.26L30.00,11.95L28.19,13.26L28.88,11.13L27.07,9.82L29.31,9.82ZM40.00,7.69L40.69,9.82L42.93,9.82L41.12,11.13L41.81,13.26L40.00,11.95L38.19,13.26L38.88,11.13L37.07,9.82L39.31,9.82ZM50.00,7.69L50.69,9.82L52.93,9.82L51.12,11.13L51.81,13.26L50.00,11.95L48.19,13.26L48.88,11.13L47.07,9.82L49.31,9.82ZM5.00,13.07L5.69,15.20L7.93,15.20L6.12,16.52L6.81,18.65L5.00,17.33L3.19,18.65L3.88,16.52L2.07,15.20L4.31,15.20ZM15.00,13.07L15.69,15.20L17.93,15.20L16.12,16.52L16.81,18.65L15.00,17.33L13.19,18.65L13.88,16.52L12.07,15.20L14.31,15.20ZM25.00,13.07L25.69,15.20L27.93,15.20L26.12,16.52L26.81,18.65L25.00,17.33L23.19,18.65L23.88,16.52L22.07,15.20L24.31,15.20ZM35.00,13.07L35.69,15.20L37.93,15.20L36.12,16.52L36.81,18.65L35.00,17.33L33.19,18.65L33.88,16.52L32.07,15.20L34.31,15.20ZM45.00,13.07L45.69,15.20L47.93,15.20L46.12,16.52L46.81,18.65L45.00,17.33L43.19,18.65L43.88,16.52L42.07,15.20L44.31,15.20ZM55.00,13.07L55.69,15.20L57.93,15.20L56.12,16.52L56.81,18.65L55.00,17.33L53.19,18.65L53.88,16.52L52.07,15.20L54.31,15.20ZM10.00,18.46L10.69,20.59L12.93,20.59L11.12,21.90L11.81,24.03L10.00,22.72L8.19,24.03L8.88,21.90L7.07,20.59L9.31,20.59ZM20.00,18.46L20.69,20.59L22.93,20.59L21.12,21.90L21.81,24.03L20.00,22.72L18.19,24.03L18.88,21.90L17.07,20.59L19.31,20.59ZM30.00,18.46L30.69,20.59L32.93,20.59L31.12,21.90L31.81,24.03L30.00,22.72L28.19,24.03L28.88,21.90L27.07,20.59L29.31,20.59ZM40.00,18.46L40.69,20.59L42.93,20.59L41.12,21.90L41.81,24.03L40.00,22.72L38.19,24.03L38.88,21.90L37.07,20.59L39.31,20.59ZM50.00,18.46L50.69,20.59L52.93,20.59L51.12,21.90L51.81,24.03L50.00,22.72L48.19,24.03L48.88,21.90L47.07,20.59L49.31,20.59ZM5.00,23.84L5.69,25.97L7.93,25.97L6.12,27.29L6.81,29.41L5.00,28.10L3.19,29.41L3.88,27.29L2.07,25.97L4.31,25.97ZM15.00,23.84L15.69,25.97L17.93,25.97L16.12,27.29L16.81,29.41L15.00,28.10L13.19,29.41L13.88,27.29L12.07,25.97L14.31,25.97ZM25.00,23.84L25.69,25.97L27.93,25.97L26.12,27.29L26.81,29.41L25.00,28.10L23.19,29.41L23.88,27.29L22.07,25.97L24.31,25.97ZM35.00,23.84L35.69,25.97L37.93,25.97L36.12,27.29L36.81,29.41L35.00,28.10L33.19,29.41L33.88,27.29L32.07,25.97L34.31,25.97ZM45.00,23.84L45.69,25.97L47.93,25.97L46.12,27.29L46.81,29.41L45.00,28.10L43.19,29.41L43.88,27.29L42.07,25.97L44.31,25.97ZM55.00,23.84L55.69,25.97L57.93,25.97L56.12,27.29L56.81,29.41L55.00,28.10L53.19,29.41L53.88,27.29L52.07,25.97L54.31,25.97ZM10.00,29.23L10.69,31.36L12.93,31.36L11.12,32.67L11.81,34.80L10.00,33.48L8.19,34.80L8.88,32.67L7.07,31.36L9.31,31.36ZM20.00,29.23L20.69,31.36L22.93,31.36L21.12,32.67L21.81,34.80L20.00,33.48L18.19,34.80L18.88,32.67L17.07,31.36L19.31,31.36ZM30.00,29.23L30.69,31.36L32.93,31.36L31.12,32.67L31.81,34.80L30.00,33.48L28.19,34.80L28.88,32.67L27.07,31.36L29.31,31.36ZM40.00,29.23L40.69,31.36L42.93,31.36L41.12,32.67L41.81,34.80L40.00,33.48L38.19,34.80L38.88,32.67L37.07,31.36L39.31,31.36ZM50.00,29.23L50.69,31.36L52.93,31.36L51.12,32.67L51.81,34.80L50.00,33.48L48.19,34.80L48.88,32.67L47.07,31.36L49.31,31.36ZM5.00,34.61L5.69,36.74L7.93,36.74L6.12,38.06L6.81,40.18L5.00,38.87L3.19,40.18L3.88,38.06L2.07,36.74L4.31,36.74ZM15.00,34.61L15.69,36.74L17.93,36.74L16.12,38.06L16.81,40.18L15.00,38.87L13.19,40.18L13.88,38.06L12.07,36.74L14.31,36.74ZM25.00,34.61L25.69,36.74L27.93,36.74L26.12,38.06L26.81,40.18L25.00,38.87L23.19,40.18L23.88,38.06L22.07,36.74L24.31,36.74ZM35.00,34.61L35.69,36.74L37.93,36.74L36.12,38.06L36.81,40.18L35.00,38.87L33.19,40.18L33.88,38.06L32.07,36.74L34.31,36.74ZM45.00,34.61L45.69,36.74L47.93,36.74L46.12,38.06L46.81,40.18L45.00,38.87L43.19,40.18L43.88,38.06L42.07,36.74L44.31,36.74ZM55.00,34.61L55.69,36.74L57.93,36.74L56.12,38.06L56.81,40.18L55.00,38.87L53.19,40.18L53.88,38.06L52.07,36.74L54.31,36.74ZM10.00,40.00L10.69,42.13L12.93,42.13L11.12,43.44L11.81,45.57L10.00,44.25L8.19,45.57L8.88,43.44L7.07,42.13L9.31,42.13ZM20.00,40.00L20.69,42.13L22.93,42.13L21.12,43.44L21.81,45.57L20.00,44.25L18.19,45.57L18.88,43.44L17.07,42.13L19.31,42.13ZM30.00,40.00L30.69,42.13L32.93,42.13L31.12,43.44L31.81,45.57L30.00,44.25L28.19,45.57L28.88,43.44L27.07,42.13L29.31,42.13ZM40.00,40.00L40.69,42.13L42.93,42.13L41.12,43.44L41.81,45.57L40.00,44.25L38.19,45.57L38.88,43.44L37.07,42.13L39.31,42.13ZM50.00,40.00L50.69,42.13L52.93,42.13L51.12,43.44L51.81,45.57L50.00,44.25L48.19,45.57L48.88,43.44L47.07,42.13L49.31,42.13ZM5.00,45.38L5.69,47.51L7.93,47.51L6.12,48.83L6.81,50.95L5.00,49.64L3.19,50.95L3.88,48.83L2.07,47.51L4.31,47.51ZM15.00,45.38L15.69,47.51L17.93,47.51L16.12,48.83L16.81,50.95L15.00,49.64L13.19,50.95L13.88,48.83L12.07,47.51L14.31,47.51ZM25.00,45.38L25.69,47.51L27.93,47.51L26.12,48.83L26.81,50.95L25.00,49.64L23.19,50.95L23.88,48.83L22.07,47.51L24.31,47.51ZM35.00,45.38L35.69,47.51L37.93,47.51L36.12,48.83L36.81,50.95L35.00,49.64L33.19,50.95L33.88,48.83L32.07,47.51L34.31,47.51ZM45.00,45.38L45.69,47.51L47.93,47.51L46.12,48.83L46.81,50.95L45.00,49.64L43.19,50.95L43.88,48.83L42.07,47.51L44.31,47.51ZM55.00,45.38L55.69,47.51L57.93,47.51L56.12,48.83L56.81,50.95L55.00,49.64L53.19,50.95L53.88,48.83L52.07,47.51L54.31,47.51Z"/></svg></div>
+<p class="kicker">Health Security Partners · Targeted Implementation Grant</p>
+<h1 class="ctitle">From baseline to practice</h1>
+<p class="sub" style="max-width:1020px">NIST CSF 2.0-Based Cyberbiosecurity Assessment and Gap-Driven Training Program for CÜTAM, Sivas Cumhuriyet University</p>
+<div class="rule"></div>
+<p class="meta" style="max-width:1000px">Final project presentation · Prof. Dr. Ahmet Altun, Project Lead<br>Grant period 25 September – 31 December 2026</p>
+<div class="logobar"><img class="r" src="/sunumlar/_media/091e01bc3091d38a.png" alt="Sivas Cumhuriyet University"><img class="w" src="/sunumlar/_media/314c07812bd33574.png" alt="Health Security Partners"><img class="r" src="/sunumlar/_media/4dab2a557c9589ec.png" alt="CÜTAM"></div>
+<aside>Thank HSP for the award and the guidance. In one sentence: we built CÜTAM's first standards-based cybersecurity baseline, then trained 29 people around the gaps it found, and measured the result.</aside>
+</section>
+<section id="glance" class="dark">
+<div class="head"><p class="kicker" style="transform:translate(0, -64px)">Project at a glance</p><h2 style="transform:translate(0, -64px)">What the grant made possible</h2></div>
+<div class="stats">
+<div class="stat c1" style="translate:0 -75px"><p class="num">93/106</p><p class="lbl">CSF 2.0 subcategories assessed for CÜTAM; 62 with a gap of two levels or more</p></div>
+<div class="stat c2" style="translate:0 -75px"><p class="num">29</p><p class="lbl">laboratory staff and researchers trained in 2 days and 8 sessions</p></div>
+<div class="stat c3" style="translate:0 -75px"><p class="num">+29.7</p><p class="lbl">points in class correct-answer rate, from 52.1% to 81.7%</p></div>
+<div class="stat c5" style="translate:0 -75px"><p class="num">23/25</p><p class="lbl">survey respondents very satisfied; 25 of 25 would recommend</p></div>
+</div>
+<div class="foot" style="bottom:29px;left:50%;transform:translateX(-50%)"><p>CÜTAM Cyberbiosecurity Project · Final presentation to HSP · 02</p><div class="logos"><img class="r" src="/sunumlar/_media/091e01bc3091d38a.png" alt="Sivas Cumhuriyet University"><img class="w" src="/sunumlar/_media/314c07812bd33574.png" alt="Health Security Partners"><img class="r" src="/sunumlar/_media/4dab2a557c9589ec.png" alt="CÜTAM"></div></div>
+<img src="/sunumlar/_media/b6d8adce0d4680d7.jpg" alt="Workshop participants and speakers" style="position:absolute;top:423px;left:50%;width:1664px;height:545px;transform:translateX(-50%);box-sizing:border-box">
+<aside>Four numbers: the baseline, the people trained, the measured learning, and satisfaction. Survey figures use all 25 responses.</aside>
+</section>
+<section id="agenda">
+<div class="head"><p class="kicker">Today</p><h2>Five parts</h2></div>
+<div class="cards5">
+<div class="card"><div class="no c1">01</div><h3>Context and objectives</h3><p>CÜTAM, the problem and the five award objectives</p></div>
+<div class="card"><div class="no c2">02</div><h3>What we found at CÜTAM</h3><p>The CSF 2.0 profile, function by function, and the eight priority gaps</p></div>
+<div class="card"><div class="no c3">03</div><h3>The workshop</h3><p>How each session answered a gap, in pictures</p></div>
+<div class="card"><div class="no c5">04</div><h3>What changed</h3><p>Measured learning, feedback and stated intentions</p></div>
+<div class="card"><div class="no c4">05</div><h3>Impact and next steps</h3><p>Deliverables, lessons and ideas for working together</p></div>
+</div>
+<div class="foot"><p>CÜTAM Cyberbiosecurity Project · Final presentation to HSP · 03</p><div class="logos"><img class="r" src="/sunumlar/_media/091e01bc3091d38a.png" alt="Sivas Cumhuriyet University"><img class="w" src="/sunumlar/_media/314c07812bd33574.png" alt="Health Security Partners"><img class="r" src="/sunumlar/_media/4dab2a557c9589ec.png" alt="CÜTAM"></div></div>
+<aside>About 30 minutes. Part 2 is the core: the assessment and its findings.</aside>
+</section>
+<section id="context">
+<div class="head"><p class="kicker">01 · Context</p><h2>CÜTAM: critical research data, no framework</h2></div>
+<div class="split">
+<div class="side" style="flex:1.25">
+<div class="pill"><div class="b" style="background:var(--blue)"></div><p><b>Central research centre</b> of the University, attached to the Rectorate; a 10,400 m² building, open since 2015.</p></div>
+<div class="pill"><div class="b" style="background:var(--teal)"></div><p><b>High-value services:</b> mass spectrometry, NMR, sequencing and cell culture for researchers, public bodies and industry.</p></div>
+<div class="pill"><div class="b" style="background:var(--amber)"></div><p><b>Sensitive data</b> on instrument workstations, in client reports and in the new CÜTAYSİS online system.</p></div>
+<div class="pill"><div class="b" style="background:var(--pink)"></div><p><b>No security of its own:</b> no officer, policy or budget. The HSP grant was the first dedicated resource.</p></div>
+</div>
+<div class="side" style="flex:.75;gap:14px">
+<div class="fact"><p class="big">41</p><p>laboratories registered</p></div>
+<div class="fact"><p class="big">28</p><p>analysis types offered</p></div>
+<div class="fact"><p class="big">0</p><p>formal cybersecurity assessments before this project</p></div>
+<div class="fact"><p class="big">2015</p><p>laboratories in operation</p></div>
+</div>
+</div>
+<div class="foot"><p>CÜTAM Cyberbiosecurity Project · Final presentation to HSP · 04</p><div class="logos"><img class="r" src="/sunumlar/_media/091e01bc3091d38a.png" alt="Sivas Cumhuriyet University"><img class="w" src="/sunumlar/_media/314c07812bd33574.png" alt="Health Security Partners"><img class="r" src="/sunumlar/_media/4dab2a557c9589ec.png" alt="CÜTAM"></div></div>
+<aside>Why CÜTAM: client data, networked instruments and informal practice met with no framework, no risk register and no security role.</aside>
+</section>
+<section id="objectives">
+<div class="head"><p class="kicker">01 · Objectives</p><h2>Five objectives, one per award condition</h2></div>
+<table class="t sm"><tr><th>Objective</th><th>What the project delivered</th><th>Status</th></tr><tr><td><b>Baseline</b>: asset and data inventory with risk assessment</td><td>Data Collection Form (VTF-1 to 10), 50-question interview, open-source review; 93 of 106 subcategories assessed</td><td><span class="chip prog">Preliminary</span></td></tr><tr><td><b>Direction</b>: Current and Target Profiles; ranked action plan</td><td>0–4 profiles; 62 gaps ≥ 2; 8 priority gaps; 90-day and 12-month actions</td><td><span class="chip prog">Sign-off pending</span></td></tr><tr><td><b>Response</b>: draft incident response protocol</td><td>Practised in the Exercise 2 tabletop and the SOP session</td><td><span class="chip prog">In progress</span></td></tr><tr><td><b>Skills</b>: two-day, gap-driven workshop</td><td>8 sessions, 2 exercises, 4 speakers, 29 participants</td><td><span class="chip done">Completed</span></td></tr><tr><td><b>Continuity</b>: competency check, bilingual resource, annual review</td><td>Pre-test and post-test; 42-page TR/EN handbook; tools handed over</td><td><span class="chip done">Completed</span></td></tr></table>
+<div class="foot"><p>CÜTAM Cyberbiosecurity Project · Final presentation to HSP · 05</p><div class="logos"><img class="r" src="/sunumlar/_media/091e01bc3091d38a.png" alt="Sivas Cumhuriyet University"><img class="w" src="/sunumlar/_media/314c07812bd33574.png" alt="Health Security Partners"><img class="r" src="/sunumlar/_media/4dab2a557c9589ec.png" alt="CÜTAM"></div></div>
+<aside>Be candid: the profile is preliminary and the written protocol is still being finalised.</aside>
+</section>
+<section id="method">
+<div class="head"><p class="kicker">01 · Design</p><h2>Two phases, from award to final report</h2></div>
+<img class="chart" src="/sunumlar/_media/5fefb7fa8ca83637.png" alt="Project timeline from award on 25 September to final report on 11 December 2026" style="width:1584px;height:609px;object-fit:contain">
+<div class="foot"><p>CÜTAM Cyberbiosecurity Project · Final presentation to HSP · 06</p><div class="logos"><img class="r" src="/sunumlar/_media/091e01bc3091d38a.png" alt="Sivas Cumhuriyet University"><img class="w" src="/sunumlar/_media/314c07812bd33574.png" alt="Health Security Partners"><img class="r" src="/sunumlar/_media/4dab2a557c9589ec.png" alt="CÜTAM"></div></div>
+<aside>Phase 1 in October was remote and desk-based; Phase 2 was the workshop in November; evaluation and reporting followed.</aside>
+</section>
+<section id="approach">
+<div class="head"><p class="kicker">02 · Assessment approach</p><h2>How we assessed CÜTAM</h2></div>
+<div class="cards3">
+<div class="card"><div class="no c1">1</div><h3>Data Collection Form</h3><p>Ten sheets, VTF-1 to VTF-10: stakeholders, hardware, software, data, users, third parties, documents and incident history</p></div>
+<div class="card"><div class="no c2">2</div><h3>Structured interview</h3><p>50 questions covering all six functions, each mapped to CSF 2.0 subcategories, answered in writing by CÜTAM</p></div>
+<div class="card"><div class="no c3">3</div><h3>Open-source review</h3><p>Public CÜTAM and University pages, reports and a sample client contract; no log-ins, scanning or active testing</p></div>
+</div>
+<div class="scale">
+<div class="sc s0"><h3>0 · None</h3><p>No practice, or unknown</p></div>
+<div class="sc s1"><h3>1 · Initial</h3><p>Ad hoc, person-dependent</p></div>
+<div class="sc s2"><h3>2 · Partial</h3><p>Some systems; no approved procedure</p></div>
+<div class="sc s3"><h3>3 · Defined</h3><p>Documented, approved, applied</p></div>
+<div class="sc s4"><h3>4 · Managed</h3><p>Measured and improved</p></div>
+</div>
+<p class="note">All 106 subcategories of the CSF 2.0 Core were considered. Targets: 2 for most; 3 for the 31 focus subcategories (supply chain, access, data protection, backup, incident response) and 5 high-risk ones.</p>
+<div class="foot"><p>CÜTAM Cyberbiosecurity Project · Final presentation to HSP · 07</p><div class="logos"><img class="r" src="/sunumlar/_media/091e01bc3091d38a.png" alt="Sivas Cumhuriyet University"><img class="w" src="/sunumlar/_media/314c07812bd33574.png" alt="Health Security Partners"><img class="r" src="/sunumlar/_media/4dab2a557c9589ec.png" alt="CÜTAM"></div></div>
+<aside>The 0–4 scale is a project convention; CSF 2.0 prescribes none. A practice without evidence scored at most 1.</aside>
+</section>
+<section id="profile">
+<div class="head"><p class="kicker">02 · What we found</p><h2>No subcategory reached level 3</h2></div>
+<div class="stats sm">
+<div class="stat c1"><p class="num">0.62 → 2.34</p><p class="lbl">overall: current → 12-month target</p></div>
+<div class="stat c2"><p class="num">93 / 106</p><p class="lbl">assessed (92 scored, 1 N/A)</p></div>
+<div class="stat c5"><p class="num">62</p><p class="lbl">subcategories with a gap ≥ 2</p></div>
+<div class="stat c3"><p class="num">0.68 → 3.00</p><p class="lbl">31 focus subcategories</p></div>
+</div>
+<img class="chart" src="/sunumlar/_media/5aec5678a75f4849.png" alt="Current scores by function: 42 at level 0, 43 at level 1, 7 at level 2; 13 not yet scorable; 1 not applicable" style="width:1558px;height:440px;object-fit:contain">
+<div class="foot"><p>CÜTAM Cyberbiosecurity Project · Final presentation to HSP · 08</p><div class="logos"><img class="r" src="/sunumlar/_media/091e01bc3091d38a.png" alt="Sivas Cumhuriyet University"><img class="w" src="/sunumlar/_media/314c07812bd33574.png" alt="Health Security Partners"><img class="r" src="/sunumlar/_media/4dab2a557c9589ec.png" alt="CÜTAM"></div></div>
+<aside>Of 92 scored subcategories, 42 were at 0, 43 at 1 and only 7 at 2. GOVERN: half at 0. RECOVER: 4 of 5 scored at 0.</aside>
+</section>
+<section id="baseline">
+<div class="head"><p class="kicker">02 · Profile by function</p><h2>RECOVER and GOVERN lag furthest behind</h2></div>
+<img class="chart" src="/sunumlar/_media/0b1c84eb5ca1b218.png" alt="Current and target maturity by CSF 2.0 function" style="width:1664px;height:600px;object-fit:contain">
+<div class="foot"><p>CÜTAM Cyberbiosecurity Project · Final presentation to HSP · 09</p><div class="logos"><img class="r" src="/sunumlar/_media/091e01bc3091d38a.png" alt="Sivas Cumhuriyet University"><img class="w" src="/sunumlar/_media/314c07812bd33574.png" alt="Health Security Partners"><img class="r" src="/sunumlar/_media/4dab2a557c9589ec.png" alt="CÜTAM"></div></div>
+<aside>PROTECT is strongest at 0.95, carried by University identity services and building access. RECOVER is weakest at 0.20: no recovery plan and nothing to restore from.</aside>
+</section>
+<section id="categories">
+<div class="head"><p class="kicker">02 · Profile by category</p><h2>Twenty-two categories; three at zero</h2></div>
+<img class="chart" src="/sunumlar/_media/9e16205d42962e43.png" alt="Current and target means for the 22 CSF 2.0 categories" style="width:1482px;height:650px;object-fit:contain">
+<div class="foot"><p>CÜTAM Cyberbiosecurity Project · Final presentation to HSP · 10</p><div class="logos"><img class="r" src="/sunumlar/_media/091e01bc3091d38a.png" alt="Sivas Cumhuriyet University"><img class="w" src="/sunumlar/_media/314c07812bd33574.png" alt="Health Security Partners"><img class="r" src="/sunumlar/_media/4dab2a557c9589ec.png" alt="CÜTAM"></div></div>
+<aside>Deepest: GV.SC supply chain, all 10 subcategories with a gap of two or more; ID.RA risk assessment 7 of 10; GV.RM 5 of 7. Oversight, Improvement and Awareness and Training at 0. Strongest categories reflect University services, not CÜTAM controls.</aside>
+</section>
+<section id="govern">
+<div class="head"><p class="kicker">02 · GOVERN</p><h2>GOVERN: no owner, no risk basis</h2></div>
+<div class="split">
+<div style="width:640px;flex:none"><table class="t sm"><tr><th>Category</th><th class="num">Now</th><th class="num">Target</th><th class="num">Gap ≥ 2</th></tr><tr><td>GV.OC Context</td><td class="num">1.00</td><td class="num">2.20</td><td class="num">1/5</td></tr><tr><td>GV.RM Risk strategy</td><td class="num">0.17</td><td class="num">2.00</td><td class="num">5/7</td></tr><tr><td>GV.RR Roles</td><td class="num">0.75</td><td class="num">2.25</td><td class="num">2/4</td></tr><tr><td>GV.PO Policy</td><td class="num">0.50</td><td class="num">2.50</td><td class="num">2/2</td></tr><tr><td>GV.OV Oversight</td><td class="num">0.00</td><td class="num">2.00</td><td class="num">3/3</td></tr><tr><td>GV.SC Supply chain</td><td class="num">0.50</td><td class="num">3.00</td><td class="num">10/10</td></tr></table></div>
+<div class="side"><ul class="pts sm"><li>Mission documented, but not linked to cyber risk (GV.OC-01).</li><li>No approved risk objective, appetite or tolerance; cyber risk is outside institutional risk management (GV.RM-01 to -03).</li><li>No information security officer; no recurring budget or staff time (GV.RR-02, -03).</li><li>A University policy exists, but whether it covers CÜTAM is unverified (GV.PO-01).</li><li>No indicators are tracked or reported (GV.OV-03).</li><li>Service-company remote access has no written rules; data return and disposal are undefined (GV.SC-07, -10).</li></ul></div>
+</div>
+<div class="quote"><p class="qk">Bottom line</p><p>Supply chain is the largest single gap: all ten GV.SC subcategories sit two or more levels below target, and nobody owns cybersecurity at CÜTAM yet.</p></div>
+<div class="foot"><p>CÜTAM Cyberbiosecurity Project · Final presentation to HSP · 11</p><div class="logos"><img class="r" src="/sunumlar/_media/091e01bc3091d38a.png" alt="Sivas Cumhuriyet University"><img class="w" src="/sunumlar/_media/314c07812bd33574.png" alt="Health Security Partners"><img class="r" src="/sunumlar/_media/4dab2a557c9589ec.png" alt="CÜTAM"></div></div>
+<aside>GOVERN averaged 0.50 against 2.42; 23 of 30 scored subcategories have a gap of two or more. Supply chain is the single largest gap: 0.50 against 3.00.</aside>
+</section>
+<section id="identify">
+<div class="head"><p class="kicker">02 · IDENTIFY</p><h2>IDENTIFY: assets known to people, not on paper</h2></div>
+<div class="split">
+<div style="width:640px;flex:none"><table class="t sm"><tr><th>Category</th><th class="num">Now</th><th class="num">Target</th><th class="num">Gap ≥ 2</th></tr><tr><td>ID.AM Asset management</td><td class="num">1.14</td><td class="num">2.43</td><td class="num">2/7</td></tr><tr><td>ID.RA Risk assessment</td><td class="num">0.30</td><td class="num">2.10</td><td class="num">7/10</td></tr><tr><td>ID.IM Improvement</td><td class="num">0.00</td><td class="num">2.25</td><td class="num">2/4</td></tr></table></div>
+<div class="side"><ul class="pts sm"><li>Critical instruments are known (ICP-MS, GC-MS, HPLC, Q-TOF, NMR), but their priority is not documented.</li><li>The laboratory information system inventory is incomplete; dependencies live in individual staff knowledge (ID.AM-01, GV.OC-05).</li><li>No risk assessment: vulnerabilities, threats, likelihood and impact are not recorded (ID.RA-01 to -06).</li><li>Supplier risk is not assessed before contracts (ID.RA-10).</li><li>A University CSIRT exists, but CÜTAM has no improvement or response plan (ID.IM-04).</li></ul></div>
+</div>
+<div class="quote"><p class="qk">Bottom line</p><p>CÜTAM knows its critical instruments, but neither their priority nor their risks are written down: the risk register starts from zero.</p></div>
+<div class="foot"><p>CÜTAM Cyberbiosecurity Project · Final presentation to HSP · 12</p><div class="logos"><img class="r" src="/sunumlar/_media/091e01bc3091d38a.png" alt="Sivas Cumhuriyet University"><img class="w" src="/sunumlar/_media/314c07812bd33574.png" alt="Health Security Partners"><img class="r" src="/sunumlar/_media/4dab2a557c9589ec.png" alt="CÜTAM"></div></div>
+<aside>IDENTIFY averaged 0.58 against 2.24. Asset management is the strongest category here, but it rests on people rather than records.</aside>
+</section>
+<section id="protect">
+<div class="head"><p class="kicker">02 · PROTECT</p><h2>PROTECT: the strongest function, still low</h2></div>
+<div class="split">
+<div style="width:640px;flex:none"><table class="t sm"><tr><th>Category</th><th class="num">Now</th><th class="num">Target</th><th class="num">Gap ≥ 2</th></tr><tr><td>PR.AA Identity and access</td><td class="num">1.33</td><td class="num">2.67</td><td class="num">3/6</td></tr><tr><td>PR.AT Awareness</td><td class="num">0.00</td><td class="num">2.50</td><td class="num">2/2</td></tr><tr><td>PR.DS Data security</td><td class="num">0.75</td><td class="num">2.75</td><td class="num">3/4</td></tr><tr><td>PR.PS Platform security</td><td class="num">0.80</td><td class="num">2.20</td><td class="num">2/6</td></tr><tr><td>PR.IR Resilience</td><td class="num">1.50</td><td class="num">2.50</td><td class="num">1/4</td></tr></table></div>
+<div class="side"><ul class="pts sm"><li>Shared accounts on instrument computers: actions cannot be traced (PR.AA-01, -02).</li><li>Strong e-Government login for clients; no MFA for staff and foreign-national accounts (PR.AA-03).</li><li>No leaver process: former staff may keep access (PR.AA-05).</li><li>No backups of measurement data; recovery after ransomware is not assured (PR.DS-11).</li><li>Some workstations on unsupported operating systems (PR.PS-02).</li><li>No awareness training before this project (PR.AT-01, -02).</li></ul></div>
+</div>
+<div class="quote"><p class="qk">Bottom line</p><p>University services lift PROTECT; CÜTAM's own controls (accounts, backups, workstations, training) sit at 0 or 1.</p></div>
+<div class="foot"><p>CÜTAM Cyberbiosecurity Project · Final presentation to HSP · 13</p><div class="logos"><img class="r" src="/sunumlar/_media/091e01bc3091d38a.png" alt="Sivas Cumhuriyet University"><img class="w" src="/sunumlar/_media/314c07812bd33574.png" alt="Health Security Partners"><img class="r" src="/sunumlar/_media/4dab2a557c9589ec.png" alt="CÜTAM"></div></div>
+<aside>PROTECT averaged 0.95 against 2.52. Card access at the building and University identity services lift it; CÜTAM-level controls remain at 0 or 1.</aside>
+</section>
+<section id="drr">
+<div class="head"><p class="kicker">02 · DETECT · RESPOND · RECOVER</p><h2>No plan to detect, respond or recover</h2></div>
+<div class="split">
+<div style="width:640px;flex:none"><table class="t sm"><tr><th>Category</th><th class="num">Now</th><th class="num">Target</th><th class="num">Gap ≥ 2</th></tr><tr><td>DE.CM Monitoring</td><td class="num">1.00</td><td class="num">2.60</td><td class="num">3/5</td></tr><tr><td>DE.AE Event analysis</td><td class="num">0.40</td><td class="num">2.17</td><td class="num">4/6</td></tr><tr><td>RS.MA Incident mgmt</td><td class="num">0.40</td><td class="num">2.20</td><td class="num">4/5</td></tr><tr><td>RS.CO Reporting</td><td class="num">0.50</td><td class="num">2.50</td><td class="num">2/2</td></tr><tr><td>RS.AN, RS.MI</td><td class="num">1.00</td><td class="num">2.00</td><td class="num">0/6</td></tr><tr><td>RC.RP Recovery plan</td><td class="num">0.20</td><td class="num">2.17</td><td class="num">4/6</td></tr><tr><td>RC.CO Recovery comms</td><td class="num">—</td><td class="num">2.00</td><td class="num">0/2</td></tr></table></div>
+<div class="side"><ul class="pts sm"><li>University-level monitoring exists; nothing is CÜTAM-specific (DE.CM-01).</li><li>No endpoint protection on instrument workstations (DE.CM-09).</li><li>Vendor remote sessions are not logged (DE.CM-06).</li><li>No incident response plan; the link to the University CSIRT is undefined (RS.MA-01).</li><li>No route to notify clients or the data protection authority (RS.CO-02, -03).</li><li>No recovery plan, recovery order or restore test (RC.RP-01 to -04).</li></ul></div>
+</div>
+<div class="quote"><p class="qk">Bottom line</p><p>If an incident happened today, CÜTAM would have no plan, no reporting route and no backup to recover from.</p></div>
+<div class="foot"><p>CÜTAM Cyberbiosecurity Project · Final presentation to HSP · 14</p><div class="logos"><img class="r" src="/sunumlar/_media/091e01bc3091d38a.png" alt="Sivas Cumhuriyet University"><img class="w" src="/sunumlar/_media/314c07812bd33574.png" alt="Health Security Partners"><img class="r" src="/sunumlar/_media/4dab2a557c9589ec.png" alt="CÜTAM"></div></div>
+<aside>DETECT 0.70, RESPOND 0.56, RECOVER 0.20. Seven RESPOND and RECOVER subcategories could not be scored at all: there was no evidence to score.</aside>
+</section>
+<section id="gaps">
+<div class="head"><p class="kicker">02 · Priority gaps</p><h2>Eight gaps that matter most</h2></div>
+<div class="ggrid"><div class="gcard"><div class="gbar" style="background:var(--pink)"></div><p class="gnum">Gap 1</p><h3>Backups and recovery</h3><p>No backups of instrument data, no restore test, no recovery plan</p><p class="ref">PR.DS-11 · RC.RP</p></div><div class="gcard"><div class="gbar" style="background:var(--blue)"></div><p class="gnum">Gap 2</p><h3>Incident response</h3><p>No plan; no route to the CSIRT, clients or the data protection authority</p><p class="ref">RS.MA · RS.CO · ID.IM-04</p></div><div class="gcard"><div class="gbar" style="background:var(--teal)"></div><p class="gnum">Gap 3</p><h3>Exposed workstations</h3><p>No endpoint protection; unsupported systems; flat network</p><p class="ref">DE.CM-09 · PR.PS-02 · PR.IR-01</p></div><div class="gcard"><div class="gbar" style="background:var(--amber)"></div><p class="gnum">Gap 4</p><h3>Vendor remote access</h3><p>Opened case by case; no written rules; no session logs</p><p class="ref">GV.SC-07 · DE.CM-06</p></div><div class="gcard"><div class="gbar" style="background:var(--deep)"></div><p class="gnum">Gap 5</p><h3>Shared accounts</h3><p>Shared instrument accounts; no leaver process; no staff MFA</p><p class="ref">PR.AA-01, -03, -05</p></div><div class="gcard"><div class="gbar" style="background:var(--pink)"></div><p class="gnum">Gap 6</p><h3>No ownership</h3><p>No policy, security officer, risk assessment or register</p><p class="ref">GV.PO · GV.RR · GV.RM · ID.RA</p></div><div class="gcard"><div class="gbar" style="background:var(--blue)"></div><p class="gnum">Gap 7</p><h3>Contracts</h3><p>No confidentiality, data or incident clauses for clients and suppliers</p><p class="ref">GV.SC-01 to -06, -10</p></div><div class="gcard"><div class="gbar" style="background:var(--teal)"></div><p class="gnum">Gap 8</p><h3>No training</h3><p>No cybersecurity awareness training before this project</p><p class="ref">PR.AT-01, -02</p></div></div>
+<div class="foot"><p>CÜTAM Cyberbiosecurity Project · Final presentation to HSP · 15</p><div class="logos"><img class="r" src="/sunumlar/_media/091e01bc3091d38a.png" alt="Sivas Cumhuriyet University"><img class="w" src="/sunumlar/_media/314c07812bd33574.png" alt="Health Security Partners"><img class="r" src="/sunumlar/_media/4dab2a557c9589ec.png" alt="CÜTAM"></div></div>
+<aside>These combine the largest shortfalls with the highest impact on services, client data and biological-sample work. The next eight slides take them one at a time.</aside>
+</section>
+<section id="gap1">
+<div class="head"><p class="kicker">02 · Priority gap 1 of 8</p><h2>Backups and recovery</h2></div>
+<div class="gcols">
+<div class="gbox"><p class="lab">What we found</p><p>No backups of instrument measurement data, no restore testing, no recovery plan and no recovery order.</p><div class="refs"><p>PR.DS-11 = 0</p><p>RC.RP avg 0.20</p><p>RC.RP-01 to -04</p></div><p class="lab" style="margin-top:8px">Why it matters</p><p>Ransomware or a disk failure could permanently destroy measurement data and halt paid analysis services.</p></div>
+<div class="gbox res"><p class="lab">Workshop response</p><p>Information security session (the 3-2-1 rule) and the SOP session. Test item on the 3-2-1 rule: 38% → 86% correct.</p><p class="lab" style="margin-top:8px">Participants</p><p>7 of 25 respondents plan offline or regular backups.</p></div>
+<div class="gbox nx"><p class="lab">Next action</p><p>90 days: offline copy of the five critical instruments (ICP-MS, GC-MS, HPLC, Q-TOF LC-MS, NMR) and a first restore test. 12 months: recovery plan with return-to-service criteria.</p></div>
+</div>
+<div class="foot"><p>CÜTAM Cyberbiosecurity Project · Final presentation to HSP · 16</p><div class="logos"><img class="r" src="/sunumlar/_media/091e01bc3091d38a.png" alt="Sivas Cumhuriyet University"><img class="w" src="/sunumlar/_media/314c07812bd33574.png" alt="Health Security Partners"><img class="r" src="/sunumlar/_media/4dab2a557c9589ec.png" alt="CÜTAM"></div></div>
+<aside>Gap 1: Backups and recovery. Found, why it matters, what the workshop did, and the next action.</aside>
+</section>
+<section id="gap2">
+<div class="head"><p class="kicker">02 · Priority gap 2 of 8</p><h2>Incident response and reporting</h2></div>
+<div class="gcols">
+<div class="gbox"><p class="lab">What we found</p><p>No incident response plan; no defined route to the University CSIRT, to clients or to the data protection authority.</p><div class="refs"><p>ID.IM-04</p><p>RS.MA-01</p><p>RS.CO-02, -03</p><p>GV.SC-08</p></div><p class="lab" style="margin-top:8px">Why it matters</p><p>Slow, improvised response, and a risk of missing statutory deadlines for personal-data breach notification.</p></div>
+<div class="gbox res"><p class="lab">Workshop response</p><p>Exercise 2 tabletop. Near-miss reporting item: 24% → 93%; breach notification to the KVK Board: 62% → 76%.</p><p class="lab" style="margin-top:8px">Participants</p><p>"Report a suspected incident" was the lowest learning item (4.44 of 5).</p></div>
+<div class="gbox nx"><p class="lab">Next action</p><p>Now: finish the written protocol with a one-page chart of whom to call, when and how. 12 months: annual tabletop exercise.</p></div>
+</div>
+<div class="foot"><p>CÜTAM Cyberbiosecurity Project · Final presentation to HSP · 17</p><div class="logos"><img class="r" src="/sunumlar/_media/091e01bc3091d38a.png" alt="Sivas Cumhuriyet University"><img class="w" src="/sunumlar/_media/314c07812bd33574.png" alt="Health Security Partners"><img class="r" src="/sunumlar/_media/4dab2a557c9589ec.png" alt="CÜTAM"></div></div>
+<aside>Gap 2: Incident response and reporting. Found, why it matters, what the workshop did, and the next action.</aside>
+</section>
+<section id="gap3">
+<div class="head"><p class="kicker">02 · Priority gap 3 of 8</p><h2>Exposed instrument workstations</h2></div>
+<div class="gcols">
+<div class="gbox"><p class="lab">What we found</p><p>Workstations without endpoint protection, some on unsupported operating systems, on the general network, most with internet access.</p><div class="refs"><p>DE.CM-09 = 0</p><p>PR.PS-02</p><p>PR.IR-01</p></div><p class="lab" style="margin-top:8px">Why it matters</p><p>A single infected workstation can reach the others and client data.</p></div>
+<div class="gbox res"><p class="lab">Workshop response</p><p>Exercise 1 asset mapping. Operational technology item: 34% → 90%; asset inventory item: 45% → 79%.</p><p class="lab" style="margin-top:8px">Participants</p><p>6 of 25 plan an asset and device inventory.</p></div>
+<div class="gbox nx"><p class="lab">Next action</p><p>90 days: endpoint protection and baseline scanning after vendor checks. 12 months: separate network segment; isolate systems that cannot be patched.</p></div>
+</div>
+<div class="foot"><p>CÜTAM Cyberbiosecurity Project · Final presentation to HSP · 18</p><div class="logos"><img class="r" src="/sunumlar/_media/091e01bc3091d38a.png" alt="Sivas Cumhuriyet University"><img class="w" src="/sunumlar/_media/314c07812bd33574.png" alt="Health Security Partners"><img class="r" src="/sunumlar/_media/4dab2a557c9589ec.png" alt="CÜTAM"></div></div>
+<aside>Gap 3: Exposed instrument workstations. Found, why it matters, what the workshop did, and the next action.</aside>
+</section>
+<section id="gap4">
+<div class="head"><p class="kicker">02 · Priority gap 4 of 8</p><h2>Vendor remote access</h2></div>
+<div class="gcols">
+<div class="gbox"><p class="lab">What we found</p><p>Remote access by service companies is opened case by case, without written rules or session logs.</p><div class="refs"><p>GV.SC-07</p><p>DE.CM-06</p></div><p class="lab" style="margin-top:8px">Why it matters</p><p>Third-party access is a common entry point for attacks on laboratory instruments.</p></div>
+<div class="gbox res"><p class="lab">Workshop response</p><p>Cybertheft at universities; research security in international collaboration. Related items: 55% → 76% and 59% → 76%.</p><p class="lab" style="margin-top:8px">Participants</p><p>Rated 4.83 and 4.84 of 5.</p></div>
+<div class="gbox nx"><p class="lab">Next action</p><p>90 days: one-page remote-access rule: request and approval, session log, access closed afterwards; applies to all vendors.</p></div>
+</div>
+<div class="foot"><p>CÜTAM Cyberbiosecurity Project · Final presentation to HSP · 19</p><div class="logos"><img class="r" src="/sunumlar/_media/091e01bc3091d38a.png" alt="Sivas Cumhuriyet University"><img class="w" src="/sunumlar/_media/314c07812bd33574.png" alt="Health Security Partners"><img class="r" src="/sunumlar/_media/4dab2a557c9589ec.png" alt="CÜTAM"></div></div>
+<aside>Gap 4: Vendor remote access. Found, why it matters, what the workshop did, and the next action.</aside>
+</section>
+<section id="gap5">
+<div class="head"><p class="kicker">02 · Priority gap 5 of 8</p><h2>Shared accounts, no MFA</h2></div>
+<div class="gcols">
+<div class="gbox"><p class="lab">What we found</p><p>Shared accounts on instrument computers; no leaver process; no multi-factor authentication for staff accounts.</p><div class="refs"><p>PR.AA-01, -03, -05</p><p>GV.RR-04</p></div><p class="lab" style="margin-top:8px">Why it matters</p><p>Actions cannot be attributed to a person, and former users may keep access.</p></div>
+<div class="gbox res"><p class="lab">Workshop response</p><p>Information security session: MFA, least privilege, access review. Shared admin account item: 41% → 83%.</p><p class="lab" style="margin-top:8px">Participants</p><p>4 of 25 plan MFA and stronger passwords.</p></div>
+<div class="gbox nx"><p class="lab">Next action</p><p>90 days: MFA for staff accounts. 12 months: personal accounts or usage logs, a joiner–leaver checklist and six-monthly access reviews.</p></div>
+</div>
+<div class="foot"><p>CÜTAM Cyberbiosecurity Project · Final presentation to HSP · 20</p><div class="logos"><img class="r" src="/sunumlar/_media/091e01bc3091d38a.png" alt="Sivas Cumhuriyet University"><img class="w" src="/sunumlar/_media/314c07812bd33574.png" alt="Health Security Partners"><img class="r" src="/sunumlar/_media/4dab2a557c9589ec.png" alt="CÜTAM"></div></div>
+<aside>Gap 5: Shared accounts, no MFA. Found, why it matters, what the workshop did, and the next action.</aside>
+</section>
+<section id="gap6">
+<div class="head"><p class="kicker">02 · Priority gap 6 of 8</p><h2>No ownership or risk basis</h2></div>
+<div class="gcols">
+<div class="gbox"><p class="lab">What we found</p><p>No CÜTAM security policy, no appointed security officer, no risk assessment and no risk register.</p><div class="refs"><p>GV.PO-01</p><p>GV.RR-02</p><p>GV.RM-01 to -06</p><p>ID.RA-01 to -06</p></div><p class="lab" style="margin-top:8px">Why it matters</p><p>Without an owner and a risk basis, improvements will not last beyond the grant.</p></div>
+<div class="gbox res"><p class="lab">Workshop response</p><p>Policies and SOPs session. Risk statement item: 48% → 76%; critical asset item: 52% → 76%.</p><p class="lab" style="margin-top:8px">Participants</p><p>Writing SOPs is the top planned step (10 of 25); missing SOPs the top unit need (9 of 18).</p></div>
+<div class="gbox nx"><p class="lab">Next action</p><p>90 days: appoint a security officer and deputy. 12 months: short policy aligned with the University ISMS; a likelihood × impact risk register.</p></div>
+</div>
+<div class="foot"><p>CÜTAM Cyberbiosecurity Project · Final presentation to HSP · 21</p><div class="logos"><img class="r" src="/sunumlar/_media/091e01bc3091d38a.png" alt="Sivas Cumhuriyet University"><img class="w" src="/sunumlar/_media/314c07812bd33574.png" alt="Health Security Partners"><img class="r" src="/sunumlar/_media/4dab2a557c9589ec.png" alt="CÜTAM"></div></div>
+<aside>Gap 6: No ownership or risk basis. Found, why it matters, what the workshop did, and the next action.</aside>
+</section>
+<section id="gap7">
+<div class="head"><p class="kicker">02 · Priority gap 7 of 8</p><h2>Contracts and procurement</h2></div>
+<div class="gcols">
+<div class="gbox"><p class="lab">What we found</p><p>The 17-clause client service contract and procurement specifications carry no confidentiality, data protection or incident-notification clauses.</p><div class="refs"><p>GV.SC-01 to -06</p><p>GV.SC-10</p></div><p class="lab" style="margin-top:8px">Why it matters</p><p>Legal and reputational exposure with industrial and clinical clients.</p></div>
+<div class="gbox res"><p class="lab">Workshop response</p><p>Research security in international collaboration. Item on a partner asking for raw patient data: 69% → 76%.</p><p class="lab" style="margin-top:8px">Participants</p><p>International research security item: 4.72 of 5.</p></div>
+<div class="gbox nx"><p class="lab">Next action</p><p>12 months: add confidentiality, data protection, incident notification and disposal clauses; standard security requirements in procurement.</p></div>
+</div>
+<div class="foot"><p>CÜTAM Cyberbiosecurity Project · Final presentation to HSP · 22</p><div class="logos"><img class="r" src="/sunumlar/_media/091e01bc3091d38a.png" alt="Sivas Cumhuriyet University"><img class="w" src="/sunumlar/_media/314c07812bd33574.png" alt="Health Security Partners"><img class="r" src="/sunumlar/_media/4dab2a557c9589ec.png" alt="CÜTAM"></div></div>
+<aside>Gap 7: Contracts and procurement. Found, why it matters, what the workshop did, and the next action.</aside>
+</section>
+<section id="gap8">
+<div class="head"><p class="kicker">02 · Priority gap 8 of 8</p><h2>No awareness training</h2></div>
+<div class="gcols">
+<div class="gbox"><p class="lab">What we found</p><p>No cybersecurity awareness training had been delivered to staff before this project.</p><div class="refs"><p>PR.AT-01 = 0</p><p>PR.AT-02 = 0</p></div><p class="lab" style="margin-top:8px">Why it matters</p><p>Phishing and unsafe USB or e-mail data transfer remained uncontrolled.</p></div>
+<div class="gbox res"><p class="lab">Workshop response</p><p>The workshop itself: 29 trained over two days; class correct-answer rate 52% → 82%.</p><p class="lab" style="margin-top:8px">Participants</p><p>20 of 25 want similar training at least once a year.</p></div>
+<div class="gbox nx"><p class="lab">Next action</p><p>Ongoing: role-specific refreshers for instrument owners; yearly repeat with a short pre-reading for newcomers.</p></div>
+</div>
+<div class="foot"><p>CÜTAM Cyberbiosecurity Project · Final presentation to HSP · 23</p><div class="logos"><img class="r" src="/sunumlar/_media/091e01bc3091d38a.png" alt="Sivas Cumhuriyet University"><img class="w" src="/sunumlar/_media/314c07812bd33574.png" alt="Health Security Partners"><img class="r" src="/sunumlar/_media/4dab2a557c9589ec.png" alt="CÜTAM"></div></div>
+<aside>Gap 8: No awareness training. Found, why it matters, what the workshop did, and the next action.</aside>
+</section>
+<section id="inconsist">
+<div class="head"><p class="kicker">02 · Data quality</p><h2>Where the sources disagreed</h2></div>
+<div class="grid4"><div class="icard"><h3>Legal obligations (Q4)</h3><p>"Yes" in the interview, but the client contract has no data or incident clause</p><p class="tr">Scored 1; obligations register</p></div><div class="icard"><h3>Security policy (Q1)</h3><p>University ISO/IEC 27001 scope appears to cover only the IT department</p><p class="tr">Scored 1; request the scope</p></div><div class="icard"><h3>Incident handling</h3><p>No CÜTAM plan, yet a University CSIRT linked to the national CERT exists</p><p class="tr">Gap = missing link to the CSIRT</p></div><div class="icard"><h3>MFA (Q18)</h3><p>"No MFA", while client log-in uses the national e-Government service</p><p class="tr">Gap = staff and e-mail accounts</p></div><div class="icard"><h3>CÜTAYSİS logging</h3><p>Reported in place; the system went live three days before the assessment</p><p class="tr">Credited as design only</p></div><div class="icard"><h3>Physical access</h3><p>Card access at the entrance; another university's labs inside</p><p class="tr">Review external card rights</p></div><div class="icard"><h3>Founding date</h3><p>2011 is the project year; the regulation dates from 2014</p><p class="tr">Wording aligned</p></div><div class="icard"><h3>Laboratory count</h3><p>41 registered; sources split 15 vs 16 researcher labs</p><p class="tr">Confirm in inventory</p></div></div>
+<div class="foot"><p>CÜTAM Cyberbiosecurity Project · Final presentation to HSP · 24</p><div class="logos"><img class="r" src="/sunumlar/_media/091e01bc3091d38a.png" alt="Sivas Cumhuriyet University"><img class="w" src="/sunumlar/_media/314c07812bd33574.png" alt="Health Security Partners"><img class="r" src="/sunumlar/_media/4dab2a557c9589ec.png" alt="CÜTAM"></div></div>
+<aside>Comparing interview answers with documents exposed eight discrepancies. The draft takes the more conservative reading until each is confirmed.</aside>
+</section>
+<section id="openscore">
+<div class="head"><p class="kicker">02 · Open items</p><h2>Thirteen subcategories still need evidence</h2></div>
+<div class="grid3"><div class="icard"><h3>GOVERN · 1</h3><div class="chips"><p>GV.RM-07</p></div></div><div class="icard"><h3>IDENTIFY · 2</h3><div class="chips"><p>ID.IM-02</p><p>ID.IM-03</p></div></div><div class="icard"><h3>PROTECT · 2</h3><div class="chips"><p>PR.IR-03</p><p>PR.IR-04</p></div></div><div class="icard"><h3>DETECT · 1</h3><div class="chips"><p>DE.AE-04</p></div></div><div class="icard"><h3>RESPOND · 4</h3><div class="chips"><p>RS.AN-03</p><p>RS.AN-06</p><p>RS.AN-08</p><p>RS.MI-01</p></div></div><div class="icard"><h3>RECOVER · 3</h3><div class="chips"><p>RC.RP-06</p><p>RC.CO-03</p><p>RC.CO-04</p></div></div></div>
+<p class="note">They carry a target but no current score and are excluded from the averages. Most concern incident analysis and recovery communication; the tabletop exercise now provides first evidence for ID.IM-02 and RS.MA.</p>
+<div class="foot"><p>CÜTAM Cyberbiosecurity Project · Final presentation to HSP · 25</p><div class="logos"><img class="r" src="/sunumlar/_media/091e01bc3091d38a.png" alt="Sivas Cumhuriyet University"><img class="w" src="/sunumlar/_media/314c07812bd33574.png" alt="Health Security Partners"><img class="r" src="/sunumlar/_media/4dab2a557c9589ec.png" alt="CÜTAM"></div></div>
+<aside>One subcategory, secure software development (PR.PS-06), is not applicable: CÜTAM develops no software.</aside>
+</section>
+<section id="verify">
+<div class="head"><p class="kicker">02 · Open items</p><h2>Ten points to verify on site</h2></div>
+<div class="split"><ol class="nums" style="flex:1"><li>Scope of the University ISO/IEC 27001 certificate, and whether CÜTAM can join it</li><li>Staff numbers and internal and external users of CÜTAM systems</li><li>Workstation inventory: count, operating-system support, internet access</li><li>Instrument software and vendor cloud links of the sequencing platforms</li><li>Vendor remote access: which instruments, which companies, how approved</li></ol><ol class="nums" start="6" style="flex:1"><li>CÜTAYSİS hosting, backup, log retention and staff authentication</li><li>Cameras, recorders and access control: 2 CFR 200.216 compliance</li><li>Accreditation (ISO/IEC 17025, ISO 9001) and proficiency testing</li><li>Biosafety level, committee and retention of stored client samples</li><li>Incident history over three years; network monitoring of the building</li></ol></div>
+<div class="foot"><p>CÜTAM Cyberbiosecurity Project · Final presentation to HSP · 26</p><div class="logos"><img class="r" src="/sunumlar/_media/091e01bc3091d38a.png" alt="Sivas Cumhuriyet University"><img class="w" src="/sunumlar/_media/314c07812bd33574.png" alt="Health Security Partners"><img class="r" src="/sunumlar/_media/4dab2a557c9589ec.png" alt="CÜTAM"></div></div>
+<aside>These are scheduled with CÜTAM technical staff and University IT before the profile is signed off.</aside>
+</section>
+<section id="actions90">
+<div class="head"><p class="kicker">02 · Action plan</p><h2>First 90 days</h2></div>
+<table class="t sm"><tr><th>Action</th><th>CSF 2.0</th><th>Status</th></tr><tr><td>Appoint an information security officer and a deputy</td><td>GV.RR-02</td><td><span class="chip res">Awaiting sign-off</span></td></tr><tr><td>Offline backup of the five critical instruments; first restore test</td><td>PR.DS-11 · RC.RP-03</td><td><span class="chip res">Awaiting sign-off</span></td></tr><tr><td>One-page vendor remote-access rule with session logs</td><td>GV.SC-07 · DE.CM-06</td><td><span class="chip res">Awaiting sign-off</span></td></tr><tr><td>Endpoint protection and baseline scanning, after vendor checks</td><td>DE.CM-09 · ID.RA-01</td><td><span class="chip res">Awaiting sign-off</span></td></tr><tr><td>MFA for staff accounts (CÜTAYSİS staff log-in, e-mail)</td><td>PR.AA-03</td><td><span class="chip prog">Taught; keys re-scoped</span></td></tr><tr><td>Incident response protocol with a route to CSIRT, data protection contact and clients</td><td>RS.MA-01 · RS.CO-02</td><td><span class="chip prog">Practised; writing</span></td></tr><tr><td>Awareness training for all staff, role-specific for instrument owners</td><td>PR.AT-01, -02</td><td><span class="chip done">Delivered</span></td></tr><tr><td>Hardware, software and data inventories with end-of-support status</td><td>ID.AM-01, -02, -07</td><td><span class="chip prog">Preliminary</span></td></tr></table>
+<div class="foot"><p>CÜTAM Cyberbiosecurity Project · Final presentation to HSP · 27</p><div class="logos"><img class="r" src="/sunumlar/_media/091e01bc3091d38a.png" alt="Sivas Cumhuriyet University"><img class="w" src="/sunumlar/_media/314c07812bd33574.png" alt="Health Security Partners"><img class="r" src="/sunumlar/_media/4dab2a557c9589ec.png" alt="CÜTAM"></div></div>
+<aside>Three actions cost nothing but a decision: the security officer, the backup of five instruments and the remote-access rule.</aside>
+</section>
+<section id="roadmap">
+<div class="head"><p class="kicker">02 · Action plan</p><h2>Within 12 months</h2></div>
+<div class="grid3"><div class="icard"><h3>Network segment</h3><p>Separate instrument workstations; restrict internet; isolate unpatchable systems</p><p class="tr">PR.IR-01 · PR.PS-02</p></div><div class="icard"><h3>Security policy</h3><p>Short CÜTAM policy aligned with the University ISMS; yearly review</p><p class="tr">GV.PO-01, -02</p></div><div class="icard"><h3>Risk register</h3><p>Likelihood × impact; downtime and data-loss limits for critical services</p><p class="tr">GV.RM · ID.RA</p></div><div class="icard"><h3>Contract clauses</h3><p>Confidentiality, data protection, incident notification and disposal</p><p class="tr">GV.SC-05, -10</p></div><div class="icard"><h3>Supplier procedure</h3><p>Ranked critical vendors; end-of-support tracking</p><p class="tr">GV.SC-01 to -04, -09</p></div><div class="icard"><h3>Incident plan</h3><p>Recovery section, yearly tabletop, return-to-service with calibration checks</p><p class="tr">RS.MA · RC.RP</p></div><div class="icard"><h3>Accounts</h3><p>Personal accounts or usage logs; joiner–leaver list; six-monthly reviews</p><p class="tr">PR.AA-01, -05</p></div><div class="icard"><h3>Central logs</h3><p>Logs from critical workstations; alert forwarding with IT</p><p class="tr">PR.PS-04 · DE.CM-01</p></div><div class="icard"><h3>Yearly profile</h3><p>Re-score CSF 2.0; report three or four indicators to management</p><p class="tr">GV.OV-01, -03</p></div></div>
+<div class="foot"><p>CÜTAM Cyberbiosecurity Project · Final presentation to HSP · 28</p><div class="logos"><img class="r" src="/sunumlar/_media/091e01bc3091d38a.png" alt="Sivas Cumhuriyet University"><img class="w" src="/sunumlar/_media/314c07812bd33574.png" alt="Health Security Partners"><img class="r" src="/sunumlar/_media/4dab2a557c9589ec.png" alt="CÜTAM"></div></div>
+<aside>The 12-month plan turns the baseline into a managed programme; the yearly re-score shows progress.</aside>
+</section>
+<section id="mapping">
+<div class="head"><p class="kicker">03 · Gap-driven design</p><h2>Each session answered a gap</h2></div>
+<table class="t map"><tr><th>Main gap (CSF 2.0)</th><th>Where the workshop addressed it</th></tr><tr><td>No backups, no recovery plan (PR.DS-11, RC.RP)</td><td>Information security and cyber risks; policies and SOPs</td></tr><tr><td>No incident response plan or route (RS.MA, RS.CO, ID.IM-04)</td><td>Exercise 2: incident response tabletop</td></tr><tr><td>Exposed workstations, flat network (DE.CM-09, PR.IR-01)</td><td>Exercise 1: laboratory asset mapping and risk identification</td></tr><tr><td>Vendor access, supply chain (GV.SC)</td><td>Cybertheft at universities; research security in international collaboration</td></tr><tr><td>Shared accounts, no MFA (PR.AA)</td><td>Information security: MFA, least privilege, access review</td></tr><tr><td>No policy or risk register (GV.PO, GV.RM)</td><td>Developing laboratory policies and SOPs</td></tr><tr><td>No awareness training (PR.AT)</td><td>The workshop itself, with pre-test and post-test as evidence</td></tr></table>
+<div class="foot"><p>CÜTAM Cyberbiosecurity Project · Final presentation to HSP · 29</p><div class="logos"><img class="r" src="/sunumlar/_media/091e01bc3091d38a.png" alt="Sivas Cumhuriyet University"><img class="w" src="/sunumlar/_media/314c07812bd33574.png" alt="Health Security Partners"><img class="r" src="/sunumlar/_media/4dab2a557c9589ec.png" alt="CÜTAM"></div></div>
+<aside>The programme was fixed only after Phase 1, so that it answered the findings rather than a generic syllabus.</aside>
+</section>
+<section id="workshop">
+<div class="head"><p class="kicker">03 · The workshop</p><h2>Two days, 29 participants</h2></div>
+<div class="stats5">
+<div class="stat c1"><p class="num">2</p><p class="lbl">days, 16–17 Nov</p></div>
+<div class="stat c2"><p class="num">8</p><p class="lbl">sessions</p></div>
+<div class="stat c3"><p class="num">2</p><p class="lbl">hands-on exercises</p></div>
+<div class="stat c5"><p class="num">4</p><p class="lbl">speakers</p></div>
+<div class="stat c4"><p class="num">29</p><p class="lbl">participants</p></div>
+</div>
+<div class="split">
+<div style="width:900px;flex:none"><table class="t sm"><tr><th>Participant group</th><th class="num">n</th></tr><tr><td>Faculty (professor to assistant professor)</td><td class="num">10</td></tr><tr><td>Lecturers and research assistants</td><td class="num">5</td></tr><tr><td>Specialists, researchers and chemist</td><td class="num">5</td></tr><tr><td>Master's students</td><td class="num">5</td></tr><tr><td>Administrative, technical and support staff</td><td class="num">4</td></tr></table></div>
+<div class="ph" style="flex:1;height:340px"><img src="/sunumlar/_media/e7c2eabef755d608.jpg" alt="The workshop hall at the opening" style="width:100%;height:340px"></div>
+</div>
+<div class="foot"><p>CÜTAM Cyberbiosecurity Project · Final presentation to HSP · 30</p><div class="logos"><img class="r" src="/sunumlar/_media/091e01bc3091d38a.png" alt="Sivas Cumhuriyet University"><img class="w" src="/sunumlar/_media/314c07812bd33574.png" alt="Health Security Partners"><img class="r" src="/sunumlar/_media/4dab2a557c9589ec.png" alt="CÜTAM"></div></div>
+<aside>Same 29 participants on both days, mainly from the CÜTAM and CÜTFAM laboratory teams, with the Faculty of Pharmacy and other units. Hilton Garden Inn Sivas.</aside>
+</section>
+<section id="programme">
+<div class="head"><p class="kicker">03 · Programme</p><h2>Eight sessions around two exercises</h2></div>
+<table class="t prog"><tr><th style="width:280px">When</th><th>Session</th><th style="width:300px">Speaker(s)</th></tr><tr><td class="dt">16 Nov · 09:00</td><td>Opening, registration and pre-test</td><td class="sp">Altun</td></tr><tr><td class="dt">16 Nov · 09:30</td><td>Fundamentals of cyberbiosecurity</td><td class="sp">Gargılı Keleş</td></tr><tr><td class="dt">16 Nov · 11:00</td><td>Information security and cyber risks in laboratories</td><td class="sp">Merey</td></tr><tr class="exr"><td class="dt">16 Nov · 13:00</td><td><b>Exercise 1: asset mapping and risk identification</b></td><td class="sp">Merey, Altun</td></tr><tr><td class="dt">16 Nov · 14:45</td><td>Securing biotechnology from cybertheft</td><td class="sp">Altun</td></tr><tr><td class="dt">16 Nov · 15:30</td><td>Research security in international collaboration</td><td class="sp">Taşkıran</td></tr><tr><td class="dt">17 Nov · 09:00</td><td>AI in the life sciences: risks and responsible use</td><td class="sp">Merey</td></tr><tr class="exr"><td class="dt">17 Nov · 10:30</td><td><b>Policies and SOPs + Exercise 2: incident tabletop</b></td><td class="sp">Merey, Altun</td></tr><tr><td class="dt">17 Nov · 13:00</td><td>Research data integrity: raw data to publication</td><td class="sp">Taşkıran</td></tr><tr><td class="dt">17 Nov · 14:15</td><td>Competency check, post-test and closing</td><td class="sp">Altun</td></tr></table>
+<div class="foot"><p>CÜTAM Cyberbiosecurity Project · Final presentation to HSP · 31</p><div class="logos"><img class="r" src="/sunumlar/_media/091e01bc3091d38a.png" alt="Sivas Cumhuriyet University"><img class="w" src="/sunumlar/_media/314c07812bd33574.png" alt="Health Security Partners"><img class="r" src="/sunumlar/_media/4dab2a557c9589ec.png" alt="CÜTAM"></div></div>
+<aside>Speakers: Prof. Dr. Ayşen Gargılı Keleş, Prof. Dr. Gökçe Merey, Prof. Dr. Ahmet Altun and Assoc. Prof. Dr. Ahmet Şevki Taşkıran. Exercise rows highlighted.</aside>
+</section>
+<section id="pictures">
+<div class="head"><p class="kicker">03 · The workshop as it ran</p><h2>Two days in one picture</h2></div>
+<img class="chart" src="/sunumlar/_media/e3db1835fa66534d.png" alt="The workshop flow in photographs, 16–17 November 2026" style="width:1490px;height:648px;object-fit:contain">
+<div class="foot"><p>CÜTAM Cyberbiosecurity Project · Final presentation to HSP · 32</p><div class="logos"><img class="r" src="/sunumlar/_media/091e01bc3091d38a.png" alt="Sivas Cumhuriyet University"><img class="w" src="/sunumlar/_media/314c07812bd33574.png" alt="Health Security Partners"><img class="r" src="/sunumlar/_media/4dab2a557c9589ec.png" alt="CÜTAM"></div></div>
+<aside>Time badges follow the programme. Two sessions without a reliable photo are shown by their evaluation results.</aside>
+</section>
+<section id="day1">
+<div class="head"><p class="kicker">03 · Day 1 · 16 November</p><h2>Day 1 in pictures</h2></div>
+<div class="pgrid"><figure><img src="/sunumlar/_media/e7c2eabef755d608.jpg" alt="Opening and pre-test"><figcaption>Opening and pre-test</figcaption></figure><figure><img src="/sunumlar/_media/6dc936d98f040ab3.jpg" alt="Morning plenary"><figcaption>Morning plenary</figcaption></figure><figure><img src="/sunumlar/_media/625306d9731c05af.jpg" alt="Information security and cyber risks"><figcaption>Information security and cyber risks</figcaption></figure><figure><img src="/sunumlar/_media/8ed2ee5a6963885f.jpg" alt="Afternoon session"><figcaption>Afternoon session</figcaption></figure><figure><img src="/sunumlar/_media/25fa357e04e9498e.jpg" alt="Cybertheft at universities"><figcaption>Cybertheft at universities</figcaption></figure><figure><img src="/sunumlar/_media/4e78a8845dece1da.jpg" alt="Research security in international collaboration"><figcaption>Research security in international collaboration</figcaption></figure></div>
+<div class="foot"><p>CÜTAM Cyberbiosecurity Project · Final presentation to HSP · 33</p><div class="logos"><img class="r" src="/sunumlar/_media/091e01bc3091d38a.png" alt="Sivas Cumhuriyet University"><img class="w" src="/sunumlar/_media/314c07812bd33574.png" alt="Health Security Partners"><img class="r" src="/sunumlar/_media/4dab2a557c9589ec.png" alt="CÜTAM"></div></div>
+<aside>Day 1 moved from fundamentals to information security, then the asset-mapping exercise, then cybertheft and research security.</aside>
+</section>
+<section id="exercises">
+<div class="head"><p class="kicker">03 · Exercise 1</p><h2>Teams mapped their own laboratories</h2></div>
+<div class="pgrid4">
+<img src="/sunumlar/_media/daa38562290f48e7.jpg" alt="A team drafts its laboratory map">
+<img src="/sunumlar/_media/fd5265dc1c0fce2d.jpg" alt="A team spokesperson presents the map">
+<img src="/sunumlar/_media/8bdcebed004ee9cc.jpg" alt="Discussion at a team flipchart">
+<img src="/sunumlar/_media/95fea2a639c3a145.jpg" alt="A spokesperson presents a team flipchart">
+</div>
+<p style="font-size:26px">The facilitators first mapped a fictional laboratory, so that no real weakness was discussed in open session. The CÜTAM and CÜTFAM teams then listed the instruments, workstations, data flows and people in their own laboratories, marked the riskiest links and presented through a spokesperson. Rated 4.84; most useful for 6 of 25.</p>
+<div class="foot"><p>CÜTAM Cyberbiosecurity Project · Final presentation to HSP · 34</p><div class="logos"><img class="r" src="/sunumlar/_media/091e01bc3091d38a.png" alt="Sivas Cumhuriyet University"><img class="w" src="/sunumlar/_media/314c07812bd33574.png" alt="Health Security Partners"><img class="r" src="/sunumlar/_media/4dab2a557c9589ec.png" alt="CÜTAM"></div></div>
+<aside>Participants said it showed how broad the notion of an "asset" is. One graduate student and their supervisor drew up an instrument inventory the very next day.</aside>
+</section>
+<section id="tabletop">
+<div class="head"><p class="kicker">03 · Exercise 2</p><h2>An incident, worked through at the tables</h2></div>
+<div class="split">
+<div class="ph" style="width:820px;height:520px;flex:none"><img src="/sunumlar/_media/6cdca9a8dfa83d9f.jpg" alt="Plenary discussion during the tabletop exercise" style="width:820px;height:520px"></div>
+<div class="side">
+<div class="ph" style="height:300px"><img src="/sunumlar/_media/10ac69f809a4a0ff.jpg" alt="A participant reports back from her table" style="width:100%;height:300px"></div>
+<p>Tables worked through an incident scenario: who to call, what to record and when to escalate, then turned the answers into SOP content.</p>
+<p class="mini">Rated 4.76; named most useful by 9 of 25, more than any other session. Near-miss reporting item: 24% → 93%.</p>
+</div>
+</div>
+<div class="foot"><p>CÜTAM Cyberbiosecurity Project · Final presentation to HSP · 35</p><div class="logos"><img class="r" src="/sunumlar/_media/091e01bc3091d38a.png" alt="Sivas Cumhuriyet University"><img class="w" src="/sunumlar/_media/314c07812bd33574.png" alt="Health Security Partners"><img class="r" src="/sunumlar/_media/4dab2a557c9589ec.png" alt="CÜTAM"></div></div>
+<aside>This is the session HSP will care about most: it practised the incident protocol that is now being written.</aside>
+</section>
+<section id="day2">
+<div class="head"><p class="kicker">03 · Day 2 · 17 November</p><h2>Day 2 in pictures</h2></div>
+<div class="pgrid"><figure><img src="/sunumlar/_media/6fc31005b86f6369.jpg" alt="AI in the life sciences"><figcaption>AI in the life sciences</figcaption></figure><figure><img src="/sunumlar/_media/537e8804cef688a9.jpg" alt="Day 2 plenary"><figcaption>Day 2 plenary</figcaption></figure><figure><img src="/sunumlar/_media/c15a574b20eb7474.jpg" alt="Participants, day 2"><figcaption>Participants, day 2</figcaption></figure><figure><img src="/sunumlar/_media/bf909fc075adab9e.jpg" alt="Tabletop discussion"><figcaption>Tabletop discussion</figcaption></figure><figure><img src="/sunumlar/_media/2706f77fc01ace30.jpg" alt="Speakers and participants"><figcaption>Speakers and participants</figcaption></figure><figure><img src="/sunumlar/_media/01177752247b8f12.jpg" alt="Group photograph"><figcaption>Group photograph</figcaption></figure></div>
+<div class="foot"><p>CÜTAM Cyberbiosecurity Project · Final presentation to HSP · 36</p><div class="logos"><img class="r" src="/sunumlar/_media/091e01bc3091d38a.png" alt="Sivas Cumhuriyet University"><img class="w" src="/sunumlar/_media/314c07812bd33574.png" alt="Health Security Partners"><img class="r" src="/sunumlar/_media/4dab2a557c9589ec.png" alt="CÜTAM"></div></div>
+<aside>Day 2: AI, policies and SOPs with the tabletop, research data integrity, and the post-test.</aside>
+</section>
+<section id="learning">
+<div class="head"><p class="kicker">04 · Learning</p><h2>Knowledge rose from 52% to 82%</h2></div>
+<div class="split">
+<img class="chart" src="/sunumlar/_media/ae4b8dac9ece061e.png" alt="Item correct-answer rates before and after, with the class mean" style="width:860px;height:602px;object-fit:contain">
+<div class="side" style="gap:22px">
+<div class="cnt"><p class="n">302 → 474</p><p class="l">correct answers of 580 (29 × 20)</p></div>
+<div class="cnt"><p class="n">4 → 19</p><p class="l">items answered correctly by at least 75%</p></div>
+<div class="cnt"><p class="n">g = 0.62</p><p class="l">two-thirds of the missing knowledge closed; Wilcoxon p &lt; 0.001, dz = 0.98</p></div>
+</div>
+</div>
+<div class="foot"><p>CÜTAM Cyberbiosecurity Project · Final presentation to HSP · 37</p><div class="logos"><img class="r" src="/sunumlar/_media/091e01bc3091d38a.png" alt="Sivas Cumhuriyet University"><img class="w" src="/sunumlar/_media/314c07812bd33574.png" alt="Health Security Partners"><img class="r" src="/sunumlar/_media/4dab2a557c9589ec.png" alt="CÜTAM"></div></div>
+<aside>Same 20-item test before and after. Analysis at question level, because the export gave counts per item, not per person.</aside>
+</section>
+<section id="items">
+<div class="head"><p class="kicker">04 · Learning by item</p><h2>Gains were largest where knowledge was lowest</h2></div>
+<img class="chart" src="/sunumlar/_media/f67108e0b1ce8614.png" alt="Correct-answer rate per test item, pre-test and post-test, with 95% confidence intervals" style="width:1478px;height:640px;object-fit:contain">
+<div class="foot"><p>CÜTAM Cyberbiosecurity Project · Final presentation to HSP · 38</p><div class="logos"><img class="r" src="/sunumlar/_media/091e01bc3091d38a.png" alt="Sivas Cumhuriyet University"><img class="w" src="/sunumlar/_media/314c07812bd33574.png" alt="Health Security Partners"><img class="r" src="/sunumlar/_media/4dab2a557c9589ec.png" alt="CÜTAM"></div></div>
+<aside>The first eight items improved significantly; they started between 7% and 45%. The last five, already above 70%, did not change.</aside>
+</section>
+<section id="themes">
+<div class="head"><p class="kicker">04 · Learning by theme</p><h2>Two themes did not move</h2></div>
+<div class="split">
+<img class="chart" src="/sunumlar/_media/e84780b2439b7447.png" alt="Correct-answer rate by theme before and after" style="width:1000px;height:582px;object-fit:contain">
+<div class="side">
+<p><b>Strong:</b> biosecurity fundamentals +81.6 and digital infrastructure +48.3 points: new topics, deepest baseline gaps.</p>
+<p><b>Limited:</b> risk analysis and health data protection improved but stayed at 76–79%.</p>
+<p><b>Flat:</b> safe use of AI and research integrity started high and did not change.</p>
+<p class="mini">Pre-test level and gain: r = −0.99 (ceiling effect).</p>
+</div>
+</div>
+<div class="foot"><p>CÜTAM Cyberbiosecurity Project · Final presentation to HSP · 39</p><div class="logos"><img class="r" src="/sunumlar/_media/091e01bc3091d38a.png" alt="Sivas Cumhuriyet University"><img class="w" src="/sunumlar/_media/314c07812bd33574.png" alt="Health Security Partners"><img class="r" src="/sunumlar/_media/4dab2a557c9589ec.png" alt="CÜTAM"></div></div>
+<aside>The plateau on AI and integrity points to a more advanced, case-based module next time.</aside>
+</section>
+<section id="feedback">
+<div class="head"><p class="kicker">04 · Participant feedback</p><h2>Participants rated it highly</h2></div>
+<div class="stats sm">
+<div class="stat c1"><p class="num">92%</p><p class="lbl">very satisfied (23 of 25)</p></div>
+<div class="stat c2"><p class="num">25/25</p><p class="lbl">would recommend it</p></div>
+<div class="stat c3"><p class="num">4.69</p><p class="lbl">mean of 22 items, out of 5</p></div>
+<div class="stat c5"><p class="num">15/25</p><p class="lbl">chose an exercise as most useful</p></div>
+</div>
+<div class="split">
+<div class="quote" style="flex:1"><p class="qk">Participant</p><p>"It made me see things that I had not thought of as assets."</p></div>
+<div class="quote alt" style="flex:1"><p class="qk">Participant</p><p>"Doing the exercise in the session helped me master the topic and understand it better."</p></div>
+</div>
+<p class="note">25 of 29 participants responded (86.2%). Internal consistency: α = 0.91 to 0.96. The interim report of 24 November covered the first 22 responses.</p>
+<div class="foot"><p>CÜTAM Cyberbiosecurity Project · Final presentation to HSP · 40</p><div class="logos"><img class="r" src="/sunumlar/_media/091e01bc3091d38a.png" alt="Sivas Cumhuriyet University"><img class="w" src="/sunumlar/_media/314c07812bd33574.png" alt="Health Security Partners"><img class="r" src="/sunumlar/_media/4dab2a557c9589ec.png" alt="CÜTAM"></div></div>
+<aside>95.3% of 550 ratings were 4 or 5. Comments were translated from Turkish; the survey was anonymous.</aside>
+</section>
+<section id="ratings">
+<div class="head"><p class="kicker">04 · Ratings by item</p><h2>All items positive; incident reporting lowest</h2></div>
+<img class="chart" src="/sunumlar/_media/8f56739401b0c306.png" alt="Response distribution and mean for the 22 rating items" style="width:1479px;height:658px;object-fit:contain">
+<div class="foot"><p>CÜTAM Cyberbiosecurity Project · Final presentation to HSP · 41</p><div class="logos"><img class="r" src="/sunumlar/_media/091e01bc3091d38a.png" alt="Sivas Cumhuriyet University"><img class="w" src="/sunumlar/_media/314c07812bd33574.png" alt="Health Security Partners"><img class="r" src="/sunumlar/_media/4dab2a557c9589ec.png" alt="CÜTAM"></div></div>
+<aside>Lowest: reporting a suspected incident (4.44), CSF 2.0 for risk management (4.48), venue (4.48). Highest: expert trainers (4.92), overall organisation (4.88).</aside>
+</section>
+<section id="sessions">
+<div class="head"><p class="kicker">04 · Sessions</p><h2>The exercises were the most useful sessions</h2></div>
+<img class="chart" src="/sunumlar/_media/f7ef3567473c2550.png" alt="Session ratings with confidence intervals, and most useful session votes" style="width:1664px;height:620px;object-fit:contain">
+<div class="foot"><p>CÜTAM Cyberbiosecurity Project · Final presentation to HSP · 42</p><div class="logos"><img class="r" src="/sunumlar/_media/091e01bc3091d38a.png" alt="Sivas Cumhuriyet University"><img class="w" src="/sunumlar/_media/314c07812bd33574.png" alt="Health Security Partners"><img class="r" src="/sunumlar/_media/4dab2a557c9589ec.png" alt="CÜTAM"></div></div>
+<aside>All eight sessions were rated 4.76 to 4.92 with overlapping intervals; the votes for most useful separate them.</aside>
+</section>
+<section id="actions">
+<div class="head"><p class="kicker">04 · From learning to practice</p><h2>Every respondent named a first step</h2></div>
+<img class="chart" src="/sunumlar/_media/4a6262c22f0ceb4e.png" alt="Planned first steps, helpful support and units priority needs" style="width:1664px;height:600px;object-fit:contain">
+<div class="foot"><p>CÜTAM Cyberbiosecurity Project · Final presentation to HSP · 43</p><div class="logos"><img class="r" src="/sunumlar/_media/091e01bc3091d38a.png" alt="Sivas Cumhuriyet University"><img class="w" src="/sunumlar/_media/314c07812bd33574.png" alt="Health Security Partners"><img class="r" src="/sunumlar/_media/4dab2a557c9589ec.png" alt="CÜTAM"></div></div>
+<aside>SOPs dominate both the plans and the needs. Support requests come as a package: of 15 asking for SOP guidance, 10 also asked for technical support and 10 for more hands-on training.</aside>
+</section>
+<section id="wishes">
+<div class="head"><p class="kicker">04 · What participants want next</p><h2>More practice, and AI next</h2></div>
+<img class="chart" src="/sunumlar/_media/9136d0f52cd2f629.png" alt="Improvement suggestions and requested future topics" style="width:1631px;height:627px;object-fit:contain">
+<div class="foot"><p>CÜTAM Cyberbiosecurity Project · Final presentation to HSP · 44</p><div class="logos"><img class="r" src="/sunumlar/_media/091e01bc3091d38a.png" alt="Sivas Cumhuriyet University"><img class="w" src="/sunumlar/_media/314c07812bd33574.png" alt="Health Security Partners"><img class="r" src="/sunumlar/_media/4dab2a557c9589ec.png" alt="CÜTAM"></div></div>
+<aside>14 of 25 asked for more practice, scenarios or drills; two suggested a live incident simulation that can be paused. 20 of 25 want similar training at least once a year.</aside>
+</section>
+<section id="selfvs">
+<div class="head"><p class="kicker">04 · Self-assessment and test</p><h2>Confidence is not competence</h2></div>
+<div class="split">
+<img class="chart" src="/sunumlar/_media/def6dc875d60e4ab.png" alt="Self-assessment compared with measured learning by topic" style="width:1000px;height:574px;object-fit:contain">
+<div class="side">
+<p><b>Overconfidence:</b> on research data integrity, 80% "strongly agree" they know what to do, yet the test score fell from 83% to 77%.</p>
+<p><b>Under-confidence:</b> on incident reporting and asset management, the test gain was large, but confidence stayed low.</p>
+<p class="mini">Topic-level matching; the survey was anonymous.</p>
+</div>
+</div>
+<div class="foot"><p>CÜTAM Cyberbiosecurity Project · Final presentation to HSP · 45</p><div class="logos"><img class="r" src="/sunumlar/_media/091e01bc3091d38a.png" alt="Sivas Cumhuriyet University"><img class="w" src="/sunumlar/_media/314c07812bd33574.png" alt="Health Security Partners"><img class="r" src="/sunumlar/_media/4dab2a557c9589ec.png" alt="CÜTAM"></div></div>
+<aside>Implication: short error-case exercises for data integrity, and a written reporting chart for incidents.</aside>
+</section>
+<section id="chain">
+<div class="head"><p class="kicker">04 · Integrated view</p><h2>From gap to learning to intention</h2></div>
+<table class="t sm"><tr><th>Baseline gap</th><th>Workshop response</th><th>Measured learning</th><th>Intention or feedback</th></tr><tr><td>No backups (PR.DS-11)</td><td>Information security; SOPs</td><td>3-2-1 rule: 38% → 86%</td><td>Backups planned by 7</td></tr><tr><td>No incident plan (RS.MA, RS.CO)</td><td>Exercise 2 tabletop</td><td>Near miss: 24% → 93%</td><td>Lowest item, 4.44: needs a chart</td></tr><tr><td>Exposed workstations (DE.CM-09)</td><td>Exercise 1 mapping</td><td>OT: 34% → 90%</td><td>Inventory planned by 6</td></tr><tr><td>Vendor access (GV.SC)</td><td>Cybertheft; research security</td><td>Leaked document: 55% → 76%</td><td>Item rated 4.72</td></tr><tr><td>Shared accounts (PR.AA)</td><td>Information security</td><td>Shared admin: 41% → 83%</td><td>MFA planned by 4</td></tr><tr><td>No policy or register (GV.PO, GV.RM)</td><td>Policies and SOPs</td><td>Risk statement: 48% → 76%</td><td>SOPs planned by 10</td></tr><tr><td>No training (PR.AT)</td><td>Whole workshop</td><td>Class: 52% → 82%</td><td>20 of 25 want yearly training</td></tr></table>
+<div class="foot"><p>CÜTAM Cyberbiosecurity Project · Final presentation to HSP · 46</p><div class="logos"><img class="r" src="/sunumlar/_media/091e01bc3091d38a.png" alt="Sivas Cumhuriyet University"><img class="w" src="/sunumlar/_media/314c07812bd33574.png" alt="Health Security Partners"><img class="r" src="/sunumlar/_media/4dab2a557c9589ec.png" alt="CÜTAM"></div></div>
+<aside>The chain holds best where the exercises were involved, and is weakest for incident reporting.</aside>
+</section>
+<section id="deliverables">
+<div class="head"><p class="kicker">05 · Deliverables</p><h2>What the project leaves behind</h2></div>
+<table class="t dl"><tr><th>Deliverable</th><th>Status</th></tr><tr><td>Asset and data inventory with risk assessment</td><td><span class="chip prog">Preliminary; verifying</span></td></tr><tr><td>Current and Target Profiles with gap analysis</td><td><span class="chip done">Completed (preliminary)</span></td></tr><tr><td>Prioritised 90-day and 12-month action plan</td><td><span class="chip prog">Sign-off pending</span></td></tr><tr><td>Incident response and risk mitigation protocol</td><td><span class="chip prog">Practised; writing</span></td></tr><tr><td>Two-day gap-driven workshop</td><td><span class="chip done">Completed</span></td></tr><tr><td>Pre-test, post-test and feedback reports (TR/EN)</td><td><span class="chip done">Completed</span></td></tr><tr><td>42-page bilingual digital handbook, online</td><td><span class="chip done">Completed</span></td></tr><tr><td>Data collection forms, scoring workflow and analysis workstation</td><td><span class="chip done">Handed over</span></td></tr><tr><td>Hands-on MFA with hardware security keys</td><td><span class="chip res">Re-scoped</span></td></tr><tr><td>White paper (gaps at a general level only)</td><td><span class="chip prog">In preparation</span></td></tr></table>
+<div class="foot"><p>CÜTAM Cyberbiosecurity Project · Final presentation to HSP · 47</p><div class="logos"><img class="r" src="/sunumlar/_media/091e01bc3091d38a.png" alt="Sivas Cumhuriyet University"><img class="w" src="/sunumlar/_media/314c07812bd33574.png" alt="Health Security Partners"><img class="r" src="/sunumlar/_media/4dab2a557c9589ec.png" alt="CÜTAM"></div></div>
+<aside>Be explicit about the two items still open: the written protocol and the white paper.</aside>
+</section>
+<section id="lessons">
+<div class="head"><p class="kicker">05 · Lessons</p><h2>Five lessons for the next round</h2></div>
+<div class="cards5"><div class="card"><div class="no c1">1</div><h3>Practice teaches most</h3><p>60% named an exercise most useful; 56% asked for more practice</p></div><div class="card"><div class="no c2">2</div><h3>Fictional lab first</h3><p>Kept real weaknesses out of open session; teams then mapped their own</p></div><div class="card"><div class="no c3">3</div><h3>Measure the person</h3><p>One participant code for tests and survey would allow individual gains</p></div><div class="card"><div class="no c5">4</div><h3>Confidence ≠ competence</h3><p>Teach data integrity with error cases and instant feedback</p></div><div class="card"><div class="no c4">5</div><h3>SOPs are the bottleneck</h3><p>A shared SOP template and hands-on writing before new technology</p></div></div>
+<div class="foot"><p>CÜTAM Cyberbiosecurity Project · Final presentation to HSP · 48</p><div class="logos"><img class="r" src="/sunumlar/_media/091e01bc3091d38a.png" alt="Sivas Cumhuriyet University"><img class="w" src="/sunumlar/_media/314c07812bd33574.png" alt="Health Security Partners"><img class="r" src="/sunumlar/_media/4dab2a557c9589ec.png" alt="CÜTAM"></div></div>
+<aside>The main challenge was time: ten weeks from award to workshop.</aside>
+</section>
+<section id="next">
+<div class="head"><p class="kicker">05 · Next steps</p><h2>What comes next</h2></div>
+<div class="cards3">
+<div class="card"><div class="no c1">1</div><h3>Before 31 December</h3><ul class="pts sm"><li>Verify open subcategories; management sign-off</li><li>Written incident protocol and reporting chart</li><li>White paper; final reports</li></ul></div>
+<div class="card"><div class="no c2">2</div><h3>Within 12 months</h3><ul class="pts sm"><li>Security officer; offline backups</li><li>Network segment; remote-access rule</li><li>Contract clauses; yearly re-score</li><li>Three-month follow-up survey</li></ul></div>
+<div class="card"><div class="no c5">3</div><h3>Ideas for HSP</h3><ul class="pts sm"><li>Same assessment at the University Hospital</li><li>Live, pausable incident simulation</li><li>Module on safe use of AI</li><li>Shared SOP template and toolkit</li></ul></div>
+</div>
+<div class="foot"><p>CÜTAM Cyberbiosecurity Project · Final presentation to HSP · 49</p><div class="logos"><img class="r" src="/sunumlar/_media/091e01bc3091d38a.png" alt="Sivas Cumhuriyet University"><img class="w" src="/sunumlar/_media/314c07812bd33574.png" alt="Health Security Partners"><img class="r" src="/sunumlar/_media/4dab2a557c9589ec.png" alt="CÜTAM"></div></div>
+<aside>These are ideas only; we understand funding cannot be guaranteed.</aside>
+</section>
+<section id="thanks" class="cover thanksbg">
+<div class="ph full"><img src="/sunumlar/_media/b6d8adce0d4680d7.jpg" alt="Workshop participants and speakers" style="width:1920px;height:1080px"></div>
+<div class="shade strong"></div>
+<div class="flags"><svg aria-label="Flag of Türkiye" viewBox="0 -30000 90000 60000" width="120" height="80" style="display:block;width:120px;height:80px"><path fill="#E30A17" d="m0-30000h90000v60000H0z"/><path fill="#FBFBF8" d="m41750 0 13568-4408-8386 11541V-7133l8386 11541zm925 8021a15000 15000 0 1 1 0-16042 12000 12000 0 1 0 0 16042z"/></svg><svg aria-label="Flag of the United States" viewBox="0 0 150 100" width="120" height="80" style="display:block;width:120px;height:80px"><rect width="150" height="100" fill="#FBFBF8"/><path fill="#B22234" d="M0 0.000h150v7.692h-150zM0 15.385h150v7.692h-150zM0 30.769h150v7.692h-150zM0 46.154h150v7.692h-150zM0 61.538h150v7.692h-150zM0 76.923h150v7.692h-150zM0 92.308h150v7.692h-150z"/><rect width="60.00" height="53.85" fill="#3C3B6E"/><path fill="#FBFBF8" d="M5.00,2.30L5.69,4.43L7.93,4.43L6.12,5.75L6.81,7.88L5.00,6.56L3.19,7.88L3.88,5.75L2.07,4.43L4.31,4.43ZM15.00,2.30L15.69,4.43L17.93,4.43L16.12,5.75L16.81,7.88L15.00,6.56L13.19,7.88L13.88,5.75L12.07,4.43L14.31,4.43ZM25.00,2.30L25.69,4.43L27.93,4.43L26.12,5.75L26.81,7.88L25.00,6.56L23.19,7.88L23.88,5.75L22.07,4.43L24.31,4.43ZM35.00,2.30L35.69,4.43L37.93,4.43L36.12,5.75L36.81,7.88L35.00,6.56L33.19,7.88L33.88,5.75L32.07,4.43L34.31,4.43ZM45.00,2.30L45.69,4.43L47.93,4.43L46.12,5.75L46.81,7.88L45.00,6.56L43.19,7.88L43.88,5.75L42.07,4.43L44.31,4.43ZM55.00,2.30L55.69,4.43L57.93,4.43L56.12,5.75L56.81,7.88L55.00,6.56L53.19,7.88L53.88,5.75L52.07,4.43L54.31,4.43ZM10.00,7.69L10.69,9.82L12.93,9.82L11.12,11.13L11.81,13.26L10.00,11.95L8.19,13.26L8.88,11.13L7.07,9.82L9.31,9.82ZM20.00,7.69L20.69,9.82L22.93,9.82L21.12,11.13L21.81,13.26L20.00,11.95L18.19,13.26L18.88,11.13L17.07,9.82L19.31,9.82ZM30.00,7.69L30.69,9.82L32.93,9.82L31.12,11.13L31.81,13.26L30.00,11.95L28.19,13.26L28.88,11.13L27.07,9.82L29.31,9.82ZM40.00,7.69L40.69,9.82L42.93,9.82L41.12,11.13L41.81,13.26L40.00,11.95L38.19,13.26L38.88,11.13L37.07,9.82L39.31,9.82ZM50.00,7.69L50.69,9.82L52.93,9.82L51.12,11.13L51.81,13.26L50.00,11.95L48.19,13.26L48.88,11.13L47.07,9.82L49.31,9.82ZM5.00,13.07L5.69,15.20L7.93,15.20L6.12,16.52L6.81,18.65L5.00,17.33L3.19,18.65L3.88,16.52L2.07,15.20L4.31,15.20ZM15.00,13.07L15.69,15.20L17.93,15.20L16.12,16.52L16.81,18.65L15.00,17.33L13.19,18.65L13.88,16.52L12.07,15.20L14.31,15.20ZM25.00,13.07L25.69,15.20L27.93,15.20L26.12,16.52L26.81,18.65L25.00,17.33L23.19,18.65L23.88,16.52L22.07,15.20L24.31,15.20ZM35.00,13.07L35.69,15.20L37.93,15.20L36.12,16.52L36.81,18.65L35.00,17.33L33.19,18.65L33.88,16.52L32.07,15.20L34.31,15.20ZM45.00,13.07L45.69,15.20L47.93,15.20L46.12,16.52L46.81,18.65L45.00,17.33L43.19,18.65L43.88,16.52L42.07,15.20L44.31,15.20ZM55.00,13.07L55.69,15.20L57.93,15.20L56.12,16.52L56.81,18.65L55.00,17.33L53.19,18.65L53.88,16.52L52.07,15.20L54.31,15.20ZM10.00,18.46L10.69,20.59L12.93,20.59L11.12,21.90L11.81,24.03L10.00,22.72L8.19,24.03L8.88,21.90L7.07,20.59L9.31,20.59ZM20.00,18.46L20.69,20.59L22.93,20.59L21.12,21.90L21.81,24.03L20.00,22.72L18.19,24.03L18.88,21.90L17.07,20.59L19.31,20.59ZM30.00,18.46L30.69,20.59L32.93,20.59L31.12,21.90L31.81,24.03L30.00,22.72L28.19,24.03L28.88,21.90L27.07,20.59L29.31,20.59ZM40.00,18.46L40.69,20.59L42.93,20.59L41.12,21.90L41.81,24.03L40.00,22.72L38.19,24.03L38.88,21.90L37.07,20.59L39.31,20.59ZM50.00,18.46L50.69,20.59L52.93,20.59L51.12,21.90L51.81,24.03L50.00,22.72L48.19,24.03L48.88,21.90L47.07,20.59L49.31,20.59ZM5.00,23.84L5.69,25.97L7.93,25.97L6.12,27.29L6.81,29.41L5.00,28.10L3.19,29.41L3.88,27.29L2.07,25.97L4.31,25.97ZM15.00,23.84L15.69,25.97L17.93,25.97L16.12,27.29L16.81,29.41L15.00,28.10L13.19,29.41L13.88,27.29L12.07,25.97L14.31,25.97ZM25.00,23.84L25.69,25.97L27.93,25.97L26.12,27.29L26.81,29.41L25.00,28.10L23.19,29.41L23.88,27.29L22.07,25.97L24.31,25.97ZM35.00,23.84L35.69,25.97L37.93,25.97L36.12,27.29L36.81,29.41L35.00,28.10L33.19,29.41L33.88,27.29L32.07,25.97L34.31,25.97ZM45.00,23.84L45.69,25.97L47.93,25.97L46.12,27.29L46.81,29.41L45.00,28.10L43.19,29.41L43.88,27.29L42.07,25.97L44.31,25.97ZM55.00,23.84L55.69,25.97L57.93,25.97L56.12,27.29L56.81,29.41L55.00,28.10L53.19,29.41L53.88,27.29L52.07,25.97L54.31,25.97ZM10.00,29.23L10.69,31.36L12.93,31.36L11.12,32.67L11.81,34.80L10.00,33.48L8.19,34.80L8.88,32.67L7.07,31.36L9.31,31.36ZM20.00,29.23L20.69,31.36L22.93,31.36L21.12,32.67L21.81,34.80L20.00,33.48L18.19,34.80L18.88,32.67L17.07,31.36L19.31,31.36ZM30.00,29.23L30.69,31.36L32.93,31.36L31.12,32.67L31.81,34.80L30.00,33.48L28.19,34.80L28.88,32.67L27.07,31.36L29.31,31.36ZM40.00,29.23L40.69,31.36L42.93,31.36L41.12,32.67L41.81,34.80L40.00,33.48L38.19,34.80L38.88,32.67L37.07,31.36L39.31,31.36ZM50.00,29.23L50.69,31.36L52.93,31.36L51.12,32.67L51.81,34.80L50.00,33.48L48.19,34.80L48.88,32.67L47.07,31.36L49.31,31.36ZM5.00,34.61L5.69,36.74L7.93,36.74L6.12,38.06L6.81,40.18L5.00,38.87L3.19,40.18L3.88,38.06L2.07,36.74L4.31,36.74ZM15.00,34.61L15.69,36.74L17.93,36.74L16.12,38.06L16.81,40.18L15.00,38.87L13.19,40.18L13.88,38.06L12.07,36.74L14.31,36.74ZM25.00,34.61L25.69,36.74L27.93,36.74L26.12,38.06L26.81,40.18L25.00,38.87L23.19,40.18L23.88,38.06L22.07,36.74L24.31,36.74ZM35.00,34.61L35.69,36.74L37.93,36.74L36.12,38.06L36.81,40.18L35.00,38.87L33.19,40.18L33.88,38.06L32.07,36.74L34.31,36.74ZM45.00,34.61L45.69,36.74L47.93,36.74L46.12,38.06L46.81,40.18L45.00,38.87L43.19,40.18L43.88,38.06L42.07,36.74L44.31,36.74ZM55.00,34.61L55.69,36.74L57.93,36.74L56.12,38.06L56.81,40.18L55.00,38.87L53.19,40.18L53.88,38.06L52.07,36.74L54.31,36.74ZM10.00,40.00L10.69,42.13L12.93,42.13L11.12,43.44L11.81,45.57L10.00,44.25L8.19,45.57L8.88,43.44L7.07,42.13L9.31,42.13ZM20.00,40.00L20.69,42.13L22.93,42.13L21.12,43.44L21.81,45.57L20.00,44.25L18.19,45.57L18.88,43.44L17.07,42.13L19.31,42.13ZM30.00,40.00L30.69,42.13L32.93,42.13L31.12,43.44L31.81,45.57L30.00,44.25L28.19,45.57L28.88,43.44L27.07,42.13L29.31,42.13ZM40.00,40.00L40.69,42.13L42.93,42.13L41.12,43.44L41.81,45.57L40.00,44.25L38.19,45.57L38.88,43.44L37.07,42.13L39.31,42.13ZM50.00,40.00L50.69,42.13L52.93,42.13L51.12,43.44L51.81,45.57L50.00,44.25L48.19,45.57L48.88,43.44L47.07,42.13L49.31,42.13ZM5.00,45.38L5.69,47.51L7.93,47.51L6.12,48.83L6.81,50.95L5.00,49.64L3.19,50.95L3.88,48.83L2.07,47.51L4.31,47.51ZM15.00,45.38L15.69,47.51L17.93,47.51L16.12,48.83L16.81,50.95L15.00,49.64L13.19,50.95L13.88,48.83L12.07,47.51L14.31,47.51ZM25.00,45.38L25.69,47.51L27.93,47.51L26.12,48.83L26.81,50.95L25.00,49.64L23.19,50.95L23.88,48.83L22.07,47.51L24.31,47.51ZM35.00,45.38L35.69,47.51L37.93,47.51L36.12,48.83L36.81,50.95L35.00,49.64L33.19,50.95L33.88,48.83L32.07,47.51L34.31,47.51ZM45.00,45.38L45.69,47.51L47.93,47.51L46.12,48.83L46.81,50.95L45.00,49.64L43.19,50.95L43.88,48.83L42.07,47.51L44.31,47.51ZM55.00,45.38L55.69,47.51L57.93,47.51L56.12,48.83L56.81,50.95L55.00,49.64L53.19,50.95L53.88,48.83L52.07,47.51L54.31,47.51Z"/></svg></div>
+<p class="kicker" style="position:relative">Questions and discussion</p>
+<p class="thanks" style="position:relative">Thank you</p>
+<p class="sub" style="position:relative;max-width:1150px">To Health Security Partners for the trust and guidance, to our speakers, and to the 29 colleagues who gave two days to this work.</p>
+<p class="meta" style="position:relative">Prof. Dr. Ahmet Altun · aaltun@cumhuriyet.edu.tr · Department of Pharmacology, Faculty of Medicine, Sivas Cumhuriyet University</p>
+<div class="logobar" style="position:relative"><img class="r" src="/sunumlar/_media/091e01bc3091d38a.png" alt="Sivas Cumhuriyet University"><img class="w" src="/sunumlar/_media/314c07812bd33574.png" alt="Health Security Partners"><img class="r" src="/sunumlar/_media/4dab2a557c9589ec.png" alt="CÜTAM"></div>
+<aside>Open for questions.</aside>
+</section>
+</div>
+<script src="/sunumlar/_player/player.js?v=2"></script>
+</body>
+</html>

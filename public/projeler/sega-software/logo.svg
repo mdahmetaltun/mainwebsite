@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="SEGA Software · Skill Tracker">
+  <defs>
+    <linearGradient id="st-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FBF7EE"/>
+      <stop offset="1" stop-color="#ECE3D0"/>
+    </linearGradient>
+    <linearGradient id="st-leaf1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1E7B85"/>
+      <stop offset="1" stop-color="#0D4F5C"/>
+    </linearGradient>
+    <linearGradient id="st-leaf2" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#0E5A6A"/>
+      <stop offset="1" stop-color="#2FA38F"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#st-bg)"/>
+  <path d="M64 98V56" stroke="#0D4F5C" stroke-width="8.5" stroke-linecap="round"/>
+  <path d="M64 62C64 42 48 28 28 30C28 50 42 64 64 62Z" fill="url(#st-leaf1)"/>
+  <path d="M64 58C64 36 80 24 100 26C100 46 86 60 64 58Z" fill="url(#st-leaf2)"/>
+  <circle cx="64" cy="98" r="4.5" fill="#2FA38F"/>
+</svg>

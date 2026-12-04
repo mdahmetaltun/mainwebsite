@@ -1,0 +1,58 @@
+{
+ "v": 4,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-10-21T11:30:00Z"
+ },
+ "lists": "css",
+ "title": "HelixLab CSF Exercise · v2",
+ "order": [
+  "cover",
+  "film",
+  "mission",
+  "helix",
+  "injects",
+  "roles",
+  "k-go",
+  "clock",
+  "scope",
+  "rate",
+  "worksheet",
+  "tool",
+  "plan",
+  "pitch",
+  "debrief",
+  "close",
+  "refs",
+  "thanks"
+ ],
+ "sections": {
+  "s1": {
+   "description": "Mission and scenario",
+   "start": "cover"
+  },
+  "s2": {
+   "description": "Running the exercise",
+   "start": "clock"
+  },
+  "s3": {
+   "description": "Presenting and debrief",
+   "start": "pitch"
+  }
+ },
+ "faces": {
+  "source-serif-4": {
+   "family": "Source Serif 4",
+   "href": "https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400..700&display=swap"
+  },
+  "ibm-plex-sans": {
+   "family": "IBM Plex Sans",
+   "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+  },
+  "ibm-plex-mono": {
+   "family": "IBM Plex Mono",
+   "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+  }
+ },
+ "designSystems": []
+}

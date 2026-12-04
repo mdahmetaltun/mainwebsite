@@ -1,0 +1,71 @@
+{
+ "v": 4,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-10-21T22:21:31Z"
+ },
+ "lists": "css",
+ "title": "Kurumsal Siber Güvenlik Altyapısı · v2 · TR",
+ "order": [
+  "cover",
+  "film",
+  "hse",
+  "lesson",
+  "layers",
+  "facility",
+  "phases",
+  "jewels",
+  "findings",
+  "schneier",
+  "se",
+  "pressures",
+  "k-build",
+  "arch",
+  "change",
+  "synnovis",
+  "telemetry",
+  "taxonomy",
+  "raci",
+  "golden",
+  "backup",
+  "maturity",
+  "sprint",
+  "metrics",
+  "takeaways",
+  "refs",
+  "thanks"
+ ],
+ "sections": {
+  "s1": {
+   "description": "Gerçek bir olay ve dersi",
+   "start": "cover"
+  },
+  "s2": {
+   "description": "1. Aşama: birimi değerlendir",
+   "start": "facility"
+  },
+  "s3": {
+   "description": "2. Aşama: kur, müdahale et ve kurtar",
+   "start": "arch"
+  },
+  "s4": {
+   "description": "Yarın başlayın",
+   "start": "maturity"
+  }
+ },
+ "faces": {
+  "source-serif-4": {
+   "family": "Source Serif 4",
+   "href": "https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400..700&display=swap"
+  },
+  "ibm-plex-sans": {
+   "family": "IBM Plex Sans",
+   "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+  },
+  "ibm-plex-mono": {
+   "family": "IBM Plex Mono",
+   "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+  }
+ },
+ "designSystems": []
+}

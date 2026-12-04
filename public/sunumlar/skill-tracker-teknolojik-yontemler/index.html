@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skill Tracker: Teknolojik Yöntemler · Ahmet Altun</title>
+<meta name="description" content="Tıp eğitimi semineri">
+<meta property="og:title" content="Skill Tracker: Teknolojik Yöntemler">
+<meta property="og:description" content="Tıp eğitimi semineri">
+<meta property="og:image" content="/sunumlar/skill-tracker-teknolojik-yontemler/cover.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500..700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="/sunumlar/_player/player.css">
+<style>
+</style>
+</head>
+<body class="ds-body ds-inline" data-back="/#sunumlar">
+<div id="ds-stage">
+<section id="cover" data-transition="fade" style="background:#12325A; color:#EEF5FB; font-family:'Nunito Sans', Arial, sans-serif; padding:128px; display:flex; flex-direction:column; justify-content:space-between">
+<img src="/sunumlar/_media/a53df7f50d9286ea.png" alt="Skill Tracker logosu" style="position:absolute; left:1300px; top:300px; width:480px; height:480px; object-fit:contain">
+<p style="width:1100px; font-size:26px; line-height:1.4; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#9CC8E6">Panel · Yetkinlik Temelli Eğitime Hazır Olmayan Ülkelerde Dönüşüm Nasıl Gerçekleşmeli</p>
+<div style="display:flex; flex-direction:column; gap:24px; width:1100px">
+<p style="font-size:32px; font-weight:700; color:#FFBE55">2 · Teknolojik Yöntemler</p>
+<h1 style="font-family:'Quicksand', Verdana, sans-serif; font-size:120px; font-weight:700; line-height:1.05; color:#F4F8FB">Skill Tracker</h1>
+<p style="font-size:44px; line-height:1.25; color:#C9DDEE">Yetkinliği kayda, kaydı veriye dönüştürmek</p>
+</div>
+<p style="font-size:26px; color:#9CC8E6">[Ad Soyad] · [Kurum] · [Tarih]</p>
+<aside>Panelin ikinci başlığı olan teknolojik yöntemleri, geliştirdiğimiz Skill Tracker uygulaması üzerinden anlatacağım. Ana fikir: teknoloji, yetkinlik temelli eğitimin en zayıf halkası olan kayıt ve kanıt zincirini güçlendirebilir.</aside>
+</section>
+<section id="problem" data-transition="fade" style="background:#F4F8FB; color:#14263F; font-family:'Nunito Sans', Arial, sans-serif; padding:128px; display:flex; flex-direction:column; gap:56px">
+<div style="display:flex; flex-direction:column; gap:16px">
+<p style="font-size:26px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#1A6A86">Başlangıç noktası</p>
+<h2 style="font-family:'Quicksand', Verdana, sans-serif; font-size:72px; font-weight:700; line-height:1.1; color:#12325A">Yetkinlik tanımlı, ama izi yok</h2>
+</div>
+<div style="display:flex; gap:32px">
+<div style="flex:1; display:flex; flex-direction:column; gap:16px; background:#FDFEFF; border:1px solid #D3E1EC; border-radius:20px; padding:40px"><x-icon name="Book" style="color:#1A6A86; width:48px; height:48px" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></x-icon><h3 style="font-family:'Quicksand', Verdana, sans-serif; font-size:36px; font-weight:700; line-height:1.15; color:#12325A">Kâğıt karneler</h3><p style="font-size:28px; line-height:1.4; color:#4A5B70">İmzalar dağınık; kayıt kaybolur, denetlenemez.</p></div>
+<div style="flex:1; display:flex; flex-direction:column; gap:16px; background:#FDFEFF; border:1px solid #D3E1EC; border-radius:20px; padding:40px"><x-icon name="Warning" style="color:#1A6A86; width:48px; height:48px" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></x-icon><h3 style="font-family:'Quicksand', Verdana, sans-serif; font-size:36px; font-weight:700; line-height:1.15; color:#12325A">Belirsiz ölçüt</h3><p style="font-size:28px; line-height:1.4; color:#4A5B70">Aynı beceri, her eğitmende farklı bir not alır.</p></div>
+<div style="flex:1; display:flex; flex-direction:column; gap:16px; background:#FDFEFF; border:1px solid #D3E1EC; border-radius:20px; padding:40px"><x-icon name="Clock" style="color:#1A6A86; width:48px; height:48px" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></x-icon><h3 style="font-family:'Quicksand', Verdana, sans-serif; font-size:36px; font-weight:700; line-height:1.15; color:#12325A">Geç geri bildirim</h3><p style="font-size:28px; line-height:1.4; color:#4A5B70">Öğrenci eksiğini çoğu zaman staj bittikten sonra öğrenir.</p></div>
+<div style="flex:1; display:flex; flex-direction:column; gap:16px; background:#FDFEFF; border:1px solid #D3E1EC; border-radius:20px; padding:40px"><x-icon name="Users" style="color:#1A6A86; width:48px; height:48px" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></x-icon><h3 style="font-family:'Quicksand', Verdana, sans-serif; font-size:36px; font-weight:700; line-height:1.15; color:#12325A">Görünmeyen tutum</h3><p style="font-size:28px; line-height:1.4; color:#4A5B70">Liderlik, iletişim, sorumluluk hiç kayda geçmez.</p></div>
+</div>
+<p style="font-family:'Quicksand', Verdana, sans-serif; font-size:40px; font-weight:600; line-height:1.3; color:#12325A; border-left:6px solid #5BADDB; padding:8px 0px 8px 32px">Eksik olan çoğu zaman müfredat değil; becerinin yapıldığını gösteren kanıt zinciridir.</p>
+<aside>Hazır olmayan sistemlerde çekirdek programlar çoğu zaman kâğıt üzerinde var. Sorun, becerinin gerçekten yapıldığını, kim tarafından ve hangi düzeyde değerlendirildiğini gösteren bir kaydın olmaması.</aside>
+</section>
+<section id="levers" data-transition="fade" style="background:#E8F1F8; color:#14263F; font-family:'Nunito Sans', Arial, sans-serif; padding:128px; display:flex; flex-direction:column; gap:56px">
+<div style="display:flex; flex-direction:column; gap:16px">
+<p style="font-size:26px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#1A6A86">Teknoloji ne yapabilir?</p>
+<h2 style="font-family:'Quicksand', Verdana, sans-serif; font-size:72px; font-weight:700; line-height:1.1; color:#12325A">Üç kaldıraç</h2>
+</div>
+<div style="display:flex; gap:64px; flex:1">
+<div style="flex:1; display:flex; flex-direction:column; gap:20px; border-top:4px solid #12325A; padding-top:32px"><p style="font-family:'Quicksand', Verdana, sans-serif; font-size:120px; font-weight:700; line-height:1; color:#1A6A86">01</p><h3 style="font-family:'Quicksand', Verdana, sans-serif; font-size:44px; font-weight:700; color:#12325A">Standartlaştır</h3><p style="font-size:30px; line-height:1.4; color:#4A5B70">Ulusal çekirdek programa (UÇEP-2020) dayanan ortak bir beceri havuzu.</p></div>
+<div style="flex:1; display:flex; flex-direction:column; gap:20px; border-top:4px solid #12325A; padding-top:32px"><p style="font-family:'Quicksand', Verdana, sans-serif; font-size:120px; font-weight:700; line-height:1; color:#1A6A86">02</p><h3 style="font-family:'Quicksand', Verdana, sans-serif; font-size:44px; font-weight:700; color:#12325A">Belgele</h3><p style="font-size:30px; line-height:1.4; color:#4A5B70">Her beceri kanıt, onam ve eğitmen onayıyla kayda geçer.</p></div>
+<div style="flex:1; display:flex; flex-direction:column; gap:20px; border-top:4px solid #12325A; padding-top:32px"><p style="font-family:'Quicksand', Verdana, sans-serif; font-size:120px; font-weight:700; line-height:1; color:#1A6A86">03</p><h3 style="font-family:'Quicksand', Verdana, sans-serif; font-size:44px; font-weight:700; color:#12325A">Ölç</h3><p style="font-size:30px; line-height:1.4; color:#4A5B70">Rubrik puanları, rozetler ve raporlarla gelişim görünür olur.</p></div>
+</div>
+<aside>Teknolojiyi amaç değil kaldıraç olarak görüyorum. Skill Tracker bu üç işi aynı anda yapmak için tasarlandı: ortak dil, kanıt ve ölçüm.</aside>
+</section>
+<section id="glance" data-transition="fade" style="background:#12325A; color:#EEF5FB; font-family:'Nunito Sans', Arial, sans-serif; padding:128px; display:flex; flex-direction:row; gap:96px; align-items:center">
+<img src="/sunumlar/_media/e2526f075e5fb580.png" alt="Skill Tracker açılış ekranı" style="width:360px; height:780px; object-fit:cover; border-radius:44px; border:6px solid #2B5285">
+<div style="flex:1; display:flex; flex-direction:column; gap:40px">
+<div style="display:flex; flex-direction:column; gap:16px"><p style="font-size:26px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#FFBE55">Uygulama</p><h2 style="font-family:'Quicksand', Verdana, sans-serif; font-size:72px; font-weight:700; line-height:1.1; color:#F4F8FB">Skill Tracker bir bakışta</h2></div>
+<p style="font-size:32px; line-height:1.45; color:#C9DDEE">Sağlık bilimleri öğrencilerinin klinik becerilerini, eğitmen onayıyla kayda geçiren mobil uygulama. iOS ve Android’de çalışır.</p>
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:36px">
+<div style="display:flex; gap:20px; align-items:center"><x-icon name="Verified" style="color:#FFBE55; width:48px; height:48px" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 1.8 3-.2.9 2.9 2.5 1.7-1 2.8 1 2.8-2.5 1.7-.9 2.9-3-.2L12 22l-2.4-1.8-3 .2-.9-2.9-2.5-1.7 1-2.8-1-2.8 2.5-1.7.9-2.9 3 .2z"/><path d="m9 12 2 2 4-4"/></svg></x-icon><p style="font-size:30px; line-height:1.3; color:#EEF5FB">UÇEP-2020 tabanlı beceri havuzu</p></div>
+<div style="display:flex; gap:20px; align-items:center"><x-icon name="Users" style="color:#FFBE55; width:48px; height:48px" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></x-icon><p style="font-size:30px; line-height:1.3; color:#EEF5FB">Öğrenci ve eğitmen için ayrı giriş</p></div>
+<div style="display:flex; gap:20px; align-items:center"><x-icon name="GraduationCap" style="color:#FFBE55; width:48px; height:48px" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></x-icon><p style="font-size:30px; line-height:1.3; color:#EEF5FB">Üniversite › fakülte › bölüm yapısı</p></div>
+<div style="display:flex; gap:20px; align-items:center"><x-icon name="Globe" style="color:#FFBE55; width:48px; height:48px" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></x-icon><p style="font-size:30px; line-height:1.3; color:#EEF5FB">Türkçe ve İngilizce arayüz</p></div>
+</div>
+</div>
+<aside>Uygulamanın kısa tanıtımı. Birden fazla üniversite, fakülte ve bölüm aynı sistemi kullanabiliyor; öğrenci ve eğitmen aynı uygulamaya farklı rollerle giriyor. [Kullanıcı ve kurum sayısı varsa burada söyle.]</aside>
+</section>
+<section id="flow" data-transition="fade" style="background:#F4F8FB; color:#14263F; font-family:'Nunito Sans', Arial, sans-serif; padding:128px; display:flex; flex-direction:column; gap:56px">
+<div style="display:flex; flex-direction:column; gap:16px">
+<p style="font-size:26px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#1A6A86">Çekirdek akış</p>
+<h2 style="font-family:'Quicksand', Verdana, sans-serif; font-size:72px; font-weight:700; line-height:1.1; color:#12325A">Bir becerinin yolculuğu</h2>
+</div>
+<div style="display:flex; gap:16px; align-items:stretch">
+<div style="flex:1; display:flex; flex-direction:column; gap:16px; background:#FDFEFF; border:1px solid #D3E1EC; border-radius:20px; padding:32px"><p style="font-family:'Quicksand', Verdana, sans-serif; font-size:32px; font-weight:700; background:#12325A; color:#F4F8FB; width:64px; height:64px; line-height:2; text-align:center; border-radius:50%; align-self:start">1</p><h3 style="font-family:'Quicksand', Verdana, sans-serif; font-size:32px; font-weight:700; line-height:1.15; color:#12325A">Beceriyi seç</h3><p style="font-size:26px; line-height:1.4; color:#4A5B70">Stajın beceri listesinden yapılanı işaretle.</p></div>
+<x-shape kind="arrow-right" style="background:#5BADDB; width:40px; height:24px; align-self:center"></x-shape>
+<div style="flex:1; display:flex; flex-direction:column; gap:16px; background:#FDFEFF; border:1px solid #D3E1EC; border-radius:20px; padding:32px"><p style="font-family:'Quicksand', Verdana, sans-serif; font-size:32px; font-weight:700; background:#12325A; color:#F4F8FB; width:64px; height:64px; line-height:2; text-align:center; border-radius:50%; align-self:start">2</p><h3 style="font-family:'Quicksand', Verdana, sans-serif; font-size:32px; font-weight:700; line-height:1.15; color:#12325A">Adımları kontrol et</h3><p style="font-size:26px; line-height:1.4; color:#4A5B70">Her adımın gereksinim listesini tamamla.</p></div>
+<x-shape kind="arrow-right" style="background:#5BADDB; width:40px; height:24px; align-self:center"></x-shape>
+<div style="flex:1; display:flex; flex-direction:column; gap:16px; background:#FDFEFF; border:1px solid #D3E1EC; border-radius:20px; padding:32px"><p style="font-family:'Quicksand', Verdana, sans-serif; font-size:32px; font-weight:700; background:#12325A; color:#F4F8FB; width:64px; height:64px; line-height:2; text-align:center; border-radius:50%; align-self:start">3</p><h3 style="font-family:'Quicksand', Verdana, sans-serif; font-size:32px; font-weight:700; line-height:1.15; color:#12325A">Kanıt ve onam ekle</h3><p style="font-size:26px; line-height:1.4; color:#4A5B70">Fotoğraf, belge no ve hasta onamı.</p></div>
+<x-shape kind="arrow-right" style="background:#5BADDB; width:40px; height:24px; align-self:center"></x-shape>
+<div style="flex:1; display:flex; flex-direction:column; gap:16px; background:#FDFEFF; border:1px solid #D3E1EC; border-radius:20px; padding:32px"><p style="font-family:'Quicksand', Verdana, sans-serif; font-size:32px; font-weight:700; background:#12325A; color:#F4F8FB; width:64px; height:64px; line-height:2; text-align:center; border-radius:50%; align-self:start">4</p><h3 style="font-family:'Quicksand', Verdana, sans-serif; font-size:32px; font-weight:700; line-height:1.15; color:#12325A">Onaya gönder</h3><p style="font-size:26px; line-height:1.4; color:#4A5B70">Eğitmeni seç, beceri onay kuyruğuna düşer.</p></div>
+<x-shape kind="arrow-right" style="background:#5BADDB; width:40px; height:24px; align-self:center"></x-shape>
+<div style="flex:1; display:flex; flex-direction:column; gap:16px; background:#FDFEFF; border:1px solid #D3E1EC; border-radius:20px; padding:32px"><p style="font-family:'Quicksand', Verdana, sans-serif; font-size:32px; font-weight:700; background:#12325A; color:#F4F8FB; width:64px; height:64px; line-height:2; text-align:center; border-radius:50%; align-self:start">5</p><h3 style="font-family:'Quicksand', Verdana, sans-serif; font-size:32px; font-weight:700; line-height:1.15; color:#12325A">Onay ya da ret</h3><p style="font-size:26px; line-height:1.4; color:#4A5B70">Sonuç anlık bildirimle öğrenciye döner.</p></div>
+</div>
+<div style="display:flex; gap:24px; align-items:center; background:#E8F1F8; border-radius:16px; padding:32px 40px">
+<x-icon name="CheckCircle" style="color:#1A6A86; width:48px; height:48px" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></x-icon>
+<p style="font-size:30px; line-height:1.4; color:#14263F"><b>Eğitmen tarafında:</b> bekleyen beceriler → kanıtı görüntüle → her adımı rubrikle puanla → onayla ya da reddet.</p>
+</div>
+<aside>Öğrenci tarafı beş adım. Kritik nokta dördüncü adım: beceri doğrudan belirli bir eğitmenin onay kuyruğuna düşüyor, kâğıt imza peşinde koşmak yok. Hasta bilgisinde belge numarası isteğe bağlı; onam ayrıca fotoğrafla eklenebiliyor.</aside>
+</section>
+<section id="measure" data-transition="fade" style="background:#E8F1F8; color:#14263F; font-family:'Nunito Sans', Arial, sans-serif; padding:128px; display:flex; flex-direction:column; gap:56px">
+<div style="display:flex; flex-direction:column; gap:16px">
+<p style="font-size:26px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#1A6A86">Ölçme</p>
+<h2 style="font-family:'Quicksand', Verdana, sans-serif; font-size:72px; font-weight:700; line-height:1.1; color:#12325A">Adım adım rubrik, tek bir seviye</h2>
+</div>
+<div style="display:flex; gap:56px; align-items:center">
+<div style="width:620px; display:flex; flex-direction:column; gap:16px">
+<h3 style="font-family:'Quicksand', Verdana, sans-serif; font-size:32px; font-weight:700; color:#12325A">Her adım dört düzeyden biriyle puanlanır</h3>
+<div style="display:flex; gap:20px; align-items:center; background:#FDFEFF; border-radius:14px; padding:18px 24px"><p style="font-family:'Quicksand', Verdana, sans-serif; font-size:28px; font-weight:700; background:#12325A; color:#F4F8FB; width:52px; height:52px; line-height:1.86; text-align:center; border-radius:50%">1</p><p style="font-size:30px; color:#14263F">Başlangıç</p></div>
+<div style="display:flex; gap:20px; align-items:center; background:#FDFEFF; border-radius:14px; padding:18px 24px"><p style="font-family:'Quicksand', Verdana, sans-serif; font-size:28px; font-weight:700; background:#12325A; color:#F4F8FB; width:52px; height:52px; line-height:1.86; text-align:center; border-radius:50%">2</p><p style="font-size:30px; color:#14263F">İyileştirme gerekiyor</p></div>
+<div style="display:flex; gap:20px; align-items:center; background:#FDFEFF; border-radius:14px; padding:18px 24px"><p style="font-family:'Quicksand', Verdana, sans-serif; font-size:28px; font-weight:700; background:#12325A; color:#F4F8FB; width:52px; height:52px; line-height:1.86; text-align:center; border-radius:50%">3</p><p style="font-size:30px; color:#14263F">Kabul edilebilir</p></div>
+<div style="display:flex; gap:20px; align-items:center; background:#FDFEFF; border-radius:14px; padding:18px 24px"><p style="font-family:'Quicksand', Verdana, sans-serif; font-size:28px; font-weight:700; background:#12325A; color:#F4F8FB; width:52px; height:52px; line-height:1.86; text-align:center; border-radius:50%">4</p><p style="font-size:30px; color:#14263F">Örnek gösterilebilir</p></div>
+</div>
+<x-shape kind="arrow-right" style="background:#5BADDB; width:72px; height:40px"></x-shape>
+<div style="flex:1; display:flex; flex-direction:column; gap:16px">
+<h3 style="font-family:'Quicksand', Verdana, sans-serif; font-size:32px; font-weight:700; color:#12325A">Puan 0–100 arası, seviyeye çevrilir</h3>
+<div style="display:flex; gap:24px; align-items:center"><p style="width:130px; font-size:28px; font-weight:700; color:#12325A">0–40</p><div style="display:flex; align-items:center; border-radius:12px; padding:16px 24px; width:340px; background:#CFE3F1"><p style="font-size:28px; font-weight:700; color:#12325A">Gözlemci</p></div></div>
+<div style="display:flex; gap:24px; align-items:center"><p style="width:130px; font-size:28px; font-weight:700; color:#12325A">41–60</p><div style="display:flex; align-items:center; border-radius:12px; padding:16px 24px; width:440px; background:#8FC3E3"><p style="font-size:28px; font-weight:700; color:#12325A">Çırak</p></div></div>
+<div style="display:flex; gap:24px; align-items:center"><p style="width:130px; font-size:28px; font-weight:700; color:#12325A">61–80</p><div style="display:flex; align-items:center; border-radius:12px; padding:16px 24px; width:540px; background:#2F7DAF"><p style="font-size:28px; font-weight:700; color:#FDFEFF">Uygulayıcı</p></div></div>
+<div style="display:flex; gap:24px; align-items:center"><p style="width:130px; font-size:28px; font-weight:700; color:#12325A">81–100</p><div style="display:flex; align-items:center; border-radius:12px; padding:16px 24px; width:640px; background:#12325A"><p style="font-size:28px; font-weight:700; color:#FDFEFF">Uzman öğrenci</p></div></div>
+<p style="font-size:26px; line-height:1.4; color:#4A5B70">Puan = kazanılan düzeyler ÷ (adım sayısı × 4) × 100</p>
+</div>
+</div>
+<aside>Eğitmen beceriyi bütün olarak değil, adım adım puanlıyor. Dört düzeyli rubrik, “yaptı / yapmadı” ikiliğinden çıkarıp gelişimi görünür kılıyor. Adım puanları birleşip 0–100 arası bir skora, oradan da dört seviyeden birine dönüşüyor.</aside>
+</section>
+<section id="badges" data-transition="fade" style="background:#12325A; color:#EEF5FB; font-family:'Nunito Sans', Arial, sans-serif; padding:128px; display:flex; flex-direction:row; gap:96px; align-items:center">
+<div style="flex:1; display:flex; flex-direction:column; gap:40px">
+<div style="display:flex; flex-direction:column; gap:16px"><p style="font-size:26px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#FFBE55">Tutum ve davranış</p><h2 style="font-family:'Quicksand', Verdana, sans-serif; font-size:72px; font-weight:700; line-height:1.1; color:#F4F8FB">Rozetler</h2></div>
+<p style="font-size:34px; line-height:1.4; color:#EEF5FB">Liderlik, ekip çalışması, sorumluluk… Beceri listesine sığmayan davranışlar da kayda geçer.</p>
+<ul style="font-size:30px; line-height:1.5; color:#C9DDEE">
+<li>Eğitmen öğrenciyi klinikte gözlemler</li>
+<li>Rozet gereksinimini seçer ve rozeti verir</li>
+<li>Öğrenci rozetlerini profilinde toplar; dağılım radar grafikte izlenir</li>
+</ul>
+</div>
+<div style="display:flex; gap:40px; align-items:end">
+<div style="display:flex; flex-direction:column; gap:20px; align-items:center"><img src="/sunumlar/_media/85cc930bc8790e40.png" alt="Bronz rozet" style="width:180px; height:208px; object-fit:contain"><p style="font-size:28px; font-weight:700; color:#C9DDEE">Bronz</p></div>
+<div style="display:flex; flex-direction:column; gap:20px; align-items:center"><img src="/sunumlar/_media/b0d9c2e4872d4347.png" alt="Gümüş rozet" style="width:200px; height:231px; object-fit:contain"><p style="font-size:28px; font-weight:700; color:#C9DDEE">Gümüş</p></div>
+<div style="display:flex; flex-direction:column; gap:20px; align-items:center"><img src="/sunumlar/_media/16b807f48a5f2db7.png" alt="Altın rozet" style="width:220px; height:254px; object-fit:contain"><p style="font-size:28px; font-weight:700; color:#FFBE55">Altın</p></div>
+</div>
+<aside>Yetkinlik yalnızca psikomotor beceri değil. Tutum ve davranışı da görünür kılmak için rozet sistemi var. Eğitmen belirli bir gereksinimi seçip rozeti veriyor; öğrenci bunu profilinde görüyor.</aside>
+</section>
+<section id="reports" data-transition="fade" style="background:#F4F8FB; color:#14263F; font-family:'Nunito Sans', Arial, sans-serif; padding:128px; display:flex; flex-direction:column; gap:56px">
+<div style="display:flex; flex-direction:column; gap:16px">
+<p style="font-size:26px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#1A6A86">Geri bildirim</p>
+<h2 style="font-family:'Quicksand', Verdana, sans-serif; font-size:72px; font-weight:700; line-height:1.1; color:#12325A">Veri, öğrenciye geri döner</h2>
+</div>
+<div style="display:flex; gap:40px; flex:1">
+<div style="flex:6; display:flex; flex-direction:column; gap:24px; background:#FDFEFF; border:1px solid #D3E1EC; border-radius:20px; padding:48px">
+<x-icon name="Chart" style="color:#1A6A86; width:56px; height:56px" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></x-icon>
+<h3 style="font-family:'Quicksand', Verdana, sans-serif; font-size:44px; font-weight:700; color:#12325A">Kişisel gelişim raporu</h3>
+<ul style="font-size:30px; line-height:1.55; color:#4A5B70">
+<li>Ortalama puan ve tekrar sayısı</li>
+<li>Hedef tekrara göre ilerleme</li>
+<li>En güçlü üç ve en zayıf üç beceri</li>
+<li>Çalışma süresi analizi</li>
+</ul>
+</div>
+<div style="flex:5; display:flex; flex-direction:column; gap:24px; background:#12325A; border-radius:20px; padding:48px">
+<x-icon name="Chat" style="color:#FFBE55; width:56px; height:56px" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></x-icon>
+<h3 style="font-family:'Quicksand', Verdana, sans-serif; font-size:44px; font-weight:700; color:#F4F8FB">Yapay zekâ yorumu</h3>
+<p style="font-size:30px; line-height:1.45; color:#C9DDEE">Öğrenci tek dokunuşla yorum ister. Beceri, rozet, koleksiyon ve konu raporları için kişisel geri bildirim üretilir.</p>
+<p style="font-size:30px; line-height:1.45; font-style:italic; color:#FFBE55">Eğitmenin yerine geçmez; iki görüşme arasındaki boşluğu doldurur.</p>
+</div>
+</div>
+<aside>Toplanan veri yalnızca kurum için değil, öğrenci için de anlamlı olmalı. Rapor ekranı güçlü ve zayıf becerileri gösteriyor. Yapay zekâ yorumu, eğitmen zamanının kısıtlı olduğu sistemlerde geri bildirim açığını kapatmaya yardım ediyor.</aside>
+</section>
+<section id="learning" data-transition="fade" style="background:#E8F1F8; color:#14263F; font-family:'Nunito Sans', Arial, sans-serif; padding:128px; display:flex; flex-direction:column; gap:56px">
+<div style="display:flex; flex-direction:column; gap:16px">
+<p style="font-size:26px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#1A6A86">Öğrenme katmanı</p>
+<h2 style="font-family:'Quicksand', Verdana, sans-serif; font-size:72px; font-weight:700; line-height:1.1; color:#12325A">Kayıttan fazlası: çalışmayı destekler</h2>
+</div>
+<div style="display:flex; gap:32px; flex:1">
+<div style="flex:1; display:flex; flex-direction:column; gap:16px; background:#FDFEFF; border:1px solid #D3E1EC; border-radius:20px; padding:40px"><x-icon name="Book" style="color:#1A6A86; width:52px; height:52px" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></x-icon><h3 style="font-family:'Quicksand', Verdana, sans-serif; font-size:36px; font-weight:700; line-height:1.15; color:#12325A">Ezber kartları</h3><ul style="font-size:28px; line-height:1.5; color:#4A5B70"><li>Kendi koleksiyonunu oluştur</li><li>Sağa kaydır: öğrendim; sola: tekrar</li><li>Genel koleksiyonları kopyala, paylaş</li></ul></div>
+<div style="flex:1; display:flex; flex-direction:column; gap:16px; background:#FDFEFF; border:1px solid #D3E1EC; border-radius:20px; padding:40px"><x-icon name="Users" style="color:#1A6A86; width:52px; height:52px" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></x-icon><h3 style="font-family:'Quicksand', Verdana, sans-serif; font-size:36px; font-weight:700; line-height:1.15; color:#12325A">Çalışma odaları</h3><ul style="font-size:28px; line-height:1.5; color:#4A5B70"><li>Davet linkiyle katıl</li><li>Konu aç, dosya paylaş</li><li>Aynı konuyu çalışanları gör</li></ul></div>
+<div style="flex:1; display:flex; flex-direction:column; gap:16px; background:#FDFEFF; border:1px solid #D3E1EC; border-radius:20px; padding:40px"><x-icon name="Clock" style="color:#1A6A86; width:52px; height:52px" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></x-icon><h3 style="font-family:'Quicksand', Verdana, sans-serif; font-size:36px; font-weight:700; line-height:1.15; color:#12325A">Çalışma programı</h3><ul style="font-size:28px; line-height:1.5; color:#4A5B70"><li>Sınav tarihi hatırlatıcıları</li><li>Günlük çalışma bildirimleri</li><li>Saat bazlı kilometre taşları</li></ul></div>
+</div>
+<aside>Öğrenci uygulamayı yalnızca onay almak için açarsa kullanım düşer. Ezber kartları, çalışma odaları ve çalışma programı uygulamayı günlük bir çalışma aracına dönüştürüyor; bu da veri sürekliliğini sağlıyor.</aside>
+</section>
+<section id="demo" data-transition="fade" style="background:#12325A; color:#EEF5FB; font-family:'Nunito Sans', Arial, sans-serif; padding:128px; display:flex; flex-direction:column; gap:56px">
+<div style="display:flex; flex-direction:column; gap:16px">
+<p style="font-size:26px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#FFBE55">Canlı demo</p>
+<h2 style="font-family:'Quicksand', Verdana, sans-serif; font-size:72px; font-weight:700; line-height:1.1; color:#F4F8FB">Uçtan uca, beş dakikada</h2>
+</div>
+<div style="display:flex; gap:32px; flex:1">
+<div style="flex:1; display:flex; flex-direction:column; gap:24px; background:#1C4474; border-radius:20px; padding:40px"><p style="font-family:'Quicksand', Verdana, sans-serif; font-size:40px; font-weight:700; color:#FFBE55">Öğrenci</p><ol style="font-size:30px; line-height:1.55; color:#C9DDEE"><li>Beceriyi seç</li><li>Adımları işaretle</li><li>Kanıt ekle, onaya gönder</li></ol></div>
+<div style="flex:1; display:flex; flex-direction:column; gap:24px; background:#1C4474; border-radius:20px; padding:40px"><p style="font-family:'Quicksand', Verdana, sans-serif; font-size:40px; font-weight:700; color:#FFBE55">Eğitmen</p><ol style="font-size:30px; line-height:1.55; color:#C9DDEE"><li>Bildirimi aç</li><li>Kanıtı incele</li><li>Rubrikle puanla, onayla</li></ol></div>
+<div style="flex:1; display:flex; flex-direction:column; gap:24px; background:#1C4474; border-radius:20px; padding:40px"><p style="font-family:'Quicksand', Verdana, sans-serif; font-size:40px; font-weight:700; color:#FFBE55">Rapor</p><ol style="font-size:30px; line-height:1.55; color:#C9DDEE"><li>Seviye ve puan</li><li>Güçlü ve zayıf beceriler</li><li>Yapay zekâ yorumu</li></ol></div>
+</div>
+<aside>Demo sırası: önce öğrenci hesabıyla bir beceri gönder, sonra eğitmen hesabına geçip onayla, son olarak öğrenci raporunu ve yapay zekâ yorumunu göster. İnternet sorununa karşı ekran kaydı yedeği hazır olsun.</aside>
+</section>
+<section id="decisions" data-transition="fade" style="background:#F4F8FB; color:#14263F; font-family:'Nunito Sans', Arial, sans-serif; padding:128px; display:flex; flex-direction:column; gap:56px">
+<div style="display:flex; flex-direction:column; gap:16px">
+<p style="font-size:26px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#1A6A86">Bağlama uyum</p>
+<h2 style="font-family:'Quicksand', Verdana, sans-serif; font-size:72px; font-weight:700; line-height:1.1; color:#12325A">Kısıtlara göre tasarım kararları</h2>
+</div>
+<table style="font-size:28px; color:#14263F; font-family:'Nunito Sans', Arial, sans-serif">
+<tr style="background:#12325A"><th style="width:34%; color:#F4F8FB; padding:20px 24px">Kısıt</th><th style="width:66%; color:#F4F8FB">Skill Tracker’daki karşılığı</th></tr>
+<tr><td><b>Ortak ölçüt yok</b></td><td>UÇEP-2020 tabanlı hazır beceri havuzu; kurumlar kendi becerilerini tanımlayabilir</td></tr>
+<tr style="background:#E8F1F8"><td><b>Eğitmen zamanı kısıtlı</b></td><td>Mobil onay kuyruğu ve anlık bildirim</td></tr>
+<tr><td><b>Pahalı altyapı</b></td><td>Öğrencinin kendi telefonu yeterli (iOS, Android)</td></tr>
+<tr style="background:#E8F1F8"><td><b>Kesintili bağlantı</b></td><td>Bağlantı durumu izlenir, kullanıcı anında bilgilendirilir</td></tr>
+<tr><td><b>Veri gizliliği</b></td><td>KVKK aydınlatma metni, hasta onamı, isteğe bağlı belge no</td></tr>
+<tr style="background:#E8F1F8"><td><b>Çok kurumlu yapı</b></td><td>Üniversite › fakülte › bölüm seçimi, iki dilli arayüz</td></tr>
+</table>
+<aside>Bu slayt panelin sorusuna doğrudan cevap: hazır olmayan bir sistemin tipik kısıtları ve her birine uygulamada verdiğimiz karşılık. Önemli nokta: yüksek maliyetli altyapı yerine öğrencinin cebindeki telefonu kullanmak.</aside>
+</section>
+<section id="roadmap" data-transition="fade" style="background:#12325A; color:#EEF5FB; font-family:'Nunito Sans', Arial, sans-serif; padding:128px; display:flex; flex-direction:column; gap:56px">
+<div style="display:flex; flex-direction:column; gap:16px">
+<p style="font-size:26px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#FFBE55">Öneri</p>
+<h2 style="font-family:'Quicksand', Verdana, sans-serif; font-size:72px; font-weight:700; line-height:1.1; color:#F4F8FB">Dönüşüm için dört adım</h2>
+</div>
+<div style="display:flex; gap:48px; flex:1">
+<div style="flex:1; display:flex; flex-direction:column; gap:20px; border-top:4px solid #FFBE55; padding-top:32px"><p style="font-family:'Quicksand', Verdana, sans-serif; font-size:96px; font-weight:700; line-height:1; color:#FFBE55">1</p><h3 style="font-family:'Quicksand', Verdana, sans-serif; font-size:40px; font-weight:700; color:#F4F8FB">Pilotla</h3><p style="font-size:30px; line-height:1.45; color:#C9DDEE">Tek bölüm, tek staj, küçük bir eğitmen grubu.</p></div>
+<div style="flex:1; display:flex; flex-direction:column; gap:20px; border-top:4px solid #FFBE55; padding-top:32px"><p style="font-family:'Quicksand', Verdana, sans-serif; font-size:96px; font-weight:700; line-height:1; color:#FFBE55">2</p><h3 style="font-family:'Quicksand', Verdana, sans-serif; font-size:40px; font-weight:700; color:#F4F8FB">Eğitmeni kazan</h3><p style="font-size:30px; line-height:1.45; color:#C9DDEE">Onay yükünü azalt, kısa bir kullanım eğitimi ver.</p></div>
+<div style="flex:1; display:flex; flex-direction:column; gap:20px; border-top:4px solid #FFBE55; padding-top:32px"><p style="font-family:'Quicksand', Verdana, sans-serif; font-size:96px; font-weight:700; line-height:1; color:#FFBE55">3</p><h3 style="font-family:'Quicksand', Verdana, sans-serif; font-size:40px; font-weight:700; color:#F4F8FB">Veriyle iyileştir</h3><p style="font-size:30px; line-height:1.45; color:#C9DDEE">Zayıf çıkan becerileri müfredata geri besle.</p></div>
+<div style="flex:1; display:flex; flex-direction:column; gap:20px; border-top:4px solid #FFBE55; padding-top:32px"><p style="font-family:'Quicksand', Verdana, sans-serif; font-size:96px; font-weight:700; line-height:1; color:#FFBE55">4</p><h3 style="font-family:'Quicksand', Verdana, sans-serif; font-size:40px; font-weight:700; color:#F4F8FB">Ölçekle</h3><p style="font-size:30px; line-height:1.45; color:#C9DDEE">Beceri havuzunu diğer fakültelere ve ülkelere uyarla.</p></div>
+</div>
+<aside>Teknoloji tek başına dönüşüm yaratmaz. Önerim küçük başlamak: pilot, eğitmen katılımı, verinin müfredata geri beslenmesi ve ancak ondan sonra ölçekleme.</aside>
+</section>
+<section id="statement" data-transition="fade" style="background:#FFBE55; color:#12325A; font-family:'Nunito Sans', Arial, sans-serif; padding:128px; display:flex; flex-direction:column; justify-content:center; gap:40px">
+<p style="font-size:28px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#12325A">Özetle</p>
+<h1 style="font-family:'Quicksand', Verdana, sans-serif; font-size:96px; font-weight:700; line-height:1.15; color:#12325A">Dönüşüm büyük bir reformla değil, her becerinin kaydıyla başlar.</h1>
+<aside>Kapanış mesajı. Hazır olmayan ülkelerde yetkinlik temelli eğitime geçişin ilk somut adımı, becerinin kanıtla kayda geçmesi.</aside>
+</section>
+<section id="thanks" data-transition="fade" style="background:#12325A; color:#EEF5FB; font-family:'Nunito Sans', Arial, sans-serif; padding:128px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:32px">
+<img src="/sunumlar/_media/a53df7f50d9286ea.png" alt="Skill Tracker logosu" style="width:220px; height:220px; object-fit:contain">
+<h1 style="font-family:'Quicksand', Verdana, sans-serif; font-size:120px; font-weight:700; color:#F4F8FB; text-align:center">Teşekkürler</h1>
+<p style="font-size:44px; color:#C9DDEE; text-align:center">Sorularınız?</p>
+<p style="font-size:28px; color:#9CC8E6; text-align:center">[e-posta] · [web sitesi]</p>
+<aside>Sorulara geç. Olası sorular: veri güvenliği, eğitmen benimsemesi, başka ülkelere uyarlama maliyeti.</aside>
+</section>
+</div>
+<script src="/sunumlar/_player/player.js?v=2"></script>
+</body>
+</html>

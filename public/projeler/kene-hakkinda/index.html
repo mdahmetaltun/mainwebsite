@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Kene ve Akar Tespit Paneli · Ahmet Altun</title>
+<meta name="description" content="Fotoğraftan keneyi akardan, diğer böceklerden ve alakasız görsellerden ayıran yapay zeka modeli ve web paneli." />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" />
+<style>
+:root{--paper:#fbf5ec;--paper-2:#f4e7d6;--ink:#2a1a14;--soft:#6e574a;--red:#e03e24;--gold:#edae1f;--green:#3f9a6e;--d:'Bricolage Grotesque',system-ui,sans-serif;--t:'Source Serif 4',Georgia,serif;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#1d1512;--paper-2:#2a1e19;--ink:#f6ece1;--soft:#c4ad9c;--red:#ff6a4d}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1.1rem/1.6 var(--t)}
+a{color:inherit}.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+header{display:flex;align-items:center;justify-content:space-between;padding:1.2rem 0;font-family:var(--d)}
+header a{text-decoration:none;font-weight:600;display:inline-flex;align-items:center;gap:.6rem}
+header img{width:34px;height:34px}
+.hero{padding:clamp(2rem,7vw,5rem) 0 2rem;display:grid;gap:2rem}
+@media(min-width:900px){.hero{grid-template-columns:1.1fr 1fr;align-items:end}}
+h1{font:800 clamp(2.6rem,1.4rem + 5vw,5.5rem)/.92 var(--d);letter-spacing:-.03em;font-variation-settings:'wdth' 80;margin:0}
+.lede{font-size:1.3rem;max-width:34ch;margin:1.4rem 0 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
+.stat{background:var(--paper-2);border-radius:20px;padding:1.2rem 1rem}
+.stat b{display:block;font:800 clamp(1.8rem,1rem + 2.5vw,2.8rem)/1 var(--d);color:var(--red);font-variation-settings:'wdth' 80}
+.stat span{font-family:var(--d);font-size:.92rem;color:var(--soft)}
+figure{margin:0}.shot{border-radius:22px;overflow:hidden;background:#0b1020;box-shadow:0 30px 70px -35px rgba(42,26,20,.6)}
+.shot img{display:block;width:100%;height:auto}
+figcaption{font-family:var(--d);font-size:.95rem;color:var(--soft);margin-top:.7rem}
+section{padding:clamp(2.5rem,6vw,4.5rem) 0}
+h2{font:700 clamp(1.7rem,1.2rem + 1.6vw,2.6rem)/1.05 var(--d);letter-spacing:-.02em;margin:0 0 1.2rem;font-variation-settings:'wdth' 85}
+.two{display:grid;gap:2rem}@media(min-width:900px){.two{grid-template-columns:1fr 1.25fr;align-items:start}}
+.classes{list-style:none;padding:0;margin:0;display:grid;gap:.6rem}
+.classes li{display:flex;justify-content:space-between;gap:1rem;padding:.9rem 1.1rem;border-radius:16px;background:var(--paper-2);font-family:var(--d);font-weight:600}
+.classes li span{font-weight:500;color:var(--soft)}
+.note{background:color-mix(in oklab,var(--gold) 22%,var(--paper));border-radius:20px;padding:1.3rem 1.4rem;max-width:68ch}
+.stack{display:flex;flex-wrap:wrap;gap:.5rem;padding:0;list-style:none;margin:1.2rem 0 0}
+.stack li{font:500 .9rem var(--d);padding:.35rem .9rem;border-radius:999px;background:var(--paper-2)}
+.back{display:inline-flex;align-items:center;min-height:48px;padding:0 1.4rem;border-radius:999px;background:var(--ink);color:var(--paper);font:600 1rem var(--d);text-decoration:none}
+.back:hover{background:var(--red);color:#fff}
+footer{padding:2rem 0 3rem;font-family:var(--d);color:var(--soft);font-size:.9rem}
+@media(prefers-reduced-motion:no-preference){.shot{transition:transform .5s cubic-bezier(.2,.7,.1,1)}.shot:hover{transform:translateY(-4px)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a href="/"><img src="/favicon.svg" alt="" />Ahmet Altun</a>
+    <a href="/#projeler">Tüm projeler</a>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1>Kene ve Akar Tespit Paneli</h1>
+      <p class="lede">Bir fotoğraftan keneyi; akardan, diğer böcek ve örümceklerden ve alakasız görsellerden ayıran yapay zeka modeli ve web paneli.</p>
+    </div>
+    <div class="stats" aria-label="Model özeti">
+      <div class="stat"><b>%90,4</b><span>test doğruluğu, 4 sınıf</span></div>
+      <div class="stat"><b>69.727</b><span>eğitim görseli</span></div>
+      <div class="stat"><b>%93,5</b><span>kene F1 skoru</span></div>
+    </div>
+  </div>
+
+  <figure class="shot">
+    <img src="teshis.jpg" alt="Panelde yüklenen bir kene fotoğrafı ve yüzde 99,9 olasılıkla kene teşhisi" width="800" height="252" />
+  </figure>
+  <figcaption>Teşhis ekranı: fotoğraf yüklenir, model sınıf olasılıklarını ve risk uyarısını gösterir.</figcaption>
+
+  <section class="two">
+    <div>
+      <h2>Ne yapıyor?</h2>
+      <p>Kırım-Kongo kanamalı ateşi gibi kene kaynaklı hastalıkların görüldüğü bölgelerde, vatandaşın ya da sağlık çalışanının çektiği bir fotoğrafın gerçekten kene olup olmadığını hızla ayırt etmek için geliştirildi.</p>
+      <p>ResNet18 tabanlı model görseli dört sınıftan birine atar; kalibre edilmiş karar eşikleri yanlış alarmları azaltır. Panelde gri tonlama, kenar haritaları ve segmentasyon adımları da görülebilir.</p>
+      <ul class="stack" aria-label="Kullanılan teknolojiler">
+        <li>PyTorch</li><li>ResNet18</li><li>FastAPI</li><li>OpenCV</li><li>scikit-image</li><li>Hugging Face</li>
+      </ul>
+    </div>
+    <ul class="classes" aria-label="Sınıflar ve test setindeki görsel sayıları">
+      <li>Kene <span>5.146 test görseli</span></li>
+      <li>Akar (mite) <span>1.342 test görseli</span></li>
+      <li>Diğer böcek ve örümcek <span>2.988 test görseli</span></li>
+      <li>Alakasız <span>500 test görseli</span></li>
+    </ul>
+  </section>
+
+  <figure class="shot">
+    <img src="metrikler.jpg" alt="Veri seti dağılımı ve test seti performans metriklerini gösteren panel ekranı" width="800" height="506" loading="lazy" />
+  </figure>
+  <figcaption>Veri seti ve model metrikleri sekmesi.</figcaption>
+
+  <section>
+    <h2>Sınırlar</h2>
+    <p class="note">Bu bir tıbbi tanı aracı değildir; şüphede hekime başvurun. Düz arka planlı laboratuvar fotoğraflarında bazı keneler (özellikle <i>Argas</i>) akar olarak sınıflanabiliyor. Cins sınıflandırıcısı şimdilik yalnızca <i>Amblyomma</i>, <i>Dermacentor</i> ve <i>Ixodes</i> cinslerini tanıyor; <i>Hyalomma</i> ve <i>Rhipicephalus</i> gibi cinsler için güvenilir değil.</p>
+  </section>
+
+  <a class="back" href="/projeler/kene/" style="background:var(--red);color:#fff;margin-right:.5rem">Uygulamayı aç</a>
+  <a class="back" href="/#projeler">Projelere dön</a>
+  <footer>© 2026 Ahmet Altun · Eğitim görselleri iNaturalist ve Wikimedia Commons kaynaklıdır; lisansları görsel bazında farklıdır.</footer>
+</div>
+</body>
+</html>

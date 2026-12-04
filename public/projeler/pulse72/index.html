@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pulse72 · Afet Kronik Hasta Karar Destek Paneli</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-row">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="currentColor"/><path d="M10 34h11l5-13 7 24 6-16 4 5h11" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="51" cy="17" r="6.5" fill="#ef4444"/></svg>
+        </div>
+        <div class="brand-copy">
+          <div class="brand-name">Pulse72</div>
+          <div class="brand-sub">Afet Kronik Karar Destek</div>
+        </div>
+      </div>
+
+      <div class="zone-card">
+        <div class="zone-top">
+          <span class="zone-label">Saha Bölgesi</span>
+          <span class="net-pill" id="netPill"></span>
+        </div>
+        <div class="zone-name">Çadır Kent 3 · Ekip 112-T04</div>
+        <div class="zone-meta">TÜBİTAK 1002-A · Çevrimdışı-Öncelikli</div>
+      </div>
+
+      <nav class="side-nav" aria-label="Bölümler">
+        <div class="nav-group">Saha Operasyonu</div>
+        <button type="button" class="nav-btn active" data-tab="list">
+          <span class="nav-ic">☰</span>
+          <span class="nav-text"><b>Saha Listesi</b><small>Aciliyet sıralı 20 vaka</small></span>
+          <span class="nav-badge red" id="navRedBadge">6</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="new">
+          <span class="nav-ic">＋</span>
+          <span class="nav-text"><b>Karar Motoru</b><small>Yeni vaka / canlı hesap</small></span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="referrals">
+          <span class="nav-ic">✚</span>
+          <span class="nav-text"><b>Sevk Yönetimi</b><small>Planlama ve teslim</small></span>
+          <span class="nav-badge" id="navRefBadge">3</span>
+        </button>
+
+        <div class="nav-group">Süreklilik &amp; Aktarım</div>
+        <button type="button" class="nav-btn" data-tab="qr">
+          <span class="nav-ic">⊞</span>
+          <span class="nav-text"><b>QR &amp; Devir</b><small>Bileklik &amp; 6 haneli PIN</small></span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="sync">
+          <span class="nav-ic">↻</span>
+          <span class="nav-text"><b>Senkronizasyon</b><small>Kuyruk ve çakışma</small></span>
+          <span class="nav-badge amber" id="navSyncBadge">1</span>
+        </button>
+      </nav>
+
+      <div class="side-foot">
+        <a class="back-link" href="/#projeler">← Ahmet Altun · Projeler</a>
+        <div class="sim-note">Kurgusal afet vaka seti · Tarayıcıda yerel çalışır</div>
+      </div>
+    </aside>
+
+    <div class="main-col">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn mobile-only" id="menuBtn" aria-label="Menü">☰</button>
+          <div class="crumb">
+            <span class="crumb-root">Pulse72</span>
+            <span class="crumb-sep">/</span>
+            <strong id="pageTitle">Saha Listesi · Çadır Kent 3</strong>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button type="button" class="pill-btn" id="timerBtn" title="Simülasyon sayacını başlat/duraklat">
+            <span class="dot"></span>
+            <span id="timerText">00:00</span>
+          </button>
+          <button type="button" class="pill-btn" id="netToggleBtn" title="Çevrimdışı / 4G bağlantısını değiştir">
+            <span id="netToggleText">Çevrimdışı</span>
+          </button>
+          <button type="button" class="icon-btn" id="themeBtn" title="Açık / koyu tema" aria-label="Tema değiştir">☾</button>
+        </div>
+      </header>
+
+      <main class="sheet">
+        <div class="sheet-inner" id="viewRoot"></div>
+      </main>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="drawer" id="detailDrawer" aria-label="Hasta Pulse72 Sonucu" hidden></aside>
+
+  <script src="./app.js"></script>
+</body>
+</html>

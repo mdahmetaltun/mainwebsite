@@ -1,0 +1,188 @@
+[
+ {
+  "slug": "sega-software",
+  "title": "SEGA Software",
+  "summary": "Tıp ve sağlık eğitimi için yapay zekâ destekli yazılımlar geliştiren, kurucusu olduğum girişim.",
+  "description": "SEGA Software, tıp ve sağlık bilimleri eğitimine yönelik yazılımlar geliştirir. Ana ürünü Skill Tracker, öğrencinin sahada yaptığı klinik becerileri kanıtıyla (QR, konum, onam) kaydeden, akademisyenin anında değerlendirdiği ve kuruma akreditasyona hazır kanıt sunan bir beceri karnesi ve e-portfolyodur; AI koç ve rozet sistemi içerir. Diğer ürünü WeStudy, tıp öğrencileri için yapay zekâ destekli kişiselleştirilmiş çalışma ve sınav hazırlığı sunar.",
+  "status": "Yayında",
+  "tags": [
+   "Girişim",
+   "Yapay zeka",
+   "Tıp eğitimi"
+  ],
+  "url": "https://www.segasoftware.org",
+  "featured": true,
+  "logo": "/projeler/sega-software/logo.svg",
+  "image": "/projeler/sega-software/hero-desktop.jpg",
+  "gallery": [
+   "/projeler/sega-software/hero-desktop.jpg",
+   "/projeler/sega-software/skill-tracker-og.jpg"
+  ],
+  "summary_en": "A startup I founded that builds AI-assisted software for medical and health education.",
+  "description_en": "SEGA Software builds software for medical and health sciences education. Its main product, Skill Tracker, is a skill logbook and e-portfolio: students record clinical skills in the field with evidence (QR, location, consent), faculty assess them on the spot, and the institution gets accreditation-ready evidence; it includes an AI coach and badges. Its other product, WeStudy, offers AI-assisted personalised study and exam preparation for medical students.",
+  "tags_en": [
+   "Startup",
+   "AI",
+   "Medical education"
+  ],
+  "status_en": "Live"
+ },
+ {
+  "slug": "kene",
+  "title": "Kene ve Akar Tespit Paneli",
+  "summary": "Fotoğraftan keneyi akardan, diğer böceklerden ve alakasız görsellerden ayıran yapay zeka modeli. Tarayıcıda çalışır.",
+  "description": "ResNet18 tabanlı 4 sınıflı sınıflandırıcı ve web paneli, tamamen tarayıcıda çalışacak şekilde yayında: görsel hiçbir sunucuya gönderilmez. 69.727 görselle eğitildi; test setinde %90,4 doğruluk ve kene için %93,5 F1 skoru. Tıbbi tanı aracı değildir.",
+  "year": "2026",
+  "status": "Yayında",
+  "tags": [
+   "Yapay zeka",
+   "Görüntü işleme",
+   "Halk sağlığı"
+  ],
+  "url": "/projeler/kene/",
+  "about_url": "/projeler/kene-hakkinda/",
+  "featured": true,
+  "logo": "/projeler/kene/logo.svg",
+  "image": "/projeler/kene-hakkinda/metrikler.jpg",
+  "gallery": [
+   "/projeler/kene-hakkinda/metrikler.jpg",
+   "/projeler/kene-hakkinda/teshis.jpg"
+  ],
+  "title_en": "Tick and Mite Detection Panel",
+  "summary_en": "An AI model that tells ticks apart from mites, other insects and unrelated images in a photo. Runs in your browser.",
+  "description_en": "A ResNet18-based 4-class classifier with its web panel, published to run entirely in the browser: images are never sent to a server. Trained on 69,727 images; 90.4% test accuracy and a 93.5% F1 score for ticks. Not a medical diagnostic tool.",
+  "tags_en": [
+   "AI",
+   "Image processing",
+   "Public health"
+  ],
+  "status_en": "Live"
+ },
+ {
+  "slug": "devir",
+  "title": "Devir · Klinik Hasta Devir Paneli",
+  "summary": "Yoğun bakımdan servislere SBAR tabanlı hasta devrini, ön bilgi bekleme sürelerini, kart tamlığını ve dikte sözlüğünü yöneten web paneli.",
+  "description": "Devir Handoff sisteminin web yönetim paneli. Yoğun bakımdan servislere hasta devirlerinin ön bilgi sürelerini, kart hazırlık tamlığını, QR/AirDrop/PIN devir kayıtlarını, klinik risk bayraklarını, birim bazlı kullanıcı dağılımını ve tıbbi ses dikte normalleştirme sözlüğünü canlı olarak izler. Açık ve koyu tema destekler; yetkili girişle canlı veriye bağlanır veya demo moduyla doğrudan incelenebilir.",
+  "year": "2026",
+  "status": "Yayında",
+  "tags": [
+   "Klinik araç",
+   "Web"
+  ],
+  "url": "/projeler/devir/",
+  "demo_url": "/projeler/devir/?demo=1",
+  "featured": true,
+  "logo": "/projeler/devir/logo.svg",
+  "image": "/projeler/devir/preview.jpg",
+  "title_en": "Devir · Clinical Handoff Management Panel",
+  "summary_en": "Web management panel tracking ICU-to-ward SBAR patient handoffs, pre-notification wait times, card completeness and medical dictation terms.",
+  "description_en": "Web administration panel for the Devir Handoff platform. Tracks ICU-to-ward handoff turnaround times, SBAR card readiness, QR/AirDrop/PIN transfer logs, clinical red flags, unit assignments and medical speech normalization dictionaries in real time. Supports light and dark themes; connects to live Firestore data or opens directly in demo mode.",
+  "tags_en": [
+   "Clinical tool",
+   "Web"
+  ],
+  "status_en": "Live"
+ },
+ {
+  "slug": "sofa",
+  "title": "SOFA · Acil Sepsis Yönetim Paneli",
+  "summary": "Acil serviste tek veri girişiyle SOFA-2, SOFA, NEWS2, qSOFA, SIRS ve Phoenix dahil 14 klinik skoru yöneten ve canlı AUROC analizi sunan web paneli.",
+  "description": "Acil servis sepsis skorlama ve araştırma platformunun web yönetim paneli. Mobil uygulamayla gerçek zamanlı senkronize çalışır; SOFA-2 (JAMA 2025), SOFA, SIRS, NEWS2, qSOFA, LqSOFA, Phoenix (pediatrik), REMS, MEDS ve şok indekslerini izler, 1. saat sepsis paketini, 28. gün takibini, AUROC analizini ve anonim CSV dışa aktarımını sunar.",
+  "year": "2026",
+  "status": "Yayında",
+  "tags": [
+   "Klinik araç",
+   "Araştırma",
+   "Web"
+  ],
+  "url": "/projeler/sofa/",
+  "demo_url": "/projeler/sofa/?demo=1",
+  "featured": true,
+  "logo": "/projeler/sofa/favicon.svg",
+  "image": "/projeler/sofa/preview.jpg",
+  "title_en": "SOFA · Emergency Sepsis Management Panel",
+  "summary_en": "A web panel managing 14 emergency sepsis scores—including SOFA-2, SOFA, NEWS2, qSOFA, SIRS and Phoenix—from a single entry with live AUROC analytics.",
+  "description_en": "Web management panel for the emergency sepsis scoring and research platform. Syncs in real time with the mobile app to track SOFA-2 (JAMA 2025), SOFA, SIRS, NEWS2, qSOFA, LqSOFA, pediatric Phoenix, REMS, MEDS and shock indices, alongside Hour-1 sepsis bundle timing, 28-day follow-up, AUROC analysis and pseudonymised CSV export.",
+  "tags_en": [
+   "Clinical tool",
+   "Research",
+   "Web"
+  ],
+  "status_en": "Live"
+ },
+ {
+  "slug": "pulse72",
+  "title": "Pulse72 · Afet Kronik Hasta Karar Destek",
+  "summary": "Afetlerin ilk 72 saatinde kronik hastaların tedavi sürekliliği aciliyetini çevrimdışı deterministik kurallarla sınıflandıran klinik karar destek paneli.",
+  "description": "TÜBİTAK 1002-A kapsamında geliştirilen Pulse72 sisteminin çevrimdışı-öncelikli web paneli. Diyaliz, diyabet, KOAH, epilepsi, kalp yetmezliği ve hipertansiyon gruplarında Adım 0 akut instabilite güvenlik kapısı ve 6 aşamalı deterministik kural motoruyla KIRMIZI (≤24 s), SARI (24–72 s) ve YEŞİL (≤7 g) sınıflandırması yapar; 20 kurgusal afet vakası, canlı karar motoru, sevk takibi, QR bileklik / 6 haneli PIN devir çıktısı ve gecikmeli senkronizasyon çakışma çözümü içerir.",
+  "year": "2026",
+  "status": "Yayında",
+  "tags": [
+   "Klinik araç",
+   "Araştırma",
+   "Web"
+  ],
+  "url": "/projeler/pulse72/",
+  "featured": true,
+  "logo": "/projeler/pulse72/favicon.svg",
+  "image": "/projeler/pulse72/preview.jpg",
+  "title_en": "Pulse72 · Disaster Chronic Care Decision Support",
+  "summary_en": "An offline-first clinical decision-support panel classifying treatment-continuity urgency for chronic patients during the first 72 hours of a disaster.",
+  "description_en": "Offline-first web panel for the Pulse72 platform (TÜBİTAK 1002-A). Runs the Step-0 acute instability safety gate and 6-step deterministic rule engine across dialysis, diabetes, COPD, epilepsy, heart failure and hypertension to classify patients into RED (≤24 h), YELLOW (24–72 h) and GREEN (≤7 d). Includes 20 fictional disaster cases, a live rule calculator, referral management, QR wristband / 6-digit PIN handoff payloads and delayed-sync conflict resolution.",
+  "tags_en": [
+   "Clinical tool",
+   "Research",
+   "Web"
+  ],
+  "status_en": "Live"
+ },
+ {
+  "slug": "transfusion",
+  "title": "Transfusion · Masif Transfüzyon Yönetim Paneli",
+  "summary": "Masif transfüzyon protokolünde (MTP) ABC skoru, kan ürünü (ES/TDP/TSP/Kriyopresipitat) oranları, ölümcül üçlü takibi ve vaka zaman çizelgesini yöneten web paneli.",
+  "description": "Masif Transfüzyon Protokolü (MTP) mobil uygulamasıyla gerçek zamanlı çalışan web yönetim paneli. Aktif ve kapalı masif kanama vakalarını, ABC travma skorlarını, ES/TDP/TSP/Kriyopresipitat barkod ve uygulama kayıtlarını, ölümcül üçlü (pH, sıcaklık, INR, laktat) izlemini ve klinik ekip yetkilendirmesini tek ekranda sunar. Yetkili Google girişiyle canlı Firestore verisine bağlanır veya Demo Modu ile doğrudan incelenebilir.",
+  "year": "2026",
+  "status": "Yayında",
+  "tags": [
+   "Klinik araç",
+   "Araştırma",
+   "Web"
+  ],
+  "url": "/projeler/transfusion/",
+  "demo_url": "/projeler/transfusion/?demo=1",
+  "featured": true,
+  "logo": "/projeler/transfusion/logo.png",
+  "image": "/projeler/transfusion/preview.jpg",
+  "title_en": "Transfusion · Massive Transfusion Protocol Panel",
+  "summary_en": "Web management panel tracking Massive Transfusion Protocol (MTP) cases, ABC scores, blood product ratios (RBC/FFP/PLT/Cryo) and lethal triad monitoring.",
+  "description_en": "Real-time web administration panel synced with the Massive Transfusion Protocol (MTP) mobile app. Monitors active and closed massive hemorrhage cases, ABC trauma scores, blood product barcode/administration logs, lethal triad labs (pH, temperature, INR, lactate) and clinical role permissions. Connects to live Firestore data via authorized Google sign-in or opens immediately in Demo Mode.",
+  "tags_en": [
+   "Clinical tool",
+   "Research",
+   "Web"
+  ],
+  "status_en": "Live"
+ },
+ {
+  "slug": "kisisel-web-sitesi",
+  "title": "Kişisel web sitesi",
+  "summary": "Şu an gezdiğiniz site. Projelerin hepsi buradaki listeden yönetiliyor.",
+  "description": "Vite ve TypeScript ile yazılmış statik bir site. Proje listesi /data/projects.json dosyasından okunur; her proje /projeler/<proje-adi>/ klasöründe kendi sayfasıyla yaşar. Sunucu tarafında PHP yoktur.",
+  "year": "2026",
+  "status": "Yayında",
+  "tags": [
+   "Web",
+   "TypeScript"
+  ],
+  "url": "/",
+  "logo": "/favicon.svg",
+  "title_en": "Personal website",
+  "summary_en": "The site you are browsing. All projects are managed from this list.",
+  "description_en": "A static site built with Vite and TypeScript. The project list is read from /data/projects.json, and each project lives on its own page under /projeler/<project-name>/. No PHP on the server.",
+  "tags_en": [
+   "Web",
+   "TypeScript"
+  ],
+  "status_en": "Live"
+ }
+]
