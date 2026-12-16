@@ -1,0 +1,51 @@
+{
+ "v": 5,
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "Photodynamic Therapy: Mechanism, FDA Indications & Clinical Profile",
+ "order": [
+  "01-cover",
+  "02-pdt-mechanism-jablonski",
+  "03-nanoparticles-ligands",
+  "04-nanocarrier-ros",
+  "05-mcf7-dox-resistant-model",
+  "06-fda-indications",
+  "07-pdt-benefits",
+  "08-pdt-drawbacks",
+  "09-pdt-side-effects",
+  "10-closing"
+ ],
+ "cover": "01-cover",
+ "sections": {
+  "s0": {
+   "description": "Photodynamic reaction, nanocarriers & doxorubicin-resistant model",
+   "start": "01-cover"
+  },
+  "s1": {
+   "description": "FDA indications, benefits, drawbacks & side effects",
+   "start": "06-fda-indications"
+  }
+ },
+ "faces": {
+  "bricolage-grotesque": {
+   "family": "Bricolage Grotesque",
+   "href": "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400..800&display=swap"
+  },
+  "instrument-sans": {
+   "family": "Instrument Sans",
+   "href": "https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+  },
+  "jetbrains-mono": {
+   "family": "JetBrains Mono",
+   "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap"
+  }
+ },
+ "designSystems": [],
+ "layout": "prezi",
+ "preziAccent": "#F43F5E"
+}

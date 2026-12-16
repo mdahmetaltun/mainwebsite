@@ -1,5 +1,5 @@
-// Two-language support. Turkish lives in the HTML; English replaces it at boot.
-// Language: ?lang=en|tr in the URL > saved choice > browser language.
+// Two-language support. Turkish lives in the HTML and is always the default on open.
+// Language: ?lang=en|tr in the URL > explicit button choice (session) > Turkish ('tr').
 
 export type Lang = 'tr' | 'en';
 
@@ -8,12 +8,17 @@ const store = {
   set: (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } },
 };
 
+const langStore = {
+  get: () => { try { return sessionStorage.getItem('lang'); } catch { return null; } },
+  set: (v: Lang) => { try { sessionStorage.setItem('lang', v); } catch { /* private mode */ } },
+};
+
 export function getLang(): Lang {
   const q = new URLSearchParams(location.search).get('lang');
-  if (q === 'en' || q === 'tr') { store.set('lang', q); return q; }
-  const saved = store.get('lang');
+  if (q === 'en' || q === 'tr') { langStore.set(q); return q; }
+  const saved = langStore.get();
   if (saved === 'en' || saved === 'tr') return saved;
-  return navigator.language?.toLowerCase().startsWith('tr') ? 'tr' : 'en';
+  return 'tr';
 }
 
 export const lang: Lang = getLang();
@@ -63,7 +68,14 @@ const STATIC: [string, 'text' | 'html' | 'aria' | 'placeholder' | 'alt' | 'conte
   ['.projects-empty', 'text', 'No projects with this tag yet. Choose another tag.'],
   ['#sunumlar-baslik', 'text', 'Talks'],
   ['.talks-lede', 'text', 'Talks I have given at conferences, lectures and workshops. Each opens full screen in the browser; use the arrow keys to move through it.'],
+  ['.talk-search .sr', 'text', 'Search talks'],
+  ['[data-bind="talkq"]', 'placeholder', 'Search title, topic, event or year…'],
+  ['[data-bind="talkq-clear"]', 'aria', 'Clear search'],
+  ['.talk-lang-filter', 'aria', 'Filter talks by language'],
+  ['.talk-lang-filter [data-lang="all"]', 'text', 'All'],
   ['.talk-filters', 'aria', 'Filter talks by tag'],
+  ['[data-bind="talks-empty"] p', 'text', 'No talks match this search or filter.'],
+  ['[data-bind="talks-reset"]', 'text', 'Clear filters'],
   ['.foot-logo', 'alt', 'Ahmet Altun, Prof. Dr., Medical Pharmacology'],
   ['.dlg-close', 'aria', 'Close'],
   ['meta[name="description"]', 'content', 'Ahmet Altun, Sivas Cumhuriyet University. Research, publications, projects and talks.'],
@@ -99,9 +111,9 @@ export function mountControls() {
     </button>`;
   nav.after(box);
   box.querySelector('.ctl-lang')!.addEventListener('click', () => {
-    store.set('lang', other);
+    langStore.set(other);
     const u = new URL(location.href);
-    if (store.get('lang') === other) {
+    if (langStore.get() === other) {
       u.searchParams.delete('lang');
     } else {
       u.searchParams.set('lang', other);
@@ -122,4 +134,15 @@ export function mountControls() {
     store.set('theme', next);
     window.dispatchEvent(new Event('themechange'));
   });
+  const syncTheme = () => {
+    const saved = store.get('theme');
+    if (saved === 'dark' || saved === 'light') {
+      if (document.documentElement.dataset.theme !== saved) {
+        document.documentElement.dataset.theme = saved;
+        window.dispatchEvent(new Event('themechange'));
+      }
+    }
+  };
+  window.addEventListener('pageshow', syncTheme);
+  window.addEventListener('storage', (e) => { if (e.key === 'theme') syncTheme(); });
 }

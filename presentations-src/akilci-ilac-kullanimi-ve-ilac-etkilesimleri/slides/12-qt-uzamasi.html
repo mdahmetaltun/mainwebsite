@@ -1,0 +1,43 @@
+<section id="qt-uzamasi" class="t-crimson" data-transition="wipe">
+<div class="head">
+  <p class="eyebrow kw" style="--i:0">HAYATİ RİSK · ELEKTROFİZYOLOJİ</p>
+  <h2 class="kr" style="--i:1">QT Uzaması ve <span class="hl">Torsades de Pointes</span></h2>
+</div>
+<!-- Animated ECG Wave SVG -->
+<div class="card c-crimson kr" style="--i:2;padding:20px 30px;gap:10px">
+  <div class="row" style="justify-content:space-between;align-items:center">
+    <span class="pill danger">TERFENADİN / ASTEMİZOL + CYP3A4 İNHİBİTÖRLERİ → FATAL ARİTMİ</span>
+    <span class="mono" style="font-size:15.5px;color:#FDA4AF">Ketokonazol · İtrakonazol · Simetidin · Eritromisin · Klaritromisin · Nefazodon · Fluvoksamin · Fluoksetin · Omeprazol · Kinin (&gt;430 mg/gün) · Greyfurt</span>
+  </div>
+  <svg width="100%" height="130" viewBox="0 0 1600 130" aria-label="Normal QT ve Torsades de Pointes EKG dalgası">
+    <rect x="0" y="0" width="1600" height="130" rx="12" fill="#061012"/>
+    <path d="M20 82 L120 82 Q135 66 150 82 L180 82 L192 94 L208 20 L224 108 L238 82 L290 82 Q325 46 360 82 L470 82" fill="none" stroke="#10B981" stroke-width="4" class="svg-draw" style="--L:700;--d:150ms"/>
+    <text x="235" y="122" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="16" fill="#10B981">Normal QT</text>
+    <!-- Prolonged QT transitioning to Torsades -->
+    <path d="M510 82 L580 82 L592 96 L608 22 L624 108 L638 82 L750 82 Q795 40 840 82 L890 82 Q920 18 950 82 Q980 124 1010 56 Q1040 16 1070 96 Q1100 122 1130 46 Q1160 12 1190 92 Q1220 120 1250 62 Q1280 28 1310 92 Q1340 116 1370 50 Q1400 16 1430 98 Q1460 120 1500 44 Q1535 16 1575 82" fill="none" stroke="#F43F5E" stroke-width="4.2" class="svg-draw" style="--L:1600;--d:450ms"/>
+    <text x="1190" y="122" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="17" font-weight="700" fill="#F43F5E">Uzamış QT → Torsades de Pointes (Fatal Polimorfik VT)</text>
+  </svg>
+</div>
+
+<!-- Cardiac vs Non-cardiac QT prolonging drugs -->
+<div class="grid2" style="gap:24px;flex:1">
+  <div class="card c-amber kr" style="--i:3;padding:24px 28px;gap:12px">
+    <span class="pill warn">KARDİYAK · ANTİARİTMİKLER (&lt;%1)</span>
+    <div class="bul"><span class="dot" style="background:#F59E0B"></span><p style="font-size:21px"><b>Sınıf Ia:</b> Kinidin ve türevleri</p></div>
+    <div class="bul"><span class="dot" style="background:#F59E0B"></span><p style="font-size:21px"><b>Sınıf Ib:</b> Lidokain ve diğerleri</p></div>
+    <div class="bul"><span class="dot" style="background:#F43F5E"></span><p style="font-size:21px"><b>Sınıf III:</b> Amiodaron, Sotalol, Bretilyum</p></div>
+    <p style="font-size:19px;color:#FDE68A;margin-top:auto">Yüksek doz kinin (&gt;430 mg/gün) ve <b>greyfurt suyu</b> da CYP3A4 üzerinden QT riskini tetikler.</p>
+  </div>
+
+  <div class="card c-violet kr" style="--i:4;padding:20px 26px;gap:8px">
+    <span class="pill" style="--acc:#A78BFA;--acc-rgb:167,139,250">KALP İLACI DIŞINDAKİ QT UZATANLAR (TAM LİSTE)</span>
+    <p style="font-size:18px;color:#DCEEEF"><b>Antihistaminikler:</b> Terfenadin, misolastin, astemizol, ebastin, hidroksizin, feksofenadin, difenhidramin</p>
+    <p style="font-size:18px;color:#DCEEEF"><b>Antipsikotikler:</b> Amisülpirid, atipik antipsikotikler, haloperidol, ketiapin, pimozid, tioridazin, klorpromazin, sertindol</p>
+    <p style="font-size:18px;color:#DCEEEF"><b>Antidepresanlar:</b> Amitriptilin, klomipramin, sitalopram</p>
+    <p style="font-size:18px;color:#DCEEEF"><b>Antiinfektifler:</b> Makrolidler (eritromisin, klaritromisin), telitromisin, spiramisin, grepafloksasin, moksifloksasin, sparfloksasin, kinin, meflokin (hafif), klorokin, amantadin, ko-trimoksazol, nelfinavir, pentamidin</p>
+    <p style="font-size:18px;color:#DCEEEF"><b>Diğerleri:</b> Sisaprid, ketanserin, probukol, bepridil, lidoflazin, perilamin, papaverin (intrakoroner)</p>
+  </div>
+</div>
+<div class="foot"><p class="src">QT uzatan iki ilacın veya bir substrat + CYP3A4 inhibitörünün birlikteliği ölümcül aritmi doğurur</p><p class="pg"></p></div>
+<aside>Terfenadin ve astemizol gibi antihistaminikler CYP3A4 inhibitörleriyle (ketokonazol, makrolid, greyfurt suyu, omeprazol) birleştiğinde kinidin benzeri etkiyle QT uzaması ve fatal Torsades de Pointes oluşturur. Kalp ilacı dışındaki pek çok antipsikotik, makrolid ve kinolon da aynı riski taşır.</aside>
+</section>

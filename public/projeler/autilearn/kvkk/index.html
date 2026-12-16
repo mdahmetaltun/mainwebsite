@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <script src="/projeler/autilearn/static/standalone-runtime.js?v=20261209e"></script>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>KVKK Aydınlatma ve Gizlilik — Spektra</title>
+    <meta name="description" content="Spektra: Otizm tarama desteği, aile eğitim yol haritası ve kimliksiz uzman araştırma prototipi. Tıbbi tanı aracı değildir.">
+    <meta name="theme-color" content="#1d5a55">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Spektra · Otizm Tarama &amp; Aile Eğitim Portalı">
+    <meta property="og:description" content="AQ-10 tarama desteği, kişiselleştirilmiş aile eğitim yol haritası ve kimliksiz uzman araştırma alanı.">
+    <link rel="manifest" href="/projeler/autilearn/static/manifest.webmanifest">
+    <link rel="icon" href="/projeler/autilearn/static/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/projeler/autilearn/static/logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/projeler/autilearn/static/style.css?v=20261209c">
+    <link rel="stylesheet" href="/projeler/autilearn/static/sitenav.css?v=20261209c">
+<script>
+      /* Sakin mod, ilk boyamadan önce uygulanır: kayıtlı tercih, yoksa işletim sistemi "hareketi azalt" ayarı */
+      (function () {
+        var v = null; try { v = localStorage.getItem('calm'); } catch (e) {}
+        var on = v === null ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : v === '1';
+        document.documentElement.dataset.calm = on ? '1' : '0';
+      })();
+    </script>
+    
+</head>
+<body>
+<div class="wrap">
+    
+<header class="site-nav" id="siteNav">
+    <a class="logo" href="/projeler/autilearn/"><img src="/projeler/autilearn/static/logo.svg" alt="" width="42" height="42">Spektra</a>
+    <nav class="nav-links" id="siteMenu" aria-label="Ana gezinme">
+        <a href="/projeler/autilearn/screen/">Tarama</a>
+        <a href="/projeler/autilearn/learn/">Eğitim</a>
+        <a href="/projeler/autilearn/moduller/">Modüller</a>
+        <a href="/projeler/autilearn/uzmanlar/">Uzmanlar</a>
+        <a href="/projeler/autilearn/research/">Araştırma</a>
+        <span class="nav-ink" aria-hidden="true"></span>
+    </nav>
+    
+    <a class="login-pill" href="/projeler/autilearn/giris/">Giriş</a>
+    
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="siteMenu" aria-label="Menüyü aç"><i></i><i></i></button>
+</header>
+    
+<article class="prose">
+    <span class="eyebrow">KVKK &amp; Gizlilik</span>
+    <h1>Kişisel verilerin korunması ve gizlilik politikası.</h1>
+    <p class="lead">Spektra bir araştırma ve aile eğitim prototipidir; tıbbi tanı aracı değildir. Bu metin 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında veri işleme ilkelerini, saklama sürelerini ve açık rıza kurallarını özetler.</p>
+    <div class="notice"><strong>Taslak uyarısı:</strong> Bu sayfa teknik veri akışına göre hazırlanmış örnek aydınlatma metnidir. Gerçek klinik veya kamuya açık kullanımdan önce kurum hukuk müşavirliği ve sorumlu etik kurul tarafından onaylanmalıdır.</div>
+
+    <h2>1. Hangi veriler işlenir?</h2>
+    <ul>
+        <li><strong>Aile eğitim portalı (anonim kullanım):</strong> Aile kodu yalnızca tek yönlü kriptografik özet (hash) olarak saklanır; çocuğun adı, doğum tarihi, T.C. kimlik numarası veya fotoğrafı alınmaz. Yalnızca yaş aralığı, 15 maddelik gelişim profili yanıtları ve ders ilerlemesi tutulur.</li>
+        <li><strong>Google ile giriş (isteğe bağlı):</strong> Firebase Authentication yalnızca kimlik doğrulama için kullanılır (ad, e-posta, doğrulanmış kimlik). Çocuk verileri Firebase kimlik servisine yazılmaz.</li>
+        <li><strong>Tarama ve yüz analizi demoları:</strong> Yüklenen fotoğraflar yalnızca bellekte işlenir, diske veya veritabanına <strong>kaydedilmez</strong> ve yanıt döndükten hemen sonra silinir.</li>
+        <li><strong>Uzman veri katkısı:</strong> Fotoğraf saklanmaz; yalnızca kimliksizleştirilmiş klinik etiketler ve sayısal özellikler (embedding / landmark ölçüleri) kaydedilir. Serbest metin alanlarında kişisel bilgi (e-posta, telefon, T.C. kimlik) filtresi uygulanır.</li>
+    </ul>
+
+    <h2>2. Özel nitelikli (çocuk sağlık) verileri ve açık rıza</h2>
+    <p>Çocuklara ilişkin gelişimsel değerlendirme ve tarama bilgileri KVKK kapsamında özel nitelikli kişisel veri niteliği taşıyabilir. Araştırma amaçlı anonimleştirilmiş veri paylaşımı varsayılan olarak <strong>kapalıdır</strong>; yalnızca veli/vasinin açık onayıyla (<a href="/projeler/autilearn/learn/path/">Yol haritam</a> sayfasındaki araştırma izni) etkinleşir ve her an geri çekilebilir.</p>
+
+    <h2>3. Veri saklama süreleri</h2>
+    <ul>
+        <li><strong>Yüklenen fotoğraflar:</strong> 0 saniye (yalnızca bellek içi geçici işlem; kalıcı depolama yok).</li>
+        <li><strong>Uzman paylaşım kodları:</strong> Oluşturulduktan sonra en fazla <strong>14 gün</strong> geçerlidir.</li>
+        <li><strong>Aile profilleri ve ders ilerlemesi:</strong> Kullanıcı tarafından silinene kadar (hesap/kayıt silme talebinde anında kaldırılır) veya 24 ay hareketsizlik sonrasında anonimleştirilerek/silinerek temizlenir.</li>
+        <li><strong>Yönetici işlem günlüğü (audit log):</strong> Güvenlik ve denetim amacıyla en fazla <strong>365 gün</strong> saklanır; eski kayıtlar otomatik olarak temizlenir.</li>
+        <li><strong>Kimliksizleştirilmiş araştırma kayıtları:</strong> İlgili etik kurul kararında belirtilen araştırma süresi boyunca saklanır.</li>
+    </ul>
+
+    <h2>4. KVKK Madde 11 kapsamındaki haklarınız</h2>
+    <p>Veri sorumlusu kuruma başvurarak kişisel verilerinizin işlenip işlenmediğini öğrenme, bilgi talep etme, düzeltilmesini veya silinmesini isteme ve verdiğiniz açık rızayı dilediğiniz zaman geri alma hakkına sahipsiniz. Aile portalındaki verilerinizi <a href="/projeler/autilearn/learn/path/">Yol haritam</a> ekranından tek tıkla kendiniz de silebilirsiniz.</p>
+
+    <p><a href="/projeler/autilearn/cerezler/">Çerez ve yerel depolama politikası →</a> · <a href="/projeler/autilearn/about/">Araştırma protokolü →</a></p>
+</article>
+
+    <footer class="foot">
+        <span>Araştırma prototipi. Sonuçlar tanı değildir; yalnızca uzman değerlendirmesine yönlendirme amaçlıdır.</span>
+        <span style="display:flex;gap:14px;flex-wrap:wrap">
+            <a href="/projeler/autilearn/kvkk/">KVKK &amp; Gizlilik</a>
+            <a href="/projeler/autilearn/cerezler/">Çerezler</a>
+            <a href="/projeler/autilearn/about/">Araştırma protokolü</a>
+        </span>
+    </footer>
+</div>
+
+<script src="/projeler/autilearn/static/ui.js" defer></script>
+
+</body>
+</html>

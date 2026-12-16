@@ -31,7 +31,7 @@
   "slug": "kene",
   "title": "Kene ve Akar Tespit Paneli",
   "summary": "Fotoğraftan keneyi akardan, diğer böceklerden ve alakasız görsellerden ayıran yapay zeka modeli. Tarayıcıda çalışır.",
-  "description": "ResNet18 tabanlı 4 sınıflı sınıflandırıcı ve web paneli, tamamen tarayıcıda çalışacak şekilde yayında: görsel hiçbir sunucuya gönderilmez. 69.727 görselle eğitildi; test setinde %90,4 doğruluk ve kene için %93,5 F1 skoru. Tıbbi tanı aracı değildir.",
+  "description": "ResNet18 tabanlı 4 sınıflı sınıflandırıcı ve web paneli, tamamen tarayıcıda çalışacak şekilde yayında: görsel hiçbir sunucuya gönderilmez. 77.342 görselle eğitildi; test setinde %93,2 doğruluk ve kene için %96,9 F1 skoru (%99,7 eşik keskinliği). Tıbbi tanı aracı değildir.",
   "year": "2026",
   "status": "Yayında",
   "tags": [
@@ -43,18 +43,45 @@
   "about_url": "/projeler/kene-hakkinda/",
   "featured": true,
   "logo": "/projeler/kene/logo.svg",
-  "image": "/projeler/kene-hakkinda/metrikler.jpg",
+  "image": "/projeler/kene-hakkinda/metrikler.jpg?v=20261211",
   "gallery": [
-   "/projeler/kene-hakkinda/metrikler.jpg",
+   "/projeler/kene-hakkinda/metrikler.jpg?v=20261211",
    "/projeler/kene-hakkinda/teshis.jpg"
   ],
   "title_en": "Tick and Mite Detection Panel",
   "summary_en": "An AI model that tells ticks apart from mites, other insects and unrelated images in a photo. Runs in your browser.",
-  "description_en": "A ResNet18-based 4-class classifier with its web panel, published to run entirely in the browser: images are never sent to a server. Trained on 69,727 images; 90.4% test accuracy and a 93.5% F1 score for ticks. Not a medical diagnostic tool.",
+  "description_en": "A ResNet18-based 4-class classifier with its web panel, published to run entirely in the browser: images are never sent to a server. Trained on 77,342 images; 93.2% test accuracy and a 96.9% F1 score for ticks (99.7% precision at threshold). Not a medical diagnostic tool.",
   "tags_en": [
    "AI",
    "Image processing",
    "Public health"
+  ],
+  "status_en": "Live"
+ },
+ {
+  "slug": "autilearn",
+  "title": "Spektra · Otizm Erken Farkındalık & Aile Eğitim Portalı",
+  "summary": "Erken fark etmek, birlikte öğrenmek. Otizm Üniversiteler Birliği kapsamında geliştirilen; AQ-10 + ResNet-18 tarama desteği, 105 derslik aile eğitim portalı, onaylı uzman ağı ve araştırma panosu.",
+  "description": "Otizm Üniversiteler Birliği bünyesinde geliştirilen Spektra (eski adıyla AUTI-LEARN) platformunun tamamen tarayıcıda çalışan bağımsız web uygulaması. 10.449 vakayla eğitilen AQ-10 anket modeli (%94,6 5-katlı CV), ResNet-18 ASD yüz sınıflandırıcısı (%90,4 test doğruluğu) ve 6 sınıflı duygu modeli doğrudan cihazınızda (ONNX Runtime Web) çalışır; yüklenen hiçbir fotoğraf sunucuya gönderilmez. Kişiselleştirilmiş 4 aşamalı aile eğitim yol haritası (16 modül, 105 ders, illüstrasyonlar, oyunlar ve sesli okuma), onaylı uzman rehberi, kapalı uzman teknik forumu, araştırma panosu ve yönetim merkezi içerir. Tıbbi tanı aracı değildir.",
+  "year": "2026",
+  "status": "Yayında",
+  "tags": [
+   "Yapay zeka",
+   "Aile eğitimi",
+   "Araştırma"
+  ],
+  "url": "/projeler/autilearn/",
+  "about_url": "/projeler/autilearn/research/",
+  "featured": true,
+  "logo": "/projeler/autilearn/logo.svg?v=2",
+  "image": "/projeler/autilearn/preview.jpg?v=20261208c",
+  "title_en": "Spektra · Early Autism Awareness & Family Education Portal",
+  "summary_en": "Notice early, learn together. Built for the Autism Universities Consortium: AQ-10 + ResNet-18 screening support, 105-lesson family learning portal, verified specialist directory and research dashboard.",
+  "description_en": "Standalone browser-only web application for Spektra (formerly AUTI-LEARN), developed within the Autism Universities Consortium. Runs the trained AQ-10 HistGradientBoosting model (10,449 cases, 94.6% 5-fold CV), the ResNet-18 ASD visual prototype (6,232 images, 90.4% test accuracy) and the 6-class facial emotion model (10,929 images) directly on-device via ONNX Runtime Web — images never leave your browser. Includes a personalized 4-phase family education roadmap (16 modules, 105 lessons, custom illustrations, games and TTS), verified specialist directory, private specialist technical forum, research dashboard and management center. Not a medical diagnostic tool.",
+  "tags_en": [
+   "AI",
+   "Family education",
+   "Research"
   ],
   "status_en": "Live"
  },
@@ -71,6 +98,8 @@
   ],
   "url": "/projeler/devir/",
   "demo_url": "/projeler/devir/?demo=1",
+  "mobile_url": "/projeler/devir/mobil/",
+  "mobile_image": "/projeler/devir/mobile/01_ybu_hasta_kartlari.png",
   "featured": true,
   "logo": "/projeler/devir/logo.svg",
   "image": "/projeler/devir/preview.jpg",
@@ -97,6 +126,8 @@
   ],
   "url": "/projeler/sofa/",
   "demo_url": "/projeler/sofa/?demo=1",
+  "mobile_url": "/projeler/sofa/mobil/",
+  "mobile_image": "/projeler/sofa/mobile/03_skor_sonuclari.png",
   "featured": true,
   "logo": "/projeler/sofa/favicon.svg",
   "image": "/projeler/sofa/preview.jpg",
@@ -123,6 +154,8 @@
    "Web"
   ],
   "url": "/projeler/pulse72/",
+  "mobile_url": "/projeler/pulse72/mobil/",
+  "mobile_image": "/projeler/pulse72/mobile/01_saha_listesi.png",
   "featured": true,
   "logo": "/projeler/pulse72/favicon.svg",
   "image": "/projeler/pulse72/preview.jpg",
@@ -150,6 +183,8 @@
   ],
   "url": "/projeler/transfusion/",
   "demo_url": "/projeler/transfusion/?demo=1",
+  "mobile_url": "/projeler/transfusion/mobil/",
+  "mobile_image": "/projeler/transfusion/mobile/02_aktif_mtp.png",
   "featured": true,
   "logo": "/projeler/transfusion/logo.png",
   "image": "/projeler/transfusion/preview.jpg",
@@ -159,6 +194,61 @@
   "tags_en": [
    "Clinical tool",
    "Research",
+   "Web"
+  ],
+  "status_en": "Live"
+ },
+ {
+  "slug": "triaj",
+  "title": "Triyaj · MTS & STS Karar Destek Sistemi",
+  "summary": "Manchester Triage System (MTS) ile Türkiye Sağlık Bakanlığı (STS/TSB) triyaj algoritmalarını aynı klinik bulgu setiyle çalıştırıp karşılaştıran karar destek platformu.",
+  "description": "Acil servis hemşirelik ve klinik triyaj değerlendirmesi için geliştirilen çift algoritmalı karar destek sistemi. Web arayüzünde etkileşimli TSB/STS ve MTS karar ağaçlarını sunar; Flutter mobil uygulamasında ise 5 adımlı STS (Kırmızı K1/K2, Sarı K1/K2, Yeşil) ve MTS şema kartı ile discriminator sıralı sınıflamayı aynı hasta bulguları üzerinde hesaplayarak kademe farkını ve daha güvenli öncelik önerisini raporlar.",
+  "year": "2026",
+  "status": "Yayında",
+  "tags": [
+   "Klinik araç",
+   "Araştırma",
+   "Web"
+  ],
+  "url": "/projeler/triaj/",
+  "mobile_url": "/projeler/triaj/mobil/",
+  "mobile_image": "/projeler/triaj/mobile/01_triyaj_anasayfa.png",
+  "repo": "https://github.com/mdahmetaltun/triaj",
+  "featured": true,
+  "logo": "/projeler/triaj/logo.svg",
+  "image": "/projeler/triaj/preview.jpg",
+  "title_en": "Triage · MTS & STS Clinical Decision Support",
+  "summary_en": "A clinical decision-support platform running and comparing the Manchester Triage System (MTS) and Turkish Ministry of Health (STS/TSB) triage algorithms on the same findings.",
+  "description_en": "A dual-algorithm clinical decision-support system built for emergency nursing triage. The web interface presents interactive TSB/STS and MTS decision trees, while the Flutter mobile app evaluates both the 5-step STS flow and MTS presentation charts with discriminator-ordered classification on the same patient findings, reporting priority differences and the safer urgency recommendation.",
+  "tags_en": [
+   "Clinical tool",
+   "Research",
+   "Web"
+  ],
+  "status_en": "Live"
+ },
+ {
+  "slug": "anamnez",
+  "title": "Anamnez Analiz · Klinik İletişim & Kötü Haber Değerlendirme",
+  "summary": "Tıp öğrencilerinin anamnez ve kötü haber verme görüşmelerini konuşma tanıma, yüz/bakış analizi ve rubrik tabanlı yapay zekâ ile ön-puanlayan eğitici paneli.",
+  "description": "Tıp öğrencilerinin hasta görüşmelerini (Calgary-Cambridge anamnez ve ölüm/kötü haber verme rubrikleri) yapay zekâ destekli ön-puanlama ve transkript kanıtlarıyla değerlendiren web platformu. Whisper konuşma tanıma, pyannote + 3D-Speaker konuşmacı ayırma, baş yönelimi / yüz ifadesi analizi ve 3 oylu dil modeli puanlamasını tek inceleme masasında birleştirir. Yetkili Google girişi ve süper yönetici kullanıcı yönetimiyle çalışır; son kararı her zaman eğitici verir.",
+  "year": "2026",
+  "status": "Yayında",
+  "tags": [
+   "Yapay zeka",
+   "Tıp eğitimi",
+   "Web"
+  ],
+  "url": "/projeler/anamnez/?v=20261214k",
+  "featured": true,
+  "logo": "/projeler/anamnez/logo.svg",
+  "image": "/projeler/anamnez/preview.jpg?v=20261214h",
+  "title_en": "Anamnesis Analysis · Clinical Communication & Breaking Bad News",
+  "summary_en": "An educator review desk that pre-scores medical students' history-taking and breaking-bad-news consultations using speech recognition, gaze/expression cues and rubric-grounded AI.",
+  "description_en": "Web platform supporting medical educators in assessing simulated or recorded clinical interviews across Calgary-Cambridge history-taking and breaking-bad-news rubrics. Combines Whisper transcription, pyannote + 3D-Speaker diarization, head-pose / facial expression tracking and majority-voted LLM scoring linked to transcript timestamps. Secured with Google OAuth and superadmin user management; educators always retain final grading authority.",
+  "tags_en": [
+   "AI",
+   "Medical education",
    "Web"
   ],
   "status_en": "Live"

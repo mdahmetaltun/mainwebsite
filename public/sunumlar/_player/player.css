@@ -57,21 +57,377 @@ iframe.ds-embed { border: 0; background: transparent; color-scheme: normal; }
 @keyframes ds-pop   { 0% { opacity: 0; scale: 0.6; } 70% { opacity: 1; scale: 1.06; } 100% { scale: 1; } }
 .ds-step-wait { opacity: 0 !important; }
 
-/* Slayt geçişleri */
-@keyframes ds-in-fade { from { opacity: 0; } }
-@keyframes ds-in-next { from { translate: 1920px 0; } }
-@keyframes ds-in-prev { from { translate: -1920px 0; } }
-@keyframes ds-out-next { to { translate: -1920px 0; } }
-@keyframes ds-out-prev { to { translate: 1920px 0; } }
-#ds-stage > section.ds-t-fade { animation: ds-in-fade 0.45s ease both; }
-#ds-stage > section.ds-t-push-next { animation: ds-in-next 0.55s cubic-bezier(0.3, 0.7, 0.2, 1) both; }
-#ds-stage > section.ds-t-push-prev { animation: ds-in-prev 0.55s cubic-bezier(0.3, 0.7, 0.2, 1) both; }
-#ds-stage > section.ds-leaving.ds-o-push-next { animation: ds-out-next 0.55s cubic-bezier(0.3, 0.7, 0.2, 1) both; }
-#ds-stage > section.ds-leaving.ds-o-push-prev { animation: ds-out-prev 0.55s cubic-bezier(0.3, 0.7, 0.2, 1) both; }
+/* Slayt geçişleri — sinematik çoklu geçiş motoru */
+@keyframes ds-in-fade       { from { opacity: 0; scale: 1.035; } to { opacity: 1; scale: 1; } }
+@keyframes ds-out-fade      { from { opacity: 1; scale: 1; } to { opacity: 0; scale: 0.975; } }
+@keyframes ds-in-push-next  { from { translate: 1920px 0; scale: 0.97; } to { translate: 0 0; scale: 1; } }
+@keyframes ds-in-push-prev  { from { translate: -1920px 0; scale: 0.97; } to { translate: 0 0; scale: 1; } }
+@keyframes ds-out-push-next { from { translate: 0 0; opacity: 1; scale: 1; } to { translate: -920px 0; opacity: 0.18; scale: 0.93; } }
+@keyframes ds-out-push-prev { from { translate: 0 0; opacity: 1; scale: 1; } to { translate: 920px 0; opacity: 0.18; scale: 0.93; } }
+@keyframes ds-in-zoom-next  { from { opacity: 0; scale: 1.10; filter: blur(10px); } to { opacity: 1; scale: 1; filter: blur(0); } }
+@keyframes ds-in-zoom-prev  { from { opacity: 0; scale: 0.90; filter: blur(8px); } to { opacity: 1; scale: 1; filter: blur(0); } }
+@keyframes ds-out-zoom-next { from { opacity: 1; scale: 1; } to { opacity: 0; scale: 0.91; filter: blur(6px); } }
+@keyframes ds-out-zoom-prev { from { opacity: 1; scale: 1; } to { opacity: 0; scale: 1.08; filter: blur(6px); } }
+@keyframes ds-in-rise-next  { from { translate: 0 1080px; opacity: 0.6; } to { translate: 0 0; opacity: 1; } }
+@keyframes ds-in-rise-prev  { from { translate: 0 -1080px; opacity: 0.6; } to { translate: 0 0; opacity: 1; } }
+@keyframes ds-out-rise-next { from { translate: 0 0; opacity: 1; scale: 1; } to { translate: 0 -420px; opacity: 0.15; scale: 0.94; } }
+@keyframes ds-out-rise-prev { from { translate: 0 0; opacity: 1; scale: 1; } to { translate: 0 420px; opacity: 0.15; scale: 0.94; } }
+@keyframes ds-in-wipe-next  { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+@keyframes ds-in-wipe-prev  { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes ds-out-wipe-next { from { opacity: 1; scale: 1; } to { opacity: 0.35; scale: 0.96; } }
+@keyframes ds-out-wipe-prev { from { opacity: 1; scale: 1; } to { opacity: 0.35; scale: 0.96; } }
+@keyframes ds-in-flip-next  { from { opacity: 0; transform: perspective(2400px) translateX(360px) rotateY(-18deg) scale(0.92); } to { opacity: 1; transform: perspective(2400px) translateX(0) rotateY(0) scale(1); } }
+@keyframes ds-in-flip-prev  { from { opacity: 0; transform: perspective(2400px) translateX(-360px) rotateY(18deg) scale(0.92); } to { opacity: 1; transform: perspective(2400px) translateX(0) rotateY(0) scale(1); } }
+@keyframes ds-out-flip-next { from { opacity: 1; transform: perspective(2400px) translateX(0) rotateY(0) scale(1); } to { opacity: 0; transform: perspective(2400px) translateX(-280px) rotateY(14deg) scale(0.90); } }
+@keyframes ds-out-flip-prev { from { opacity: 1; transform: perspective(2400px) translateX(0) rotateY(0) scale(1); } to { opacity: 0; transform: perspective(2400px) translateX(280px) rotateY(-14deg) scale(0.90); } }
+
+#ds-stage > section.ds-t-fade           { animation: ds-in-fade 0.52s cubic-bezier(0.16, 1, 0.3, 1) both; }
+#ds-stage > section.ds-leaving.ds-o-fade{ animation: ds-out-fade 0.52s cubic-bezier(0.16, 1, 0.3, 1) both; }
+#ds-stage > section.ds-t-push-next      { animation: ds-in-push-next 0.58s cubic-bezier(0.22, 1, 0.36, 1) both; }
+#ds-stage > section.ds-t-push-prev      { animation: ds-in-push-prev 0.58s cubic-bezier(0.22, 1, 0.36, 1) both; }
+#ds-stage > section.ds-leaving.ds-o-push-next { animation: ds-out-push-next 0.58s cubic-bezier(0.22, 1, 0.36, 1) both; }
+#ds-stage > section.ds-leaving.ds-o-push-prev { animation: ds-out-push-prev 0.58s cubic-bezier(0.22, 1, 0.36, 1) both; }
+#ds-stage > section.ds-t-zoom-next      { animation: ds-in-zoom-next 0.58s cubic-bezier(0.16, 1, 0.3, 1) both; }
+#ds-stage > section.ds-t-zoom-prev      { animation: ds-in-zoom-prev 0.58s cubic-bezier(0.16, 1, 0.3, 1) both; }
+#ds-stage > section.ds-leaving.ds-o-zoom-next { animation: ds-out-zoom-next 0.52s cubic-bezier(0.16, 1, 0.3, 1) both; }
+#ds-stage > section.ds-leaving.ds-o-zoom-prev { animation: ds-out-zoom-prev 0.52s cubic-bezier(0.16, 1, 0.3, 1) both; }
+#ds-stage > section.ds-t-rise-next      { animation: ds-in-rise-next 0.58s cubic-bezier(0.22, 1, 0.36, 1) both; }
+#ds-stage > section.ds-t-rise-prev      { animation: ds-in-rise-prev 0.58s cubic-bezier(0.22, 1, 0.36, 1) both; }
+#ds-stage > section.ds-leaving.ds-o-rise-next { animation: ds-out-rise-next 0.58s cubic-bezier(0.22, 1, 0.36, 1) both; }
+#ds-stage > section.ds-leaving.ds-o-rise-prev { animation: ds-out-rise-prev 0.58s cubic-bezier(0.22, 1, 0.36, 1) both; }
+#ds-stage > section.ds-t-wipe-next      { animation: ds-in-wipe-next 0.62s cubic-bezier(0.22, 1, 0.36, 1) both; }
+#ds-stage > section.ds-t-wipe-prev      { animation: ds-in-wipe-prev 0.62s cubic-bezier(0.22, 1, 0.36, 1) both; }
+#ds-stage > section.ds-leaving.ds-o-wipe-next { animation: ds-out-wipe-next 0.62s ease both; }
+#ds-stage > section.ds-leaving.ds-o-wipe-prev { animation: ds-out-wipe-prev 0.62s ease both; }
+#ds-stage > section.ds-t-flip-next      { animation: ds-in-flip-next 0.62s cubic-bezier(0.16, 1, 0.3, 1) both; }
+#ds-stage > section.ds-t-flip-prev      { animation: ds-in-flip-prev 0.62s cubic-bezier(0.16, 1, 0.3, 1) both; }
+#ds-stage > section.ds-leaving.ds-o-flip-next { animation: ds-out-flip-next 0.56s cubic-bezier(0.16, 1, 0.3, 1) both; }
+#ds-stage > section.ds-leaving.ds-o-flip-prev { animation: ds-out-flip-prev 0.56s cubic-bezier(0.16, 1, 0.3, 1) both; }
 
 /* Kapak görüntüsü için: hareketsiz, son hali */
 .ds-still #ds-stage *, .ds-still #ds-stage *::before, .ds-still #ds-stage *::after { animation: none !important; transition: none !important; }
-.ds-still .ds-ui, .ds-still .ds-notes, .ds-still .ds-hint, .ds-still .ds-progress { display: none !important; }
+.ds-still .ds-ui, .ds-still .ds-close, .ds-still .ds-notes, .ds-still .ds-hint, .ds-still .ds-progress { display: none !important; }
+
+/* =====================================================================
+   PREZİ 2B UZAMSAL TUVAL MODU (body.ds-prezi — zoom-out / uçuş / zoom-in)
+   ===================================================================== */
+body.ds-prezi {
+  background:
+    radial-gradient(ellipse 75% 60% at 50% 42%, #111f2e 0%, #070d16 64%, #03060b 100%);
+}
+body.ds-prezi #ds-stage {
+  position: fixed;
+  inset: 0;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  transform: none !important;
+  background: transparent;
+  overflow: hidden;
+}
+body.ds-prezi #ds-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 38px 38px;
+  mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, #000 10%, transparent 92%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, #000 10%, transparent 92%);
+  opacity: 0.55;
+}
+#ds-world {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+}
+#ds-route {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.42s ease;
+}
+body.ds-prezi.ds-flying #ds-route,
+body.ds-prezi.ds-overview #ds-route {
+  opacity: 1;
+}
+#ds-route .ds-route-base {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.18);
+  stroke-width: 10;
+  stroke-dasharray: 24 26;
+  stroke-linecap: round;
+}
+#ds-route .ds-route-glow {
+  fill: none;
+  stroke: var(--ds-accent, #4fd1c5);
+  stroke-width: 24;
+  stroke-linecap: round;
+  opacity: 0.16;
+}
+#ds-route .ds-route-lit {
+  fill: none;
+  stroke: var(--ds-accent, #4fd1c5);
+  stroke-width: 10;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 16px var(--ds-accent, #4fd1c5));
+}
+#ds-route .ds-route-node {
+  fill: rgba(12, 20, 32, 0.92);
+  stroke: rgba(255, 255, 255, 0.25);
+  stroke-width: 10;
+  transition: stroke 0.45s ease, fill 0.45s ease;
+}
+#ds-route .ds-route-node.is-visited {
+  stroke: var(--ds-accent, #4fd1c5);
+  fill: var(--ds-accent, #4fd1c5);
+}
+#ds-frames {
+  position: relative;
+  z-index: 2;
+}
+body.ds-prezi #ds-frames > section {
+  display: block !important;
+  position: absolute;
+  width: 1920px;
+  height: 1080px;
+  margin: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  border-radius: 34px;
+  box-shadow:
+    0 46px 120px rgba(0, 0, 0, 0.62),
+    0 0 0 2px rgba(255, 255, 255, 0.09);
+  transition:
+    opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 2;
+}
+body.ds-prezi #ds-frames > section.ds-prezi-dim {
+  opacity: 0.26;
+  filter: saturate(0.42) brightness(0.74);
+  pointer-events: none;
+}
+body.ds-prezi #ds-frames > section.ds-cur {
+  opacity: 1;
+  filter: none;
+  z-index: 5;
+  box-shadow:
+    0 54px 140px rgba(0, 0, 0, 0.68),
+    0 0 0 2px rgba(255, 255, 255, 0.16),
+    0 0 90px -24px var(--ds-accent, #4fd1c5);
+}
+body.ds-prezi.ds-flying #ds-frames > section.ds-prezi-dim {
+  opacity: 0.52;
+  filter: saturate(0.72) brightness(0.88);
+}
+body.ds-prezi.ds-overview #ds-frames > section {
+  opacity: 1 !important;
+  filter: none !important;
+  pointer-events: auto !important;
+  cursor: pointer;
+}
+body.ds-prezi.ds-overview #ds-frames > section *,
+body.ds-prezi.ds-overview #ds-frames > section *::before,
+body.ds-prezi.ds-overview #ds-frames > section *::after {
+  animation-delay: 0ms !important;
+  animation-duration: 0.01ms !important;
+}
+body.ds-prezi.ds-overview #ds-frames > section:hover {
+  z-index: 8;
+  box-shadow:
+    0 54px 140px rgba(0, 0, 0, 0.72),
+    0 0 0 12px var(--ds-accent, #4fd1c5);
+}
+body.ds-prezi.ds-overview #ds-frames > section::after {
+  content: attr(data-slide-num);
+  position: absolute;
+  top: 28px;
+  left: 28px;
+  z-index: 40;
+  padding: 10px 24px;
+  border-radius: 999px;
+  background: rgba(8, 16, 26, 0.86);
+  color: #f4f7f9;
+  border: 2px solid var(--ds-accent, #4fd1c5);
+  font: 700 34px/1 ui-sans-serif, system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+body.ds-prezi.ds-overview #ds-frames > section.ds-cur {
+  box-shadow:
+    0 54px 140px rgba(0, 0, 0, 0.72),
+    0 0 0 10px var(--ds-accent, #4fd1c5);
+}
+body.ds-prezi .ds-progress {
+  background: var(--ds-accent, #4fd1c5);
+}
+
+/* =====================================================================
+   EVRENSEL KİNETİK TİPOGRAFİ VE HAREKET MOTORU (body.ds-kinetic)
+   Inline stillere dokunmadan (translate/scale/filter/clip-path ile) canlandırır
+   ===================================================================== */
+@keyframes ds-kt-eyebrow {
+  from { opacity: 0; translate: -36px 0; letter-spacing: 0.24em; }
+  to   { opacity: 1; translate: 0 0; }
+}
+@keyframes ds-kt-headline {
+  from { opacity: 0; translate: 0 42px; scale: 0.965; filter: blur(9px); }
+  to   { opacity: 1; translate: 0 0; scale: 1; filter: blur(0); }
+}
+@keyframes ds-kt-rise {
+  from { opacity: 0; translate: 0 34px; scale: 0.975; }
+  to   { opacity: 1; translate: 0 0; scale: 1; }
+}
+@keyframes ds-kt-left {
+  from { opacity: 0; translate: -40px 0; }
+  to   { opacity: 1; translate: 0 0; }
+}
+@keyframes ds-kt-pop {
+  0%   { opacity: 0; scale: 0.72; }
+  70%  { opacity: 1; scale: 1.04; }
+  100% { opacity: 1; scale: 1; }
+}
+@keyframes ds-kt-wipe {
+  from { clip-path: inset(0 100% 0 0); opacity: 0.2; }
+  to   { clip-path: inset(0 0 0 0); opacity: 1; }
+}
+@keyframes ds-kt-soft {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Başlık ve üst etiket kinetiği */
+body.ds-kinetic section.ds-cur h1 {
+  animation: ds-kt-headline 0.66s cubic-bezier(0.16, 1, 0.3, 1) 0.06s both;
+}
+body.ds-kinetic section.ds-cur h2 {
+  animation: ds-kt-headline 0.62s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+}
+body.ds-kinetic section.ds-cur > p:first-of-type,
+body.ds-kinetic section.ds-cur > div > p:first-child {
+  animation: ds-kt-eyebrow 0.54s cubic-bezier(0.16, 1, 0.3, 1) 0.02s both;
+}
+body.ds-kinetic section.ds-cur h1 + p,
+body.ds-kinetic section.ds-cur h2 + p {
+  animation: ds-kt-rise 0.58s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both;
+}
+
+/* Kartlar, sütunlar ve akış kutuları kademeli giriş */
+body.ds-kinetic section.ds-cur > div:not([style*="position:absolute"]) > div:not([style*="position:absolute"]) {
+  animation: ds-kt-rise 0.58s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+body.ds-kinetic section.ds-cur > div:not([style*="position:absolute"]) > div:nth-child(1) { animation-delay: 0.12s; }
+body.ds-kinetic section.ds-cur > div:not([style*="position:absolute"]) > div:nth-child(2) { animation-delay: 0.20s; }
+body.ds-kinetic section.ds-cur > div:not([style*="position:absolute"]) > div:nth-child(3) { animation-delay: 0.28s; }
+body.ds-kinetic section.ds-cur > div:not([style*="position:absolute"]) > div:nth-child(4) { animation-delay: 0.36s; }
+body.ds-kinetic section.ds-cur > div:not([style*="position:absolute"]) > div:nth-child(5) { animation-delay: 0.44s; }
+body.ds-kinetic section.ds-cur > div:not([style*="position:absolute"]) > div:nth-child(6) { animation-delay: 0.52s; }
+body.ds-kinetic section.ds-cur > div:not([style*="position:absolute"]) > div:nth-child(7) { animation-delay: 0.58s; }
+body.ds-kinetic section.ds-cur > div:not([style*="position:absolute"]) > div:nth-child(8) { animation-delay: 0.64s; }
+
+/* İç içe liste satırları (ör. 5 kontrol adımı, metrik listeleri) */
+body.ds-kinetic section.ds-cur > div > div > div:not([style*="position:absolute"]) {
+  animation: ds-kt-left 0.56s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+body.ds-kinetic section.ds-cur > div > div > div:nth-child(1) { animation-delay: 0.22s; }
+body.ds-kinetic section.ds-cur > div > div > div:nth-child(2) { animation-delay: 0.31s; }
+body.ds-kinetic section.ds-cur > div > div > div:nth-child(3) { animation-delay: 0.40s; }
+body.ds-kinetic section.ds-cur > div > div > div:nth-child(4) { animation-delay: 0.49s; }
+body.ds-kinetic section.ds-cur > div > div > div:nth-child(5) { animation-delay: 0.58s; }
+body.ds-kinetic section.ds-cur > div > div > div:nth-child(6) { animation-delay: 0.66s; }
+
+/* Tablo satırları ve liste öğeleri */
+body.ds-kinetic section.ds-cur tr {
+  animation: ds-kt-left 0.54s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+body.ds-kinetic section.ds-cur tr:nth-child(1) { animation-delay: 0.18s; }
+body.ds-kinetic section.ds-cur tr:nth-child(2) { animation-delay: 0.27s; }
+body.ds-kinetic section.ds-cur tr:nth-child(3) { animation-delay: 0.36s; }
+body.ds-kinetic section.ds-cur tr:nth-child(4) { animation-delay: 0.45s; }
+body.ds-kinetic section.ds-cur tr:nth-child(5) { animation-delay: 0.54s; }
+body.ds-kinetic section.ds-cur tr:nth-child(6) { animation-delay: 0.63s; }
+body.ds-kinetic section.ds-cur tr:nth-child(7) { animation-delay: 0.72s; }
+body.ds-kinetic section.ds-cur tr:nth-child(8) { animation-delay: 0.80s; }
+
+body.ds-kinetic section.ds-cur li {
+  animation: ds-kt-left 0.50s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+body.ds-kinetic section.ds-cur li:nth-child(1) { animation-delay: 0.22s; }
+body.ds-kinetic section.ds-cur li:nth-child(2) { animation-delay: 0.30s; }
+body.ds-kinetic section.ds-cur li:nth-child(3) { animation-delay: 0.38s; }
+body.ds-kinetic section.ds-cur li:nth-child(4) { animation-delay: 0.46s; }
+body.ds-kinetic section.ds-cur li:nth-child(5) { animation-delay: 0.54s; }
+body.ds-kinetic section.ds-cur li:nth-child(6) { animation-delay: 0.62s; }
+
+/* Simgeler, görseller ve alt bilgi */
+body.ds-kinetic section.ds-cur x-icon {
+  animation: ds-kt-pop 0.56s cubic-bezier(0.16, 1, 0.3, 1) 0.30s both;
+}
+body.ds-kinetic section.ds-cur img:not([style*="position:absolute"]) {
+  animation: ds-kt-rise 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.24s both;
+}
+body.ds-kinetic section.ds-cur > p[style*="position:absolute"] {
+  animation: ds-kt-soft 0.60s ease 0.55s both;
+}
+
+/* Üst sağ kapatma düğmesi */
+.ds-close {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top, 0px));
+  right: max(16px, env(safe-area-inset-right, 0px));
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 14px 0 11px;
+  border-radius: 999px;
+  background: rgba(18, 14, 12, 0.82);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f6ece1;
+  text-decoration: none;
+  font: 600 13.5px/1 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  box-shadow: 0 10px 28px -10px rgba(0, 0, 0, 0.65);
+  transition: opacity 0.3s ease, background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+.ds-close svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ds-close:hover {
+  opacity: 1 !important;
+  background: #e03e24;
+  border-color: transparent;
+  color: #fff;
+  transform: scale(1.04);
+}
+.ds-close:active { transform: scale(0.96); }
+.ds-close:focus-visible { outline: 2px solid #ff6a4d; outline-offset: 2px; }
+.ds-idle .ds-close { opacity: 0.45; }
+@media (max-width: 560px) {
+  .ds-close { width: 40px; padding: 0; justify-content: center; }
+}
 
 /* Kontroller */
 .ds-ui {

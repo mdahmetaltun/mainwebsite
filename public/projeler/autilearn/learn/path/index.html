@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <script src="/projeler/autilearn/static/standalone-runtime.js?v=20261209e"></script>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Yol haritam — Spektra</title>
+    <meta name="description" content="Spektra: Otizm tarama desteği, aile eğitim yol haritası ve kimliksiz uzman araştırma prototipi. Tıbbi tanı aracı değildir.">
+    <meta name="theme-color" content="#1d5a55">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Spektra · Otizm Tarama &amp; Aile Eğitim Portalı">
+    <meta property="og:description" content="AQ-10 tarama desteği, kişiselleştirilmiş aile eğitim yol haritası ve kimliksiz uzman araştırma alanı.">
+    <link rel="manifest" href="/projeler/autilearn/static/manifest.webmanifest">
+    <link rel="icon" href="/projeler/autilearn/static/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/projeler/autilearn/static/logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/projeler/autilearn/static/style.css?v=20261209c">
+    <link rel="stylesheet" href="/projeler/autilearn/static/sitenav.css?v=20261209c">
+<script>
+      /* Sakin mod, ilk boyamadan önce uygulanır: kayıtlı tercih, yoksa işletim sistemi "hareketi azalt" ayarı */
+      (function () {
+        var v = null; try { v = localStorage.getItem('calm'); } catch (e) {}
+        var on = v === null ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : v === '1';
+        document.documentElement.dataset.calm = on ? '1' : '0';
+      })();
+    </script>
+    <link rel="stylesheet" href="/projeler/autilearn/static/portal.css?v=20261208d">
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+    
+<header class="site-nav" id="siteNav">
+    <a class="logo" href="/projeler/autilearn/"><img src="/projeler/autilearn/static/logo.svg" alt="" width="42" height="42">Spektra</a>
+    <nav class="nav-links" id="siteMenu" aria-label="Ana gezinme">
+        <a href="/projeler/autilearn/screen/">Tarama</a>
+        <a href="/projeler/autilearn/learn/">Eğitim</a>
+        <a href="/projeler/autilearn/moduller/">Modüller</a>
+        <a href="/projeler/autilearn/uzmanlar/">Uzmanlar</a>
+        <a href="/projeler/autilearn/research/">Araştırma</a>
+        <span class="nav-ink" aria-hidden="true"></span>
+    </nav>
+    
+    <details class="acct-chip" id="acctChip">
+        <summary aria-label="Hesap menüsü"><span class="av" aria-hidden="true">A</span><span class="who">Aile oturumu</span><span class="role role-family">Aile oturumu</span></summary>
+        <div class="acct-menu">
+            <a href="/projeler/autilearn/account/">Hesabım</a>
+            <a href="/projeler/autilearn/learn/path/">Yol haritam</a>
+            
+            
+            
+            <button type="button" data-signout>Çıkış yap</button>
+        </div>
+    </details>
+    
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="siteMenu" aria-label="Menüyü aç"><i></i><i></i></button>
+</header>
+    
+
+
+<main class="portal">
+<div class="scroll-bar" aria-hidden="true"></div>
+<div class="code-banner" id="newCodeBanner" hidden role="status">
+    <b>Hesabınız ve ilk çocuk kaydınız hazır.</b> Yedek kodunuz: <output id="newCodeValue"></output> <small>(Google hesabınıza bağlı; yine de bir yere not edin.)</small>
+    <button class="chip" id="newCodeClose" type="button">Tamam</button>
+</div>
+<div class="tools">
+    
+    <details class="kids" id="kidSwitcher">
+        <summary class="chip" aria-label="Çocuk seç">
+            <i data-lucide="users"></i>
+            <span>Çocuk 1 · 6-11 yaş</span>
+        </summary>
+        <div class="kids-menu" role="menu">
+            
+            <button type="button" role="menuitem" data-switch="c74d53eae4af" class="on">
+                <b>Çocuk 1</b><small>6-11 yaş</small>
+            </button>
+            
+            <button type="button" role="menuitem" data-add-child class="add"><i data-lucide="plus"></i><b>Çocuk ekle</b><small>Her çocuğun kendi kodu ve yol haritası olur</small></button>
+            <p class="fine kids-note">Ortak bir bilgisayarda işiniz bitince <a href="/projeler/autilearn/account/">Hesap</a> sayfasından çıkış yapın.</p>
+        </div>
+    </details>
+    
+    <a class="chip" href="/projeler/autilearn/learn/path/"><i data-lucide="route"></i>Yol haritam</a>
+    <button class="chip" id="calmToggle" type="button" aria-pressed="false" title="Animasyonları kapatır, ekranı sadeleştirir"><i data-lucide="leaf"></i><span>Sakin mod</span></button>
+</div>
+
+<dialog class="sheet" id="childDialog">
+    <h3 id="childTitle">Yeni çocuk eklendi</h3>
+    <p>Bu çocuğun kendi kodu var. <b>Kaybederseniz bu çocuğun ilerlemesine ulaşamazsınız</b>, o yüzden kaydedin. Google hesabınızı bağladıysanız çocuk otomatik olarak hesabınıza eklenir.</p>
+    <div class="code-box"><output id="childCode"></output>
+        <span style="display:flex;gap:8px"><button class="chip" id="childCopy" type="button"><i data-lucide="copy"></i><span>Kopyala</span></button><button class="chip" id="childPrint" type="button"><i data-lucide="printer"></i><span>Yazdır</span></button></span></div>
+    <div class="cta-row"><button class="btn btn-primary btn-sm" id="childGo" type="button"><span>Gelişim profiline geç</span></button></div>
+    <p class="msg" id="childMsg" role="alert"></p>
+</dialog>
+
+<section class="path-head">
+    <div>
+        <span class="eyebrow reveal">Kişisel yol haritası</span>
+        <h1 class="reveal" style="font-size:clamp(34px,5vw,58px)">6-11 yaş için <span class="grad">Orta düzey destek</span> yolu</h1>
+        <div class="badges reveal">
+            <span class="badge warm"><i data-lucide="lightbulb"></i>Yanıtlarınızdan öneri · tanı değildir</span>
+            <span class="badge ">İletişim · 2</span><span class="badge ">Sosyal etkileşim · 2</span><span class="badge ">Duyusal işleme · 2</span><span class="badge ">Davranış ve duygu düzenleme · 2</span><span class="badge ">Günlük yaşam becerileri · 2</span>
+        </div>
+    </div>
+    <div class="ring-wrap reveal">
+        <div class="ring"><svg viewBox="0 0 150 150"><defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8894a"/><stop offset="1" stop-color="#1d5a55"/></linearGradient></defs>
+            <circle class="bg" cx="75" cy="75" r="62" fill="none" stroke-width="14"/>
+            <circle class="fg" cx="75" cy="75" r="62" fill="none" stroke-width="14" stroke-dasharray="389.56" stroke-dashoffset="389.56" data-ring="389.56"/></svg>
+            <b data-count="0" data-suffix="%">0%</b></div>
+        <div class="fine"><b style="font-size:20px;color:var(--ink)">0 / 98</b><br>ders tamamlandı</div>
+    </div>
+</section>
+
+
+
+<a class="next-card reveal" href="/projeler/autilearn/learn/lesson/e46ad798d133/"><i data-lucide="play-circle" style="font-size:38px"></i><div style="flex:1"><span style="font-weight:700;letter-spacing:.1em;font-size:13px;text-transform:uppercase">Sıradaki ders</span><b>Spektrum bir çizgi değil, bir profildir</b></div><i data-lucide="arrow-right"></i></a>
+
+
+
+<ol class="journey" aria-label="Yolculuğunuz">
+    
+    <li class="j-step optional">
+        <a href="/projeler/autilearn/screen/" >
+            <span class="j-dot">1</span>
+            <span class="j-text"><b>Tarama</b><small>İsteğe bağlı</small></span>
+        </a>
+    </li>
+    
+    <li class="j-step done">
+        <a href="/projeler/autilearn/learn/profile/" >
+            <span class="j-dot"><i data-lucide="check"></i></span>
+            <span class="j-text"><b>Gelişim profili</b><small>Tamamlandı</small></span>
+        </a>
+    </li>
+    
+    <li class="j-step current">
+        <a href="/projeler/autilearn/learn/path/" >
+            <span class="j-dot">3</span>
+            <span class="j-text"><b>Yol haritası</b><small>Dersleriniz hazır</small></span>
+        </a>
+    </li>
+    
+</ol>
+<section class="profile-viz reveal"><figure class="viz block" data-viz><figcaption class=viz-title>Gelişim profili haritanız</figcaption><div class="viz-art" role="img" aria-label="Gelişim profili haritanız"><svg viewBox="0 0 540 360" class="chart radar"><polygon fill="none" stroke="#e0d4ba" points="270.0,139.0 304.2,163.9 291.2,204.1 248.8,204.1 235.8,163.9"/><polygon fill="none" stroke="#e0d4ba" points="270.0,103.0 338.5,152.8 312.3,233.2 227.7,233.2 201.5,152.8"/><polygon fill="none" stroke="#e0d4ba" points="270.0,67.0 372.7,141.6 333.5,262.4 206.5,262.4 167.3,141.6"/><line x1="270" y1="175" x2="270.0" y2="67.0" stroke="#e0d4ba"/><line x1="270" y1="175" x2="372.7" y2="141.6" stroke="#e0d4ba"/><line x1="270" y1="175" x2="333.5" y2="262.4" stroke="#e0d4ba"/><line x1="270" y1="175" x2="206.5" y2="262.4" stroke="#e0d4ba"/><line x1="270" y1="175" x2="167.3" y2="141.6" stroke="#e0d4ba"/><polygon class="shape" points="270.0,103.0 338.5,152.8 312.3,233.2 227.7,233.2 201.5,152.8" fill="#2f7d75" fill-opacity=".28" stroke="#1d5a55" stroke-width="3" stroke-linejoin="round"/><circle cx="270.0" cy="103.0" r="4.5" fill="#e8894a"/><circle cx="338.5" cy="152.8" r="4.5" fill="#e8894a"/><circle cx="312.3" cy="233.2" r="4.5" fill="#e8894a"/><circle cx="227.7" cy="233.2" r="4.5" fill="#e8894a"/><circle cx="201.5" cy="152.8" r="4.5" fill="#e8894a"/><text x="270.0" y="51.1" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1c2a29">İletişim</text><text x="397.4" y="137.6" text-anchor="start" font-size="12.5" font-weight="600" fill="#1c2a29">Sosyal etkileşim</text><text x="348.7" y="287.3" text-anchor="start" font-size="12.5" font-weight="600" fill="#1c2a29">Duyusal işleme</text><text x="191.3" y="279.8" text-anchor="end" font-size="12.5" font-weight="600" fill="#1c2a29">Davranış ve</text><text x="191.3" y="294.8" text-anchor="end" font-size="12.5" font-weight="600" fill="#1c2a29">duygu düzenleme</text><text x="142.6" y="130.1" text-anchor="end" font-size="12.5" font-weight="600" fill="#1c2a29">Günlük yaşam</text><text x="142.6" y="145.1" text-anchor="end" font-size="12.5" font-weight="600" fill="#1c2a29">becerileri</text></svg></div><table class="sr-only"><caption>Gelişim profili haritanız</caption><tr><th>İletişim</th><td>2 . düzey</td></tr><tr><th>Sosyal etkileşim</th><td>2 . düzey</td></tr><tr><th>Duyusal işleme</th><td>2 . düzey</td></tr><tr><th>Davranış ve duygu düzenleme</th><td>2 . düzey</td></tr><tr><th>Günlük yaşam becerileri</th><td>2 . düzey</td></tr></table><p class=viz-note>Dış halka = daha çok destek ihtiyacı. Bu harita yanıtlarınızdan çıkar; tanı değildir.</p></figure></section>
+
+
+<section class="timeline" data-rail-scope style="margin-top:40px">
+    <div class="rail" data-rail aria-hidden="true"><div class="draw"></div></div>
+    
+    <article class="t-phase ">
+        <span class="dot reveal">1</span>
+        <h2 class="reveal">Anlama ve aile iyiliği</h2>
+        <p class="count reveal">0 / 15 ders</p>
+        <div data-stagger>
+        
+        <div class="mod-card reveal">
+            <header><h3>Otizmi bilimle anlamak</h3><span class="badge">Genel</span></header>
+            <p class="sum">Spektrum, sayılar ve destek düzeyleri: temel bilgiler.</p>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/e46ad798d133/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Spektrum bir çizgi değil, bir profildir</span>
+                <span class="m"><i data-lucide="book-open"></i>6 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/d2ca25a573b6/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Rakamlarla otizm</span>
+                <span class="m"><i data-lucide="book-open"></i>6 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/0a6c83d6898d/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Destek düzeyleri ne anlama gelir?</span>
+                <span class="m"><i data-lucide="book-open"></i>7 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/6b6f37853be5/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Gözlem haftası: çocuğunuzu veriyle tanıyın</span>
+                <span class="m"><i data-lucide="list-checks"></i>8 dk</span></a>
+            
+        </div>
+        
+        <div class="mod-card reveal">
+            <header><h3>Aile iyiliği ve destek ağı</h3><span class="badge">Genel</span></header>
+            <p class="sum">Bakım verenin dayanıklılığı da eğitim planının bir parçasıdır.</p>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/5abb042a3ff5/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Önce kendi oksijen maskenizi takın</span>
+                <span class="m"><i data-lucide="book-open"></i>6 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/36d59ef1a79e/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Uzman ekibiniz ve rolleri</span>
+                <span class="m"><i data-lucide="book-open"></i>7 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/36f74a820bf8/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Türkiye&#39;de destek yolu: genel harita</span>
+                <span class="m"><i data-lucide="book-open"></i>6 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/7af4d13a2b1a/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Tükenmişliği tanımak</span>
+                <span class="m"><i data-lucide="book-open"></i>6 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/ab1a0ca8acc3/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Mola ve yardım isteme planı</span>
+                <span class="m"><i data-lucide="book-open"></i>5 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/b2bfcc01e16f/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Doğru bilgiyi seçmek: mucize vaatlerine karşı</span>
+                <span class="m"><i data-lucide="book-open"></i>7 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/a73351ab6571/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Belgeler, haklar ve evrak dosyası</span>
+                <span class="m"><i data-lucide="book-open"></i>5 dk</span></a>
+            
+        </div>
+        
+        <div class="mod-card reveal">
+            <header><h3>Tanı sonrası ilk aylar</h3><span class="badge">Genel</span></header>
+            <p class="sum">Duyguları, aile içi konuşmaları ve kardeşleri bilinçli yönetmek.</p>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/169b000e03ce/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Tanıyı karşılamak: duygular bir süreçtir</span>
+                <span class="m"><i data-lucide="book-open"></i>6 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/6de278029a36/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Aile içinde konuşmak: eş, büyükanne ve büyükbaba</span>
+                <span class="m"><i data-lucide="book-open"></i>6 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/9897f938e6ed/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Kardeşler: anlatmak ve ortak zaman kurmak</span>
+                <span class="m"><i data-lucide="book-open"></i>6 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/379c3290bf4e/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Çocuğa tanısını anlatmak</span>
+                <span class="m"><i data-lucide="book-open"></i>6 dk</span></a>
+            
+        </div>
+        
+        </div>
+    </article>
+    
+    <article class="t-phase ">
+        <span class="dot reveal">2</span>
+        <h2 class="reveal">Ortam ve rutin</h2>
+        <p class="count reveal">0 / 26 ders</p>
+        <div data-stagger>
+        
+        <div class="mod-card reveal">
+            <header><h3>Görsel destekler ve rutin</h3><span class="badge">Günlük yaşam becerileri</span></header>
+            <p class="sum">Günü resim ve sembollerle öngörülebilir kılmak.</p>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/b28ffc4a4950/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Görsel gün programı hazırlamak</span>
+                <span class="m"><i data-lucide="list-checks"></i>8 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/13cd382a057f/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Önce-Sonra panosu</span>
+                <span class="m"><i data-lucide="book-open"></i>6 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/0e560352b151/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Küçük adımlarla rutin kurmak</span>
+                <span class="m"><i data-lucide="book-open"></i>6 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/2e37974a03a7/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Haftalık plan ve rutin kartları</span>
+                <span class="m"><i data-lucide="book-open"></i>6 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/9cbbaeeacd69/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Zamanlayıcılar ve ‘bitti’ kavramı</span>
+                <span class="m"><i data-lucide="book-open"></i>5 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/f9bcf8dbb439/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Günlük rutinlerin görsel adımları: diş, banyo, el yıkama</span>
+                <span class="m"><i data-lucide="book-open"></i>6 dk</span></a>
+            
+        </div>
+        
+        <div class="mod-card reveal">
+            <header><h3>Duyusal dostu ev</h3><span class="badge">Duyusal işleme</span></header>
+            <p class="sum">Ev ortamını çocuğun duyusal ihtiyaçlarına göre uyarlamak.</p>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/ab1f5f580e0a/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Duyusal tetikleyicileri bulmak</span>
+                <span class="m"><i data-lucide="list-checks"></i>8 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/5214280a2572/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Sakin köşe kurmak</span>
+                <span class="m"><i data-lucide="book-open"></i>7 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/a2573ae236eb/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Yoğun ortamlara hazırlık</span>
+                <span class="m"><i data-lucide="book-open"></i>7 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/ed5f91b5eae0/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Duyusal profil: arayan mı, kaçınan mı?</span>
+                <span class="m"><i data-lucide="book-open"></i>6 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/10eebd078d68/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Ses, ışık ve kalabalık: pratik uyarlamalar</span>
+                <span class="m"><i data-lucide="book-open"></i>6 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/94d3d96b2541/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Kıyafet, hijyen ve dokular</span>
+                <span class="m"><i data-lucide="book-open"></i>6 dk</span></a>
+            
+        </div>
+        
+        <div class="mod-card reveal">
+            <header><h3>Öngörülebilirlik ve geçişler</h3><span class="badge">Davranış ve duygu düzenleme</span></header>
+            <p class="sum">Değişikliklere hazırlanmak ve geçişleri yumuşatmak.</p>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/d5b09bfee614/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Geçişten önce uyarı vermek</span>
+                <span class="m"><i data-lucide="book-open"></i>7 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/f5bbd6a93f5b/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Beklenmedik değişikliklere hazırlık</span>
+                <span class="m"><i data-lucide="book-open"></i>7 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/85adc7489deb/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Uyku düzeni</span>
+                <span class="m"><i data-lucide="book-open"></i>7 dk</span></a>
+            
+        </div>
+        
+        <div class="mod-card reveal">
+            <header><h3>Uyku</h3><span class="badge">Günlük yaşam becerileri</span></header>
+            <p class="sum">Uyku ortamı, akşam rutini ve gece uyanmaları.</p>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/8644f9bd97b1/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Uyku ortamını hazırlamak</span>
+                <span class="m"><i data-lucide="book-open"></i>6 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/347e13083649/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Akşam rutini: görsel uyku programı</span>
+                <span class="m"><i data-lucide="book-open"></i>6 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/59f3ee79a5c3/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Gece uyanmaları ve erken uyanma</span>
+                <span class="m"><i data-lucide="book-open"></i>6 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/13b6dc7c854f/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Melatonin ve ilaç sorusu: hekimle birlikte karar</span>
+                <span class="m"><i data-lucide="book-open"></i>5 dk</span></a>
+            
+        </div>
+        
+        <div class="mod-card reveal">
+            <header><h3>Güvenli ve düzenli ev</h3><span class="badge">Günlük yaşam becerileri</span></header>
+            <p class="sum">Güvenlik kontrolleri, kaçma riski, su ve acil durum planı.</p>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/2becc2e10d5e/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Evde güvenlik turu</span>
+                <span class="m"><i data-lucide="book-open"></i>6 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/c46003b108f0/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Kaçma ve kaybolma riski</span>
+                <span class="m"><i data-lucide="book-open"></i>6 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/0383c202542f/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Su güvenliği ve yüzme</span>
+                <span class="m"><i data-lucide="book-open"></i>5 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/de43a5c1e8bd/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Acil durum planı ve çevreyle paylaşım</span>
+                <span class="m"><i data-lucide="book-open"></i>6 dk</span></a>
+            
+        </div>
+        
+        <div class="mod-card reveal">
+            <header><h3>Ekran ve teknoloji</h3><span class="badge">Günlük yaşam becerileri</span></header>
+            <p class="sum">Ekranı gözlemlemek, öğrenme aracı yapmak ve geçişi kolaylaştırmak.</p>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/7f432e43ea9b/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Ekran zamanını gözlemlemek</span>
+                <span class="m"><i data-lucide="book-open"></i>5 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/925f3d999e81/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Teknolojiyi öğrenme aracına çevirmek</span>
+                <span class="m"><i data-lucide="book-open"></i>6 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/5a9060041b30/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Ekranı bırakma: geçişi kolaylaştırmak</span>
+                <span class="m"><i data-lucide="book-open"></i>5 dk</span></a>
+            
+        </div>
+        
+        </div>
+    </article>
+    
+    <article class="t-phase ">
+        <span class="dot reveal">3</span>
+        <h2 class="reveal">Beceri geliştirme</h2>
+        <p class="count reveal">0 / 45 ders</p>
+        <div data-stagger>
+        
+        <div class="mod-card reveal">
+            <header><h3>İletişimin ilk adımları</h3><span class="badge">İletişim</span></header>
+            <p class="sum">Çocuğun kendini ifade etmesini destekleyen günlük stratejiler.</p>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/dd8cecec7c6a/"><span class="chk"><i data-lucide="check"></i></span><span class="t">İletişim merdiveni: çocuğunuz hangi basamakta?</span>
+                <span class="m"><i data-lucide="book-open"></i>8 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/710cd6e3f6eb/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Çocuğun peşinden gitmek</span>
+                <span class="m"><i data-lucide="list-checks"></i>7 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/f0479e811053/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Seçenek sunarak iletişim</span>
+                <span class="m"><i data-lucide="book-open"></i>6 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/8d427576514e/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Resimle iletişim ve alternatif araçlar (AAC)</span>
+                <span class="m"><i data-lucide="book-open"></i>8 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/7f04660e8342/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Cümle genişletme</span>
+                <span class="m"><i data-lucide="book-open"></i>6 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/48466d071dd6/"><span class="chk"><i data-lucide="check"></i></span><span class="t">PECS: resim değişimiyle iletişim, aşama aşama</span>
+                <span class="m"><i data-lucide="book-open"></i>7 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/42a997badc1a/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Jestler, işaretler ve beden dili</span>
+                <span class="m"><i data-lucide="book-open"></i>6 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/fe85739663d0/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Ekolali: tekrarlanan sözcükler ne anlatır?</span>
+                <span class="m"><i data-lucide="book-open"></i>6 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/5ef2ccc602ff/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Konuşmayı destekleyen günlük rutinler</span>
+                <span class="m"><i data-lucide="book-open"></i>6 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/e05424697918/"><span class="chk"><i data-lucide="check"></i></span><span class="t">İletişim panosu tasarlamak (AAC)</span>
+                <span class="m"><i data-lucide="book-open"></i>7 dk</span></a>
+            
+        </div>
+        
+        <div class="mod-card reveal">
+            <header><h3>Ortak dikkat ve oyun</h3><span class="badge">Sosyal etkileşim</span></header>
+            <p class="sum">Birlikte bakma, sıra alma ve karşılıklı oyun.</p>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/598b1da11748/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Sıra alma oyunları</span>
+                <span class="m"><i data-lucide="list-checks"></i>7 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/cdfbd9b0f9c8/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Birlikte bakmak ve paylaşmak</span>
+                <span class="m"><i data-lucide="book-open"></i>7 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/9b60fc0314e0/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Akranlarla ilk buluşmalar</span>
+                <span class="m"><i data-lucide="book-open"></i>7 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/c30e74e0053f/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Oyunun aşamaları: yan yana oynamaktan birlikte oynamaya</span>
+                <span class="m"><i data-lucide="book-open"></i>6 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/6691343acc2a/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Kardeşler ve akranlarla yapılandırılmış oyun</span>
+                <span class="m"><i data-lucide="book-open"></i>6 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/dff85ab20370/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Sosyal hikâyeler: yazmak ve kullanmak</span>
+                <span class="m"><i data-lucide="book-open"></i>7 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/7071c3153ec3/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Video modelleme</span>
+                <span class="m"><i data-lucide="book-open"></i>6 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/7404b50303b3/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Zorbalıktan korunmak ve kendini savunmak</span>
+                <span class="m"><i data-lucide="book-open"></i>7 dk</span></a>
+            
+        </div>
+        
+        <div class="mod-card reveal">
+            <header><h3>Duygu tanıma ve düzenleme</h3><span class="badge">Davranış ve duygu düzenleme</span></header>
+            <p class="sum">Duyguları adlandırmak, sakinleşme yolları ve davranışı anlamak.</p>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/357f0f2aa150/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Duygu kartlarıyla çalışmak</span>
+                <span class="m"><i data-lucide="list-checks"></i>7 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/11ea886f8706/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Davranış bir mesajdır: ABC ile anlamak</span>
+                <span class="m"><i data-lucide="book-open"></i>8 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/4da26d1e488e/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Sakinleşme araç kutusu</span>
+                <span class="m"><i data-lucide="book-open"></i>8 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/1e25fd1c52ca/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Kriz anında ne yapmalı?</span>
+                <span class="m"><i data-lucide="book-open"></i>8 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/c077273cb6b5/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Kaygıyı fark etmek</span>
+                <span class="m"><i data-lucide="book-open"></i>8 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/545fef89529c/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Nefes ve topraklama: iki basit beceri</span>
+                <span class="m"><i data-lucide="book-open"></i>6 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/2c578a213ca5/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Duygu termometresi</span>
+                <span class="m"><i data-lucide="book-open"></i>6 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/69bf3e02c1a6/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Trafik ışığı: dur, nefes al, devam et</span>
+                <span class="m"><i data-lucide="book-open"></i>6 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/a54f4566153c/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Aşırı yüklenme ve kapanma: ne olur, ne yapılır?</span>
+                <span class="m"><i data-lucide="book-open"></i>7 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/e50f15c626de/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Tantrum ile meltdown: aynı şey değil</span>
+                <span class="m"><i data-lucide="book-open"></i>6 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/01fefa09636f/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Pekiştirme ilkeleri: neyi, ne zaman, nasıl ödüllendirmeli?</span>
+                <span class="m"><i data-lucide="book-open"></i>6 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/50cb5815e77d/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Jeton sistemi: kurulum ve sürdürme</span>
+                <span class="m"><i data-lucide="book-open"></i>6 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/b1e462e181f1/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Kaygı ve korkularla çalışmak</span>
+                <span class="m"><i data-lucide="book-open"></i>7 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/3594632b4de4/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Sakin şişe ve vücut taraması</span>
+                <span class="m"><i data-lucide="book-open"></i>5 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/7fd20cc7d924/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Ne zaman uzmana başvurmalı? Kendine zarar ve ciddi davranışlar</span>
+                <span class="m"><i data-lucide="book-open"></i>6 dk</span></a>
+            
+        </div>
+        
+        <div class="mod-card reveal">
+            <header><h3>Günlük yaşam becerileri</h3><span class="badge">Günlük yaşam becerileri</span></header>
+            <p class="sum">Küçük adımlarla bağımsızlık.</p>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/c6329f1b42a1/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Becerileri küçük adımlara bölmek</span>
+                <span class="m"><i data-lucide="list-checks"></i>8 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/366161514eed/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Tuvalet eğitimine hazırlık</span>
+                <span class="m"><i data-lucide="book-open"></i>8 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/c71913cc213b/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Güvenlik becerileri</span>
+                <span class="m"><i data-lucide="book-open"></i>8 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/99ab3245c796/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Seçici yeme: baskısız yaklaşım</span>
+                <span class="m"><i data-lucide="book-open"></i>8 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/c27444b30436/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Diş fırçalama ve ağız bakımı</span>
+                <span class="m"><i data-lucide="book-open"></i>6 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/bd182dc772f5/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Giyinme: zincirleme öğretim</span>
+                <span class="m"><i data-lucide="book-open"></i>6 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/814b4d1a9ab9/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Banyo ve kişisel bakım rutini</span>
+                <span class="m"><i data-lucide="book-open"></i>6 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/9a646e316b7a/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Yemek masası: oturmak, beklemek, birlikte yemek</span>
+                <span class="m"><i data-lucide="book-open"></i>7 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/4cbea8ac4d64/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Alışveriş, ulaşım ve toplum içinde beceriler</span>
+                <span class="m"><i data-lucide="book-open"></i>6 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/dd4fc5aa837a/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Para, zaman ve planlama becerileri</span>
+                <span class="m"><i data-lucide="book-open"></i>6 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/ed7196f7c4bd/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Hareket, spor ve motor beceriler</span>
+                <span class="m"><i data-lucide="book-open"></i>6 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/23ec3935a4a9/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Sağlık hizmetleri: doktor ve diş hekimi ziyareti</span>
+                <span class="m"><i data-lucide="book-open"></i>7 dk</span></a>
+            
+        </div>
+        
+        </div>
+    </article>
+    
+    <article class="t-phase ">
+        <span class="dot reveal">4</span>
+        <h2 class="reveal">Pekiştirme ve genelleme</h2>
+        <p class="count reveal">0 / 12 ders</p>
+        <div data-stagger>
+        
+        <div class="mod-card reveal">
+            <header><h3>Becerileri genellemek</h3><span class="badge">Genel</span></header>
+            <p class="sum">Öğrenilenleri farklı ortam ve kişilerde kullanabilmek.</p>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/bcef988013de/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Evden dışarıya: genelleme</span>
+                <span class="m"><i data-lucide="book-open"></i>8 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/331c429a91ee/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Başarıyı kutlamak</span>
+                <span class="m"><i data-lucide="book-open"></i>6 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/f1ed15052ea6/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Tatil ve yaz dönemi: öğrenileni korumak</span>
+                <span class="m"><i data-lucide="book-open"></i>6 dk</span></a>
+            
+        </div>
+        
+        <div class="mod-card reveal">
+            <header><h3>Okul ve yeni ortamlara geçiş</h3><span class="badge">Genel</span></header>
+            <p class="sum">Okul, ergenlik ve yetişkinliğe hazırlanmak.</p>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/8c59497abda3/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Okula hazırlık</span>
+                <span class="m"><i data-lucide="list-checks"></i>8 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/3c12dcc9ae5c/"><span class="chk"><i data-lucide="check"></i></span><span class="t">BEP toplantısına hazırlanmak</span>
+                <span class="m"><i data-lucide="book-open"></i>7 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/f4f07c133aef/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Okul-aile iletişim defteri</span>
+                <span class="m"><i data-lucide="book-open"></i>5 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/96cdc8c9c224/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Okul günü ve geçişler</span>
+                <span class="m"><i data-lucide="book-open"></i>6 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/cc371a8f6b8b/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Ödev, sınav ve öğrenme desteği</span>
+                <span class="m"><i data-lucide="book-open"></i>6 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/3e4e93b3d5cd/"><span class="chk"><i data-lucide="check"></i></span><span class="t">İnternet güvenliği ve dijital mahremiyet</span>
+                <span class="m"><i data-lucide="book-open"></i>6 dk</span></a>
+            
+        </div>
+        
+        <div class="mod-card reveal">
+            <header><h3>İlerlemeyi izlemek</h3><span class="badge">Genel</span></header>
+            <p class="sum">Hedefleri gözden geçirmek ve planı güncellemek.</p>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/67bda5a7364f/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Hedef ölçekleme ile ilerlemeyi görmek</span>
+                <span class="m"><i data-lucide="list-checks"></i>8 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/787b6010746c/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Yıllık gözden geçirme ve yeni hedefler</span>
+                <span class="m"><i data-lucide="book-open"></i>6 dk</span></a>
+            
+            <a class="lesson-link " href="/projeler/autilearn/learn/lesson/cc86652ef7de/"><span class="chk"><i data-lucide="check"></i></span><span class="t">Plato ve gerileme: ne zaman endişelenmeli?</span>
+                <span class="m"><i data-lucide="book-open"></i>6 dk</span></a>
+            
+        </div>
+        
+        </div>
+    </article>
+    
+</section>
+
+
+<section class="acct-grid" id="data">
+    <article class="acct-card reveal">
+        <h3><i data-lucide="clipboard-check"></i> Taramanız</h3>
+        
+        <p class="fine">Tarama yapmadınız; bu isteğe bağlıdır. İsterseniz 2 dakikalık taramayla bir hatırlatma ekleyebilirsiniz.</p>
+        <a class="btn btn-ghost btn-sm" href="/projeler/autilearn/screen/"><span>Taramayı yap</span></a>
+        
+    </article>
+
+    <article class="acct-card reveal">
+        <h3><i data-lucide="stethoscope"></i> Uzman değerlendirmesi</h3>
+        
+        <p class="fine">Uzmanınız size bir <b>paylaşım kodu</b> verdiyse girin: uzmanın belirlediği destek düzeyi yol haritanıza yansır. Kod kimlik bilgisi taşımaz.</p>
+        <form id="claimForm"><input class="field-in" id="claimCode" maxlength="9" placeholder="XXXX-XXXX" autocomplete="off" aria-label="Paylaşım kodu">
+            <label class="fine" style="display:flex;gap:10px;align-items:flex-start;margin:10px 0"><input type="checkbox" id="claimConsent" style="width:20px;height:20px;accent-color:#1d5a55;flex:none;margin-top:2px"> Uzmanımın değerlendirdiği düzeyin bu portalda kullanılmasına izin veriyorum.</label>
+            <button class="btn btn-ghost btn-sm" type="submit"><span>Koda göre güncelle</span></button><p class="msg" id="claimMsg" role="alert"></p></form>
+        
+    </article>
+
+    <article class="acct-card reveal">
+        <h3><i data-lucide="shield-check"></i> Verileriniz</h3>
+        
+        <p class="fine">Aile kodunuzu kaybetmeyin. İsterseniz Google hesabınızı bağlayın: kod kaybolsa da verileriniz korunur. <b>Zorunlu değildir</b>; Google yalnızca kimlik doğrular.</p>
+        <button class="btn btn-ghost btn-sm" data-google-link type="button"><i data-lucide="link"></i><span>Google ile kaydet</span></button>
+        
+        <p class="msg" id="accountMsg" role="alert"></p>
+        <label class="fine" style="display:flex;gap:10px;align-items:flex-start;margin-top:14px"><input type="checkbox" id="researchConsent"  style="width:20px;height:20px;accent-color:#1d5a55;flex:none;margin-top:2px"> <span>İsimsizleştirilmiş verilerimin (yaş aralığı, profil düzeyleri, ilerleme) bilimsel araştırmada kullanılmasına izin veriyorum. İstediğim zaman kapatabilirim. <i>(İsteğe bağlı)</i></span></label>
+        <p class="msg" id="researchMsg" role="status"></p>
+    </article>
+</section>
+
+<section style="margin:30px 0 40px;padding-top:24px;border-top:1px solid var(--line);display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center">
+    <p class="fine" style="margin:0;max-width:560px">Bu portal tanı koymaz ve tedavinin yerini tutmaz. Dersleri çocuğunuzun uzman ekibiyle birlikte uyarlayın.</p>
+    <span style="display:flex;gap:8px;flex-wrap:wrap"><a class="chip" href="/projeler/autilearn/learn/profile/"><i data-lucide="pencil"></i>Profili güncelle</a><button class="chip" id="openDelete" type="button"><i data-lucide="trash-2"></i>Verilerimi sil</button></span>
+</section>
+<dialog class="sheet" id="deleteDialog"><h3>Tüm verileriniz silinsin mi?</h3><p>Profiliniz, ilerlemeniz ve aile kodunuz kalıcı olarak silinir. Bu işlem geri alınamaz.</p>
+    <div class="cta-row"><button class="btn btn-ghost btn-sm" id="cancelDelete" type="button"><span>Vazgeç</span></button><button class="btn btn-warm btn-sm" id="confirmDelete" type="button"><span>Evet, sil</span></button></div></dialog>
+</main>
+
+    <footer class="foot">
+        <span>Araştırma prototipi. Sonuçlar tanı değildir; yalnızca uzman değerlendirmesine yönlendirme amaçlıdır.</span>
+        <span style="display:flex;gap:14px;flex-wrap:wrap">
+            <a href="/projeler/autilearn/kvkk/">KVKK &amp; Gizlilik</a>
+            <a href="/projeler/autilearn/cerezler/">Çerezler</a>
+            <a href="/projeler/autilearn/about/">Araştırma protokolü</a>
+        </span>
+    </footer>
+</div>
+<script type="module" src="/projeler/autilearn/static/portal.js?v=20261207d"></script>
+<script src="/projeler/autilearn/static/games.js" defer></script>
+<script src="/projeler/autilearn/static/ui.js" defer></script>
+
+</body>
+</html>

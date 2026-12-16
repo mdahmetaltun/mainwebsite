@@ -1733,7 +1733,12 @@ addEventListener('keydown', e => {
   if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown' || e.key === 'ArrowDown') { e.preventDefault(); overview ? toggleOverview(false) : next(); }
   else if (e.key === 'ArrowLeft' || e.key === 'PageUp' || e.key === 'ArrowUp') { e.preventDefault(); overview ? toggleOverview(false) : prev(); }
   else if (e.key === 'Home') go(0); else if (e.key === 'End') go(STEPS.length - 1);
-  else if (e.key === 'o' || e.key === 'O' || e.key === 'Escape') toggleOverview(e.key === 'Escape' ? false : undefined);
+  else if (e.key === 'o' || e.key === 'O') toggleOverview();
+  else if (e.key === 'Escape') {
+    if (overview) toggleOverview(false);
+    else if (document.fullscreenElement) document.exitFullscreen?.();
+    else location.href = '/#sunumlar';
+  }
   else if (e.key === 'f' || e.key === 'F') fs();
   else if (e.key === 'm' || e.key === 'M') AudioFX.toggle();
 });

@@ -37,7 +37,13 @@ export async function startMolecule(root: HTMLElement, list: MolInfo[]) {
   let from: Atom[] = [], to: Atom[] = data[list[0].key].atoms, bonds = data[list[0].key].bonds;
   let t = 1; // morph progress 0..1
   let rotY = 0.6, rotX = -0.35, velY = 0.004, dragging = false, lx = 0, ly = 0, idle = 0;
-  let w = 0, h = 0, scale = 1, fit = 1, raf = 0, visible = true;
+  let w = 0, h = 0, scale = 1, fit = 1, raf = 0, lastT = 0, visible = true;
+
+  interface ProjAtom { el: string; i: number; x: number; y: number; z: number; p: number }
+  const morphBuf: Atom[] = [];
+  const projPool: ProjAtom[] = [];
+  const projSorted: ProjAtom[] = [];
+
   const calcFit = (atoms: Atom[]) => {
     let rXZ = 0, rY = 0, r3 = 0;
     for (const [, x, y, z] of atoms) {
@@ -59,8 +65,7 @@ export async function startMolecule(root: HTMLElement, list: MolInfo[]) {
     if (i === cur) return;
     const m = data[list[i].key];
     if (!m) return;
-    const now = positions();
-    from = now;
+    from = currentAtoms().map((a) => [a[0], a[1], a[2], a[3]] as Atom);
     cur = i;
     to = m.atoms; bonds = m.bonds;
     fit = calcFit(to);
@@ -75,15 +80,23 @@ export async function startMolecule(root: HTMLElement, list: MolInfo[]) {
   });
 
   const ease = (x: number) => 1 - Math.pow(1 - x, 3);
-  function positions(): Atom[] {
-    if (t >= 1) return to.map((a) => [...a] as Atom);
+  function currentAtoms(): Atom[] {
+    if (t >= 1) return to;
     const k = ease(t), n = Math.max(from.length, to.length);
-    const out: Atom[] = [];
+    morphBuf.length = n;
     for (let i = 0; i < n; i++) {
-      const a = from[i] ?? ['C', 0, 0, 0], b = to[i] ?? ['C', 0, 0, 0];
-      out.push([k < 0.5 ? a[0] : b[0], a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k, a[3] + (b[3] - a[3]) * k]);
+      const a = from[i], b = to[i];
+      const ax = a ? a[1] : 0, ay = a ? a[2] : 0, az = a ? a[3] : 0;
+      const bx = b ? b[1] : 0, by = b ? b[2] : 0, bz = b ? b[3] : 0;
+      const el = k < 0.5 ? (a ? a[0] : 'C') : (b ? b[0] : 'C');
+      let slot = morphBuf[i];
+      if (!slot) slot = morphBuf[i] = [el, 0, 0, 0];
+      else slot[0] = el;
+      slot[1] = ax + (bx - ax) * k;
+      slot[2] = ay + (by - ay) * k;
+      slot[3] = az + (bz - az) * k;
     }
-    return out;
+    return morphBuf;
   }
 
   function resize() {
@@ -99,37 +112,60 @@ export async function startMolecule(root: HTMLElement, list: MolInfo[]) {
 
   function draw() {
     if (!w) return;
-    const pts = positions();
+    const pts = currentAtoms();
+    const n = pts.length;
     const cy = Math.cos(rotY), sy = Math.sin(rotY), cx = Math.cos(rotX), sx = Math.sin(rotX);
-    const proj = pts.map(([el, x, y, z], i) => {
+    const hw = w * 0.5, hh = h * 0.5;
+    projSorted.length = n;
+    for (let i = 0; i < n; i++) {
+      const [el, x, y, z] = pts[i];
       const x1 = x * cy + z * sy, z1 = -x * sy + z * cy;
       const y2 = y * cx - z1 * sx, z2 = y * sx + z1 * cx;
       const p = 9 / (9 + z2 * 0.35);
-      return { el, i, x: w / 2 + x1 * scale * p, y: h / 2 + y2 * scale * p, z: z2, p };
-    });
+      let slot = projPool[i];
+      if (!slot) slot = projPool[i] = { el, i, x: 0, y: 0, z: 0, p: 0 };
+      slot.el = el; slot.i = i;
+      slot.x = hw + x1 * scale * p;
+      slot.y = hh + y2 * scale * p;
+      slot.z = z2; slot.p = p;
+      projSorted[i] = slot;
+    }
     ctx.clearRect(0, 0, w, h);
     // bonds only once the morph is mostly done, so they never connect the wrong atoms
     const bondAlpha = t >= 1 ? 1 : Math.max(0, (ease(t) - 0.6) / 0.4);
     if (bondAlpha > 0) {
       ctx.lineCap = 'round';
-      for (const [a, b, order] of bonds) {
-        const A = proj[a], B = proj[b];
-        if (!A || !B) continue;
-        const depth = (A.z + B.z) / 2;
-        ctx.strokeStyle = pal.ink;
+      ctx.strokeStyle = pal.ink;
+      for (let bi = 0; bi < bonds.length; bi++) {
+        const [a, b, order] = bonds[bi];
+        if (a >= n || b >= n) continue;
+        const A = projPool[a], B = projPool[b];
+        const depth = (A.z + B.z) * 0.5;
         ctx.globalAlpha = bondAlpha * (0.35 + 0.65 * Math.min(1, Math.max(0, (6 - depth) / 10)));
-        ctx.lineWidth = 2.6 * ((A.p + B.p) / 2);
+        ctx.lineWidth = 2.6 * ((A.p + B.p) * 0.5);
         const dx = B.x - A.x, dy = B.y - A.y, len = Math.hypot(dx, dy) || 1;
         const nx = (-dy / len) * 3.6, ny = (dx / len) * 3.6;
-        const offs = order === 2 ? [-1, 1] : order === 3 ? [-1.6, 0, 1.6] : [0];
         ctx.beginPath();
-        for (const o of offs) { ctx.moveTo(A.x + nx * o, A.y + ny * o); ctx.lineTo(B.x + nx * o, B.y + ny * o); }
+        if (order === 2) {
+          ctx.moveTo(A.x - nx, A.y - ny); ctx.lineTo(B.x - nx, B.y - ny);
+          ctx.moveTo(A.x + nx, A.y + ny); ctx.lineTo(B.x + nx, B.y + ny);
+        } else if (order === 3) {
+          ctx.moveTo(A.x - nx * 1.6, A.y - ny * 1.6); ctx.lineTo(B.x - nx * 1.6, B.y - ny * 1.6);
+          ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y);
+          ctx.moveTo(A.x + nx * 1.6, A.y + ny * 1.6); ctx.lineTo(B.x + nx * 1.6, B.y + ny * 1.6);
+        } else {
+          ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y);
+        }
         ctx.stroke();
       }
     }
     // atoms, back to front
-    proj.sort((a, b) => b.z - a.z);
-    for (const q of proj) {
+    projSorted.sort((a, b) => b.z - a.z);
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    let lastFontSize = -1;
+    for (let i = 0; i < n; i++) {
+      const q = projSorted[i];
       const hetero = q.el !== 'C';
       const r = (RADIUS[q.el] ?? 0.36) * scale * q.p * (hetero ? 1 : 0.62);
       const fade = 0.45 + 0.55 * Math.min(1, Math.max(0, (6 - q.z) / 10));
@@ -139,9 +175,12 @@ export async function startMolecule(root: HTMLElement, list: MolInfo[]) {
       if (hetero) {
         ctx.lineWidth = 2.8; ctx.strokeStyle = pal.paper; ctx.stroke();
         if (r > 9) {
+          const fs = Math.round(r * 0.95);
+          if (fs !== lastFontSize) {
+            ctx.font = `700 ${fs}px "Bricolage Grotesque", sans-serif`;
+            lastFontSize = fs;
+          }
           ctx.fillStyle = q.el === 'O' ? '#fff' : pal.ink;
-          ctx.font = `700 ${Math.round(r * 0.95)}px "Bricolage Grotesque", sans-serif`;
-          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
           ctx.fillText(q.el, q.x, q.y + 1);
         }
       }
@@ -149,20 +188,34 @@ export async function startMolecule(root: HTMLElement, list: MolInfo[]) {
     ctx.globalAlpha = 1;
   }
 
-  function frame() {
-    if (t < 1) t = Math.min(1, t + 0.018);
-    scale += (fit - scale) * 0.06;
+  function frame(now: number) {
+    if (!visible || document.hidden) { raf = 0; return; }
+    if (lastT && now - lastT < 15.5) {
+      raf = requestAnimationFrame(frame);
+      return;
+    }
+    const dt = lastT ? Math.min(48, now - lastT) / 16.667 : 1;
+    lastT = now;
+    if (t < 1) t = Math.min(1, t + 0.018 * dt);
+    scale += (fit - scale) * Math.min(1, 0.06 * dt);
     if (!dragging) {
-      rotY += velY;
-      velY += (0.004 - velY) * 0.02; // ease back to the idle spin after a flick
-      rotX += (-0.35 - rotX) * 0.01;
+      rotY += velY * dt;
+      velY += (0.004 - velY) * Math.min(1, 0.02 * dt); // ease back to the idle spin after a flick
+      rotX += (-0.35 - rotX) * Math.min(1, 0.01 * dt);
     }
     draw();
-    idle++;
+    idle += dt;
     if (idle > 60 * 9) { idle = 0; select((cur + 1) % list.length); } // tour the molecules
     raf = visible && !document.hidden ? requestAnimationFrame(frame) : 0;
   }
-  function kick() { if (!raf && visible && !document.hidden) raf = requestAnimationFrame(frame); else if (!raf) draw(); }
+  function kick() {
+    if (!raf && visible && !document.hidden) {
+      lastT = 0;
+      raf = requestAnimationFrame(frame);
+    } else if (!raf) {
+      draw();
+    }
+  }
 
   canvas.addEventListener('pointerdown', (e) => {
     dragging = true; lx = e.clientX; ly = e.clientY; idle = 0;

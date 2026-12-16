@@ -14,9 +14,9 @@
     <link rel="canonical" href="https://ahmetaltun.cumhuriyet.edu.tr/" />
 
     <!-- Favicons -->
-    <link rel="icon" href="/favicon.ico" sizes="48x48" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" href="/favicon.ico?v=2" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
     <link rel="manifest" href="/site.webmanifest" />
 
     <!-- Open Graph / Twitter -->
@@ -43,7 +43,7 @@
 
     <header class="masthead">
       <a class="wordmark" href="#top" aria-label="Ana sayfa">
-        <svg viewBox="0 0 256 256" aria-hidden="true" class="wordmark-mark"><path fill="#2A1A14" d="M56 0H200A56 56 0 0 1 256 56V200A56 56 0 0 1 200 256H56A56 56 0 0 1 0 200V56A56 56 0 0 1 56 0Z"/><g transform="translate(26 22) scale(.8)"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="26"><path stroke="#FBF5EC" d="M30 212 L96 36 L162 212"/><path stroke="#E03E24" d="M66 150 H126"/></g><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="42"><path stroke="#2A1A14" d="M110 226 L166 88 L222 226"/></g><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="26"><path stroke="#E03E24" d="M110 226 L166 88 L222 226"/><path stroke="#EDAE1F" d="M136 172 H196"/></g></g></svg>
+        <svg viewBox="0 0 320 256" aria-hidden="true" class="wordmark-mark"><rect class="wm-bg" x="2" y="2" width="316" height="252" rx="54" fill="#2A1A14" stroke="transparent" stroke-width="4"/><g class="wm-wings" fill="#EDAE1F"><path d="M84 116 C64 96 44 74 20 62 C28 84 42 104 66 120 Z"/><path d="M78 136 C56 124 38 110 24 98 C32 118 46 134 68 144 Z" opacity=".88"/><path d="M74 156 C56 150 42 142 32 134 C40 150 52 162 70 166 Z" opacity=".72"/><path d="M236 116 C256 96 276 74 300 62 C292 84 278 104 254 120 Z"/><path d="M242 136 C264 124 282 110 296 98 C288 118 274 134 252 144 Z" opacity=".88"/><path d="M246 156 C264 150 278 142 288 134 C280 150 268 162 250 166 Z" opacity=".72"/></g><g transform="translate(76 32) scale(.66)"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="26"><path stroke="#FBF5EC" d="M30 212 L96 36 L162 212"/><path stroke="#E03E24" d="M66 150 H126"/></g><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="42"><path class="wm-cut" stroke="#2A1A14" d="M110 226 L166 88 L222 226"/></g><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="26"><path stroke="#E03E24" d="M110 226 L166 88 L222 226"/><path stroke="#EDAE1F" d="M136 172 H196"/></g></g></svg>
         <span>Ahmet Altun</span>
       </a>
       <nav aria-label="Bölümler">
@@ -169,13 +169,38 @@
           <p class="projects-count talks-count" aria-live="polite"></p>
         </div>
         <p class="talks-lede">Konferans, ders ve çalıştaylarda yaptığım sunumlar. Her biri tarayıcıda tam ekran açılır; ok tuşlarıyla ilerleyebilirsiniz.</p>
+        <div class="talk-toolbar">
+          <label class="talk-search">
+            <span class="sr">Sunumlarda ara</span>
+            <svg class="talk-search-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+            <input type="search" placeholder="Başlık, konu, etkinlik veya yıl ara…" autocomplete="off" spellcheck="false" data-bind="talkq" />
+            <button type="button" class="talk-search-clear" data-bind="talkq-clear" aria-label="Aramayı temizle" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <path d="M6 6l12 12M18 6 6 18" />
+              </svg>
+            </button>
+          </label>
+          <div class="talk-lang-filter" role="group" aria-label="Sunumları dile göre süz">
+            <button type="button" class="lang-pill" data-lang="all" aria-pressed="true">Tümü</button>
+            <button type="button" class="lang-pill" data-lang="tr" aria-pressed="false">TR</button>
+            <button type="button" class="lang-pill" data-lang="en" aria-pressed="false">EN</button>
+          </div>
+        </div>
         <div class="filters talk-filters" role="group" aria-label="Sunumları etikete göre süz"></div>
         <ul class="talk-grid" role="list" data-bind="talks"></ul>
+        <div class="talks-empty" data-bind="talks-empty" hidden>
+          <p>Bu arama veya filtreyle eşleşen sunum bulunamadı.</p>
+          <button type="button" class="btn btn-line" data-bind="talks-reset">Filtreleri temizle</button>
+        </div>
       </section>
     </main>
 
     <footer class="foot">
-      <img class="foot-logo" src="/img/logo-reversed.svg" alt="Ahmet Altun, Prof. Dr., Tıbbi Farmakoloji" width="420" height="96" loading="lazy" />
+      <img class="foot-logo foot-logo-on-dark" src="/img/logo-reversed.svg?v=2" alt="Ahmet Altun, Prof. Dr., Tıbbi Farmakoloji" width="420" height="96" loading="lazy" />
+      <img class="foot-logo foot-logo-on-light" src="/img/logo.svg?v=2" alt="Ahmet Altun, Prof. Dr., Tıbbi Farmakoloji" width="420" height="96" loading="lazy" />
       <p>© <span data-bind="year"></span> Ahmet Altun</p>
       <ul class="foot-social" role="list" data-bind="footsocial"></ul>
     </footer>

@@ -1,0 +1,739 @@
+/* Anamnez Analiz — Özel Editorial Landing & Yetkili E-posta Giriş Arayüzü */
+
+.auth-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  display: block;
+  padding: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #04131a;
+  color: #ecf6f9;
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+.auth-gate[hidden] { display: none !important; }
+
+/* Arka plan katmanları: özel hero sanatı + atmosferik ışık + ince laboratuvar ızgarası */
+.lp-shell {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+}
+.lp-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(ellipse 80% 60% at 18% 22%, rgba(20, 184, 166, 0.22) 0%, transparent 60%),
+    radial-gradient(ellipse 68% 58% at 86% 20%, rgba(56, 189, 248, 0.16) 0%, transparent 62%),
+    radial-gradient(ellipse 52% 45% at 62% 84%, rgba(245, 158, 11, 0.10) 0%, transparent 65%),
+    linear-gradient(160deg, #031017 0%, #07222d 48%, #04141c 100%);
+}
+.lp-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("hero-bg.jpg?v=20261214b") center / cover no-repeat;
+  opacity: 0.64;
+  mix-blend-mode: lighten;
+  filter: saturate(1.16) contrast(1.08);
+}
+.lp-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(3, 16, 23, 0.80) 0%, rgba(3, 16, 23, 0.30) 48%, rgba(3, 16, 23, 0.72) 100%),
+    linear-gradient(180deg, rgba(3, 16, 23, 0.38) 0%, transparent 28%, rgba(3, 16, 23, 0.84) 100%);
+}
+
+/* Yavaşça dönen eşmerkezli biyometrik halka katmanı */
+.lp-orbit {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: min(760px, 88vmin);
+  height: min(760px, 88vmin);
+  transform: translate(-50%, -50%);
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.78;
+}
+.lp-orbit svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.lp-ring-outer {
+  transform-origin: 400px 400px;
+  animation: lpSpinCW 72s linear infinite;
+  will-change: transform;
+}
+.lp-ring-mid {
+  transform-origin: 400px 400px;
+  animation: lpSpinCCW 48s linear infinite;
+  will-change: transform;
+}
+.lp-ring-inner {
+  transform-origin: 400px 400px;
+  animation: lpSpinCW 34s linear infinite;
+  will-change: transform;
+}
+@keyframes lpSpinCW {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes lpSpinCCW {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lp-ring-outer, .lp-ring-mid, .lp-ring-inner { animation: none !important; }
+}
+
+/* Üst çubuk */
+.lp-nav {
+  width: min(1240px, 100%);
+  margin: 0 auto;
+  padding: 20px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.lp-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #fff;
+}
+.lp-brand-mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, rgba(20, 184, 166, 0.25), rgba(11, 52, 64, 0.9));
+  border: 1px solid rgba(94, 234, 212, 0.34);
+  box-shadow: 0 8px 24px -6px rgba(20, 184, 166, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+.lp-brand-mark img { width: 28px; height: 28px; display: block; border-radius: 6px; }
+.lp-brand-text { display: flex; flex-direction: column; gap: 1px; }
+.lp-brand-text strong { font-size: 16px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.15; }
+.lp-brand-text span {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: #7dd3fc;
+  opacity: 0.9;
+}
+
+.lp-nav-right { display: flex; align-items: center; gap: 10px; }
+.lp-inst-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  font-size: 12px;
+  color: #bfd7e0;
+  backdrop-filter: blur(12px);
+}
+.lp-inst-pill::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #2dd4bf;
+  box-shadow: 0 0 10px #2dd4bf;
+}
+.lp-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e6f4f8;
+  font-size: 12.5px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+.lp-back-link:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(94, 234, 212, 0.45);
+  transform: translateY(-1px);
+}
+.lp-back-link svg { width: 14px; height: 14px; }
+
+/* Ana bölünmüş kahraman alanı (1280x800'de tek bakışta ferah ve dengeli) */
+.lp-hero {
+  width: min(1240px, 100%);
+  flex: 1;
+  margin: 0 auto;
+  padding: 6px 32px 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(350px, 418px);
+  gap: 40px;
+  align-items: center;
+}
+
+.lp-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+
+.lp-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: rgba(20, 184, 166, 0.14);
+  border: 1px solid rgba(45, 212, 191, 0.34);
+  color: #99f6e4;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+.lp-pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2dd4bf;
+  box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.7);
+  animation: lpPulse 2.4s infinite;
+}
+@keyframes lpPulse {
+  0% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.65); }
+  70% { box-shadow: 0 0 0 8px rgba(45, 212, 191, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0); }
+}
+
+.lp-title {
+  margin: 0;
+  font-size: clamp(30px, 3.2vw, 42px);
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  max-width: 19ch;
+}
+.lp-title em {
+  font-style: normal;
+  background: linear-gradient(100deg, #5eead4 0%, #38bdf8 55%, #fbbf24 105%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.lp-lead {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #bdd6e0;
+  max-width: 52ch;
+}
+
+/* Renkli & hareketli klinik görüşme illüstrasyon sahnesi */
+.lp-scene {
+  position: relative;
+  width: 100%;
+  max-width: 660px;
+  margin-top: 8px;
+}
+.lp-scene-frame {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(94, 234, 212, 0.30);
+  background: #06212c;
+  box-shadow:
+    0 28px 64px -18px rgba(0, 0, 0, 0.72),
+    0 0 54px -18px rgba(20, 184, 166, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  animation: lpBreath 7s ease-in-out infinite;
+}
+@keyframes lpBreath {
+  0%, 100% { box-shadow: 0 28px 64px -18px rgba(0, 0, 0, 0.72), 0 0 46px -18px rgba(20, 184, 166, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.22); }
+  50% { box-shadow: 0 32px 72px -18px rgba(0, 0, 0, 0.76), 0 0 68px -14px rgba(56, 189, 248, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.28); }
+}
+.lp-scene-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transform: scale(1.015);
+  animation: lpKen 18s ease-in-out infinite alternate;
+}
+@keyframes lpKen {
+  0% { transform: scale(1.01) translate3d(0, 0, 0); }
+  100% { transform: scale(1.05) translate3d(-0.6%, -0.5%, 0); }
+}
+.lp-scene-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(4, 19, 26, 0.14) 0%, transparent 32%, transparent 66%, rgba(4, 19, 26, 0.52) 100%);
+  pointer-events: none;
+}
+
+/* İllüstrasyon üzerinde yüzen renkli canlı telemetri rozetleri */
+.lp-float {
+  position: absolute;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 13px;
+  border-radius: 14px;
+  background: rgba(6, 26, 36, 0.84);
+  backdrop-filter: blur(14px) saturate(1.3);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 14px 32px -10px rgba(0, 0, 0, 0.65);
+  color: #f3fbfd;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.lp-float small {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 400;
+  color: #9ec0ce;
+}
+
+.lp-chip-voice {
+  top: 14px;
+  left: 14px;
+  border-color: rgba(56, 189, 248, 0.44);
+  animation: lpFloatA 5.2s ease-in-out infinite;
+}
+.lp-chip-empathy {
+  top: 14px;
+  right: 14px;
+  border-color: rgba(251, 146, 60, 0.48);
+  animation: lpFloatB 6.1s ease-in-out infinite;
+}
+.lp-chip-score {
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 9px 15px;
+  border-color: rgba(52, 211, 153, 0.48);
+  animation: lpFloatC 5.6s ease-in-out infinite;
+}
+@keyframes lpFloatA {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes lpFloatB {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+@keyframes lpFloatC {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, -5px); }
+}
+
+/* Hareketli renkli ses dalgası ekolayzırı */
+.lp-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 16px;
+}
+.lp-eq i {
+  display: block;
+  width: 3px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #38bdf8, #2dd4bf);
+  animation: lpEq 1.15s ease-in-out infinite;
+}
+.lp-eq i:nth-child(1) { height: 7px; animation-delay: 0s; }
+.lp-eq i:nth-child(2) { height: 14px; animation-delay: 0.16s; background: linear-gradient(180deg, #5eead4, #34d399); }
+.lp-eq i:nth-child(3) { height: 10px; animation-delay: 0.32s; background: linear-gradient(180deg, #fbbf24, #fb7185); }
+.lp-eq i:nth-child(4) { height: 16px; animation-delay: 0.48s; background: linear-gradient(180deg, #38bdf8, #818cf8); }
+.lp-eq i:nth-child(5) { height: 8px; animation-delay: 0.64s; }
+@keyframes lpEq {
+  0%, 100% { transform: scaleY(0.45); }
+  50% { transform: scaleY(1); }
+}
+
+.lp-heart-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, rgba(251, 113, 133, 0.25), rgba(251, 191, 36, 0.24));
+  color: #fb923c;
+}
+.lp-heart-dot svg { width: 14px; height: 14px; }
+
+.lp-check-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, rgba(52, 211, 153, 0.28), rgba(20, 184, 166, 0.24));
+  color: #34d399;
+}
+.lp-check-dot svg { width: 14px; height: 14px; }
+
+.lp-mini-bar {
+  width: 68px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+.lp-mini-bar span {
+  display: block;
+  width: 88%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #34d399, #2dd4bf, #38bdf8);
+  background-size: 200% 100%;
+  animation: lpSheen 2.6s linear infinite;
+}
+@keyframes lpSheen {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+.lp-score-val {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: #5eead4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-scene-frame, .lp-scene-img, .lp-chip-voice, .lp-chip-empathy, .lp-chip-score, .lp-eq i, .lp-mini-bar span {
+    animation: none !important;
+  }
+}
+
+/* Sağ Sütun: Buzlu Cam Klinik Giriş Kartı */
+.lp-login-wrap { position: relative; }
+.lp-login-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 23px;
+  padding: 1px;
+  background: linear-gradient(155deg, rgba(94, 234, 212, 0.55) 0%, rgba(56, 189, 248, 0.22) 45%, rgba(255, 255, 255, 0.06) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.lp-login-card {
+  position: relative;
+  border-radius: 22px;
+  padding: 30px 28px 26px;
+  background: linear-gradient(168deg, rgba(9, 32, 43, 0.86) 0%, rgba(5, 20, 28, 0.92) 100%);
+  backdrop-filter: blur(24px) saturate(1.25);
+  box-shadow:
+    0 32px 80px -18px rgba(0, 0, 0, 0.72),
+    0 0 60px -24px rgba(20, 184, 166, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+
+.lp-card-head { display: flex; align-items: center; gap: 13px; margin-bottom: 20px; }
+.lp-shield {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, rgba(20, 184, 166, 0.24), rgba(56, 189, 248, 0.14));
+  border: 1px solid rgba(94, 234, 212, 0.36);
+  color: #5eead4;
+  flex: none;
+}
+.lp-shield svg { width: 22px; height: 22px; }
+.lp-card-head h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+.lp-card-head p {
+  margin: 3px 0 0;
+  font-size: 13px;
+  color: #97b6c4;
+}
+
+.lp-google-btn {
+  width: 100%;
+  height: 46px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.94);
+  color: #0f172a;
+  font: 600 14.5px/1 var(--font);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  box-shadow: 0 8px 22px -10px rgba(0, 0, 0, 0.55);
+  transition: transform 150ms ease, background 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+}
+.lp-google-btn:hover {
+  background: #ffffff;
+  border-color: rgba(94, 234, 212, 0.65);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px -10px rgba(20, 184, 166, 0.45);
+}
+.lp-google-btn:active { transform: translateY(0); }
+.lp-google-btn:disabled { opacity: 0.65; cursor: wait; transform: none; }
+.lp-google-btn svg { width: 18px; height: 18px; flex: none; }
+
+.lp-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 15px 0;
+  font-size: 11.5px;
+  color: #7ea0af;
+}
+.lp-divider::before,
+.lp-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.10);
+}
+
+.lp-form { display: flex; flex-direction: column; gap: 13px; }
+.lp-field { display: flex; flex-direction: column; gap: 6px; }
+.lp-field-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.lp-field label {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #c5dde6;
+}
+.lp-link-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: 500 12px/1 var(--font);
+  color: #5eead4;
+  cursor: pointer;
+  transition: color 150ms ease;
+}
+.lp-link-btn:hover { color: #99f6e4; text-decoration: underline; }
+
+.lp-input-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.lp-input-box .lp-ico {
+  position: absolute;
+  left: 13px;
+  width: 17px;
+  height: 17px;
+  color: #6e94a4;
+  pointer-events: none;
+}
+.lp-input-box input {
+  width: 100%;
+  height: 46px;
+  padding: 0 42px 0 40px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  background: rgba(2, 13, 19, 0.65);
+  color: #ffffff;
+  font: 14.5px/1 var(--font);
+  transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+.lp-input-box input::placeholder { color: #5b7e8d; }
+.lp-input-box input:hover { border-color: rgba(94, 234, 212, 0.34); }
+.lp-input-box input:focus {
+  outline: none;
+  border-color: #2dd4bf;
+  background: rgba(3, 18, 26, 0.9);
+  box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.22);
+}
+.lp-eye {
+  position: absolute;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #7ea3b2;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.lp-eye:hover { background: rgba(255, 255, 255, 0.08); color: #e2f5f9; }
+.lp-eye svg { width: 17px; height: 17px; }
+
+.lp-submit {
+  margin-top: 4px;
+  width: 100%;
+  height: 48px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(110deg, #0d9488 0%, #14b8a6 48%, #0284c7 100%);
+  color: #02151b;
+  font: 600 15px/1 var(--font);
+  letter-spacing: -0.01em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  cursor: pointer;
+  box-shadow: 0 12px 30px -10px rgba(20, 184, 166, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 160ms ease, filter 160ms ease, box-shadow 160ms ease;
+}
+.lp-submit:hover { filter: brightness(1.08); transform: translateY(-1px); box-shadow: 0 16px 34px -10px rgba(20, 184, 166, 0.82); }
+.lp-submit:active { transform: translateY(0); }
+.lp-submit:disabled { opacity: 0.65; cursor: wait; transform: none; }
+.lp-submit svg { width: 17px; height: 17px; }
+
+.lp-msg {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.lp-msg.is-err {
+  background: rgba(239, 68, 68, 0.14);
+  border: 1px solid rgba(248, 113, 113, 0.34);
+  color: #fecaca;
+}
+.lp-msg.is-ok {
+  background: rgba(20, 184, 166, 0.14);
+  border: 1px solid rgba(45, 212, 191, 0.36);
+  color: #99f6e4;
+}
+
+.lp-gov {
+  margin-top: 18px;
+  padding: 13px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #9ab7c4;
+}
+.lp-gov svg { width: 16px; height: 16px; color: #fbbf24; flex: none; margin-top: 1px; }
+.lp-gov strong { color: #e9f5f8; font-weight: 600; }
+.lp-gov code {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: #7dd3fc;
+  background: rgba(56, 189, 248, 0.10);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+/* Alt bölüm: Mimari ve Rubrik Kartları (kaydırılınca görünür) */
+.lp-lower {
+  width: min(1240px, 100%);
+  margin: 0 auto;
+  padding: 12px 32px 52px;
+}
+.lp-bento {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.lp-bento-card {
+  padding: 22px 22px 20px;
+  border-radius: 18px;
+  background: linear-gradient(165deg, rgba(9, 32, 43, 0.78), rgba(4, 19, 26, 0.84));
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(14px);
+}
+.lp-bento-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(45, 212, 191, 0.12);
+  color: #5eead4;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+}
+.lp-bento-card h3 {
+  margin: 12px 0 6px;
+  font-size: 16.5px;
+  font-weight: 600;
+  color: #ffffff;
+}
+.lp-bento-card p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #9cb8c5;
+}
+
+.lp-foot {
+  width: min(1240px, 100%);
+  margin: 0 auto;
+  padding: 0 32px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 12px;
+  color: #6f909f;
+}
+.lp-foot a { color: #99f6e4; text-decoration: none; }
+.lp-foot a:hover { text-decoration: underline; }
+
+/* Süper Yönetici şifre üretme satırı & kopyalama kutusu */
+.u-pw-row { display: flex; gap: 6px; }
+.u-pw-row input { flex: 1; min-width: 0; font-family: var(--mono); }
+.u-cred-box {
+  margin-top: 8px;
+  padding: 12px 13px;
+  border-radius: var(--radius-control);
+  background: var(--pill-positive-bg);
+  color: var(--pill-positive-ink);
+  font-size: var(--fs-small);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.u-cred-box code {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.08);
+}
+
+@media (max-width: 1020px) {
+  .lp-hero { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 8px 20px 30px; }
+  .lp-nav { padding: 14px 20px; }
+  .lp-inst-pill { display: none; }
+}
+@media (max-width: 600px) {
+  .lp-login-card { padding: 24px 20px 22px; }
+  .lp-float { padding: 6px 10px; font-size: 11px; }
+  .lp-chip-empathy { display: none; }
+}

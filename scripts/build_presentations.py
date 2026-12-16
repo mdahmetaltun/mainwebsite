@@ -347,15 +347,15 @@ PAGE = '''<!doctype html>
 <meta property="og:image" content="/sunumlar/{slug}/cover.jpg">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 {fonts}
-<link rel="stylesheet" href="/sunumlar/_player/player.css">
+<link rel="stylesheet" href="/sunumlar/_player/player.css?v=4">
 <style>{faces}
 {css}</style>
 </head>
-<body class="ds-body{inline}" data-back="/#sunumlar">
+<body class="ds-body{inline}{kinetic}"{layout_attr}{accent_attr} data-back="/#sunumlar">
 <div id="ds-stage">
 {slides}
 </div>
-<script src="/sunumlar/_player/player.js?v=2"></script>
+<script src="/sunumlar/_player/player.js?v=4"></script>
 </body>
 </html>
 '''
@@ -386,12 +386,18 @@ def build():
             if r:
                 parts.append(r)
         fonts, faces = fonts_html(deck, blobs)
-        css = (d / 'deck.css').read_text(encoding='utf-8') if (d / 'deck.css').exists() and 'format' in deck else ''
+        css = (d / 'deck.css').read_text(encoding='utf-8') if (d / 'deck.css').exists() else ''
         css = re.sub(r'/_blob/([0-9a-f]{32})', lambda mm: blobs.get(mm.group(1), mm.group(0)), css)
         title = m['title_en'] if m.get('lang') == 'en' else m['title']
         desc = (m.get('event_en') if m.get('lang') == 'en' else m.get('event')) or ''
+        layout = deck.get('layout', '')
+        layout_attr = f' data-layout="{html.escape(layout)}"' if layout else ''
+        accent = deck.get('preziAccent', '')
+        accent_attr = f' style="--ds-accent:{html.escape(accent)}"' if accent else ''
+        kinetic = ' ds-kinetic' if deck.get('kinetic') else ''
         page = PAGE.format(lang=m.get('lang', 'tr'), title=html.escape(title), desc=html.escape(desc), slug=slug,
                            fonts=fonts, faces=faces, css=css, inline='' if 'format' in deck else ' ds-inline',
+                           kinetic=kinetic, layout_attr=layout_attr, accent_attr=accent_attr,
                            slides='\n'.join(parts))
         out = PUB / slug
         out.mkdir(parents=True, exist_ok=True)

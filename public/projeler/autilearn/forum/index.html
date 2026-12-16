@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <script src="/projeler/autilearn/static/standalone-runtime.js?v=20261209e"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Uzman Teknik Forumu — Spektra</title>
+    <meta name="description" content="Spektra Kapalı Uzman Teknik Forumu: yalnızca yönetici onaylı klinisyen ve eğitim uzmanlarına açık klinik-teknik tartışma alanı.">
+    <meta name="theme-color" content="#1d5a55">
+    <link rel="manifest" href="/projeler/autilearn/static/manifest.webmanifest">
+    <link rel="icon" href="/projeler/autilearn/static/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/projeler/autilearn/static/style.css?v=20261209c">
+    <link rel="stylesheet" href="/projeler/autilearn/static/sitenav.css?v=20261209c">
+    <link rel="stylesheet" href="/projeler/autilearn/static/portal.css?v=20261208d">
+    <script>
+      (function () {
+        var v = null; try { v = localStorage.getItem('calm'); } catch (e) {}
+        var on = v === null ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : v === '1';
+        document.documentElement.dataset.calm = on ? '1' : '0';
+      })();
+    </script>
+    <style>
+      .fm-head { padding: 30px 0 20px; display: flex; justify-content: space-between; align-items: flex-end; gap: 18px; flex-wrap: wrap; }
+      .fm-head h1 { font-size: clamp(28px, 6.4vw, 52px); line-height: 1.08; margin: 8px 0 10px; }
+      .fm-gate { max-width: 720px; margin: 28px auto 64px; background: var(--card); border: 1.5px solid var(--line); border-radius: 28px; padding: clamp(24px, 4.5vw, 42px); box-shadow: 0 20px 50px -30px rgba(28, 42, 41, .22); }
+      .fm-gate-points { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 12px; margin: 20px 0 24px; }
+      .fm-gate-pt { background: var(--paper); border: 1.5px solid var(--line); border-radius: 18px; padding: 15px 17px; }
+      .fm-gate-pt b { display: block; font-size: 15px; margin-bottom: 4px; color: var(--ink); }
+      .fm-gate-pt span { font-size: 13.5px; color: var(--muted); line-height: 1.5; display: block; }
+
+      .fm-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--sage); color: var(--teal); }
+      .fm-badge.warm { background: var(--apricot-soft); color: var(--apricot-ink, #8a4313); }
+      .fm-badge.lock { background: var(--paper-2); color: var(--muted); }
+      .fm-badge.ok { background: #dceee6; color: #165e4c; }
+
+      .fm-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+      .fm-bar input[type="search"], .fm-bar select {
+        font: 500 15px var(--body); padding: 10px 14px; min-height: 44px; border-radius: 14px;
+        border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
+      }
+      .fm-bar input[type="search"] { flex: 1 1 230px; min-width: 0; }
+      .fm-cats { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 20px; }
+      .fm-cat {
+        font: 600 13.5px var(--body); padding: 7px 14px; border-radius: 999px; cursor: pointer;
+        border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
+        transition: background .18s, border-color .18s, color .18s, transform .18s;
+      }
+      .fm-cat:hover { border-color: var(--teal); color: var(--teal); transform: translateY(-1px); }
+      .fm-cat.on { background: var(--teal); border-color: var(--teal); color: #fff; }
+
+      .fm-list { display: grid; gap: 14px; margin-bottom: 56px; }
+      .fm-card {
+        background: var(--card); border: 1.5px solid var(--line); border-radius: 22px; padding: 20px 22px;
+        display: grid; gap: 10px; cursor: pointer;
+        transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+      }
+      .fm-card:hover { border-color: var(--teal); transform: translateY(-2px); box-shadow: 0 12px 26px rgba(29,90,85,.08); }
+      .fm-card.is-pinned { border-color: color-mix(in srgb, var(--apricot) 55%, var(--line)); }
+      .fm-card-top { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; flex-wrap: wrap; }
+      .fm-pills { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+      .fm-title { font: 700 20px/1.28 var(--display); margin: 0; color: var(--ink); overflow-wrap: anywhere; }
+      .fm-excerpt { font-size: 15px; line-height: 1.58; color: var(--muted); margin: 0; overflow-wrap: anywhere; }
+      .fm-meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); }
+      .fm-author { display: inline-flex; align-items: center; gap: 9px; min-width: 0; }
+      .fm-av {
+        width: 34px; height: 34px; border-radius: 50%; flex: none; overflow: hidden;
+        display: grid; place-items: center; font: 700 13px var(--display);
+        background: linear-gradient(145deg, var(--sage), color-mix(in srgb, var(--teal) 15%, var(--card)));
+        color: var(--teal); border: 1.5px solid color-mix(in srgb, var(--teal) 24%, transparent);
+      }
+      .fm-av.lg { width: 46px; height: 46px; font-size: 16px; }
+      .fm-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .fm-av svg { width: 64%; height: 64%; display: block; }
+      .fm-stats { display: flex; gap: 12px; align-items: center; font-weight: 600; }
+
+      .fm-composer {
+        background: var(--card); border: 1.5px solid var(--teal); border-radius: 24px; padding: clamp(18px, 3vw, 28px);
+        margin-bottom: 24px; box-shadow: 0 14px 32px rgba(29, 90, 85, 0.08);
+      }
+      .fm-field { display: grid; gap: 6px; margin-bottom: 14px; }
+      .fm-field label { font-size: 14px; font-weight: 700; color: var(--ink); }
+      .fm-field input, .fm-field select, .fm-field textarea {
+        font: 500 15.5px var(--body); padding: 11px 14px; border-radius: 14px;
+        border: 1.5px solid var(--line); background: var(--paper); color: var(--ink); width: 100%;
+      }
+      .fm-field textarea { min-height: 140px; resize: vertical; line-height: 1.6; }
+      .fm-row2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 14px; }
+      .fm-kvkk {
+        font-size: 13.5px; line-height: 1.5; padding: 11px 14px; border-radius: 14px;
+        background: var(--apricot-soft); color: var(--apricot-ink, #7a3b10); margin: 10px 0 14px;
+      }
+      .fm-id-strip {
+        display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+        padding: 12px 14px; border-radius: 14px; background: var(--paper); border: 1px solid var(--line); margin-bottom: 14px;
+      }
+
+      .fm-detail { max-width: 860px; margin: 14px auto 64px; }
+      .fm-thread-box { background: var(--card); border: 1.5px solid var(--line); border-radius: 26px; padding: clamp(20px, 4vw, 34px); }
+      .fm-thread-body { font-size: 16px; line-height: 1.72; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; margin: 18px 0; }
+      .fm-thread-body code { font-family: ui-monospace, Menlo, monospace; font-size: 0.9em; padding: 2px 6px; border-radius: 6px; background: var(--paper-2); }
+      .fm-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding-top: 16px; border-top: 1px solid var(--line); }
+      .fm-mini-btn {
+        font: 600 13.5px var(--body); padding: 7px 13px; border-radius: 999px; cursor: pointer;
+        border: 1.5px solid var(--line); background: var(--paper); color: var(--ink);
+        display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+      }
+      .fm-mini-btn:hover { border-color: var(--teal); color: var(--teal); }
+      .fm-mini-btn.on { background: var(--teal); border-color: var(--teal); color: #fff; }
+      .fm-mini-btn.danger { border-color: #c2564b; color: #a6372c; }
+      .fm-mini-btn.danger:hover { background: #c2564b; color: #fff; }
+      .fm-mod-bar {
+        display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+        margin-top: 14px; padding: 11px 14px; border-radius: 14px;
+        background: color-mix(in srgb, var(--apricot-soft) 55%, var(--paper)); border: 1px solid var(--line);
+      }
+
+      .fm-replies { display: grid; gap: 14px; margin: 22px 0; }
+      .fm-reply {
+        background: var(--card); border: 1.5px solid color-mix(in srgb, var(--teal) 32%, var(--line));
+        border-radius: 20px; padding: 18px 20px;
+      }
+      .fm-reply-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+      .fm-reply-body { font-size: 15.5px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0 0 12px; }
+      .fm-reply-body code { font-family: ui-monospace, Menlo, monospace; font-size: 0.9em; padding: 2px 6px; border-radius: 6px; background: var(--paper-2); }
+      .fm-reply-form { background: var(--card); border: 1.5px solid var(--line); border-radius: 22px; padding: 20px 22px; margin-top: 18px; }
+      .fm-locked-note { padding: 16px 18px; border-radius: 16px; background: var(--paper-2); color: var(--muted); font-weight: 600; margin-top: 18px; }
+
+      .fm-lock-panel {
+        background: var(--card); border: 1.5px dashed var(--line); border-radius: 26px; padding: clamp(26px, 4.5vw, 40px);
+        text-align: center; max-width: 640px; margin: 28px auto 64px;
+      }
+      .fm-lock-panel h1 { margin: 10px 0 10px; font-size: clamp(24px, 4.5vw, 34px); }
+      .fm-lock-panel p { color: var(--muted); line-height: 1.62; max-width: 520px; margin: 0 auto 20px; }
+
+      html[data-theme="dark"] .fm-gate-pt,
+      html[data-theme="dark"] .fm-field input,
+      html[data-theme="dark"] .fm-field select,
+      html[data-theme="dark"] .fm-field textarea,
+      html[data-theme="dark"] .fm-id-strip,
+      html[data-theme="dark"] .fm-mini-btn:not(.on):not(.danger) { background: #121d1b; }
+      html[data-theme="dark"] .fm-cat.on,
+      html[data-theme="dark"] .fm-mini-btn.on { background: #1d665e; border-color: #298178; }
+      html[data-theme="dark"] .fm-badge.ok { background: #173a32; color: #8ad8c4; }
+      html[data-theme="dark"] .fm-kvkk { background: #312516; color: #f0c993; }
+      html[data-theme="dark"] .fm-mod-bar { background: #221d16; }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <header class="site-nav" id="siteNav">
+        <a class="logo" href="/projeler/autilearn/"><img src="/projeler/autilearn/static/logo.svg" alt="" width="42" height="42">Spektra</a>
+        <nav class="nav-links" id="siteMenu" aria-label="Ana gezinme">
+        <a href="/projeler/autilearn/screen/">Tarama</a>
+        <a href="/projeler/autilearn/learn/">Eğitim</a>
+        <a href="/projeler/autilearn/moduller/">Modüller</a>
+        <a href="/projeler/autilearn/uzmanlar/">Uzmanlar</a>
+        <a href="/projeler/autilearn/research/">Araştırma</a>
+        <span class="nav-ink" aria-hidden="true"></span>
+    </nav>
+        <a class="login-pill" href="/projeler/autilearn/giris/">Giriş</a>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="siteMenu" aria-label="Menüyü aç"><i></i><i></i></button>
+    </header>
+
+    <main id="forumRoot" class="portal" style="padding-top:10px">
+        <!-- Sign-in Gate (Unauthenticated visitors) -->
+        <section id="fmGate" class="fm-gate" hidden>
+            <span class="fm-badge warm">🔒 Yalnızca Onaylı Uzmanlara Açık</span>
+            <h1 style="font-size:clamp(28px,5vw,42px);margin:10px 0 10px">Uzman Teknik Forumu</h1>
+            <p class="lead" style="margin-bottom:6px">Bu forum halka açık değildir. Yönetici tarafından yetkilendirilmiş klinisyen ve eğitim uzmanları Google hesaplarıyla giriş yaparak teknik tartışmalara katılabilir.</p>
+            <div class="fm-gate-points">
+                <div class="fm-gate-pt">
+                    <b>Klinik Ölçek &amp; Protokoller</b>
+                    <span>AQ-10, M-CHAT, DSM-5 basamakları ve kanıta dayalı müdahale yaklaşımları.</span>
+                </div>
+                <div class="fm-gate-pt">
+                    <b>Yapay Zeka &amp; Müfredat</b>
+                    <span>Tarama modelleri, veri kalitesi ve 105 derslik eğitim müfredatının geliştirilmesi.</span>
+                </div>
+                <div class="fm-gate-pt">
+                    <b>Kimliksiz Vaka Paylaşımı</b>
+                    <span>Kişisel veri içermeyen meslektaş değerlendirmeleri ve bilimsel yayın fikirleri.</span>
+                </div>
+            </div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+                <button class="btn btn-primary" id="fmGoogleBtn" type="button" style="display:inline-flex;align-items:center;gap:10px">
+                    <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.7-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.7-.4-3.9z"/></svg>
+                    <span>Uzman Hesabıyla Giriş Yap</span>
+                </button>
+                <a class="btn btn-ghost" href="/projeler/autilearn/"><span>Ana sayfaya dön</span></a>
+            </div>
+            <p class="fine" id="fmGateMsg" style="margin-top:12px;color:var(--rose);min-height:1.3em"></p>
+        </section>
+
+        <!-- Expert Lock Panel (Signed in as parent / non-expert) -->
+        <section id="fmExpertLocked" class="fm-lock-panel" hidden>
+            <span class="fm-badge warm">🔒 Kapalı Uzman Alanı</span>
+            <h1>Bu forum yalnızca onaylı uzmanlara açıktır</h1>
+            <p>Uzman Teknik Forumu, yalnızca yönetici tarafından onaylanmış klinisyen ve eğitim uzmanlarının mesleki ve teknik değerlendirmeleri içindir. Uzmansanız hesabınızdan yetki başvurusunda bulunabilirsiniz.</p>
+            <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+                <a class="btn btn-primary btn-sm" href="/projeler/autilearn/account/"><span>Uzman erişimine başvur</span></a>
+                <a class="btn btn-ghost btn-sm" href="/projeler/autilearn/"><span>Ana sayfaya dön</span></a>
+            </div>
+        </section>
+
+        <!-- Specialist Forum Workspace -->
+        <section id="fmApp" hidden>
+            <div class="fm-head">
+                <div>
+                    <span class="eyebrow">Kapalı Uzman / Teknik Forum</span>
+                    <h1>Uzman Teknik Forumu</h1>
+                    <p class="lead" style="max-width:660px">Klinik değerlendirme ölçekleri, müdahale protokolleri, yapay zeka tarama modelleri, müfredat ve kimliksizleştirilmiş vaka yaklaşımları için kapalı uzman alanı.</p>
+                </div>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+                    <button class="btn btn-ghost btn-sm" id="fmRefresh" type="button" title="Güncel başlıkları kontrol et"><span>↻ Yenile</span></button>
+                    <button class="btn btn-primary btn-sm" id="fmNewToggle" type="button"><span>+ Yeni başlık aç</span></button>
+                </div>
+            </div>
+
+            <!-- List View -->
+            <div id="fmListView">
+                <!-- New Thread Composer -->
+                <form class="fm-composer" id="fmComposer" hidden novalidate>
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+                        <h2 style="font-size:23px;margin:0">Uzman Teknik Forumunda yeni başlık aç</h2>
+                        <button type="button" class="fm-mini-btn" id="fmCompClose">Vazgeç ✕</button>
+                    </div>
+                    <div class="fm-id-strip" id="fmCompId"></div>
+                    <div class="fm-row2">
+                        <div class="fm-field">
+                            <label for="fmCatSel">Kategori *</label>
+                            <select id="fmCatSel" required></select>
+                        </div>
+                        <div class="fm-field">
+                            <label for="fmTagsInp">Etiketler (virgülle ayırın, isteğe bağlı)</label>
+                            <input id="fmTagsInp" type="text" maxlength="120" placeholder="örn. AQ-10, duyusal, erken-tanı">
+                        </div>
+                    </div>
+                    <div class="fm-field">
+                        <label for="fmTitleInp">Başlık *</label>
+                        <input id="fmTitleInp" type="text" maxlength="160" required placeholder="Konuyu özetleyen açık ve net bir başlık yazın…">
+                    </div>
+                    <div class="fm-field">
+                        <label for="fmBodyInp">Mesaj içeriği *</label>
+                        <textarea id="fmBodyInp" maxlength="6000" required placeholder="Klinik gözleminizi, metodoloji sorunuzu veya teknik notunuzu yazın… (Satır içi kod için `kod` biçimini kullanabilirsiniz)"></textarea>
+                    </div>
+                    <div class="fm-kvkk">
+                        <b>Gizlilik &amp; Etik Hatırlatması:</b> Danışan/çocuğa ait gerçek ad, kimlik numarası, iletişim bilgisi veya yüz fotoğrafı paylaşmayın. Vaka paylaşımlarını yalnızca kimliksizleştirilmiş verilerle yapın.
+                    </div>
+                    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+                        <button type="submit" class="btn btn-primary btn-sm" id="fmPostBtn"><span>Başlığı yayınla</span></button>
+                        <span class="fine" id="fmPostMsg" style="font-weight:600"></span>
+                    </div>
+                </form>
+
+                <!-- Search, Sort, Categories -->
+                <div class="fm-bar">
+                    <input type="search" id="fmSearch" placeholder="Başlık, içerik, uzman veya etiket ara…" aria-label="Uzman forumunda ara">
+                    <select id="fmSort" aria-label="Sıralama">
+                        <option value="recent">En güncel</option>
+                        <option value="replies">En çok yanıtlanan</option>
+                        <option value="helpful">En faydalı</option>
+                        <option value="resolved">Çözülenler</option>
+                    </select>
+                </div>
+                <div class="fm-cats" id="fmCats" role="group" aria-label="Kategori filtresi"></div>
+
+                <p class="fine" id="fmStatus" style="margin-bottom:14px">Başlıklar yükleniyor…</p>
+                <div class="fm-list" id="fmList"></div>
+            </div>
+
+            <!-- Thread Detail View -->
+            <div id="fmDetailView" class="fm-detail" hidden></div>
+        </section>
+    </main>
+
+    <footer class="foot">
+        <span>Araştırma prototipi. Uzman forumu mesleki bilgi paylaşımı ve akademik iş birliği amaçlıdır.</span>
+        <span style="display:flex;gap:14px;flex-wrap:wrap">
+            <a href="/projeler/autilearn/kvkk/">KVKK &amp; Gizlilik</a>
+            <a href="/projeler/autilearn/cerezler/">Çerezler</a>
+            <a href="/projeler/autilearn/about/">Araştırma protokolü</a>
+        </span>
+    </footer>
+</div>
+<script src="/projeler/autilearn/static/ui.js?v=20261208d" defer></script>
+<script>
+(function () {
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const fmtBody = (s) => esc(s).replace(/`([^`\n]+)`/g, "<code>$1</code>");
+  const trLow = (s) => String(s || "").replace(/I/g, "ı").replace(/İ/g, "i").toLowerCase();
+  const fmtDate = (ts) => ts ? new Date(ts * 1000).toLocaleString("tr-TR", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
+  const AVATAR_PH = `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="24" r="11" fill="currentColor" opacity=".82"/><path d="M12 56c2-11.2 9.8-17 20-17s18 5.8 20 17" fill="currentColor" opacity=".72"/></svg>`;
+  const safePhoto = (u) => {
+    const s = String(u || "").trim();
+    return (/^data:image\/(webp|jpeg|jpg|png);base64,[A-Za-z0-9+/=]+$/.test(s) || /^https:\/\/[^\s"'<>]{4,500}$/i.test(s)) ? s : "";
+  };
+  const renderAv = (photo, name, lg = false) => {
+    const src = safePhoto(photo);
+    const cls = lg ? "fm-av lg" : "fm-av";
+    if (src) return `<span class="${cls}"><img src="${esc(src)}" alt="${esc(name || "")}" loading="lazy" data-av-img></span>`;
+    return `<span class="${cls}" aria-hidden="true">${AVATAR_PH}</span>`;
+  };
+  const bindAvFallbacks = (root) => {
+    root.querySelectorAll("img[data-av-img]").forEach((img) => {
+      img.onerror = () => { if (img.parentElement) img.parentElement.innerHTML = AVATAR_PH; };
+    });
+  };
+
+  const CATS = [
+    "Klinik Değerlendirme & Ölçekler",
+    "Müdahale & Protokoller",
+    "Yapay Zeka & Tarama Modelleri",
+    "Müfredat & Eğitim Tasarımı",
+    "Vaka Yaklaşımı (Anonim)",
+    "Araştırma & Yayın",
+  ];
+
+  let me = null;
+  let activeCat = "";
+  let allThreads = [];
+  let activeThreadId = null;
+
+  const $ = (id) => document.getElementById(id);
+
+  function renderAuthorBadge(item) {
+    const nameHtml = item.author_profile_uid
+      ? `<a href="/projeler/autilearn/uzmanlar/?id=${encodeURIComponent(item.author_profile_uid)}" style="color:var(--ink);font-weight:700;text-decoration:none" onclick="event.stopPropagation()">${esc(item.author_name)}</a>`
+      : `<b style="color:var(--ink)">${esc(item.author_name)}</b>`;
+    const rolePill = item.author_role === "admin"
+      ? `<span class="fm-badge ok">✓ Yönetici · Uzman</span>`
+      : `<span class="fm-badge ok">✓ Onaylı Uzman</span>`;
+    const specLine = item.author_specialty ? `<span class="fine" style="font-size:12.5px">· ${esc(item.author_specialty)}</span>` : "";
+    return `${nameHtml} ${rolePill} ${specLine}`;
+  }
+
+  function renderIdentityStrip(container) {
+    if (!me || !container) return;
+    container.innerHTML = `
+      ${renderAv(me.author_photo, me.author_name, false)}
+      <div style="flex:1;min-width:200px">
+        <div style="font-weight:700;font-size:14.5px">${esc(me.author_name)} <span class="fm-badge ok" style="margin-left:4px">${me.is_admin ? "✓ Yönetici · Uzman" : "✓ Onaylı Uzman"}</span></div>
+        <div class="fine" style="font-size:12.5px">${me.author_specialty ? esc(me.author_specialty) + " · " : ""}Onaylı uzman profilinizle paylaşım yapıyorsunuz.</div>
+      </div>`;
+    bindAvFallbacks(container);
+  }
+
+  function setupCategories() {
+    $("fmCatSel").innerHTML = CATS.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+    $("fmCats").innerHTML = [`<button type="button" class="fm-cat ${!activeCat ? "on" : ""}" data-cat="">Tümü</button>`]
+      .concat(CATS.map((c) => `<button type="button" class="fm-cat ${activeCat === c ? "on" : ""}" data-cat="${esc(c)}">${esc(c)}</button>`))
+      .join("");
+    $("fmCats").querySelectorAll("button").forEach((b) => {
+      b.onclick = () => {
+        activeCat = b.dataset.cat || "";
+        $("fmCats").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
+        renderThreads();
+      };
+    });
+    renderIdentityStrip($("fmCompId"));
+  }
+
+  async function loadThreads(skipCache = false) {
+    setupCategories();
+    $("fmListView").hidden = false;
+    $("fmDetailView").hidden = true;
+    $("fmNewToggle").hidden = false;
+    if ($("fmRefresh")) $("fmRefresh").hidden = false;
+
+    let paintedCache = false;
+    if (!skipCache) {
+      try {
+        const cRes = await fetch("/api/forum/threads?scope=expert&cached=1");
+        const cData = await cRes.json();
+        if (cRes.ok && cData.success) {
+          if (cData.me) me = cData.me;
+          if (cData.threads && cData.threads.length) {
+            allThreads = cData.threads;
+            renderIdentityStrip($("fmCompId"));
+            renderThreads();
+            paintedCache = true;
+          }
+        }
+      } catch {}
+    }
+    if (!paintedCache) {
+      $("fmStatus").textContent = "Başlıklar yükleniyor…";
+      $("fmList").innerHTML = Array.from({ length: 3 }, () => `
+        <div class="al-skel-card">
+          <div class="al-skel h3"></div>
+          <div class="al-skel h1"></div>
+          <div class="al-skel h2"></div>
+        </div>`).join("");
+    }
+    try {
+      const res = await fetch("/api/forum/threads?scope=expert");
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error(data.error || "Başlıklar yüklenemedi.");
+      if (data.me) me = data.me;
+      allThreads = data.threads || [];
+      renderIdentityStrip($("fmCompId"));
+      renderThreads();
+    } catch (e) {
+      if (!paintedCache) {
+        $("fmStatus").textContent = e.message;
+        $("fmList").innerHTML = "";
+      }
+    }
+  }
+
+  function renderThreads() {
+    const q = trLow($("fmSearch").value.trim());
+    const sort = $("fmSort").value;
+    let list = allThreads.filter((t) => {
+      if (activeCat && t.category !== activeCat) return false;
+      if (sort === "resolved" && !t.resolved) return false;
+      if (q && !trLow(`${t.title} ${t.body} ${t.category} ${t.author_name} ${(t.tags || []).join(" ")}`).includes(q)) return false;
+      return true;
+    });
+    list = [...list].sort((a, b) => {
+      if (Boolean(b.pinned) !== Boolean(a.pinned)) return Number(Boolean(b.pinned)) - Number(Boolean(a.pinned));
+      if (sort === "replies") return (b.reply_count || 0) - (a.reply_count || 0);
+      if (sort === "helpful") return (b.helpful_uids?.length || 0) - (a.helpful_uids?.length || 0);
+      return (b.last_reply_at || b.created_at || 0) - (a.last_reply_at || a.created_at || 0);
+    });
+
+    const listEl = $("fmList");
+    if (!allThreads.length) {
+      $("fmStatus").textContent = "Uzman teknik forumunda henüz başlık açılmamış.";
+      listEl.innerHTML = `<div class="fm-card" style="cursor:default"><h3 style="margin:0">İlk teknik başlığı siz açın</h3><p class="fm-excerpt">Klinik ölçekler, müdahale protokolleri, yapay zeka tarama modelleri veya müfredat hakkında ilk tartışmayı başlatabilirsiniz.</p><div><button type="button" class="btn btn-primary btn-sm" id="fmEmptyNew"><span>+ Yeni başlık aç</span></button></div></div>`;
+      const btn = $("fmEmptyNew");
+      if (btn) btn.onclick = () => { $("fmComposer").hidden = false; $("fmTitleInp").focus(); };
+      return;
+    }
+
+    $("fmStatus").textContent = `${list.length} başlık gösteriliyor.`;
+    if (!list.length) {
+      listEl.innerHTML = `<div class="fm-card" style="cursor:default"><p class="fm-excerpt">Bu filtreye uyan başlık bulunamadı.</p></div>`;
+      return;
+    }
+
+    listEl.innerHTML = list.map((t) => {
+      const excerpt = (t.body || "").length > 210 ? t.body.slice(0, 207) + "…" : (t.body || "");
+      const helps = (t.helpful_uids || []).length;
+      return `
+        <article class="fm-card ${t.pinned ? "is-pinned" : ""}" data-open-thread="${esc(t.id)}" tabindex="0" role="button">
+          <div class="fm-card-top">
+            <div class="fm-pills">
+              ${t.pinned ? `<span class="fm-badge warm">📌 Sabit</span>` : ""}
+              ${t.resolved ? `<span class="fm-badge ok">✓ Çözüldü</span>` : ""}
+              ${t.locked ? `<span class="fm-badge lock">🔒 Kilitli</span>` : ""}
+              <span class="fm-badge">${esc(t.category)}</span>
+              ${(t.tags || []).map((tg) => `<span class="fm-badge lock">#${esc(tg)}</span>`).join("")}
+            </div>
+            <span class="fine" style="font-size:12.5px">${esc(fmtDate(t.last_reply_at || t.created_at))}</span>
+          </div>
+          <h2 class="fm-title">${esc(t.title)}</h2>
+          <p class="fm-excerpt">${esc(excerpt)}</p>
+          <div class="fm-meta">
+            <span class="fm-author">${renderAv(t.author_photo, t.author_name, false)}<span>${renderAuthorBadge(t)}</span></span>
+            <span class="fm-stats">
+              <span>💬 ${Number(t.reply_count || 0)}</span>
+              <span>👍 ${helps}</span>
+            </span>
+          </div>
+        </article>`;
+    }).join("");
+    bindAvFallbacks(listEl);
+    listEl.querySelectorAll("[data-open-thread]").forEach((el) => {
+      const go = () => openThread(el.dataset.openThread);
+      el.onclick = go;
+      el.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } };
+    });
+  }
+
+  async function openThread(tid) {
+    activeThreadId = tid;
+    const u = new URL(location.href);
+    u.searchParams.set("thread", tid);
+    history.replaceState(null, "", u);
+    $("fmListView").hidden = true;
+    $("fmNewToggle").hidden = true;
+    const box = $("fmDetailView");
+    box.hidden = false;
+    box.innerHTML = `<p class="fine">Başlık yükleniyor…</p>`;
+    try {
+      const res = await fetch(`/api/forum/threads/${encodeURIComponent(tid)}`);
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error(data.error || "Başlık açılamadı.");
+      renderThreadDetail(data.thread, data.replies || []);
+    } catch (e) {
+      box.innerHTML = `<div class="fm-thread-box"><h2>Başlık açılamadı</h2><p class="fine">${esc(e.message)}</p><button type="button" class="btn btn-ghost btn-sm" id="fmErrBack"><span>← Uzman forumuna dön</span></button></div>`;
+      const b = $("fmErrBack");
+      if (b) b.onclick = closeThread;
+    }
+  }
+
+  function closeThread() {
+    activeThreadId = null;
+    const u = new URL(location.href);
+    u.searchParams.delete("thread");
+    u.searchParams.delete("scope");
+    history.replaceState(null, "", u);
+    loadThreads();
+  }
+
+  function renderThreadDetail(t, replies) {
+    const box = $("fmDetailView");
+    const helped = (t.helpful_uids || []).includes(me?.author_uid);
+    const canDelete = me && (me.is_admin || t.author_uid === me.author_uid);
+    const shareUrl = `${location.origin}/projeler/autilearn/forum/?thread=${encodeURIComponent(t.id)}`;
+
+    box.innerHTML = `
+      <div style="margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <button type="button" class="fm-mini-btn" id="fmBackList">← Uzman Teknik Forumuna dön</button>
+        <span class="fm-badge warm">🔒 Uzman Teknik Forumu</span>
+      </div>
+
+      <article class="fm-thread-box">
+        <div class="fm-pills" style="margin-bottom:10px">
+          ${t.pinned ? `<span class="fm-badge warm">📌 Sabit</span>` : ""}
+          ${t.resolved ? `<span class="fm-badge ok">✓ Çözüldü</span>` : ""}
+          ${t.locked ? `<span class="fm-badge lock">🔒 Kilitli</span>` : ""}
+          <span class="fm-badge">${esc(t.category)}</span>
+          ${(t.tags || []).map((tg) => `<span class="fm-badge lock">#${esc(tg)}</span>`).join("")}
+        </div>
+        <h1 style="font-size:clamp(24px,4.5vw,34px);line-height:1.2;margin:4px 0 14px;overflow-wrap:anywhere">${esc(t.title)}</h1>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--line)">
+          ${renderAv(t.author_photo, t.author_name, true)}
+          <div>
+            <div style="font-size:15px">${renderAuthorBadge(t)}</div>
+            <div class="fine" style="font-size:13px">${esc(fmtDate(t.created_at))}</div>
+          </div>
+        </div>
+
+        <div class="fm-thread-body">${fmtBody(t.body)}</div>
+
+        <div class="fm-actions">
+          <button type="button" class="fm-mini-btn ${helped ? "on" : ""}" id="fmThHelp">👍 Faydalı (${(t.helpful_uids || []).length})</button>
+          <button type="button" class="fm-mini-btn ${t.resolved ? "on" : ""}" id="fmThResolve">${t.resolved ? "✓ Çözüldü" : "Çözüldü işaretle"}</button>
+          <button type="button" class="fm-mini-btn" id="fmThCopy">Bağlantıyı kopyala</button>
+          ${canDelete && !me.is_admin ? `<button type="button" class="fm-mini-btn danger" id="fmThDel">Başlığı sil</button>` : ""}
+        </div>
+
+        ${me?.is_admin ? `
+          <div class="fm-mod-bar">
+            <strong style="font-size:13px;margin-right:4px">Yönetici moderasyonu:</strong>
+            <button type="button" class="fm-mini-btn ${t.pinned ? "on" : ""}" id="fmModPin">${t.pinned ? "📌 Sabitlemeyi kaldır" : "📌 Sabitle"}</button>
+            <button type="button" class="fm-mini-btn ${t.locked ? "on" : ""}" id="fmModLock">${t.locked ? "🔓 Kilidi aç" : "🔒 Kilitle"}</button>
+            <button type="button" class="fm-mini-btn danger" id="fmThDel">Başlığı sil</button>
+          </div>` : ""}
+      </article>
+
+      <h3 style="margin:24px 0 12px;font-size:21px">Yanıtlar (${replies.length})</h3>
+      <div class="fm-replies" id="fmRepliesBox">
+        ${replies.length ? replies.map((r) => {
+          const rHelp = (r.helpful_uids || []).includes(me?.author_uid);
+          const rDel = me && (me.is_admin || r.author_uid === me.author_uid);
+          return `
+            <div class="fm-reply">
+              <div class="fm-reply-head">
+                <span class="fm-author">${renderAv(r.author_photo, r.author_name, false)}<span>${renderAuthorBadge(r)}</span></span>
+                <span class="fine" style="font-size:12.5px">${esc(fmtDate(r.created_at))}</span>
+              </div>
+              <div class="fm-reply-body">${fmtBody(r.body)}</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+                <button type="button" class="fm-mini-btn ${rHelp ? "on" : ""}" data-rep-help="${esc(r.id)}">👍 Faydalı (${(r.helpful_uids || []).length})</button>
+                ${r.author_profile_uid ? `<a class="fm-mini-btn" href="/projeler/autilearn/uzmanlar/?id=${encodeURIComponent(r.author_profile_uid)}">Uzman profili →</a>` : ""}
+                ${rDel ? `<button type="button" class="fm-mini-btn danger" data-rep-del="${esc(r.id)}">Sil</button>` : ""}
+              </div>
+            </div>`;
+        }).join("") : `<p class="fine">Henüz yanıt yazılmamış. İlk meslektaş görüşünü siz paylaşabilirsiniz.</p>`}
+      </div>
+
+      ${t.locked && !me?.is_admin ? `
+        <div class="fm-locked-note">🔒 Bu başlık yönetici tarafından kilitlenmiştir; yeni yanıt eklenemez.</div>
+      ` : `
+        <form class="fm-reply-form" id="fmReplyForm" novalidate>
+          <h3 style="margin:0 0 12px;font-size:19px">Yanıt yaz</h3>
+          <div class="fm-id-strip" id="fmRepId"></div>
+          <div class="fm-field">
+            <label for="fmRepBody">Yanıtınız *</label>
+            <textarea id="fmRepBody" maxlength="4000" required style="min-height:110px" placeholder="Klinik ya da teknik değerlendirmenizi yazın…"></textarea>
+          </div>
+          <div class="fm-kvkk" style="margin:6px 0 12px">
+            <b>Gizlilik Hatırlatması:</b> Danışan kimlik bilgisi, telefon veya fotoğraf paylaşmayın.
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+            <button type="submit" class="btn btn-primary btn-sm" id="fmRepBtn"><span>Yanıtı gönder</span></button>
+            <span class="fine" id="fmRepMsg" style="font-weight:600"></span>
+          </div>
+        </form>
+      `}`;
+
+    bindAvFallbacks(box);
+    $("fmBackList").onclick = closeThread;
+    $("fmThCopy").onclick = async () => {
+      try { await navigator.clipboard.writeText(shareUrl); $("fmThCopy").textContent = "Kopyalandı ✓"; setTimeout(() => { $("fmThCopy").textContent = "Bağlantıyı kopyala"; }, 1800); } catch {}
+    };
+
+    const runAction = async (action) => {
+      const r = await fetch(`/api/forum/threads/${encodeURIComponent(t.id)}/action`, {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action }),
+      });
+      if (r.ok) openThread(t.id);
+    };
+    $("fmThHelp").onclick = () => runAction("helpful");
+    if ($("fmThResolve")) $("fmThResolve").onclick = () => runAction(t.resolved ? "unresolve" : "resolve");
+    if ($("fmModPin")) $("fmModPin").onclick = () => runAction(t.pinned ? "unpin" : "pin");
+    if ($("fmModLock")) $("fmModLock").onclick = () => runAction(t.locked ? "unlock" : "lock");
+    if ($("fmThDel")) {
+      $("fmThDel").onclick = async () => {
+        if (!confirm("Bu forum başlığı ve tüm yanıtları silinsin mi?")) return;
+        const r = await fetch(`/api/forum/threads/${encodeURIComponent(t.id)}`, { method: "DELETE" });
+        if (r.ok) closeThread();
+      };
+    }
+
+    box.querySelectorAll("[data-rep-help]").forEach((btn) => {
+      btn.onclick = async () => {
+        const rid = btn.dataset.repHelp;
+        const rep = replies.find((x) => x.id === rid);
+        const r = await fetch(`/api/forum/replies/${encodeURIComponent(rid)}/helpful`, {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ helpful_uids: rep?.helpful_uids || [] }),
+        });
+        if (r.ok) openThread(t.id);
+      };
+    });
+    box.querySelectorAll("[data-rep-del]").forEach((btn) => {
+      btn.onclick = async () => {
+        if (!confirm("Bu yanıt silinsin mi?")) return;
+        const rid = btn.dataset.repDel;
+        const r = await fetch(`/api/forum/replies/${encodeURIComponent(rid)}?thread_id=${encodeURIComponent(t.id)}`, { method: "DELETE" });
+        if (r.ok) openThread(t.id);
+      };
+    });
+
+    if ($("fmReplyForm")) {
+      renderIdentityStrip($("fmRepId"));
+      $("fmReplyForm").onsubmit = async (ev) => {
+        ev.preventDefault();
+        const msg = $("fmRepMsg");
+        msg.textContent = "Gönderiliyor…";
+        msg.style.color = "var(--teal)";
+        try {
+          const r = await fetch(`/api/forum/threads/${encodeURIComponent(t.id)}/replies`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ body: $("fmRepBody").value }),
+          });
+          const j = await r.json();
+          if (!r.ok || !j.success) throw new Error(j.error || "Yanıt gönderilemedi.");
+          openThread(t.id);
+        } catch (e) {
+          msg.textContent = e.message;
+          msg.style.color = "var(--rose)";
+        }
+      };
+    }
+  }
+
+  // Composer events
+  if ($("fmRefresh")) {
+    $("fmRefresh").onclick = () => {
+      if (activeThreadId) openThread(activeThreadId);
+      else loadThreads(true);
+    };
+  }
+  $("fmNewToggle").onclick = () => {
+    $("fmComposer").hidden = !$("fmComposer").hidden;
+    if (!$("fmComposer").hidden) $("fmTitleInp").focus();
+  };
+  $("fmCompClose").onclick = () => { $("fmComposer").hidden = true; };
+  $("fmComposer").onsubmit = async (ev) => {
+    ev.preventDefault();
+    const msg = $("fmPostMsg");
+    msg.textContent = "Yayınlanıyor…";
+    msg.style.color = "var(--teal)";
+    try {
+      const r = await fetch("/api/forum/threads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          scope: "expert",
+          category: $("fmCatSel").value,
+          title: $("fmTitleInp").value,
+          body: $("fmBodyInp").value,
+          tags: $("fmTagsInp").value,
+        }),
+      });
+      const j = await r.json();
+      if (!r.ok || !j.success) throw new Error(j.error || "Başlık yayınlanamadı.");
+      $("fmTitleInp").value = "";
+      $("fmBodyInp").value = "";
+      $("fmTagsInp").value = "";
+      $("fmComposer").hidden = true;
+      msg.textContent = "";
+      openThread(j.thread.id);
+    } catch (e) {
+      msg.textContent = e.message;
+      msg.style.color = "var(--rose)";
+    }
+  };
+
+  $("fmSearch").oninput = renderThreads;
+  $("fmSort").onchange = renderThreads;
+
+  $("fmGoogleBtn").onclick = async () => {
+    $("fmGateMsg").textContent = "";
+    try {
+      const lib = await import("/projeler/autilearn/static/auth.js?v=20261207d");
+      await lib.postJSON("/api/auth/google", { id_token: await lib.googleIdToken() });
+      location.reload();
+    } catch (e) {
+      $("fmGateMsg").textContent = e.message || "Giriş yapılamadı.";
+    }
+  };
+
+  async function boot() {
+    const qp = new URLSearchParams(location.search);
+    const initThread = qp.get("thread");
+
+    try {
+      const r = await fetch("/api/auth/me");
+      const j = await r.json();
+      if (!j.staff || !j.staff.uid) {
+        $("fmGate").hidden = false;
+        $("fmExpertLocked").hidden = true;
+        $("fmApp").hidden = true;
+        return;
+      }
+      const role = j.staff.role || "parent";
+      const isExp = role === "expert" || role === "admin";
+      if (!isExp) {
+        $("fmGate").hidden = true;
+        $("fmExpertLocked").hidden = false;
+        $("fmApp").hidden = true;
+        return;
+      }
+      me = {
+        author_uid: j.staff.uid,
+        author_name: j.staff.name || j.staff.email || "Uzman",
+        author_role: role,
+        author_specialty: "",
+        author_photo: "",
+        is_expert: true,
+        is_admin: role === "admin",
+      };
+      $("fmGate").hidden = true;
+      $("fmExpertLocked").hidden = true;
+      $("fmApp").hidden = false;
+      if (initThread) {
+        setupCategories();
+        await openThread(initThread);
+      } else {
+        await loadThreads();
+      }
+    } catch {
+      $("fmGate").hidden = false;
+      $("fmExpertLocked").hidden = true;
+      $("fmApp").hidden = true;
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", boot);
+})();
+</script>
+</body>
+</html>

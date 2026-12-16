@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <script src="/projeler/autilearn/static/standalone-runtime.js?v=20261209e"></script>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Aile eğitim portalı — Spektra</title>
+    <meta name="description" content="Spektra: Otizm tarama desteği, aile eğitim yol haritası ve kimliksiz uzman araştırma prototipi. Tıbbi tanı aracı değildir.">
+    <meta name="theme-color" content="#1d5a55">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Spektra · Otizm Tarama &amp; Aile Eğitim Portalı">
+    <meta property="og:description" content="AQ-10 tarama desteği, kişiselleştirilmiş aile eğitim yol haritası ve kimliksiz uzman araştırma alanı.">
+    <link rel="manifest" href="/projeler/autilearn/static/manifest.webmanifest">
+    <link rel="icon" href="/projeler/autilearn/static/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/projeler/autilearn/static/logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/projeler/autilearn/static/style.css?v=20261209c">
+    <link rel="stylesheet" href="/projeler/autilearn/static/sitenav.css?v=20261209c">
+<script>
+      /* Sakin mod, ilk boyamadan önce uygulanır: kayıtlı tercih, yoksa işletim sistemi "hareketi azalt" ayarı */
+      (function () {
+        var v = null; try { v = localStorage.getItem('calm'); } catch (e) {}
+        var on = v === null ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : v === '1';
+        document.documentElement.dataset.calm = on ? '1' : '0';
+      })();
+    </script>
+    <link rel="stylesheet" href="/projeler/autilearn/static/portal.css?v=20261208d">
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+    
+<header class="site-nav" id="siteNav">
+    <a class="logo" href="/projeler/autilearn/"><img src="/projeler/autilearn/static/logo.svg" alt="" width="42" height="42">Spektra</a>
+    <nav class="nav-links" id="siteMenu" aria-label="Ana gezinme">
+        <a href="/projeler/autilearn/screen/">Tarama</a>
+        <a href="/projeler/autilearn/learn/">Eğitim</a>
+        <a href="/projeler/autilearn/moduller/">Modüller</a>
+        <a href="/projeler/autilearn/uzmanlar/">Uzmanlar</a>
+        <a href="/projeler/autilearn/research/">Araştırma</a>
+        <span class="nav-ink" aria-hidden="true"></span>
+    </nav>
+    
+    <a class="login-pill" href="/projeler/autilearn/giris/">Giriş</a>
+    
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="siteMenu" aria-label="Menüyü aç"><i></i><i></i></button>
+</header>
+    
+<main class="portal">
+<div class="scroll-bar" aria-hidden="true"></div>
+<div class="code-banner" id="newCodeBanner" hidden role="status">
+    <b>Hesabınız ve ilk çocuk kaydınız hazır.</b> Yedek kodunuz: <output id="newCodeValue"></output> <small>(Google hesabınıza bağlı; yine de bir yere not edin.)</small>
+    <button class="chip" id="newCodeClose" type="button">Tamam</button>
+</div>
+<div class="tools">
+    
+    
+    <button class="chip" id="calmToggle" type="button" aria-pressed="false" title="Animasyonları kapatır, ekranı sadeleştirir"><i data-lucide="leaf"></i><span>Sakin mod</span></button>
+</div>
+
+<section class="p-hero" data-tts-root>
+    <div>
+        <span class="eyebrow reveal">Aile eğitim portalı</span>
+        <h1 class="reveal">Çocuğunuzun hızında, <span class="grad">adım adım</span> bir yol.</h1>
+        <p class="lead reveal">Kısa bir gelişim profili doldurun; çocuğunuzun destek ihtiyacına göre hazırlanmış, 4 aşamalı bir eğitim yol haritası sizi beklesin. İsim ya da e-posta gerekmez; Google ile kaydetmek isteğe bağlıdır.</p>
+        
+        <p class="lead reveal" style="margin-top:0;font-size:18px">Aşağıdan size uyan başlangıcı seçin. Hangisini seçerseniz seçin, sonradan diğerine geçebilirsiniz.</p>
+        
+        <div class="handoff" id="handoff" hidden>
+            <div class="h-ico"><i data-lucide="clipboard-check"></i></div>
+            <div class="h-body"><b>Taramanız hazır</b><span id="handoffText"></span>
+                <small>Sonuç tanı değildir. Portala eklerseniz yol haritanızda size hatırlatılır; yerleştirme taramaya değil, gelişim profilinize göre yapılır.</small></div>
+            <span class="cta-row">
+                <button class="btn btn-warm btn-sm" id="handoffAdd" type="button"><i data-lucide="plus"></i><span>Aile kodu oluştur ve ekle</span></button>
+                
+            </span>
+        </div>
+        <p class="msg" id="createMsg" role="alert"></p>
+    </div>
+    <div class="p-art" aria-hidden="true">
+        <span class="orb o1" data-parallax="-60"></span><span class="orb o2" data-parallax="40"></span><span class="orb o3" data-parallax="-30"></span>
+        <svg viewBox="0 0 400 400">
+            <path class="road" d="M40 350 C 150 350, 90 240, 200 230 S 330 150, 300 90 S 250 50, 330 30"/>
+            <path class="road-solid" data-road pathLength="1" d="M40 350 C 150 350, 90 240, 200 230 S 330 150, 300 90 S 250 50, 330 30"/>
+            <circle class="node" cx="40" cy="350" r="14"/><circle class="node" cx="200" cy="230" r="14"/><circle class="node" cx="300" cy="90" r="14"/><circle class="node" cx="330" cy="30" r="14" style="fill:#e8894a"/>
+        </svg>
+    </div>
+</section>
+
+
+<section class="paths3" id="paths" data-stagger>
+    <article class="path-card reveal">
+        <div class="ico"><i data-lucide="clipboard-check"></i></div>
+        <span class="tagline">Merak ediyorum</span>
+        <h3>Önce kısa bir tarama</h3>
+        <p>Çocuğunuzda otizm işaretleri olup olmadığını anlamak için 2 dakikalık, isim gerektirmeyen bir tarama. Bittiğinde sonucunuzu portala taşıyabilirsiniz.</p>
+        <a class="btn btn-ghost" href="/projeler/autilearn/screen/"><span>Taramayı başlat</span><i data-lucide="arrow-right"></i></a>
+    </article>
+    <article class="path-card featured reveal">
+        <div class="ico"><i data-lucide="route"></i></div>
+        <span class="tagline">Destek arıyorum</span>
+        <h3>Doğrudan eğitime başla</h3>
+        <p>Tanı aldıysanız ya da çocuğunuza destek olmak istiyorsanız tarama yapmadan gelişim profilinizi doldurun ve yol haritanıza ulaşın.</p>
+        <button class="btn btn-primary" id="createFamily" type="button"><i data-lucide="sparkles"></i><span>Aile kodu oluştur ve başla</span></button>
+    </article>
+    <article class="path-card reveal">
+        <div class="ico"><i data-lucide="key-round"></i></div>
+        <span class="tagline">Daha önce başladım</span>
+        <h3>Koduma / Google'ıma devam</h3>
+        <p>Aile kodunuzla ya da koda bağladığınız Google hesabınızla kaldığınız yerden devam edin.</p>
+        <div class="cta-row">
+            <button class="btn btn-ghost" id="showLogin" type="button"><span>Kodla giriş</span><i data-lucide="arrow-right"></i></button>
+            <button class="btn btn-ghost" data-google-family type="button"><i data-lucide="log-in"></i><span>Google ile giriş</span></button>
+        </div>
+        <p class="msg" data-msg="family" role="alert"></p>
+    </article>
+</section>
+
+
+<section class="panel-card" id="codeResult" hidden aria-live="polite">
+    <h3>Aile kodunuz hazır</h3>
+    <p>Bu kod bu tarayıcıda saklanır ve kimlik bilgisi içermez. <b>Kodu kaybederseniz veya tarayıcı verilerini temizlerseniz ilerlemenize ulaşamazsınız.</b> Farklı cihazlardan da erişmek için sonradan Google hesabınızı bağlayabilirsiniz.</p>
+    <div class="code-box"><output id="codeValue"></output>
+        <span style="display:flex;gap:8px"><button class="chip" id="copyCode" type="button"><i data-lucide="copy"></i><span>Kopyala</span></button><button class="chip" id="printCode" type="button"><i data-lucide="printer"></i><span>Yazdır</span></button></span></div>
+    <label class="fine" style="display:flex;gap:10px;align-items:center;margin-bottom:18px"><input type="checkbox" id="savedCode" style="width:20px;height:20px;accent-color:#1d5a55"> Kodumu güvenli bir yere kaydettim.</label>
+    <button class="btn btn-primary" id="goProfile" type="button" disabled><span>Gelişim profiline geç</span><i data-lucide="arrow-right"></i></button>
+</section>
+<section class="panel-card" id="loginCard" hidden>
+    <h3>Giriş yap</h3>
+    <form id="loginForm"><input class="field-in" id="loginCode" autocomplete="off" inputmode="text" maxlength="11" placeholder="XXXXX-XXXXX" aria-label="Aile kodu">
+        <p class="msg" id="loginMsg" role="alert"></p><div class="cta-row"><button class="btn btn-primary" type="submit"><span>Kodla giriş</span></button>
+        <button class="btn btn-ghost" id="googleLogin" type="button"><i data-lucide="log-in"></i><span>Google ile giriş</span></button></div></form>
+    <p class="fine" style="margin-top:14px">Google girişi yalnızca daha önce kodunuza Google bağladıysanız çalışır.</p>
+</section>
+
+<section class="section">
+    <div class="section-head reveal"><span class="eyebrow">Nasıl çalışır</span><h2>Üç adımda kişisel yol haritası</h2></div>
+    <div class="steps3" data-stagger>
+        <article class="step3 reveal"><div class="ico"><i data-lucide="clipboard-list"></i></div><span class="n">Adım 1</span><h3>Gelişim profili</h3><p>Beş alanda 15 kısa soru. Çocuğunuzun nerede ne kadar desteğe ihtiyaç duyduğunu birlikte görürüz.</p></article>
+        <article class="step3 reveal"><div class="ico"><i data-lucide="route"></i></div><span class="n">Adım 2</span><h3>Size özel yol</h3><p>Destek düzeyine, yaşa ve öncelikli alanlara göre sıralanmış kısa dersler ve ev etkinlikleri.</p></article>
+        <article class="step3 reveal"><div class="ico"><i data-lucide="sprout"></i></div><span class="n">Adım 3</span><h3>Küçük adımlarla ilerleyin</h3><p>Haftada birkaç ders, her birinde bir ev etkinliği ve kontrol listesi. İlerlemenizi görün.</p></article>
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-head reveal"><span class="eyebrow">Eğitim stratejisi</span><h2>Dört aşamalı bir yaklaşım</h2><p>Önce anlamak ve ortamı düzenlemek, sonra beceri kazandırmak, en sonunda öğrenilenleri hayata yaymak.</p></div>
+    <div class="phases4" data-stagger>
+        <article class="phase-card reveal"><span class="big">1</span><div class="ico"><i data-lucide="heart-handshake"></i></div><h3>Anlama ve aile iyiliği</h3><p>Spektrumu tanımak, gözlem yapmak, kendinize ve destek ağınıza yer açmak.</p></article>
+        <article class="phase-card reveal"><span class="big">2</span><div class="ico"><i data-lucide="house"></i></div><h3>Ortam ve rutin</h3><p>Görsel programlar, duyusal dostu ev ve öngörülebilir geçişler.</p></article>
+        <article class="phase-card reveal"><span class="big">3</span><div class="ico"><i data-lucide="puzzle"></i></div><h3>Beceri geliştirme</h3><p>İletişim, oyun, duygu düzenleme ve öz bakım için günlük stratejiler.</p></article>
+        <article class="phase-card reveal"><span class="big">4</span><div class="ico"><i data-lucide="sprout"></i></div><h3>Pekiştirme ve genelleme</h3><p>Becerileri her ortama taşımak, okula hazırlanmak, ilerlemeyi izlemek.</p></article>
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-head reveal"><span class="eyebrow">Beş gelişim alanı</span><h2>Her çocuk farklıdır, profiliniz de öyle</h2></div>
+    <div class="domains5" data-stagger>
+        <div class="domain-tile reveal"><i data-lucide="message-circle"></i>İletişim</div>
+        <div class="domain-tile reveal"><i data-lucide="users"></i>Sosyal etkileşim</div>
+        <div class="domain-tile reveal"><i data-lucide="ear"></i>Duyusal işleme</div>
+        <div class="domain-tile reveal"><i data-lucide="heart-pulse"></i>Davranış ve duygu düzenleme</div>
+        <div class="domain-tile reveal"><i data-lucide="toilet"></i>Günlük yaşam becerileri</div>
+    </div>
+</section>
+
+<section class="privacy reveal">
+    <div><h2>Varsayılan olarak kişisel veri yok.</h2><p style="margin-top:16px;opacity:.85">Portal; ad, telefon ya da fotoğraf toplamaz. Yalnızca rastgele bir aile kodu, yanıtlarınız ve ilerlemeniz saklanır. İsterseniz Google hesabınızı bağlarsınız; o zaman yalnızca hesap kimliği kimlik doğrulama için tutulur. İstediğiniz an hepsini silebilirsiniz.</p></div>
+    <ul>
+        <li><i data-lucide="shield-check"></i><div><b>Fotoğraf kullanılmaz</b><br>Yol haritası yüz fotoğrafından değil, sizin yanıtlarınızdan ve varsa uzman raporundaki destek düzeyinden oluşur.</div></li>
+        <li><i data-lucide="stethoscope"></i><div><b>Tanı değildir</b><br>Portal bir değerlendirme ya da tedavi değildir; çocuğunuzun uzman ekibinin yerini tutmaz.</div></li>
+        <li><i data-lucide="trash-2"></i><div><b>Silme hakkı</b><br>Tek tıkla tüm verilerinizi kaldırabilirsiniz.</div></li>
+    </ul>
+</section>
+</main>
+
+    <footer class="foot">
+        <span>Araştırma prototipi. Sonuçlar tanı değildir; yalnızca uzman değerlendirmesine yönlendirme amaçlıdır.</span>
+        <span style="display:flex;gap:14px;flex-wrap:wrap">
+            <a href="/projeler/autilearn/kvkk/">KVKK &amp; Gizlilik</a>
+            <a href="/projeler/autilearn/cerezler/">Çerezler</a>
+            <a href="/projeler/autilearn/about/">Araştırma protokolü</a>
+        </span>
+    </footer>
+</div>
+<script type="module" src="/projeler/autilearn/static/portal.js?v=20261208b"></script>
+<script src="/projeler/autilearn/static/games.js" defer></script><script src="/projeler/autilearn/static/tts.js?v=20261207d" defer></script>
+<script src="/projeler/autilearn/static/ui.js?v=20261208d" defer></script>
+
+</body>
+</html>

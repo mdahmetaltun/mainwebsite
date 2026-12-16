@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <script src="/projeler/autilearn/static/standalone-runtime.js?v=20261209e"></script>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Davranış bir mesajdır: ABC ile anlamak — Spektra</title>
+    <meta name="description" content="Spektra: Otizm tarama desteği, aile eğitim yol haritası ve kimliksiz uzman araştırma prototipi. Tıbbi tanı aracı değildir.">
+    <meta name="theme-color" content="#1d5a55">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Spektra · Otizm Tarama &amp; Aile Eğitim Portalı">
+    <meta property="og:description" content="AQ-10 tarama desteği, kişiselleştirilmiş aile eğitim yol haritası ve kimliksiz uzman araştırma alanı.">
+    <link rel="manifest" href="/projeler/autilearn/static/manifest.webmanifest">
+    <link rel="icon" href="/projeler/autilearn/static/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/projeler/autilearn/static/logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/projeler/autilearn/static/style.css?v=20261209c">
+    <link rel="stylesheet" href="/projeler/autilearn/static/sitenav.css?v=20261209c">
+<script>
+      /* Sakin mod, ilk boyamadan önce uygulanır: kayıtlı tercih, yoksa işletim sistemi "hareketi azalt" ayarı */
+      (function () {
+        var v = null; try { v = localStorage.getItem('calm'); } catch (e) {}
+        var on = v === null ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : v === '1';
+        document.documentElement.dataset.calm = on ? '1' : '0';
+      })();
+    </script>
+    <link rel="stylesheet" href="/projeler/autilearn/static/portal.css?v=20261208d">
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+    
+<header class="site-nav" id="siteNav">
+    <a class="logo" href="/projeler/autilearn/"><img src="/projeler/autilearn/static/logo.svg" alt="" width="42" height="42">Spektra</a>
+    <nav class="nav-links" id="siteMenu" aria-label="Ana gezinme">
+        <a href="/projeler/autilearn/screen/">Tarama</a>
+        <a href="/projeler/autilearn/learn/">Eğitim</a>
+        <a href="/projeler/autilearn/moduller/">Modüller</a>
+        <a href="/projeler/autilearn/uzmanlar/">Uzmanlar</a>
+        <a href="/projeler/autilearn/research/">Araştırma</a>
+        <span class="nav-ink" aria-hidden="true"></span>
+    </nav>
+    
+    <details class="acct-chip" id="acctChip">
+        <summary aria-label="Hesap menüsü"><span class="av" aria-hidden="true">A</span><span class="who">Aile oturumu</span><span class="role role-family">Aile oturumu</span></summary>
+        <div class="acct-menu">
+            <a href="/projeler/autilearn/account/">Hesabım</a>
+            <a href="/projeler/autilearn/learn/path/">Yol haritam</a>
+            
+            
+            
+            <button type="button" data-signout>Çıkış yap</button>
+        </div>
+    </details>
+    
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="siteMenu" aria-label="Menüyü aç"><i></i><i></i></button>
+</header>
+    
+
+<main class="portal">
+<div class="scroll-bar" aria-hidden="true"></div>
+<div class="code-banner" id="newCodeBanner" hidden role="status">
+    <b>Hesabınız ve ilk çocuk kaydınız hazır.</b> Yedek kodunuz: <output id="newCodeValue"></output> <small>(Google hesabınıza bağlı; yine de bir yere not edin.)</small>
+    <button class="chip" id="newCodeClose" type="button">Tamam</button>
+</div>
+<div class="tools">
+    
+    <details class="kids" id="kidSwitcher">
+        <summary class="chip" aria-label="Çocuk seç">
+            <i data-lucide="users"></i>
+            <span>Çocuk 1 · 6-11 yaş</span>
+        </summary>
+        <div class="kids-menu" role="menu">
+            
+            <button type="button" role="menuitem" data-switch="c74d53eae4af" class="on">
+                <b>Çocuk 1</b><small>6-11 yaş</small>
+            </button>
+            
+            <button type="button" role="menuitem" data-add-child class="add"><i data-lucide="plus"></i><b>Çocuk ekle</b><small>Her çocuğun kendi kodu ve yol haritası olur</small></button>
+            <p class="fine kids-note">Ortak bir bilgisayarda işiniz bitince <a href="/projeler/autilearn/account/">Hesap</a> sayfasından çıkış yapın.</p>
+        </div>
+    </details>
+    
+    <a class="chip" href="/projeler/autilearn/learn/path/"><i data-lucide="route"></i>Yol haritam</a>
+    <button class="chip" id="calmToggle" type="button" aria-pressed="false" title="Animasyonları kapatır, ekranı sadeleştirir"><i data-lucide="leaf"></i><span>Sakin mod</span></button>
+</div>
+
+<dialog class="sheet" id="childDialog">
+    <h3 id="childTitle">Yeni çocuk eklendi</h3>
+    <p>Bu çocuğun kendi kodu var. <b>Kaybederseniz bu çocuğun ilerlemesine ulaşamazsınız</b>, o yüzden kaydedin. Google hesabınızı bağladıysanız çocuk otomatik olarak hesabınıza eklenir.</p>
+    <div class="code-box"><output id="childCode"></output>
+        <span style="display:flex;gap:8px"><button class="chip" id="childCopy" type="button"><i data-lucide="copy"></i><span>Kopyala</span></button><button class="chip" id="childPrint" type="button"><i data-lucide="printer"></i><span>Yazdır</span></button></span></div>
+    <div class="cta-row"><button class="btn btn-primary btn-sm" id="childGo" type="button"><span>Gelişim profiline geç</span></button></div>
+    <p class="msg" id="childMsg" role="alert"></p>
+</dialog>
+
+<div class="lesson-grid">
+    <aside class="l-side">
+        <div class="box"><span class="fine">Aşama 3</span><br><b>Duygu tanıma ve düzenleme</b>
+            <div class="mini-bar"><i id="sideBar" style="width:0%"></i></div><span class="fine" id="sideProgress">0 / 98 ders</span></div>
+        <a class="chip" href="/projeler/autilearn/learn/path/"><i data-lucide="arrow-left"></i>Yol haritam</a>
+    </aside>
+    <article class="l-main" data-tts-root>
+        
+<header class="lesson-hero dom-davranis reveal">
+    <span class="lesson-dom"><i data-lucide="heart-handshake" aria-hidden="true"></i>Davranış ve duygu düzenleme</span>
+    <h1>Davranış bir mesajdır: ABC ile anlamak</h1>
+    <div class="meta"><span class="badge"><i data-lucide="clock"></i>8 dakika</span>
+        <span class="badge play"><i data-lucide="puzzle"></i>2 küçük oyun</span>
+        
+        <span class="badge draft"><i data-lucide="eye"></i>Önizleme yayını · uzman onayı yok</span>
+        </div>
+</header>
+<p class="preview-note"><b>Önizleme:</b> Bu ders henüz bir uzman tarafından onaylanmadı; genel bilgilendirme amaçlı bir taslak olarak gösteriliyor.</p>
+
+<section class="kisaca block"><h2><i data-lucide="sparkles" aria-hidden="true"></i>Kısaca</h2><ul><li>Zor davranışlar çoğu zaman bir şey anlatır: “<strong>Yoruldum</strong>”, “<strong>Anlamıyorum</strong>”, “<strong>İstemiyorum</strong>”.</li><li><strong>ABC kaydı</strong>: <strong>A</strong> öncesinde ne oldu, <strong>B</strong> çocuk ne yaptı, <strong>C</strong> hemen sonra ne oldu?</li><li>Nedeni bulunca, aynı ihtiyacı karşılayan <strong>daha iyi bir yol</strong> öğretin (örneğin “mola” kartı).</li></ul></section>
+
+<div class="lesson-body lesson-intro reveal"><p>Zorlayıcı davranışlar çoğu zaman bir şeyi anlatma çabasıdır: “Yoruldum”, “Anlamıyorum”, “Bunu istemiyorum”. <strong>ABC kaydı</strong> (öncesi–davranış–sonrası), davranışın ne işe yaradığını görmenizi sağlar.</p>
+</div>
+<figure class="viz block fig-abc" data-viz><svg viewBox="0 0 420 232" class="illus" xmlns="http://www.w3.org/2000/svg"><g class="pop" style="--i:0"><rect x="8" y="40" width="112" height="140" rx="20" fill="#d3e3cf"/><text x="64" y="92" text-anchor="middle" font-size="42" font-weight="700" font-family="Fraunces,serif" fill="#1d5a55">A</text><text x="64" y="120" text-anchor="middle" font-size="14" font-weight="700" fill="#1c2a29">Öncesi</text><text x="64" y="142" text-anchor="middle" font-size="10.5" fill="#1c2a29">Ne oldu? Nerede,</text><text x="64" y="156" text-anchor="middle" font-size="10.5" fill="#1c2a29">kiminle?</text></g><path d="M124 110 l14 0" stroke="#1d5a55" stroke-width="4" stroke-linecap="round"/><path d="M138 103 l8 7 l-8 7" fill="none" stroke="#1d5a55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><g class="pop" style="--i:1"><rect x="154" y="40" width="112" height="140" rx="20" fill="#fbe3cd"/><text x="210" y="92" text-anchor="middle" font-size="42" font-weight="700" font-family="Fraunces,serif" fill="#1d5a55">B</text><text x="210" y="120" text-anchor="middle" font-size="14" font-weight="700" fill="#1c2a29">Davranış</text><text x="210" y="142" text-anchor="middle" font-size="10.5" fill="#1c2a29">Çocuk ne yaptı?</text><text x="210" y="156" text-anchor="middle" font-size="10.5" fill="#1c2a29">(gözlenebilir)</text></g><path d="M270 110 l14 0" stroke="#1d5a55" stroke-width="4" stroke-linecap="round"/><path d="M284 103 l8 7 l-8 7" fill="none" stroke="#1d5a55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><g class="pop" style="--i:2"><rect x="300" y="40" width="112" height="140" rx="20" fill="#cfe3e0"/><text x="356" y="92" text-anchor="middle" font-size="42" font-weight="700" font-family="Fraunces,serif" fill="#1d5a55">C</text><text x="356" y="120" text-anchor="middle" font-size="14" font-weight="700" fill="#1c2a29">Sonrası</text><text x="356" y="142" text-anchor="middle" font-size="10.5" fill="#1c2a29">Hemen ardından ne</text><text x="356" y="156" text-anchor="middle" font-size="10.5" fill="#1c2a29">oldu?</text></g><text x="210" y="214" text-anchor="middle" font-size="12" fill="#6a736d">Davranış bir mesajdır: önce ne anlattığına, sonra ne kazandırdığına bakın.</text></svg><figcaption>A: öncesinde ne oldu? B: çocuk ne yaptı? C: hemen ardından ne oldu?</figcaption></figure><div class="tbl block"><div class="tbl-scroll"><table><caption>Örnek ABC kaydı</caption><thead><tr><th>A (öncesi)</th><th>B (davranış)</th><th>C (sonrası)</th><th>Olası işlev</th></tr></thead><tbody><tr><td>Market, kalabalık, yüksek ses</td><td>Yere yatıp bağırdı</td><td>Eve dönüldü</td><td>Kaçınma</td></tr><tr><td>Anne telefona baktı</td><td>Oyuncağı fırlattı</td><td>Anne ilgilendi</td><td>Dikkat çekme</td></tr><tr><td>Tablet kapatıldı</td><td>Ağlayıp vurdu</td><td>Tablet geri verildi</td><td>İstediğini elde etme</td></tr></tbody></table></div><p class="viz-note">Örnek amaçlıdır; gerçek kayıtlarınızı uzmanınızla birlikte yorumlayın.</p></div><aside class="callout warn block"><span class="tag">Dikkat</span><b>Dikkat</b><p>Davranışı yalnızca “azaltmaya” odaklanmak yerine, çocuğa <strong>aynı ihtiyacı karşılayan daha uygun bir yol</strong> öğretin (ör. “mola” kartı).</p></aside><figure class="motion-fig block fig-traffic-light" data-viz><svg viewBox="0 0 420 248" class="illus" xmlns="http://www.w3.org/2000/svg"><rect x="60" y="26" width="76" height="196" rx="26" fill="#1c2a29"/><circle class="m-lamp m-lamp0" cx="98" cy="66" r="22" fill="#d9534f"/><circle class="m-lamp m-lamp1" cx="98" cy="124" r="22" fill="#f0ad4e"/><circle class="m-lamp m-lamp2" cx="98" cy="182" r="22" fill="#5cb85c"/><g class="m-q m-q0" style="--t:9s"><text x="170" y="68" text-anchor="start" font-size="17" font-weight="700" fill="#1d5a55" font-family=Fraunces,serif>DUR</text><text x="170" y="88" text-anchor="start" font-size="12" font-weight="500" fill="#6a736d" >bedenini fark et</text></g><g class="m-q m-q1" style="--t:9s"><text x="170" y="126" text-anchor="start" font-size="17" font-weight="700" fill="#1d5a55" font-family=Fraunces,serif>NEFES AL</text><text x="170" y="146" text-anchor="start" font-size="12" font-weight="500" fill="#6a736d" >10 saniye yavaş nefes</text></g><g class="m-q m-q2" style="--t:9s"><text x="170" y="184" text-anchor="start" font-size="17" font-weight="700" fill="#1d5a55" font-family=Fraunces,serif>DEVAM ET</text><text x="170" y="204" text-anchor="start" font-size="12" font-weight="500" fill="#6a736d" >çözüm seç: mola, yardım iste</text></g></svg><figcaption>Alternatif bir beceri: dur, nefes al, çözüm seç.</figcaption></figure>
+<div class="lesson-body lesson-secs"><section class="sec sec-konu"><h3><i data-lucide="bookmark" aria-hidden="true"></i>ABC kaydı nasıl tutulur?</h3>
+<ul>
+<li><strong>Öncesi (A):</strong> ne oldu, kim, nerede?</li>
+<li><strong>Davranış (B):</strong> çocuk ne yaptı? (gözlenebilir şekilde)</li>
+<li><strong>Sonrası (C):</strong> ne oldu, çocuk ne kazandı ya da neden kaçtı?</li>
+</ul>
+</section><section class="sec sec-konu"><h3><i data-lucide="bookmark" aria-hidden="true"></i>Yorumlama</h3>
+<p>Davranışın işlevi genellikle <strong>dikkat, eşya/etkinlik elde etme, kaçma/kaçınma veya duyusal</strong> olabilir. İşlevi bulunca <strong>aynı işlevi sağlayan daha iyi bir yol</strong> öğretilir.</p>
+</section><section class="sec sec-hata"><h3><i data-lucide="circle-alert" aria-hidden="true"></i>Sık yapılan hatalar</h3>
+<p>Davranışı yorumlamak (‘inat etti’); kayıt tutmadan karar vermek.</p>
+</section><section class="sec sec-ornek"><h3><i data-lucide="book-open" aria-hidden="true"></i>Örnek bir senaryo (kurgusal)</h3>
+<p>Okulda her ‘matematik’ saatinde kafa vuruyor. ABC kaydında önce zor bir ödev, sonra kafa vurma, sonra ödevden kurtulma var. İşlev ‘kaçma’; çözüm, zor ödevi küçültmek ve ‘mola kartı’ öğretmek. Davranış iki haftada azalıyor.</p>
+</section><section class="sec sec-hafta"><h3><i data-lucide="calendar-check" aria-hidden="true"></i>Bu hafta deneyin</h3>
+<p>Bu hafta bir zorlayıcı davranış için üç ABC kaydı tutun.</p></section></div>
+
+
+<section class="anladim" id="anladim" data-games="2" data-lesson="11ea886f8706" aria-labelledby="anladimTitle">
+    <div class="anladim-head">
+        <h2 id="anladimTitle">Anladım mı?</h2>
+        <p>Kısa oyunlar; puan ya da süre yok. Yanlış seçim de öğretir, istediğiniz kadar deneyin.</p>
+        <p class="anladim-progress" aria-live="polite" data-tts-skip><span class="anladim-dots" aria-hidden="true"><i></i><i></i></span><span class="anladim-txt">Tamamlanan: 0 / 2</span></p>
+    </div>
+    <section class="game game-order block" data-game="order" data-n="3"><p class="game-label"><i data-lucide="list-ordered" aria-hidden="true"></i>Sıraya koy</p><h3 class="game-q">ABC kaydının sırası</h3><ol class="order-slots" aria-label="Sizin sıranız"></ol><div class="order-pool"><button type="button" class="order-pick" data-pos="0">A: Öncesinde ne oldu?</button><button type="button" class="order-pick" data-pos="2">C: Hemen sonra ne oldu?</button><button type="button" class="order-pick" data-pos="1">B: Çocuk ne yaptı?</button></div><p class="game-fb" aria-live="polite" data-tts-skip></p><details class="game-nojs"><summary>Doğru sırayı gör</summary><ol><li>A: Öncesinde ne oldu?</li><li>B: Çocuk ne yaptı?</li><li>C: Hemen sonra ne oldu?</li></ol></details></section><section class="game game-sort block" data-game="sort"><p class="game-label"><i data-lucide="split" aria-hidden="true"></i>Ayır bakalım</p><h3 class="game-q">Bu davranışın nedeni ne olabilir?</h3><ul class="sort-items"><li class="sort-item" data-bin="0"><p class="sort-t">Kalabalık markette yere yatıp bağırdı, eve dönüldü.</p><div class="sort-btns"><button type="button" class="sort-pick" data-pick="0">Bir şeyden kaçmak</button><button type="button" class="sort-pick" data-pick="1">İlgi istemek</button></div><p class="sort-fb" aria-live="polite" data-tts-skip></p><span class="why" hidden>Örnek ABC tablosunda bu satır “kaçınma”.</span></li><li class="sort-item" data-bin="1"><p class="sort-t">Anne telefona bakınca oyuncağı fırlattı, anne ilgilendi.</p><div class="sort-btns"><button type="button" class="sort-pick" data-pick="0">Bir şeyden kaçmak</button><button type="button" class="sort-pick" data-pick="1">İlgi istemek</button></div><p class="sort-fb" aria-live="polite" data-tts-skip></p><span class="why" hidden>Tablodaki bu satır “dikkat çekme”.</span></li><li class="sort-item" data-bin="0"><p class="sort-t">Zor ödev gelince kafa vurdu, ödevden kurtuldu.</p><div class="sort-btns"><button type="button" class="sort-pick" data-pick="0">Bir şeyden kaçmak</button><button type="button" class="sort-pick" data-pick="1">İlgi istemek</button></div><p class="sort-fb" aria-live="polite" data-tts-skip></p><span class="why" hidden>Dersteki örnekte işlev “kaçma”.</span></li></ul><details class="game-nojs"><summary>Cevapları gör</summary><ul><li><b>Bir şeyden kaçmak:</b> Kalabalık markette yere yatıp bağırdı, eve dönüldü.</li><li><b>İlgi istemek:</b> Anne telefona bakınca oyuncağı fırlattı, anne ilgilendi.</li><li><b>Bir şeyden kaçmak:</b> Zor ödev gelince kafa vurdu, ödevden kurtuldu.</li></ul></details></section>
+    <div class="anladim-done" hidden>
+        <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#e8894a"/><path d="M20 33l8 8 16-18" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><b>Hepsini tamamladınız.</b><p>Bu dersin ana fikirleri sizde. Şimdi küçük bir adımı evde denemeye hazırsınız.</p></div>
+    </div>
+</section>
+
+<div class="checklist reveal"><h3>Denediklerim</h3><p class="fine">Evde denediklerinizi işaretleyin.</p><label><input type="checkbox"><span>Üç gün ABC kaydı tuttum</span></label></div>
+
+        <div class="lesson-actions reveal">
+            <button id="doneBtn" class="btn btn-primary" type="button" data-lesson="11ea886f8706" data-done="0"><i data-lucide="check-circle-2"></i><span>Dersi tamamladım</span></button>
+            <a class="chip" href="/projeler/autilearn/learn/lesson/357f0f2aa150/"><i data-lucide="arrow-left"></i>Önceki</a>
+            <a class="chip" href="/projeler/autilearn/learn/lesson/4da26d1e488e/">Sonraki<i data-lucide="arrow-right"></i></a>
+        </div>
+        <p class="fine" style="margin-top:30px;max-width:640px">Bu içerik genel bilgilendirme amaçlıdır ve tanı ya da tedavi değildir. Çocuğunuzun uzman ekibiyle birlikte uyarlayın.</p>
+    </article>
+</div>
+</main>
+
+    <footer class="foot">
+        <span>Araştırma prototipi. Sonuçlar tanı değildir; yalnızca uzman değerlendirmesine yönlendirme amaçlıdır.</span>
+        <span style="display:flex;gap:14px;flex-wrap:wrap">
+            <a href="/projeler/autilearn/kvkk/">KVKK &amp; Gizlilik</a>
+            <a href="/projeler/autilearn/cerezler/">Çerezler</a>
+            <a href="/projeler/autilearn/about/">Araştırma protokolü</a>
+        </span>
+    </footer>
+</div>
+<script type="module" src="/projeler/autilearn/static/portal.js?v=20261207d"></script>
+<script src="/projeler/autilearn/static/games.js" defer></script><script src="/projeler/autilearn/static/tts.js?v=20261207d" defer></script>
+<script src="/projeler/autilearn/static/ui.js" defer></script>
+
+</body>
+</html>

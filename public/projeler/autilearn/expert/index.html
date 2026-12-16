@@ -1,0 +1,1681 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <script src="/projeler/autilearn/static/standalone-runtime.js?v=20261209e"></script>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Uzman veri alanı — Spektra</title>
+    <meta name="description" content="Spektra: Otizm tarama desteği, aile eğitim yol haritası ve kimliksiz uzman araştırma prototipi. Tıbbi tanı aracı değildir.">
+    <meta name="theme-color" content="#1d5a55">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Spektra · Otizm Tarama &amp; Aile Eğitim Portalı">
+    <meta property="og:description" content="AQ-10 tarama desteği, kişiselleştirilmiş aile eğitim yol haritası ve kimliksiz uzman araştırma alanı.">
+    <link rel="manifest" href="/projeler/autilearn/static/manifest.webmanifest">
+    <link rel="icon" href="/projeler/autilearn/static/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/projeler/autilearn/static/logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/projeler/autilearn/static/style.css?v=20261209c">
+    <link rel="stylesheet" href="/projeler/autilearn/static/sitenav.css?v=20261209c">
+<script>
+      /* Sakin mod, ilk boyamadan önce uygulanır: kayıtlı tercih, yoksa işletim sistemi "hareketi azalt" ayarı */
+      (function () {
+        var v = null; try { v = localStorage.getItem('calm'); } catch (e) {}
+        var on = v === null ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : v === '1';
+        document.documentElement.dataset.calm = on ? '1' : '0';
+      })();
+    </script>
+    
+    <style>
+      .tabs { flex-wrap: wrap; border-radius: 26px; }
+      .rev-stats-bar {
+        display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+        padding: 16px 20px; border-radius: 20px; background: var(--card); border: 1.5px solid var(--line); margin-bottom: 18px;
+      }
+      .rev-prog-wrap { flex: 1; min-width: 220px; }
+      .rev-prog-track { height: 8px; border-radius: 99px; background: var(--paper-2); overflow: hidden; margin-top: 7px; }
+      .rev-prog-fill { height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, var(--teal), var(--apricot)); transition: width .4s ease; }
+      .rev-stat-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+      .rev-workbench { display: grid; grid-template-columns: minmax(290px, 370px) minmax(0, 1fr); gap: 22px; align-items: start; }
+      @media (max-width: 960px) { .rev-workbench { grid-template-columns: 1fr; } }
+      .rev-nav-card { position: sticky; top: 82px; max-height: calc(100vh - 104px); display: flex; flex-direction: column; padding: 20px; }
+      @media (max-width: 960px) { .rev-nav-card { position: static; max-height: none; } }
+      .rev-nav-scroll { overflow-y: auto; margin-top: 10px; padding-right: 4px; flex: 1; }
+      .rev-filter-chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 6px; }
+      .rev-fchip {
+        font: 600 12.5px var(--body); padding: 5px 11px; border-radius: 999px;
+        border: 1.5px solid var(--line); background: var(--paper); color: var(--muted); cursor: pointer;
+      }
+      .rev-fchip.on { background: var(--teal); border-color: var(--teal); color: #fff; }
+      .exp-rev-toolbar { display: grid; gap: 8px; }
+      .exp-rev-toolbar input, .exp-rev-toolbar select { padding: 10px 12px; font-size: 14.5px; }
+      .exp-mod-acc {
+        border: 1.5px solid var(--line); border-radius: 16px; padding: 10px 12px; margin-bottom: 8px; background: var(--paper); margin-top: 0;
+      }
+      .exp-mod-acc > summary {
+        list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      }
+      .exp-mod-acc > summary::-webkit-details-marker { display: none; }
+      .exp-mod-acc-title { font: 700 15px/1.25 var(--display); display: block; }
+      .exp-mod-acc-meta { font-size: 12px; color: var(--muted); font-weight: 500; }
+      .exp-mod-lessons { list-style: none; margin: 8px 0 0; padding: 8px 0 0; border-top: 1px solid var(--line); display: grid; gap: 4px; }
+      .exp-mod-lessons li button.les-nav-btn {
+        width: 100%; text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+        padding: 8px 10px; border-radius: 11px; border: 1.5px solid transparent; background: transparent;
+        color: var(--ink); font: 600 13.5px/1.3 var(--body); cursor: pointer;
+      }
+      .exp-mod-lessons li button.les-nav-btn:hover { background: rgba(29, 90, 85, .08); }
+      .exp-mod-lessons li button.les-nav-btn.is-picked { background: var(--sage); border-color: var(--teal); color: var(--teal); }
+      .les-rev-dot { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 99px; background: var(--sage); color: var(--teal); flex: none; }
+      .rev-workspace { display: grid; gap: 18px; min-width: 0; }
+      .rev-reader-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
+      .rev-reader-body { max-height: 460px; overflow-y: auto; padding-right: 6px; display: grid; gap: 12px; }
+      .rev-sec-card {
+        border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; background: var(--paper);
+      }
+      .rev-sec-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+      .rev-sec-tag { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--teal); }
+      .rev-sec-card p, .rev-sec-card li { font-size: 15px; line-height: 1.6; margin: 4px 0; }
+      .rev-sec-card ul { margin: 4px 0 0; padding-left: 18px; }
+      .verdict-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px; }
+      @media (max-width: 640px) { .verdict-grid { grid-template-columns: 1fr 1fr; } }
+      .verdict-btn {
+        padding: 11px 10px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--paper);
+        color: var(--ink); font: 700 13.5px/1.25 var(--body); cursor: pointer; text-align: center; transition: .15s;
+      }
+      .verdict-btn:hover { border-color: var(--teal); }
+      .verdict-btn.on[data-kind="approve"] { background: var(--teal); border-color: var(--teal); color: #fff; }
+      .verdict-btn.on[data-kind="revision"] { background: var(--apricot); border-color: var(--apricot); color: #2b1706; }
+      .verdict-btn.on[data-kind="citation"] { background: #26507c; border-color: #26507c; color: #fff; }
+      .verdict-btn.on[data-kind="concern"] { background: var(--rose); border-color: var(--rose); color: #fff; }
+      .rubric-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+      @media (max-width: 720px) { .rubric-grid { grid-template-columns: 1fr; } }
+      .rubric-box { border: 1.5px solid var(--line); border-radius: 14px; padding: 10px 12px; background: var(--paper); }
+      .rubric-box label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 7px; }
+      .rubric-scale { display: flex; gap: 5px; }
+      .rubric-scale button {
+        flex: 1; height: 34px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--card);
+        color: var(--ink); font: 700 13.5px var(--body); cursor: pointer;
+      }
+      .rubric-scale button.on { background: var(--teal); border-color: var(--teal); color: #fff; }
+      .exp-mini-btns { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+      .exp-mini-btn {
+        font: 600 12.5px var(--body); padding: 5px 11px; border-radius: 999px;
+        border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
+        cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+      }
+      .exp-mini-btn:hover { border-color: var(--teal); color: var(--teal); }
+      .exp-mini-btn.pri { background: var(--teal); color: #fff; border-color: var(--teal); }
+      .exp-mini-btn.pri:hover { opacity: .92; color: #fff; }
+      .exp-target-pill {
+        padding: 10px 14px; border-radius: 14px; background: var(--sage); color: var(--teal);
+        font-weight: 700; font-size: 14.5px; margin-bottom: 14px; display: flex; justify-content: space-between; gap: 8px; align-items: center; flex-wrap: wrap;
+      }
+      .exp-history-item {
+        border: 1.5px solid var(--line); border-radius: 16px; padding: 14px 16px; margin-top: 10px; background: var(--paper);
+      }
+      .exp-history-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+      .exp-lesson-card {
+        border: 1.5px solid var(--line); border-radius: 18px; padding: 16px 18px; margin-bottom: 14px; background: var(--paper);
+      }
+      .exp-lesson-card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+      .exp-status { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+      .exp-status.st-pending { background: var(--apricot-soft); color: var(--apricot-ink, #8a4313); }
+      .exp-status.st-approved_for_edit, .exp-status.st-approved_draft { background: #dfe9f5; color: #26507c; }
+      .exp-status.st-applied, .exp-status.st-published { background: var(--sage); color: var(--teal); }
+      .exp-status.st-needs_revision { background: #f6e3a6; color: #5f4a05; }
+      .exp-status.st-rejected { background: #f2c4b8; color: #7a2a20; }
+      html[data-theme="dark"] .exp-mod-acc,
+      html[data-theme="dark"] .rev-sec-card,
+      html[data-theme="dark"] .rubric-box,
+      html[data-theme="dark"] .verdict-btn:not(.on),
+      html[data-theme="dark"] .rev-fchip:not(.on),
+      html[data-theme="dark"] .exp-history-item,
+      html[data-theme="dark"] .exp-lesson-card { background: #121d1b; }
+      html[data-theme="dark"] .exp-status.st-approved_for_edit,
+      html[data-theme="dark"] .exp-status.st-approved_draft { background: #1d2f44; color: #9cc4ec; }
+      html[data-theme="dark"] .exp-status.st-needs_revision { background: #332917; color: #f2cf88; }
+      html[data-theme="dark"] .exp-status.st-rejected { background: #3a1d1b; color: #f4aca4; }
+      html[data-theme="dark"] .exp-mini-btn.pri,
+      html[data-theme="dark"] .rev-fchip.on,
+      html[data-theme="dark"] .rubric-scale button.on { background: #1d665e; border-color: #298178; }
+      .ep-photo-row {
+        display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+        padding: 16px 18px; margin-bottom: 18px; border-radius: 18px;
+        background: var(--paper); border: 1.5px solid var(--line);
+      }
+      html[data-theme="dark"] .ep-photo-row { background: #121d1b; }
+      .ep-photo-preview {
+        width: 124px; height: 124px; border-radius: 50%; flex: none;
+        display: grid; place-items: center; overflow: hidden;
+        background: linear-gradient(145deg, var(--sage), color-mix(in srgb, var(--teal) 15%, var(--card)));
+        color: var(--teal);
+        border: 2px dashed color-mix(in srgb, var(--teal) 42%, transparent);
+        transition: border-color .2s ease, transform .2s ease;
+      }
+      .ep-photo-preview.has-photo {
+        border-style: solid;
+        border-width: 2.5px;
+        border-color: color-mix(in srgb, var(--teal) 38%, transparent);
+        background: var(--sage);
+        box-shadow: 0 8px 22px rgba(29, 90, 85, 0.14);
+      }
+      .ep-photo-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .ep-photo-preview svg { width: 78px; height: 78px; display: block; }
+      @media (max-width: 640px) {
+        .ep-photo-preview { width: 96px; height: 96px; }
+        .ep-photo-preview svg { width: 62px; height: 62px; }
+      }
+      .ep-photo-meta { flex: 1; min-width: 210px; }
+      .ep-photo-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+      .ep-photo-hint { font-size: 13px; color: var(--muted); margin: 4px 0 0; line-height: 1.45; }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    
+<header class="site-nav" id="siteNav">
+    <a class="logo" href="/projeler/autilearn/"><img src="/projeler/autilearn/static/logo.svg" alt="" width="42" height="42">Spektra</a>
+    <nav class="nav-links" id="siteMenu" aria-label="Ana gezinme">
+        <a href="/projeler/autilearn/screen/">Tarama</a>
+        <a href="/projeler/autilearn/learn/">Eğitim</a>
+        <a href="/projeler/autilearn/moduller/">Modüller</a>
+        <a href="/projeler/autilearn/uzmanlar/">Uzmanlar</a>
+        <a href="/projeler/autilearn/research/">Araştırma</a>
+        <span class="nav-ink" aria-hidden="true"></span>
+    </nav>
+    
+    <a class="login-pill" href="/projeler/autilearn/giris/">Giriş</a>
+    
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="siteMenu" aria-label="Menüyü aç"><i></i><i></i></button>
+</header>
+    
+<div class="page-head">
+    <span class="eyebrow">Klinisyenler ve araştırmacılar için</span>
+    <h1>Fotoğraf vermeden veri katkısı.</h1>
+    <p>Kişisel bilgi olmadan; yaş, cinsiyet, klinik bulgular ve tanı etiketini girin. Fotoğraf eklerseniz yalnızca sayısal özelliklere dönüştürülür, görüntü saklanmaz.</p>
+</div>
+
+<section class="card" id="gate" style="max-width:560px;margin-bottom:60px">
+    <h2 style="font-size:28px;margin-bottom:10px">Uzman erişimi</h2>
+    <p class="hint" id="gate-hint">Yönetici tarafından sisteme tanımlanan <b>Gmail</b> hesabınızla giriş yapın. Giriş yaptığınızda kendi uzman profilinizi oluşturabilir ve etiketli veri katkısı verebilirsiniz.</p>
+    <div class="actions" style="justify-content:flex-start;margin:18px 0 14px">
+        <button class="btn btn-primary" id="gate-google" type="button" style="display:inline-flex;align-items:center;gap:10px">
+            <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.7-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.7-.4-3.9z"/></svg>
+            <span>Google (Gmail) ile Uzman Girişi</span>
+        </button>
+    </div>
+    <div id="legacy-box" hidden style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line)">
+        <p class="hint">Geliştirme / demo erişim kodu (<code>AUTILEARN</code>):</p>
+        <div class="field"><label for="code">Erişim kodu</label><input id="code" type="password" autocomplete="off"></div>
+        <button class="btn btn-ghost btn-sm" id="gate-btn" type="button">Kodla giriş</button>
+    </div>
+    <p class="hint" id="gate-err" style="color:var(--rose);min-height:1.4em;margin-top:10px;font-weight:600"></p>
+</section>
+
+<div id="app" hidden>
+    <div class="card" id="expert-session-bar" style="padding:14px 20px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div class="hint" id="expert-who" style="margin:0">Uzman oturumu aktif</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <a class="btn btn-primary btn-sm" href="/projeler/autilearn/forum/?scope=expert">Teknik Forum ↗</a>
+            <button class="btn btn-ghost btn-sm" id="expert-switch-google" type="button" style="display:inline-flex;align-items:center;gap:8px">
+                <svg width="15" height="15" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.7-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.7-.4-3.9z"/></svg>
+                <span>Google (Gmail) ile giriş / hesap değiştir</span>
+            </button>
+            <button class="btn btn-ghost btn-sm" id="expert-logout" type="button">Çıkış yap</button>
+        </div>
+    </div>
+    <div class="tabs" role="tablist">
+        <button class="on" data-tab="entry" role="tab">Veri gir</button>
+        <button data-tab="review" role="tab">Eğitimleri incele</button>
+        <button data-tab="propose" role="tab">Yeni modül öner</button>
+        <button data-tab="profile" role="tab">Uzman profilim</button>
+        <button data-tab="share" role="tab">Aileyle paylaş</button>
+        <button data-tab="dataset" role="tab">Veri seti</button>
+    </div>
+
+    <div id="tab-entry" class="split">
+        <form class="card" id="form" novalidate>
+            <ol class="stepper" id="stepper">
+                <li class="on"><b>1</b>Çocuk</li><li><b>2</b>Klinik</li><li><b>3</b>Hikâye</li><li><b>4</b>Fotoğraf / Video</li>
+            </ol>
+
+            <div class="panel on" data-step="0">
+                <h2 style="font-size:30px;margin-bottom:22px">Çocuk (kimliksiz)</h2>
+                <div class="row2">
+                    <div class="field"><label for="age_years">Yaş <span class="hint">(yıl, ondalık olabilir: 3.5)</span></label><input type="number" id="age_years" name="age_years" min="0" max="100" step="0.1"></div>
+                    <div class="field"><span class="lab">Cinsiyet</span><div class="choices">
+                        <label class="choice"><input type="radio" name="sex" value="m"><span>Erkek</span></label>
+                        <label class="choice"><input type="radio" name="sex" value="f"><span>Kız</span></label>
+                        <label class="choice"><input type="radio" name="sex" value="other"><span>Diğer</span></label>
+                        <label class="choice"><input type="radio" name="sex" value="unknown"><span>Bilinmiyor</span></label>
+                    </div></div>
+                </div>
+                <div class="field"><label for="expert_code">Uzman takma adı <span class="hint">(isteğe bağlı; gerçek ad yazmayın)</span></label><input type="text" id="expert_code" name="expert_code" maxlength="40" placeholder="örn. klinik-A"></div>
+                <div class="notice">Ad, soyad, doğum tarihi, adres, kimlik veya telefon numarası girmeyin.</div>
+            </div>
+
+            <div class="panel" data-step="1">
+                <h2 style="font-size:30px;margin-bottom:22px">Tanı ve klinik bulgular</h2>
+                <div class="field"><span class="lab">Tanı etiketi</span><div class="choices">
+                    <label class="choice warm"><input type="radio" name="diagnosis" value="asd"><span>Otizm spektrum bozukluğu</span></label><label class="choice warm"><input type="radio" name="diagnosis" value="non_asd"><span>Tipik gelişim / OSB dışı</span></label><label class="choice warm"><input type="radio" name="diagnosis" value="other_ndd"><span>Diğer nörogelişimsel tanı</span></label><label class="choice warm"><input type="radio" name="diagnosis" value="uncertain"><span>Değerlendirme sürüyor / belirsiz</span></label>
+                </div></div>
+                <div class="row2">
+                    <div class="field"><label for="instrument">Tanı aracı</label><select id="instrument" name="instrument">
+                        <option value="">Seçiniz</option><option value="ados2">ADOS-2</option><option value="adir">ADI-R</option><option value="dsm5">DSM-5 klinik görüşme</option><option value="cars2">CARS-2</option><option value="mchat">M-CHAT</option><option value="clinical">Klinik gözlem</option><option value="other">Diğer</option></select></div>
+                    <div class="field"><label for="severity">Destek düzeyi <span class="hint">(DSM-5, isteğe bağlı)</span></label><select id="severity" name="severity">
+                        <option value="">—</option><option value="level1">Düzey 1</option><option value="level2">Düzey 2</option><option value="level3">Düzey 3</option></select></div>
+                </div>
+                <div class="field"><span class="lab">Klinik bulgular</span>
+                    <div class="findings">
+                    
+                        <div class="finding"><span>Göz teması azlığı</span><div class="choices">
+                            <label class="choice warm"><input type="radio" name="f_eye_contact" value="yes"><span>Var</span></label>
+                            <label class="choice"><input type="radio" name="f_eye_contact" value="no"><span>Yok</span></label>
+                            <label class="choice"><input type="radio" name="f_eye_contact" value="unknown" checked><span>?</span></label>
+                        </div></div>
+                    
+                        <div class="finding"><span>Ortak dikkat güçlüğü</span><div class="choices">
+                            <label class="choice warm"><input type="radio" name="f_joint_attention" value="yes"><span>Var</span></label>
+                            <label class="choice"><input type="radio" name="f_joint_attention" value="no"><span>Yok</span></label>
+                            <label class="choice"><input type="radio" name="f_joint_attention" value="unknown" checked><span>?</span></label>
+                        </div></div>
+                    
+                        <div class="finding"><span>İsme tepki azlığı</span><div class="choices">
+                            <label class="choice warm"><input type="radio" name="f_name_response" value="yes"><span>Var</span></label>
+                            <label class="choice"><input type="radio" name="f_name_response" value="no"><span>Yok</span></label>
+                            <label class="choice"><input type="radio" name="f_name_response" value="unknown" checked><span>?</span></label>
+                        </div></div>
+                    
+                        <div class="finding"><span>Konuşma gecikmesi</span><div class="choices">
+                            <label class="choice warm"><input type="radio" name="f_speech_delay" value="yes"><span>Var</span></label>
+                            <label class="choice"><input type="radio" name="f_speech_delay" value="no"><span>Yok</span></label>
+                            <label class="choice"><input type="radio" name="f_speech_delay" value="unknown" checked><span>?</span></label>
+                        </div></div>
+                    
+                        <div class="finding"><span>Ekolali</span><div class="choices">
+                            <label class="choice warm"><input type="radio" name="f_echolalia" value="yes"><span>Var</span></label>
+                            <label class="choice"><input type="radio" name="f_echolalia" value="no"><span>Yok</span></label>
+                            <label class="choice"><input type="radio" name="f_echolalia" value="unknown" checked><span>?</span></label>
+                        </div></div>
+                    
+                        <div class="finding"><span>Basmakalıp hareketler</span><div class="choices">
+                            <label class="choice warm"><input type="radio" name="f_repetitive_motor" value="yes"><span>Var</span></label>
+                            <label class="choice"><input type="radio" name="f_repetitive_motor" value="no"><span>Yok</span></label>
+                            <label class="choice"><input type="radio" name="f_repetitive_motor" value="unknown" checked><span>?</span></label>
+                        </div></div>
+                    
+                        <div class="finding"><span>Sınırlı / yoğun ilgi alanları</span><div class="choices">
+                            <label class="choice warm"><input type="radio" name="f_restricted_interests" value="yes"><span>Var</span></label>
+                            <label class="choice"><input type="radio" name="f_restricted_interests" value="no"><span>Yok</span></label>
+                            <label class="choice"><input type="radio" name="f_restricted_interests" value="unknown" checked><span>?</span></label>
+                        </div></div>
+                    
+                        <div class="finding"><span>Rutine katı bağlılık</span><div class="choices">
+                            <label class="choice warm"><input type="radio" name="f_routine_rigidity" value="yes"><span>Var</span></label>
+                            <label class="choice"><input type="radio" name="f_routine_rigidity" value="no"><span>Yok</span></label>
+                            <label class="choice"><input type="radio" name="f_routine_rigidity" value="unknown" checked><span>?</span></label>
+                        </div></div>
+                    
+                        <div class="finding"><span>Duyusal hassasiyet</span><div class="choices">
+                            <label class="choice warm"><input type="radio" name="f_sensory_sensitivity" value="yes"><span>Var</span></label>
+                            <label class="choice"><input type="radio" name="f_sensory_sensitivity" value="no"><span>Yok</span></label>
+                            <label class="choice"><input type="radio" name="f_sensory_sensitivity" value="unknown" checked><span>?</span></label>
+                        </div></div>
+                    
+                        <div class="finding"><span>Karşılıklı sosyal etkileşim güçlüğü</span><div class="choices">
+                            <label class="choice warm"><input type="radio" name="f_social_reciprocity" value="yes"><span>Var</span></label>
+                            <label class="choice"><input type="radio" name="f_social_reciprocity" value="no"><span>Yok</span></label>
+                            <label class="choice"><input type="radio" name="f_social_reciprocity" value="unknown" checked><span>?</span></label>
+                        </div></div>
+                    
+                        <div class="finding"><span>Beceri kaybı (regresyon)</span><div class="choices">
+                            <label class="choice warm"><input type="radio" name="f_regression" value="yes"><span>Var</span></label>
+                            <label class="choice"><input type="radio" name="f_regression" value="no"><span>Yok</span></label>
+                            <label class="choice"><input type="radio" name="f_regression" value="unknown" checked><span>?</span></label>
+                        </div></div>
+                    
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel" data-step="2">
+                <h2 style="font-size:30px;margin-bottom:22px">Gelişimsel hikâye</h2>
+                <div class="field"><label for="history">Kısa hikâye <span class="hint">(ilk endişe yaşı, dönüm noktaları, eşlik eden durumlar…)</span></label>
+                    <textarea id="history" name="history" maxlength="2000" placeholder="Kişisel bilgi içermeyen, kısa bir özet."></textarea>
+                    <span class="hint">E-posta, telefon, kimlik numarası veya web adresi içeren metinler reddedilir.</span></div>
+                <details><summary>AQ-10 yanıtları (isteğe bağlı)</summary>
+                    <p class="hint" style="margin-top:12px">Ebeveyn yanıtları varsa 10 maddenin tamamını girin; model eğitiminde tablo verisi olarak kullanılır.</p>
+                    <div id="aq" class="findings" style="margin-top:10px"></div>
+                </details>
+            </div>
+
+            <div class="panel" data-step="3">
+                <h2 style="font-size:30px;margin-bottom:10px">Fotoğraf ve Video <span class="hint">(isteğe bağlı)</span></h2>
+                <p class="hint" style="margin-bottom:18px">Yalnızca fotoğraf, yalnızca klinik video veya her ikisini birden ekleyebilirsiniz. Dosyaların kendisi sunucuya gönderilmez; tarayıcınızda 512 boyutlu sayısal vektör ve duygu dinamikleri çıkarılıp medya hemen atılır.</p>
+                <div class="row2" style="align-items:stretch">
+                    <div class="field">
+                        <span class="lab">Yüz Fotoğrafı (JPG / PNG / WebP)</span>
+                        <label class="drop" id="drop" style="min-height:140px">
+                            <input type="file" id="image" name="image" accept="image/*">
+                            <strong id="dropname">Fotoğraf seçin veya sürükleyin</strong>
+                            <span class="hint">Tek kareden 512 boyutlu ResNet-18 vektörü</span>
+                        </label>
+                        <div id="img-preview-box" hidden style="margin-top:10px;display:flex;align-items:center;gap:10px">
+                            <img id="img-preview" alt="Önizleme" style="width:56px;height:56px;object-fit:cover;border-radius:10px;border:1px solid var(--line)">
+                            <span class="hint" id="img-meta" style="flex:1"></span>
+                            <button type="button" class="btn btn-ghost btn-sm" id="clear-img">Kaldır</button>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <span class="lab">Klinik Video (MP4 / MOV / WebM)</span>
+                        <label class="drop" id="drop-video" style="min-height:140px">
+                            <input type="file" id="video" name="video" accept="video/*">
+                            <strong id="dropvideo-name">Video seçin veya sürükleyin</strong>
+                            <span class="hint">8 kareden 512 boyutlu ortalama vektör + 6 sınıf duygu akışı</span>
+                        </label>
+                        <div id="vid-preview-box" hidden style="margin-top:10px">
+                            <video id="vid-preview" controls muted playsinline style="width:100%;max-height:160px;border-radius:12px;border:1px solid var(--line);background:#111"></video>
+                            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px">
+                                <span class="hint" id="vid-meta"></span>
+                                <button type="button" class="btn btn-ghost btn-sm" id="clear-vid">Kaldır</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <label class="finding" style="margin-top:22px;grid-template-columns:auto 1fr;justify-content:start">
+                    <input type="checkbox" id="consent" style="width:22px;height:22px">
+                    <span>Bu verinin kişisel olarak tanımlanamayacak şekilde hazırlandığını ve paylaşım için gerekli izin/onamların bulunduğunu beyan ederim.</span>
+                </label>
+                <p class="hint" id="err" style="margin-top:14px;color:var(--rose);font-weight:600"></p>
+            </div>
+
+            <div class="actions">
+                <button type="button" class="btn btn-ghost" id="prev">← Geri</button>
+                <button type="button" class="btn btn-primary" id="next">Devam →</button>
+            </div>
+        </form>
+
+        <aside class="side">
+            <div class="ledger">
+                <h3>Ne saklanır?</h3>
+                <ul>
+                    <li><span class="tick">✓</span>Yaş, cinsiyet, tanı, bulgu işaretleri, hikâye</li>
+                    <li><span class="tick">✓</span>Yüzden ve videodan çıkarılan sayılar (512 boyutlu vektör, duygu dinamikleri)</li>
+                    <li><span class="tick no">✕</span>Fotoğrafın / videonun kendisi ve dosya adı</li>
+                    <li><span class="tick no">✕</span>Ad, kimlik, iletişim bilgisi</li>
+                </ul>
+            </div>
+            <div class="notice">Her katkı için bir <b>makbuz kodu</b> verilir. Kayıt bu kodla silinebilir.</div>
+        </aside>
+    </div>
+
+    <div id="tab-review" hidden style="margin-bottom:60px">
+        <div class="notice" style="margin-bottom:16px">
+            <b>Yalnızca yönetici görür:</b> Mevcut modül ve dersler hakkında gönderdiğiniz değerlendirmeler diğer uzmanlara veya ailelere gösterilmez. Yönetici onayladığı önerileri doğrudan düzenleme kuyruğuna alır.
+        </div>
+        <div class="rev-stats-bar" id="rev-stats-bar">
+            <div class="rev-prog-wrap">
+                <div style="display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:700">
+                    <span id="rev-prog-text">İncelenen: 0 / 0 ders</span>
+                    <span id="rev-prog-pct" class="hint" style="font-weight:700">0%</span>
+                </div>
+                <div class="rev-prog-track"><div class="rev-prog-fill" id="rev-prog-fill"></div></div>
+            </div>
+            <div class="rev-stat-pills" id="rev-stat-pills">
+                <span class="exp-status st-pending">Onay bekliyor: 0</span>
+                <span class="exp-status st-approved_for_edit">Düzenlemeye alındı: 0</span>
+                <span class="exp-status st-applied">Uygulanan: 0</span>
+            </div>
+        </div>
+
+        <div class="rev-workbench">
+            <aside class="card rev-nav-card">
+                <h2 style="font-size:21px;margin-bottom:8px">Müfredat gezgini</h2>
+                <div class="exp-rev-toolbar">
+                    <input type="search" id="rev-search" placeholder="Modül veya ders ara…" aria-label="Modül veya ders ara">
+                    <select id="rev-phase" aria-label="Aşama filtresi">
+                        <option value="">Tüm aşamalar</option>
+                        <option value="1">Aşama 1 · Anlama</option>
+                        <option value="2">Aşama 2 · Ortam ve rutin</option>
+                        <option value="3">Aşama 3 · Beceri geliştirme</option>
+                        <option value="4">Aşama 4 · Genelleme</option>
+                    </select>
+                </div>
+                <div class="rev-filter-chips" id="rev-filter-chips">
+                    <button type="button" class="rev-fchip on" data-rfilt="all">Tümü</button>
+                    <button type="button" class="rev-fchip" data-rfilt="unreviewed">İncelenmemiş</button>
+                    <button type="button" class="rev-fchip" data-rfilt="reviewed">Değerlendirdiklerim</button>
+                </div>
+                <div class="rev-nav-scroll" id="rev-catalog"><p class="hint">Eğitim modülleri yükleniyor…</p></div>
+            </aside>
+
+            <div class="rev-workspace">
+                <section class="card" id="rev-reader-card">
+                    <div class="rev-reader-head">
+                        <div>
+                            <span class="hint" id="rev-reader-crumb">İçerik okuyucu</span>
+                            <h2 id="rev-reader-title" style="font-size:26px;margin-top:2px">Soldan bir modül veya ders seçin</h2>
+                        </div>
+                        <div class="exp-mini-btns" id="rev-reader-actions" hidden>
+                            <button type="button" class="exp-mini-btn" id="rev-prev-les">← Önceki</button>
+                            <button type="button" class="exp-mini-btn" id="rev-next-les">Sonraki →</button>
+                            <a class="exp-mini-btn" id="rev-open-full" href="#" target="_blank" rel="noopener">Tam sayfa ↗</a>
+                        </div>
+                    </div>
+                    <div class="rev-reader-body" id="rev-reader-body">
+                        <p class="hint">Sol taraftan herhangi bir dersi seçtiğinizde dersin özeti, ana metni, bilimsel notu, evde uygulama adımları ve kontrol listesi burada açılır; herhangi bir bölüme tek tıkla yorum ve düzeltme önerisi ekleyebilirsiniz.</p>
+                    </div>
+                </section>
+
+                <form class="card" id="rev-form" novalidate>
+                    <h3 style="font-size:22px;margin-bottom:10px">Klinik değerlendirme ve geri bildirim</h3>
+                    <div class="exp-target-pill" id="rev-target-box">
+                        <span id="rev-target-label">Soldan bir modül veya ders seçin</span>
+                        <span class="hint" id="rev-target-sub" style="color:inherit;opacity:.85"></span>
+                    </div>
+                    <input type="hidden" id="rev-target-type" value="lesson">
+                    <input type="hidden" id="rev-target-id" value="">
+                    <input type="hidden" id="rev-target-title" value="">
+                    <input type="hidden" id="rev-module-id" value="">
+                    <input type="hidden" id="rev-module-title" value="">
+                    <input type="hidden" id="rev-kind" value="revision">
+
+                    <div class="field" style="margin-bottom:14px">
+                        <span class="lab">Değerlendirme kararı</span>
+                        <div class="verdict-grid" id="rev-kind-group">
+                            <button type="button" class="verdict-btn" data-kind="approve">✓ Uygun / Onayla</button>
+                            <button type="button" class="verdict-btn on" data-kind="revision">✎ Düzeltme Öner</button>
+                            <button type="button" class="verdict-btn" data-kind="citation">📚 Kaynak Ekle</button>
+                            <button type="button" class="verdict-btn" data-kind="concern">⚠ Klinik Uyarı</button>
+                        </div>
+                    </div>
+
+                    <div class="rubric-grid" id="rev-rubric">
+                        <div class="rubric-box" data-axis="accuracy">
+                            <label>Bilimsel doğruluk</label>
+                            <div class="rubric-scale"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button></div>
+                        </div>
+                        <div class="rubric-box" data-axis="clarity">
+                            <label>Aile anlaşılırlığı</label>
+                            <div class="rubric-scale"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button></div>
+                        </div>
+                        <div class="rubric-box" data-axis="practical">
+                            <label>Evde uygulanabilirlik</label>
+                            <div class="rubric-scale"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button></div>
+                        </div>
+                    </div>
+
+                    <div class="row2">
+                        <div class="field">
+                            <label for="rev-section">İlgili bölüm</label>
+                            <select id="rev-section">
+                                <option value="all">Tüm ders / genel</option>
+                                <option value="kisaca">Kısaca özeti</option>
+                                <option value="body">Ana metin</option>
+                                <option value="science">Bilimsel not</option>
+                                <option value="evde">Evde nasıl uygularsınız</option>
+                                <option value="hata">Sık yapılan hatalar</option>
+                                <option value="uzman">Ne zaman uzmana danışın</option>
+                                <option value="games">Anladım mı? oyunları</option>
+                                <option value="checklist">Kontrol listesi</option>
+                                <option value="refs">Bilimsel kaynaklar</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="rev-ref">Bilimsel kaynak / DOI (isteğe bağlı)</label>
+                            <input type="text" id="rev-ref" maxlength="500" placeholder="örn. NICE CG170, DSM-5 veya DOI bağlantısı">
+                        </div>
+                    </div>
+
+                    <div id="rev-diff-fields">
+                        <div class="row2">
+                            <div class="field">
+                                <label for="rev-excerpt">Mevcut ifade / alıntı (isteğe bağlı)</label>
+                                <textarea id="rev-excerpt" style="min-height:84px" maxlength="800" placeholder="Değiştirilmesini önerdiğiniz cümle veya bölüm…"></textarea>
+                            </div>
+                            <div class="field">
+                                <label for="rev-suggested">Önerilen yeni ifade / düzeltme (isteğe bağlı)</label>
+                                <textarea id="rev-suggested" style="min-height:84px" maxlength="2000" placeholder="Yerine yazılmasını önerdiğiniz klinik ifade…"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="rev-comment" id="rev-comment-lbl">Klinik yorum ve gerekçe *</label>
+                        <textarea id="rev-comment" style="min-height:105px" maxlength="2500" placeholder="Klinik geri bildiriminizi, neden bu değişikliği önerdiğinizi veya eklenmesini istediğiniz adımları yazın…"></textarea>
+                    </div>
+                    <div class="actions" style="justify-content:flex-start;margin-top:12px">
+                        <button type="submit" class="btn btn-primary btn-sm" id="rev-submit">Yöneticiye gönder</button>
+                        <button type="button" class="btn btn-ghost btn-sm" id="rev-submit-next">Gönder ve sonraki derse geç →</button>
+                    </div>
+                    <p class="hint" id="rev-msg" style="margin-top:10px;font-weight:600;min-height:1.4em"></p>
+                </form>
+
+                <div class="card">
+                    <h3 style="font-size:20px;margin-bottom:6px">Gönderdiğim değerlendirmeler</h3>
+                    <p class="hint" style="margin-bottom:8px">Yalnızca kendi gönderdiğiniz değerlendirmeler ve yönetici kararları görünür. Onay bekleyenleri geri çekebilirsiniz.</p>
+                    <div id="rev-mine"><p class="hint">Henüz gönderilmiş değerlendirme yok.</p></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="tab-propose" hidden style="margin-bottom:60px;max-width:860px">
+        <div class="notice" style="margin-bottom:20px">
+            <b>Yönetici onayı zorunludur:</b> Oluşturduğunuz yeni eğitim modülü ve dersler doğrudan yayınlanmaz; önce yöneticinin inceleme ve onayına sunulur, onaylandıktan sonra yayına girer.
+        </div>
+        <form class="card" id="prop-form" novalidate>
+            <span class="eyebrow">Yeni eğitim modülü oluştur</span>
+            <h2 style="font-size:28px;margin:6px 0 8px">Modül önerisi hazırla</h2>
+            <p class="hint" style="margin-bottom:20px">Aile eğitim portalında eksik gördüğünüz bir konu için modül ve ders taslakları önerin.</p>
+            <div class="field">
+                <label for="prop-title">Modül başlığı *</label>
+                <input type="text" id="prop-title" maxlength="180" required placeholder="örn. Kardeş ilişkileri ve sosyal oyun desteği">
+            </div>
+            <div class="row2">
+                <div class="field">
+                    <label for="prop-phase">Aşama *</label>
+                    <select id="prop-phase">
+                        <option value="1">1 · Anlama ve aile iyiliği</option>
+                        <option value="2">2 · Ortam ve rutin</option>
+                        <option value="3" selected>3 · Beceri geliştirme</option>
+                        <option value="4">4 · Pekiştirme ve genelleme</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="prop-domain">Gelişim alanı *</label>
+                    <select id="prop-domain">
+                        <option value="genel">Genel</option>
+                        <option value="iletisim">İletişim</option>
+                        <option value="sosyal">Sosyal etkileşim</option>
+                        <option value="duyusal">Duyusal işleme</option>
+                        <option value="davranis">Davranış ve duygu düzenleme</option>
+                        <option value="gunluk">Günlük yaşam becerileri</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row2">
+                <div class="field">
+                    <span class="lab">Hedef yaş aralığı</span>
+                    <div class="choices" id="prop-ages">
+                        <label class="choice"><input type="checkbox" value="early" checked><span>2-5 yaş</span></label>
+                        <label class="choice"><input type="checkbox" value="child" checked><span>6-11 yaş</span></label>
+                        <label class="choice"><input type="checkbox" value="teen" checked><span>12 yaş ve üzeri</span></label>
+                    </div>
+                </div>
+                <div class="field">
+                    <span class="lab">Hedef destek düzeyi</span>
+                    <div class="choices" id="prop-levels">
+                        <label class="choice"><input type="checkbox" value="1" checked><span>Düzey 1</span></label>
+                        <label class="choice"><input type="checkbox" value="2" checked><span>Düzey 2</span></label>
+                        <label class="choice"><input type="checkbox" value="3" checked><span>Düzey 3</span></label>
+                    </div>
+                </div>
+            </div>
+            <div class="field">
+                <label for="prop-summary">Kısa modül özeti *</label>
+                <input type="text" id="prop-summary" maxlength="500" required placeholder="Bu modül ailelere hangi somut beceriyi kazandırır?">
+            </div>
+            <div class="field">
+                <label for="prop-rationale">Klinik gerekçe ve bilimsel kaynaklar (isteğe bağlı)</label>
+                <textarea id="prop-rationale" style="min-height:90px" maxlength="1500" placeholder="Bu modülün neden gerekli olduğunu ve dayandığı kanıt/kılavuzları özetleyin…"></textarea>
+            </div>
+            <div style="margin:22px 0 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+                <div>
+                    <h3 style="font-size:21px">Modül dersleri *</h3>
+                    <span class="hint">En az 1 ders taslağı ekleyin; yönetici onayından sonra düzenlenip yayınlanabilir.</span>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" id="prop-add-lesson">+ Yeni ders ekle</button>
+            </div>
+            <div id="prop-lessons"></div>
+            <div class="actions" style="justify-content:flex-start;margin-top:18px">
+                <button type="submit" class="btn btn-primary" id="prop-submit">Yönetici onayına gönder</button>
+            </div>
+            <p class="hint" id="prop-msg" style="margin-top:12px;font-weight:600;min-height:1.4em"></p>
+        </form>
+
+        <div class="card" style="margin-top:20px">
+            <h3 style="font-size:22px;margin-bottom:6px">Önerdiğim modüller</h3>
+            <p class="hint" style="margin-bottom:10px">Yönetici incelemesine gönderdiğiniz yeni modül taslakları ve onay durumları.</p>
+            <div id="prop-mine"><p class="hint">Henüz önerilmiş yeni modül yok.</p></div>
+        </div>
+    </div>
+
+    <div id="tab-profile" hidden style="margin-bottom:60px;max-width:780px">
+        <form class="card" id="ep-form" novalidate>
+            <span class="eyebrow">Ailelerle paylaşılabilir uzman kartı</span>
+            <h2 style="font-size:28px;margin:6px 0 8px">Uzman profilim</h2>
+            <p class="hint" style="margin-bottom:20px">Oluşturduğunuz profil onaylı uzman statünüzle birlikte ailelere açık <b>Uzman Rehberi</b>'nde yayınlanır ve doğrudan paylaşabileceğiniz size özel bir profil bağlantısı üretilir.</p>
+            <div class="ep-photo-row">
+                <div class="ep-photo-preview" id="ep-photo-preview" aria-label="Profil fotoğrafı önizlemesi"></div>
+                <div class="ep-photo-meta">
+                    <div style="font-weight:700;font-size:15px">Profil fotoğrafı (isteğe bağlı)</div>
+                    <p class="ep-photo-hint" id="ep-photo-hint">İsteğe bağlı. Fotoğraf eklenmezse profil kartınızda varsayılan yer tutucu gösterilir.</p>
+                    <div class="ep-photo-actions">
+                        <input id="ep-photo-file" type="file" accept="image/png,image/jpeg,image/webp,image/*" hidden>
+                        <button type="button" class="exp-mini-btn pri" id="ep-photo-pick">Fotoğraf ekle</button>
+                        <button type="button" class="exp-mini-btn" id="ep-photo-clear" hidden>Fotoğrafı kaldır</button>
+                    </div>
+                </div>
+            </div>
+            <div class="row2">
+                <div class="field"><label for="ep-title">Unvan</label><input id="ep-title" type="text" maxlength="80" placeholder="örn. Prof. Dr. / Uzm. Dr. / Uzm. Psk."></div>
+                <div class="field"><label for="ep-name">Ad ve Soyad *</label><input id="ep-name" type="text" maxlength="120" required placeholder="Adınız Soyadınız"></div>
+            </div>
+            <div class="row2">
+                <div class="field"><label for="ep-spec">Uzmanlık alanı *</label><select id="ep-spec" required>
+                    <option value="">Seçiniz</option>
+                    <option value="Çocuk ve Ergen Psikiyatrisi">Çocuk ve Ergen Psikiyatrisi</option>
+                    <option value="Çocuk Nörolojisi">Çocuk Nörolojisi</option>
+                    <option value="Gelişimsel Pediatri">Gelişimsel Pediatri</option>
+                    <option value="Özel Eğitim Uzmanı">Özel Eğitim Uzmanı</option>
+                    <option value="Dil ve Konuşma Terapisti">Dil ve Konuşma Terapisti</option>
+                    <option value="Ergoterapist">Ergoterapist</option>
+                    <option value="Klinik Psikolog">Klinik Psikolog</option>
+                    <option value="Tıbbi Farmakoloji / Araştırmacı">Tıbbi Farmakoloji / Araştırmacı</option>
+                    <option value="Diğer Sağlık / Eğitim Uzmanı">Diğer Sağlık / Eğitim Uzmanı</option>
+                </select></div>
+                <div class="field"><label for="ep-city">Şehir</label><input id="ep-city" type="text" maxlength="60" placeholder="örn. Sivas / Ankara / İstanbul"></div>
+            </div>
+            <div class="field"><label for="ep-inst">Kurum / Üniversite / Klinik</label><input id="ep-inst" type="text" maxlength="160" placeholder="örn. Sivas Cumhuriyet Üniversitesi Tıp Fakültesi"></div>
+            <div class="field"><span class="lab">Çalışma alanları</span>
+                <div class="choices" id="ep-areas">
+                    <label class="choice"><input type="checkbox" value="Erken tanı & değerlendirme"><span>Erken tanı &amp; değerlendirme</span></label>
+                    <label class="choice"><input type="checkbox" value="İletişim & AAC"><span>İletişim &amp; AAC</span></label>
+                    <label class="choice"><input type="checkbox" value="Duyusal bütünleme"><span>Duyusal bütünleme</span></label>
+                    <label class="choice"><input type="checkbox" value="Davranış & duygu düzenleme"><span>Davranış &amp; duygu düzenleme</span></label>
+                    <label class="choice"><input type="checkbox" value="Aile danışmanlığı"><span>Aile danışmanlığı</span></label>
+                    <label class="choice"><input type="checkbox" value="Özel eğitim & BEP"><span>Özel eğitim &amp; BEP</span></label>
+                    <label class="choice"><input type="checkbox" value="Ergenlik & yetişkinlik"><span>Ergenlik &amp; yetişkinlik</span></label>
+                </div>
+            </div>
+            <div class="field"><label for="ep-bio">Kısa biyografi ve klinik yaklaşım</label><textarea id="ep-bio" maxlength="1500" placeholder="Ailelerin sizi tanıması için çalışma alanlarınız, deneyiminiz ve yaklaşımınız…"></textarea></div>
+            <div class="row2">
+                <div class="field"><label for="ep-appt">Randevu / Klinik iletişim bilgisi</label><input id="ep-appt" type="text" maxlength="400" placeholder="örn. Poliklinik randevusu / kurum telefonu"></div>
+                <div class="field"><label for="ep-email">Ailelerle paylaşılacak e-posta (isteğe bağlı)</label><input id="ep-email" type="email" maxlength="120" placeholder="klinik@kurum.edu.tr"></div>
+            </div>
+            <div class="field"><label for="ep-web">Web sayfası (isteğe bağlı)</label><input id="ep-web" type="text" maxlength="200" placeholder="https://..."></div>
+            <label class="finding" style="margin:18px 0;grid-template-columns:auto 1fr;justify-content:start">
+                <input type="checkbox" id="ep-pub" checked style="width:22px;height:22px">
+                <span><b>Ailelere açık Uzman Rehberi'nde yayınla</b> — onaylı uzman profilim aileler tarafından görüntülenebilir ve linkle paylaşılabilir.</span>
+            </label>
+            <div class="actions" style="justify-content:flex-start;gap:12px">
+                <button type="submit" class="btn btn-primary" id="ep-save">Profili kaydet ve yayınla</button>
+                <a class="btn btn-ghost" href="/projeler/autilearn/uzmanlar/" target="_blank" rel="noopener">Uzman Rehberi'ni aç ↗</a>
+            </div>
+            <p class="hint" id="ep-msg" style="margin-top:12px;font-weight:600;min-height:1.4em"></p>
+        </form>
+        <div class="card" id="ep-sharebox" hidden style="margin-top:16px">
+            <h3 style="font-size:20px;margin-bottom:8px">Ailelerle paylaşılabilir profil bağlantınız</h3>
+            <p class="hint">Bu bağlantıyı danışan ailelerinize WhatsApp, e-posta veya QR ile gönderebilirsiniz:</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px">
+                <input id="ep-link" type="text" readonly style="flex:1;min-width:240px;font-family:monospace;font-size:13.5px">
+                <button class="btn btn-primary btn-sm" id="ep-copy" type="button">Linki kopyala</button>
+                <a class="btn btn-ghost btn-sm" id="ep-open" href="#" target="_blank" rel="noopener">Önizle ↗</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="tab-share" hidden style="margin-bottom:60px;max-width:720px">
+        <div class="card">
+            <h2 style="font-size:26px;margin-bottom:10px">Uzman değerlendirmesini aileyle paylaş</h2>
+            <p class="hint">Çocuğu değerlendirdiyseniz destek düzeyini aileye tek kullanımlık bir kodla iletin. Aile kodu eğitim portalına girip kendi onayıyla ekler; kodun içinde kimlik bilgisi yoktur ve 14 gün geçerlidir.</p>
+            <div class="row2">
+                <div class="field"><label for="sh-level">Destek düzeyi (DSM-5)</label><select id="sh-level"><option value="1">1. düzey · destek gerekir</option><option value="2">2. düzey · kayda değer destek</option><option value="3">3. düzey · çok yoğun destek</option></select></div>
+                <div class="field"><label for="sh-age">Yaş aralığı</label><select id="sh-age"><option value="">Belirtme</option><option value="early">2-5 yaş</option><option value="child">6-11 yaş</option><option value="teen">12 yaş ve üzeri</option></select></div>
+            </div>
+            <div class="field"><label for="sh-date">Değerlendirme tarihi</label><input id="sh-date" type="date"></div>
+            <button class="btn btn-primary btn-sm" id="sh-make" type="button">Paylaşım kodu üret</button>
+            <p class="hint" id="sh-msg" style="min-height:1.4em"></p>
+            <p style="font:600 34px var(--display);letter-spacing:.06em" id="sh-code"></p>
+        </div>
+        <div class="card" style="margin-top:16px"><h3 style="font-size:20px;margin-bottom:8px">Ürettiğiniz kodlar</h3><div id="sh-list" class="hint">Henüz kod yok.</div></div>
+    </div>
+
+    <div id="tab-dataset" hidden style="margin-bottom:60px">
+        <div class="stats" id="stats"></div>
+        <div class="card">
+            <h2 style="font-size:26px;margin-bottom:10px">Dışa aktar</h2>
+            <p class="hint">Eğitim için düz CSV: etiketler, bulgular, AQ-10 ve 512 boyutlu özellik sütunları.</p>
+            <button class="btn btn-primary btn-sm" id="export">CSV indir</button>
+        </div>
+    </div>
+
+    <section class="card" id="receipt" hidden style="max-width:620px;margin-bottom:60px">
+        <span class="eyebrow">Teşekkürler</span>
+        <h2 style="font-size:32px;margin-bottom:12px">Katkınız kaydedildi.</h2>
+        <p>Makbuz kodunuz:</p>
+        <p style="font:600 34px var(--display);letter-spacing:.04em" id="receipt-id"></p>
+        <p class="hint" id="receipt-note"></p>
+        <div class="actions" style="justify-content:flex-start">
+            <button class="btn btn-primary" id="again">Yeni kayıt ekle</button>
+            <button class="btn btn-ghost" id="withdraw">Bu kaydı sil</button>
+        </div>
+    </section>
+</div>
+
+    <footer class="foot">
+        <span>Araştırma prototipi. Sonuçlar tanı değildir; yalnızca uzman değerlendirmesine yönlendirme amaçlıdır.</span>
+        <span style="display:flex;gap:14px;flex-wrap:wrap">
+            <a href="/projeler/autilearn/kvkk/">KVKK &amp; Gizlilik</a>
+            <a href="/projeler/autilearn/cerezler/">Çerezler</a>
+            <a href="/projeler/autilearn/about/">Araştırma protokolü</a>
+        </span>
+    </footer>
+</div>
+
+<script src="/projeler/autilearn/static/dictate.js?v=20261207d" defer></script>
+<script>
+const AQ = [
+  ["Başkalarının fark etmediği küçük sesleri fark eder", "yes"],
+  ["Ayrıntılardan çok bütüne odaklanır", "no"],
+  ["Birkaç kişinin konuşmasını aynı anda kolay takip eder", "no"],
+  ["Etkinlikler arasında kolay geçiş yapar", "no"],
+  ["Dinleyenin sıkıldığını anlar", "no"],
+  ["Karşısındakinin ilgisini anlar", "no"],
+  ["Hikâyedeki karakterlerin niyetini anlamakta zorlanır", "yes"],
+  ["Kategorilerde bilgi toplamayı çok sever", "yes"],
+  ["Yüzden duyguyu kolay anlar", "no"],
+  ["İnsanların niyetini anlamakta zorlanır", "yes"],
+];
+let accessCode = sessionStorage.getItem("expertCode") || "";
+let lastId = null, step = 0;
+const $ = (id) => document.getElementById(id);
+const form = $("form"), panels = [...document.querySelectorAll(".panel")], steps = [...document.querySelectorAll("#stepper li")];
+
+$("aq").innerHTML = AQ.map(([t], i) => `<div class="finding"><span>${i + 1}. ${t}</span><div class="choices">
+  <label class="choice"><input type="radio" name="q${i}" value="yes"><span>Evet</span></label>
+  <label class="choice"><input type="radio" name="q${i}" value="no"><span>Hayır</span></label></div></div>`).join("");
+
+async function verify(code) {
+  const res = await fetch("/api/expert/verify", { method: "POST", headers: code ? { "X-Access-Code": code } : {} });
+  return res.ok ? (await res.json()).stats : null;
+}
+async function unlock(code) {
+  const stats = await verify(code);
+  if (!stats) return false;
+  accessCode = code; if (code) sessionStorage.setItem("expertCode", code);
+  $("gate").hidden = true; $("app").hidden = false; renderStats(stats);
+  return true;
+}
+$("gate-btn").onclick = async () => { $("gate-err").textContent = (await unlock($("code").value)) ? "" : "Kod geçersiz."; };
+$("code").addEventListener("keydown", (e) => { if (e.key === "Enter") $("gate-btn").click(); });
+
+// Giriş: önce açık Google oturumu, sonra (yalnızca geliştirme modunda) kayıtlı kod
+(async () => {
+  const cfg = await fetch("/api/auth/config").then((r) => r.json()).catch(() => ({ firebase: null, legacy: true }));
+  $("legacy-box").hidden = !cfg.legacy;
+  if (!cfg.firebase) $("gate-hint").textContent = "Google girişi bu sunucuda henüz yapılandırılmamış (Hesap sayfasındaki kurulum listesine bakın); geliştirme modunda kodla girebilirsiniz.";
+  if (await unlock("")) return;
+  if (accessCode && cfg.legacy) unlock(accessCode);
+  const me = await fetch("/api/auth/me").then((r) => r.json()).catch(() => null);
+  if (me && me.staff && me.staff.role === "parent") $("gate-err").textContent = me.staff.requested_role ? "Uzman başvurunuz onay bekliyor; bir yönetici onaylayınca erişebilirsiniz." : "Hesabınız ebeveyn rolünde. Uzman erişimi için Hesabım sayfasından başvurun.";
+})();
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+async function refreshSessionBar() {
+  const me = await fetch("/api/auth/me").then((r) => r.json()).catch(() => null);
+  const el = $("expert-who");
+  if (!el) return;
+  if (me && me.staff) {
+    const rMap = { admin: "Yönetici", expert: "Onaylı Uzman", parent: "Ebeveyn" };
+    el.innerHTML = `Oturum: <b>${esc(me.staff.name || me.staff.email)}</b> (${esc(me.staff.email || "Demo")}) · <b>${esc(rMap[me.staff.role] || me.staff.role)}</b>`;
+  } else {
+    el.innerHTML = `Oturum: <b>Erişim kodu (Demo)</b> — kendi Gmail hesabınızla bağlanmak için sağdaki Google düğmesini kullanın.`;
+  }
+}
+async function doExpertGoogleSignIn(errEl) {
+  if (errEl) errEl.textContent = "";
+  try {
+    const lib = await import("/projeler/autilearn/static/auth.js?v=20261207d");
+    const out = await lib.postJSON("/api/auth/google", { id_token: await lib.googleIdToken() });
+    if (out.role === "expert" || out.role === "admin") location.reload();
+    else if (errEl) errEl.innerHTML = `<b>${esc(out.email || "Bu Gmail hesabı")}</b> henüz uzman olarak yetkilendirilmemiş (rol: Ebeveyn). Yönetici panelinden bu e-posta eklendiğinde giriş açılır ya da <a href="/projeler/autilearn/account/">Hesabım</a> sayfasından başvurabilirsiniz.`;
+  } catch (e) { if (errEl) errEl.textContent = e.message; else alert(e.message); }
+}
+$("gate-google").onclick = () => doExpertGoogleSignIn($("gate-err"));
+$("expert-switch-google").onclick = () => doExpertGoogleSignIn(null);
+$("expert-logout").onclick = async () => {
+  await fetch("/api/auth/logout", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
+  sessionStorage.removeItem("expertCode");
+  location.reload();
+};
+refreshSessionBar();
+
+// Aileyle paylaş: tek kullanımlık, kimliksiz paylaşım kodu
+const SHARE_STATUS = { open: "açık", claimed: "kullanıldı", expired: "süresi doldu" };
+async function loadShares() {
+  const res = await fetch("/api/expert/share-codes", { headers: accessCode ? { "X-Access-Code": accessCode } : {} });
+  const data = res.ok ? await res.json() : { codes: [] };
+  $("sh-list").textContent = data.codes.length ? "" : "Henüz kod yok.";
+  data.codes.forEach((c) => { const row = document.createElement("div"); row.textContent = `${c.level}. düzey · ${c.assessed_on || "tarih yok"} · ${SHARE_STATUS[c.status]}`; $("sh-list").appendChild(row); });
+}
+$("sh-make").onclick = async () => {
+  $("sh-msg").textContent = ""; $("sh-code").textContent = "";
+  const res = await fetch("/api/expert/share-codes", { method: "POST", headers: { "Content-Type": "application/json", ...(accessCode ? { "X-Access-Code": accessCode } : {}) },
+    body: JSON.stringify({ level: Number($("sh-level").value), age_band: $("sh-age").value, assessed_on: $("sh-date").value }) });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) { $("sh-msg").textContent = data.error || "Kod üretilemedi."; return; }
+  $("sh-code").textContent = data.code; $("sh-msg").textContent = `Aileye iletin. ${data.valid_days} gün geçerli, tek kullanımlık.`; loadShares();
+};
+
+const DIAG = {"asd": "Otizm spektrum bozuklu\u011fu", "non_asd": "Tipik geli\u015fim / OSB d\u0131\u015f\u0131", "other_ndd": "Di\u011fer n\u00f6rogeli\u015fimsel tan\u0131", "uncertain": "De\u011ferlendirme s\u00fcr\u00fcyor / belirsiz"};
+function renderStats(s) {
+  const parts = Object.entries(s.by_diagnosis).map(([k, v]) => `<div class="stat"><b>${v}</b><span>${DIAG[k] || k}</span></div>`).join("");
+  $("stats").innerHTML = `<div class="stat"><b>${s.total}</b><span>Toplam kayıt</span></div><div class="stat"><b>${s.with_image_features}</b><span>Görüntü özellikli</span></div><div class="stat"><b>${s.experts}</b><span>Katkı veren uzman kodu</span></div>${parts}`;
+}
+
+const AVATAR_PLACEHOLDER_SVG = `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="24" r="11" fill="currentColor" opacity=".82"/><path d="M12 56c2-11.2 9.8-17 20-17s18 5.8 20 17" fill="currentColor" opacity=".72"/></svg>`;
+let epPhotoData = "";
+
+function renderEpPhoto(statusText) {
+  const box = $("ep-photo-preview");
+  const pickBtn = $("ep-photo-pick");
+  const clearBtn = $("ep-photo-clear");
+  const hint = $("ep-photo-hint");
+  if (!box) return;
+  if (epPhotoData) {
+    box.classList.add("has-photo");
+    box.innerHTML = "";
+    const img = document.createElement("img");
+    img.src = epPhotoData;
+    img.alt = "Uzman profil fotoğrafı";
+    img.onerror = () => {
+      epPhotoData = "";
+      renderEpPhoto("Fotoğraf yüklenemedi; varsayılan yer tutucu gösteriliyor.");
+    };
+    box.appendChild(img);
+    if (pickBtn) pickBtn.textContent = "Fotoğrafı değiştir";
+    if (clearBtn) clearBtn.hidden = false;
+  } else {
+    box.classList.remove("has-photo");
+    box.innerHTML = AVATAR_PLACEHOLDER_SVG;
+    if (pickBtn) pickBtn.textContent = "Fotoğraf ekle";
+    if (clearBtn) clearBtn.hidden = true;
+  }
+  if (hint) {
+    hint.textContent = statusText || (epPhotoData
+      ? "Fotoğraf yüklendi. Değişikliği yayınlamak için profili kaydedin."
+      : "İsteğe bağlı. Fotoğraf eklenmezse profil kartınızda varsayılan yer tutucu gösterilir.");
+  }
+}
+
+async function compressProfilePhoto(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((resolve, reject) => {
+      const im = new Image();
+      im.onload = () => resolve(im);
+      im.onerror = () => reject(new Error("Geçerli bir görüntü dosyası okunamadı."));
+      im.src = url;
+    });
+    const renderSquare = (dim, quality) => {
+      const c = document.createElement("canvas");
+      c.width = dim;
+      c.height = dim;
+      const ctx = c.getContext("2d");
+      const iw = img.naturalWidth || img.width;
+      const ih = img.naturalHeight || img.height;
+      const side = Math.min(iw, ih);
+      const sx = (iw - side) / 2;
+      const sy = Math.max(0, (ih - side) * 0.35);
+      ctx.drawImage(img, sx, sy, side, side, 0, 0, dim, dim);
+      let out = c.toDataURL("image/webp", quality);
+      if (!out.startsWith("data:image/webp")) out = c.toDataURL("image/jpeg", quality);
+      return out;
+    };
+    let dataUrl = renderSquare(440, 0.86);
+    if (dataUrl.length > 180000) dataUrl = renderSquare(360, 0.80);
+    if (dataUrl.length > 210000) dataUrl = renderSquare(280, 0.72);
+    return dataUrl;
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+if ($("ep-photo-pick")) {
+  renderEpPhoto();
+  $("ep-photo-pick").onclick = () => $("ep-photo-file").click();
+  $("ep-photo-file").onchange = async (ev) => {
+    const file = ev.target.files?.[0];
+    if (!file) return;
+    if (file.type && !file.type.startsWith("image/")) {
+      renderEpPhoto("Lütfen PNG, JPG veya WebP formatında bir fotoğraf seçin.");
+      ev.target.value = "";
+      return;
+    }
+    try {
+      $("ep-photo-hint").textContent = "Fotoğraf hazırlanıyor…";
+      epPhotoData = await compressProfilePhoto(file);
+      const kb = Math.max(1, Math.round((epPhotoData.length * 0.75) / 1024));
+      renderEpPhoto(`Fotoğraf hazır (~${kb} KB) — kaydetmek için aşağıdaki butona basın.`);
+    } catch (e) {
+      renderEpPhoto(e.message || "Fotoğraf işlenemedi.");
+    } finally {
+      ev.target.value = "";
+    }
+  };
+  $("ep-photo-clear").onclick = () => {
+    epPhotoData = "";
+    if ($("ep-photo-file")) $("ep-photo-file").value = "";
+    renderEpPhoto("Fotoğraf kaldırıldı — kaydettiğinizde varsayılan yer tutucu gösterilir.");
+  };
+}
+
+async function loadMyProfile() {
+  try {
+    const res = await fetch("/api/expert/profile", { headers: accessCode ? { "X-Access-Code": accessCode } : {} });
+    const data = await res.json().catch(() => ({}));
+    const p = data.profile;
+    if (p) {
+      $("ep-title").value = p.title || "";
+      $("ep-name").value = p.full_name || "";
+      $("ep-spec").value = p.specialty || "";
+      $("ep-city").value = p.city || "";
+      $("ep-inst").value = p.institution || "";
+      $("ep-bio").value = p.bio || "";
+      $("ep-appt").value = p.appointment_info || "";
+      $("ep-email").value = p.contact_email || "";
+      $("ep-web").value = p.website || "";
+      $("ep-pub").checked = p.published !== false;
+      epPhotoData = p.photo_url || "";
+      renderEpPhoto(epPhotoData ? "Kayıtlı profil fotoğrafınız gösteriliyor." : "");
+      const areas = new Set(p.expertise_areas || []);
+      document.querySelectorAll("#ep-areas input[type=checkbox]").forEach((cb) => { cb.checked = areas.has(cb.value); });
+      if (p.uid) showShareLink(p.uid);
+    } else {
+      epPhotoData = "";
+      renderEpPhoto();
+    }
+  } catch {}
+}
+function showShareLink(uid) {
+  const url = `${location.origin}/projeler/autilearn/uzmanlar/?id=${encodeURIComponent(uid)}`;
+  $("ep-link").value = url;
+  $("ep-open").href = url;
+  $("ep-sharebox").hidden = false;
+}
+$("ep-copy").onclick = async () => {
+  try { await navigator.clipboard.writeText($("ep-link").value); $("ep-copy").textContent = "Kopyalandı ✓"; setTimeout(() => { $("ep-copy").textContent = "Linki kopyala"; }, 1800); } catch {}
+};
+$("ep-form").onsubmit = async (ev) => {
+  ev.preventDefault();
+  $("ep-msg").textContent = "Kaydediliyor…";
+  $("ep-msg").style.color = "var(--teal)";
+  const areas = [...document.querySelectorAll("#ep-areas input[type=checkbox]:checked")].map((cb) => cb.value);
+  const body = {
+    title: $("ep-title").value, full_name: $("ep-name").value, specialty: $("ep-spec").value,
+    city: $("ep-city").value, institution: $("ep-inst").value, bio: $("ep-bio").value,
+    appointment_info: $("ep-appt").value, contact_email: $("ep-email").value, website: $("ep-web").value,
+    photo_url: epPhotoData, expertise_areas: areas, published: $("ep-pub").checked,
+  };
+  try {
+    const res = await fetch("/api/expert/profile", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", ...(accessCode ? { "X-Access-Code": accessCode } : {}) },
+      body: JSON.stringify(body),
+    });
+    const data = await res.json();
+    if (!res.ok || !data.success) throw new Error(data.error || "Kaydedilemedi.");
+    $("ep-msg").textContent = data.cloud ? "Profiliniz bulut veritabanına kaydedildi ve ailelere açıldı ✓" : "Profiliniz kaydedildi ✓ (Bulut senkronizasyonu için Firestore kuralları etkinleştirilmelidir.)";
+    if (data.profile?.uid) showShareLink(data.profile.uid);
+  } catch (e) {
+    $("ep-msg").textContent = e.message;
+    $("ep-msg").style.color = "var(--rose)";
+  }
+};
+
+document.querySelectorAll(".tabs button").forEach((b) => b.onclick = () => {
+  document.querySelectorAll(".tabs button").forEach((x) => x.classList.toggle("on", x === b));
+  $("tab-entry").hidden = b.dataset.tab !== "entry";
+  $("tab-review").hidden = b.dataset.tab !== "review";
+  $("tab-propose").hidden = b.dataset.tab !== "propose";
+  $("tab-profile").hidden = b.dataset.tab !== "profile";
+  $("tab-dataset").hidden = b.dataset.tab !== "dataset";
+  $("tab-share").hidden = b.dataset.tab !== "share";
+  if (b.dataset.tab === "review") { loadCurriculumForReview(); loadMyReviewsAndProposals(); }
+  if (b.dataset.tab === "propose") { ensureStarterLessonRow(); loadMyReviewsAndProposals(); }
+  if (b.dataset.tab === "share") loadShares();
+  if (b.dataset.tab === "profile") loadMyProfile();
+  $("receipt").hidden = true;
+});
+
+// ----- Gelişmiş Eğitim İnceleme & Yeni Modül Önerisi -----
+let curCache = null;
+let myReviewsCache = [];
+let revFilterMode = "all";
+let flatLessons = [];
+const lessonPreviewCache = new Map();
+const rubricState = { accuracy: 0, clarity: 0, practical: 0 };
+
+const REV_KIND_LABEL = {
+  approve: "Klinik olarak uygun",
+  revision: "Düzeltme önerisi",
+  citation: "Bilimsel kaynak",
+  concern: "Klinik uyarı",
+};
+const REV_SECTION_LABEL = {
+  all: "Tüm ders / genel",
+  kisaca: "Kısaca özeti",
+  body: "Ana metin",
+  science: "Bilimsel not",
+  evde: "Evde uygulama",
+  hata: "Sık yapılan hatalar",
+  uzman: "Ne zaman uzmana danışın",
+  games: "Anladım mı? oyunları",
+  checklist: "Kontrol listesi",
+  refs: "Bilimsel kaynaklar",
+};
+const REV_ST_LABEL = {
+  pending: "Yönetici onayı bekliyor",
+  approved_for_edit: "Düzenlemeye alındı",
+  applied: "Uygulandı ✓",
+  rejected: "Reddedildi",
+};
+const PROP_ST_LABEL = {
+  pending: "Yönetici onayı bekliyor",
+  approved_draft: "Onaylandı · Taslak",
+  published: "Onaylandı · Yayında ✓",
+  needs_revision: "Düzenleme istendi",
+  rejected: "Reddedildi",
+};
+
+function hdrs(json = false) {
+  const h = {};
+  if (json) h["Content-Type"] = "application/json";
+  if (accessCode) h["X-Access-Code"] = accessCode;
+  return h;
+}
+
+function setVerdictKind(kind) {
+  $("rev-kind").value = kind;
+  document.querySelectorAll("#rev-kind-group .verdict-btn").forEach((b) => b.classList.toggle("on", b.dataset.kind === kind));
+  const isApprove = kind === "approve";
+  $("rev-diff-fields").hidden = isApprove;
+  $("rev-comment-lbl").textContent = isApprove ? "Klinik yorum (isteğe bağlı)" : "Klinik yorum ve gerekçe *";
+}
+document.querySelectorAll("#rev-kind-group .verdict-btn").forEach((b) => {
+  b.onclick = () => setVerdictKind(b.dataset.kind);
+});
+
+document.querySelectorAll("#rev-rubric .rubric-box").forEach((box) => {
+  const axis = box.dataset.axis;
+  box.querySelectorAll("button[data-v]").forEach((btn) => {
+    btn.onclick = () => {
+      const val = Number(btn.dataset.v);
+      rubricState[axis] = rubricState[axis] === val ? 0 : val;
+      box.querySelectorAll("button[data-v]").forEach((x) => x.classList.toggle("on", Number(x.dataset.v) <= rubricState[axis] && rubricState[axis] > 0));
+    };
+  });
+});
+
+function resetRubricUI() {
+  rubricState.accuracy = 0; rubricState.clarity = 0; rubricState.practical = 0;
+  document.querySelectorAll("#rev-rubric button[data-v]").forEach((x) => x.classList.remove("on"));
+}
+
+document.querySelectorAll("#rev-filter-chips .rev-fchip").forEach((b) => {
+  b.onclick = () => {
+    revFilterMode = b.dataset.rfilt;
+    document.querySelectorAll("#rev-filter-chips .rev-fchip").forEach((x) => x.classList.toggle("on", x === b));
+    renderReviewCatalog();
+  };
+});
+
+async function loadCurriculumForReview() {
+  if (!curCache) {
+    try {
+      const res = await fetch("/api/expert/curriculum", { headers: hdrs() });
+      if (res.ok) curCache = await res.json();
+    } catch {}
+  }
+  flatLessons = [];
+  if (curCache?.modules) {
+    curCache.modules.forEach((m) => {
+      (m.lessons || []).forEach((l) => flatLessons.push({ lesson: l, module: m }));
+    });
+  }
+  renderReviewCatalog();
+  updateReviewProgress();
+  if (!$("rev-target-id").value && flatLessons.length) {
+    selectLessonForReview(flatLessons[0].lesson, flatLessons[0].module, false);
+  }
+}
+
+function updateReviewProgress() {
+  const totalLessons = flatLessons.length;
+  const reviewedIds = new Set(myReviewsCache.filter((r) => r.target_type === "lesson").map((r) => r.target_id));
+  const doneCount = flatLessons.filter((x) => reviewedIds.has(x.lesson.id)).length;
+  const pct = totalLessons ? Math.round((doneCount / totalLessons) * 100) : 0;
+  $("rev-prog-text").textContent = `İncelenen: ${doneCount} / ${totalLessons} ders`;
+  $("rev-prog-pct").textContent = `${pct}%`;
+  $("rev-prog-fill").style.width = `${pct}%`;
+  const pend = myReviewsCache.filter((r) => r.status === "pending").length;
+  const edit = myReviewsCache.filter((r) => r.status === "approved_for_edit").length;
+  const app = myReviewsCache.filter((r) => r.status === "applied").length;
+  $("rev-stat-pills").innerHTML = `
+    <span class="exp-status st-pending">Onay bekliyor: ${pend}</span>
+    <span class="exp-status st-approved_for_edit">Düzenlemeye alındı: ${edit}</span>
+    <span class="exp-status st-applied">Uygulanan: ${app}</span>`;
+}
+
+async function fetchLessonSections(lesson) {
+  if (lessonPreviewCache.has(lesson.id)) return lessonPreviewCache.get(lesson.id);
+  const secs = [];
+  const isBase = /^[a-f0-9]{12}$/i.test(lesson.id);
+  if (isBase) {
+    try {
+      const html = await fetch(`/projeler/autilearn/moduller/ders/${encodeURIComponent(lesson.id)}/`).then((r) => (r.ok ? r.text() : ""));
+      if (html) {
+        const doc = new DOMParser().parseFromString(html, "text/html");
+        const art = doc.querySelector("article.l-main");
+        if (art) {
+          const kisaca = art.querySelector("section.kisaca");
+          if (kisaca) {
+            const items = [...kisaca.querySelectorAll("li")].map((li) => li.textContent.trim()).filter(Boolean);
+            if (items.length) secs.push({ key: "kisaca", label: "Kısaca özeti", bullets: items });
+          }
+          const intro = [...art.querySelectorAll(".lesson-intro p")].map((p) => p.textContent.trim()).filter(Boolean);
+          if (intro.length) secs.push({ key: "body", label: "Ana metin", paras: intro });
+          art.querySelectorAll("aside.callout").forEach((c) => {
+            const title = c.querySelector("b")?.textContent.trim() || c.querySelector(".tag")?.textContent.trim() || "Bilimsel not";
+            const txt = [...c.querySelectorAll("p")].map((p) => p.textContent.trim()).filter(Boolean);
+            if (txt.length) secs.push({ key: "science", label: title, paras: txt });
+          });
+          art.querySelectorAll(".lesson-secs .sec").forEach((s) => {
+            const h3 = s.querySelector("h3")?.textContent.trim() || "Bölüm";
+            const key = s.classList.contains("sec-evde") ? "evde" : s.classList.contains("sec-hata") ? "hata" : s.classList.contains("sec-uzman") ? "uzman" : "body";
+            const paras = [...s.querySelectorAll("p, li")].map((x) => x.textContent.trim()).filter(Boolean);
+            if (paras.length) secs.push({ key, label: h3, paras });
+          });
+          const chk = [...art.querySelectorAll(".checklist label span")].map((x) => x.textContent.trim()).filter(Boolean);
+          if (chk.length) secs.push({ key: "checklist", label: "Kontrol listesi", bullets: chk });
+          const refs = [...art.querySelectorAll(".refs li")].map((x) => x.textContent.trim()).filter(Boolean);
+          if (refs.length) secs.push({ key: "refs", label: "Bilimsel kaynaklar", bullets: refs });
+        }
+      }
+    } catch {}
+  } else if (lesson.body_md) {
+    secs.push({ key: "body", label: "Ders metni", paras: lesson.body_md.split(/\n+/).map((s) => s.trim()).filter(Boolean) });
+    if (lesson.checklist?.length) secs.push({ key: "checklist", label: "Kontrol listesi", bullets: lesson.checklist });
+  }
+  lessonPreviewCache.set(lesson.id, secs);
+  return secs;
+}
+
+function quoteSectionIntoForm(secKey, textSnippet) {
+  $("rev-section").value = secKey || "all";
+  setVerdictKind("revision");
+  if (textSnippet) $("rev-excerpt").value = textSnippet.slice(0, 320);
+  $("rev-form").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  $("rev-comment").focus();
+}
+
+async function selectLessonForReview(lesson, mod, scrollToReader = true) {
+  $("rev-target-type").value = "lesson";
+  $("rev-target-id").value = lesson.id;
+  $("rev-target-title").value = lesson.title;
+  $("rev-module-id").value = mod.id;
+  $("rev-module-title").value = mod.title;
+  $("rev-target-label").textContent = `Ders: ${lesson.title}`;
+  $("rev-target-sub").textContent = `${mod.title} · ${lesson.minutes} dk`;
+  $("rev-section").value = "all";
+  $("rev-excerpt").value = "";
+  $("rev-suggested").value = "";
+
+  document.querySelectorAll("#rev-catalog button.les-nav-btn").forEach((b) => b.classList.toggle("is-picked", b.dataset.lid === lesson.id));
+
+  const idx = flatLessons.findIndex((x) => x.lesson.id === lesson.id);
+  $("rev-reader-crumb").textContent = `Aşama ${mod.phase} · ${mod.title} · ${lesson.minutes} dk`;
+  $("rev-reader-title").textContent = lesson.title;
+  const actions = $("rev-reader-actions");
+  actions.hidden = false;
+  $("rev-prev-les").disabled = idx <= 0;
+  $("rev-next-les").disabled = idx < 0 || idx >= flatLessons.length - 1;
+  $("rev-prev-les").onclick = () => { if (idx > 0) selectLessonForReview(flatLessons[idx - 1].lesson, flatLessons[idx - 1].module, false); };
+  $("rev-next-les").onclick = () => { if (idx >= 0 && idx < flatLessons.length - 1) selectLessonForReview(flatLessons[idx + 1].lesson, flatLessons[idx + 1].module, false); };
+  const isBase = /^[a-f0-9]{12}$/i.test(lesson.id);
+  $("rev-open-full").hidden = !isBase;
+  if (isBase) $("rev-open-full").href = `/projeler/autilearn/moduller/ders/${encodeURIComponent(lesson.id)}/`;
+
+  const body = $("rev-reader-body");
+  body.innerHTML = `<p class="hint">Ders içeriği yükleniyor…</p>`;
+  const secs = await fetchLessonSections(lesson);
+  if ($("rev-target-id").value !== lesson.id) return;
+  if (!secs.length) {
+    body.innerHTML = `<p class="hint">Bu ders için metin önizlemesi bulunamadı; yine de aşağıdan değerlendirme gönderebilirsiniz.</p>`;
+  } else {
+    body.replaceChildren();
+    secs.forEach((sec) => {
+      const card = document.createElement("div");
+      card.className = "rev-sec-card";
+      const snippet = (sec.paras?.[0] || sec.bullets?.[0] || "");
+      const contentHtml = sec.bullets
+        ? `<ul>${sec.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>`
+        : (sec.paras || []).map((p) => `<p>${esc(p)}</p>`).join("");
+      card.innerHTML = `
+        <div class="rev-sec-head">
+          <span class="rev-sec-tag">${esc(sec.label)}</span>
+          <button type="button" class="exp-mini-btn" data-quote-sec>Bu bölüme yorum yap ↓</button>
+        </div>
+        ${contentHtml}`;
+      card.querySelector("[data-quote-sec]").onclick = () => quoteSectionIntoForm(sec.key, snippet);
+      body.appendChild(card);
+    });
+  }
+  if (scrollToReader) $("rev-reader-card").scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function selectModuleForReview(mod) {
+  $("rev-target-type").value = "module";
+  $("rev-target-id").value = mod.id;
+  $("rev-target-title").value = mod.title;
+  $("rev-module-id").value = mod.id;
+  $("rev-module-title").value = mod.title;
+  $("rev-target-label").textContent = `Modül: ${mod.title}`;
+  $("rev-target-sub").textContent = `Aşama ${mod.phase} · ${(mod.lessons || []).length} ders`;
+  $("rev-section").value = "all";
+  $("rev-reader-crumb").textContent = `Modül değerlendirmesi · Aşama ${mod.phase}`;
+  $("rev-reader-title").textContent = mod.title;
+  $("rev-reader-actions").hidden = true;
+  document.querySelectorAll("#rev-catalog button.les-nav-btn").forEach((b) => b.classList.remove("is-picked"));
+  const body = $("rev-reader-body");
+  body.innerHTML = `
+    <div class="rev-sec-card">
+      <div class="rev-sec-head"><span class="rev-sec-tag">Modül özeti</span></div>
+      <p>${esc(mod.summary || "Özet girilmemiş.")}</p>
+      <p class="hint" style="margin-top:8px">Bu modülde <b>${(mod.lessons || []).length} ders</b> yer alıyor:</p>
+      <ul>${(mod.lessons || []).map((l) => `<li>${esc(l.title)} (${l.minutes} dk)</li>`).join("")}</ul>
+    </div>`;
+  $("rev-comment").focus();
+}
+
+function renderReviewCatalog() {
+  const box = $("rev-catalog");
+  if (!curCache || !curCache.modules) { box.innerHTML = `<p class="hint">Müfredat yüklenemedi.</p>`; return; }
+  const q = ($("rev-search").value || "").trim().toLocaleLowerCase("tr");
+  const ph = $("rev-phase").value;
+  const reviewedLessonIds = new Set(myReviewsCache.filter((r) => r.target_type === "lesson").map((r) => r.target_id));
+  const activeId = $("rev-target-id").value;
+
+  const mods = curCache.modules.filter((m) => {
+    if (ph && String(m.phase) !== ph) return false;
+    const modMatchesQ = !q || (m.title || "").toLocaleLowerCase("tr").includes(q);
+    const matchingLes = (m.lessons || []).filter((l) => {
+      const qOk = modMatchesQ || (l.title || "").toLocaleLowerCase("tr").includes(q);
+      if (!qOk) return false;
+      if (revFilterMode === "unreviewed") return !reviewedLessonIds.has(l.id);
+      if (revFilterMode === "reviewed") return reviewedLessonIds.has(l.id);
+      return true;
+    });
+    return matchingLes.length > 0;
+  });
+
+  if (!mods.length) { box.innerHTML = `<p class="hint">Bu filtrede modül veya ders bulunamadı.</p>`; return; }
+  box.replaceChildren();
+  mods.forEach((m, mi) => {
+    const modMatchesQ = !q || (m.title || "").toLocaleLowerCase("tr").includes(q);
+    const matchingLessons = (m.lessons || []).filter((l) => {
+      const qOk = modMatchesQ || (l.title || "").toLocaleLowerCase("tr").includes(q);
+      if (!qOk) return false;
+      if (revFilterMode === "unreviewed") return !reviewedLessonIds.has(l.id);
+      if (revFilterMode === "reviewed") return reviewedLessonIds.has(l.id);
+      return true;
+    });
+    const revInMod = (m.lessons || []).filter((l) => reviewedLessonIds.has(l.id)).length;
+    const det = document.createElement("details");
+    det.className = "exp-mod-acc";
+    if (Boolean(q) || mi === 0 || matchingLessons.some((l) => l.id === activeId)) det.open = true;
+    det.innerHTML = `
+      <summary>
+        <div>
+          <span class="exp-mod-acc-title">${esc(m.title)}</span>
+          <span class="exp-mod-acc-meta">Aşama ${m.phase} · ${matchingLessons.length} ders${revInMod ? ` · ✓ ${revInMod} incelendi` : ""}</span>
+        </div>
+        <button type="button" class="exp-mini-btn" data-rev-mod style="flex:none">Modül</button>
+      </summary>
+      <ul class="exp-mod-lessons"></ul>`;
+    det.querySelector("[data-rev-mod]").onclick = (e) => { e.preventDefault(); e.stopPropagation(); selectModuleForReview(m); };
+    const ul = det.querySelector(".exp-mod-lessons");
+    matchingLessons.forEach((l) => {
+      const li = document.createElement("li");
+      const isRev = reviewedLessonIds.has(l.id);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "les-nav-btn" + (l.id === activeId ? " is-picked" : "");
+      btn.dataset.lid = l.id;
+      btn.innerHTML = `<span>${esc(l.title)}</span>${isRev ? `<span class="les-rev-dot">✓</span>` : `<span class="hint">${l.minutes}d</span>`}`;
+      btn.onclick = () => selectLessonForReview(l, m, false);
+      li.appendChild(btn);
+      ul.appendChild(li);
+    });
+    box.appendChild(det);
+  });
+}
+
+$("rev-search").oninput = renderReviewCatalog;
+$("rev-phase").onchange = renderReviewCatalog;
+
+async function submitReviewForm(advanceNext = false) {
+  const msg = $("rev-msg");
+  msg.style.color = "var(--teal)";
+  msg.textContent = "Gönderiliyor…";
+  const body = {
+    target_type: $("rev-target-type").value,
+    target_id: $("rev-target-id").value,
+    target_title: $("rev-target-title").value,
+    module_id: $("rev-module-id").value,
+    module_title: $("rev-module-title").value,
+    section: $("rev-section").value,
+    kind: $("rev-kind").value,
+    rubric: { ...rubricState },
+    excerpt: $("rev-excerpt").value,
+    suggested_text: $("rev-suggested").value,
+    comment: $("rev-comment").value,
+    reference: $("rev-ref").value,
+  };
+  try {
+    const res = await fetch("/api/expert/reviews", { method: "POST", headers: hdrs(true), body: JSON.stringify(body) });
+    const j = await res.json().catch(() => ({}));
+    if (!res.ok || !j.success) throw new Error(j.error || "Gönderilemedi.");
+    msg.textContent = "Değerlendirmeniz yönetici incelemesine iletildi ✓";
+    $("rev-comment").value = "";
+    $("rev-excerpt").value = "";
+    $("rev-suggested").value = "";
+    $("rev-ref").value = "";
+    $("rev-section").value = "all";
+    resetRubricUI();
+    await loadMyReviewsAndProposals();
+    if (advanceNext && body.target_type === "lesson") {
+      const idx = flatLessons.findIndex((x) => x.lesson.id === body.target_id);
+      if (idx >= 0 && idx < flatLessons.length - 1) {
+        selectLessonForReview(flatLessons[idx + 1].lesson, flatLessons[idx + 1].module, true);
+      }
+    }
+  } catch (e) {
+    msg.style.color = "var(--rose)";
+    msg.textContent = e.message;
+  }
+}
+
+$("rev-form").onsubmit = (ev) => { ev.preventDefault(); submitReviewForm(false); };
+$("rev-submit-next").onclick = () => submitReviewForm(true);
+
+function addProposalLessonRow(prefill = {}) {
+  const list = $("prop-lessons");
+  const idx = list.children.length + 1;
+  const card = document.createElement("div");
+  card.className = "exp-lesson-card";
+  card.innerHTML = `
+    <div class="exp-lesson-card-head">
+      <b>Ders ${idx}</b>
+      <button type="button" class="exp-mini-btn" data-rm-les>Kaldır</button>
+    </div>
+    <div class="row2">
+      <div class="field"><label>Ders başlığı *</label><input type="text" data-f="title" maxlength="180" value="${esc(prefill.title || "")}" placeholder="örn. Kardeşlerle yapılandırılmış 10 dakikalık oyun"></div>
+      <div class="row2">
+        <div class="field"><label>Süre (dk)</label><input type="number" data-f="minutes" min="2" max="60" value="${Number(prefill.minutes || 6)}"></div>
+        <div class="field"><label>Tür</label><select data-f="type"><option value="text">Metin</option><option value="activity">Ev etkinliği</option><option value="video">Video</option><option value="document">Döküman</option></select></div>
+      </div>
+    </div>
+    <div class="field"><label>Ders içeriği / klinik yönerge (Markdown)</label><textarea data-f="body_md" style="min-height:110px" placeholder="Aileler için sade anlatım, evde uygulama adımları, sık yapılan hatalar…">${esc(prefill.body_md || "")}</textarea></div>
+    <div class="field" style="margin-bottom:0"><label>Ev kontrol listesi (her satıra bir madde, isteğe bağlı)</label><textarea data-f="checklist" style="min-height:66px" placeholder="Bugün 10 dakika birlikte oyun denedim&#10;Sıra alma ipucu verdim">${esc((prefill.checklist || []).join("\n"))}</textarea></div>`;
+  card.querySelector("[data-rm-les]").onclick = () => {
+    if (list.children.length <= 1) return;
+    card.remove();
+    [...list.children].forEach((el, i) => { const b = el.querySelector(".exp-lesson-card-head b"); if (b) b.textContent = `Ders ${i + 1}`; });
+  };
+  list.appendChild(card);
+}
+function ensureStarterLessonRow() {
+  if (!$("prop-lessons").children.length) addProposalLessonRow();
+}
+$("prop-add-lesson").onclick = () => addProposalLessonRow();
+
+$("prop-form").onsubmit = async (ev) => {
+  ev.preventDefault();
+  const msg = $("prop-msg");
+  msg.style.color = "var(--teal)";
+  msg.textContent = "Yönetici onayına gönderiliyor…";
+  const lessons = [...$("prop-lessons").children].map((card) => ({
+    title: card.querySelector('[data-f="title"]').value.trim(),
+    minutes: Number(card.querySelector('[data-f="minutes"]').value || 6),
+    type: card.querySelector('[data-f="type"]').value,
+    body_md: card.querySelector('[data-f="body_md"]').value.trim(),
+    checklist: card.querySelector('[data-f="checklist"]').value.split("\n").map((s) => s.trim()).filter(Boolean),
+  })).filter((l) => l.title);
+  const ages = [...document.querySelectorAll("#prop-ages input:checked")].map((x) => x.value);
+  const levels = [...document.querySelectorAll("#prop-levels input:checked")].map((x) => Number(x.value));
+  const body = {
+    title: $("prop-title").value.trim(),
+    phase: Number($("prop-phase").value),
+    domain: $("prop-domain").value,
+    summary: $("prop-summary").value.trim(),
+    rationale: $("prop-rationale").value.trim(),
+    age_bands: ages,
+    levels,
+    lessons,
+  };
+  try {
+    const res = await fetch("/api/expert/module-proposals", { method: "POST", headers: hdrs(true), body: JSON.stringify(body) });
+    const j = await res.json().catch(() => ({}));
+    if (!res.ok || !j.success) throw new Error(j.error || "Gönderilemedi.");
+    msg.textContent = "Yeni modül öneriniz yönetici onayına sunuldu ✓ Onaylandıktan sonra yayına alınacaktır.";
+    $("prop-form").reset();
+    $("prop-lessons").replaceChildren();
+    addProposalLessonRow();
+    loadMyReviewsAndProposals();
+  } catch (e) {
+    msg.style.color = "var(--rose)";
+    msg.textContent = e.message;
+  }
+};
+
+async function loadMyReviewsAndProposals() {
+  try {
+    const res = await fetch("/api/expert/reviews", { headers: hdrs() });
+    if (!res.ok) return;
+    const j = await res.json();
+    myReviewsCache = j.reviews || [];
+    updateReviewProgress();
+    if (curCache) renderReviewCatalog();
+
+    const revBox = $("rev-mine");
+    if (!myReviewsCache.length) {
+      revBox.innerHTML = `<p class="hint">Henüz gönderilmiş değerlendirme yok.</p>`;
+    } else {
+      revBox.replaceChildren();
+      myReviewsCache.forEach((r) => {
+        const div = document.createElement("div");
+        div.className = "exp-history-item";
+        const rubParts = [];
+        if (r.rubric?.accuracy) rubParts.push(`Bilimsel ${r.rubric.accuracy}/5`);
+        if (r.rubric?.clarity) rubParts.push(`Anlaşılırlık ${r.rubric.clarity}/5`);
+        if (r.rubric?.practical) rubParts.push(`Uygulanabilirlik ${r.rubric.practical}/5`);
+        div.innerHTML = `
+          <div class="exp-history-head">
+            <b>${esc(r.target_title)}</b>
+            <span class="exp-status st-${esc(r.status)}">${esc(REV_ST_LABEL[r.status] || r.status)}</span>
+          </div>
+          <div class="hint">${esc(REV_KIND_LABEL[r.kind] || r.kind)}${r.section && r.section !== "all" ? ` · ${esc(REV_SECTION_LABEL[r.section] || r.section)}` : ""}${rubParts.length ? ` · ${rubParts.join(" · ")}` : (r.rating ? ` · ${r.rating}/5` : "")} · ${new Date((r.created_at || 0) * 1000).toLocaleDateString("tr-TR")}</div>
+          ${r.excerpt ? `<p class="hint" style="margin:6px 0 0;font-style:italic">“${esc(r.excerpt)}”</p>` : ""}
+          ${r.suggested_text ? `<p style="margin:6px 0 0;font-size:14px"><b>Önerilen ifade:</b> ${esc(r.suggested_text)}</p>` : ""}
+          <p style="margin:6px 0 0;font-size:14.5px">${esc(r.comment)}</p>
+          ${r.reference ? `<div class="hint" style="margin-top:4px"><b>Kaynak:</b> ${esc(r.reference)}</div>` : ""}
+          ${r.admin_note ? `<div class="notice ok" style="margin-top:8px;padding:8px 12px;font-size:13.5px"><b>Yönetici notu:</b> ${esc(r.admin_note)}</div>` : ""}
+          ${r.status === "pending" ? `<div style="margin-top:8px"><button type="button" class="exp-mini-btn" data-del-rev>Değerlendirmeyi geri çek</button></div>` : ""}`;
+        const delBtn = div.querySelector("[data-del-rev]");
+        if (delBtn) delBtn.onclick = async () => {
+          if (!confirm("Bu değerlendirmeyi geri çekmek istediğinize emin misiniz?")) return;
+          await fetch(`/api/expert/reviews/${encodeURIComponent(r.id)}`, { method: "DELETE", headers: hdrs() });
+          loadMyReviewsAndProposals();
+        };
+        revBox.appendChild(div);
+      });
+    }
+    const propBox = $("prop-mine");
+    if (!j.proposals?.length) {
+      propBox.innerHTML = `<p class="hint">Henüz önerilmiş yeni modül yok.</p>`;
+    } else {
+      propBox.replaceChildren();
+      j.proposals.forEach((p) => {
+        const div = document.createElement("div");
+        div.className = "exp-history-item";
+        div.innerHTML = `
+          <div class="exp-history-head">
+            <b>${esc(p.title)}</b>
+            <span class="exp-status st-${esc(p.status)}">${esc(PROP_ST_LABEL[p.status] || p.status)}</span>
+          </div>
+          <div class="hint">Aşama ${p.phase} · ${(p.lessons || []).length} ders · ${new Date((p.created_at || 0) * 1000).toLocaleDateString("tr-TR")}</div>
+          <p style="margin:6px 0 0;font-size:14.5px">${esc(p.summary)}</p>
+          ${p.admin_note ? `<div class="notice ok" style="margin-top:8px;padding:8px 12px;font-size:13.5px"><b>Yönetici notu:</b> ${esc(p.admin_note)}</div>` : ""}
+          ${p.status === "pending" ? `<div style="margin-top:10px"><button type="button" class="exp-mini-btn" data-del-prop>Öneriyi geri çek</button></div>` : ""}`;
+        const delBtn = div.querySelector("[data-del-prop]");
+        if (delBtn) delBtn.onclick = async () => {
+          if (!confirm("Bu modül önerisini geri çekmek istediğinize emin misiniz?")) return;
+          await fetch(`/api/expert/module-proposals/${encodeURIComponent(p.id)}`, { method: "DELETE", headers: hdrs() });
+          loadMyReviewsAndProposals();
+        };
+        propBox.appendChild(div);
+      });
+    }
+  } catch {}
+}
+
+function show(n) {
+  step = n;
+  panels.forEach((p, i) => p.classList.toggle("on", i === n));
+  steps.forEach((s, i) => { s.classList.toggle("on", i === n); s.classList.toggle("done", i < n); });
+  $("prev").style.visibility = n ? "visible" : "hidden";
+  $("next").textContent = n === 3 ? "Katkıyı gönder" : "Devam →";
+  $("err").textContent = "";
+}
+function stepError() {
+  const v = (n) => form.elements[n].value;
+  if (step === 0) { if (v("age_years") === "") return "Yaş giriniz."; if (!form.querySelector("[name=sex]:checked")) return "Cinsiyet seçiniz."; }
+  if (step === 1) { if (!form.querySelector("[name=diagnosis]:checked")) return "Tanı etiketi seçiniz."; if (!v("instrument")) return "Tanı aracını seçiniz."; }
+  return "";
+}
+$("prev").onclick = () => show(step - 1);
+$("next").onclick = () => {
+  const e = stepError();
+  if (e) { alert(e); return; }
+  step < 3 ? show(step + 1) : send();
+};
+
+const image = $("image");
+const video = $("video");
+let imgObjUrl = null, vidObjUrl = null;
+const fmtMB = (b) => b >= 1048576 ? (b / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(b / 1024)) + " KB";
+
+image.onchange = () => {
+  const f = image.files[0];
+  $("dropname").textContent = f ? f.name : "Fotoğraf seçin veya sürükleyin";
+  if (imgObjUrl) { URL.revokeObjectURL(imgObjUrl); imgObjUrl = null; }
+  if (f) {
+    imgObjUrl = URL.createObjectURL(f);
+    $("img-preview").src = imgObjUrl;
+    $("img-meta").textContent = `${f.name} · ${fmtMB(f.size)}`;
+    $("img-preview-box").hidden = false;
+  } else {
+    $("img-preview-box").hidden = true;
+  }
+};
+$("clear-img").onclick = () => { image.value = ""; image.onchange(); };
+
+video.onchange = () => {
+  const f = video.files[0];
+  $("dropvideo-name").textContent = f ? f.name : "Video seçin veya sürükleyin";
+  if (vidObjUrl) { URL.revokeObjectURL(vidObjUrl); vidObjUrl = null; }
+  if (f) {
+    vidObjUrl = URL.createObjectURL(f);
+    const vp = $("vid-preview");
+    vp.src = vidObjUrl;
+    vp.onloadedmetadata = () => {
+      const dur = Number.isFinite(vp.duration) ? vp.duration.toFixed(1) + " sn" : "?";
+      $("vid-meta").textContent = `${f.name} · ${dur} · ${fmtMB(f.size)}`;
+    };
+    $("vid-meta").textContent = `${f.name} · ${fmtMB(f.size)}`;
+    $("vid-preview-box").hidden = false;
+  } else {
+    $("vid-preview").removeAttribute("src");
+    $("vid-preview-box").hidden = true;
+  }
+};
+$("clear-vid").onclick = () => { video.value = ""; video.onchange(); };
+
+function bindDrop(zone, input) {
+  ["dragover", "dragenter"].forEach((ev) => zone.addEventListener(ev, (e) => { e.preventDefault(); zone.classList.add("over"); }));
+  ["dragleave", "drop"].forEach((ev) => zone.addEventListener(ev, () => zone.classList.remove("over")));
+  zone.addEventListener("drop", (e) => { e.preventDefault(); if (e.dataTransfer.files.length) { input.files = e.dataTransfer.files; input.onchange(); } });
+}
+bindDrop($("drop"), image);
+bindDrop($("drop-video"), video);
+
+async function send() {
+  $("err").textContent = "";
+  if (!$("consent").checked) { $("err").textContent = "Beyanı onaylamalısınız."; return; }
+  const fd = new FormData(form);
+  fd.delete("image");
+  fd.delete("video");
+  if (image.files[0]) fd.append("image", image.files[0]);
+  if (video.files[0]) fd.append("video", video.files[0]);
+  const answered = AQ.map((_, i) => form.querySelector(`[name=q${i}]:checked`));
+  const n = answered.filter(Boolean).length;
+  [...fd.keys()].filter((k) => /^q\d+$/.test(k)).forEach((k) => fd.delete(k));
+  if (n && n < 10) { $("err").textContent = "AQ-10: ya tüm maddeleri yanıtlayın ya da hiçbirini."; return; }
+  if (n === 10) answered.forEach((el, i) => fd.append(`a${i + 1}`, (el.value === "yes") === (AQ[i][1] === "yes") ? 1 : 0));
+  fd.append("consent", "1");
+  $("next").disabled = true;
+  $("next").textContent = video.files[0] ? "Video analiz ediliyor…" : (image.files[0] ? "Fotoğraf analiz ediliyor…" : "Gönderiliyor…");
+  window.__AUTILEARN_EXTRACT_PROGRESS = (msg) => { $("next").textContent = msg; };
+  try {
+    const res = await fetch("/api/expert/contribute", { method: "POST", headers: { "X-Access-Code": accessCode }, body: fd });
+    const data = await res.json();
+    if (!data.success) throw new Error(data.error);
+    lastId = data.id; renderStats(data.stats);
+    $("receipt-id").textContent = data.id;
+    const notes = [];
+    if (data.image_summary) {
+      notes.push(data.image_summary.face_found
+        ? `Fotoğraf cihaz içinde ${data.image_summary.embedding_dim} boyutlu vektöre dönüştürüldü ve atıldı.`
+        : "Fotoğraftan genel görüntü vektörü çıkarıldı ve fotoğraf atıldı.");
+    }
+    if (data.video_summary) {
+      const vs = data.video_summary;
+      notes.push(`Video (${vs.duration_sec} sn · ${vs.frames_sampled} kare) cihaz içinde 512 boyutlu ortalama vektöre ve 6 sınıf duygu profiline (baskın: ${vs.dominant_emotion}) dönüştürüldü ve video atıldı.`);
+    }
+    $("receipt-note").textContent = notes.length ? notes.join(" ") : "Fotoğraf veya video eklenmedi; yalnızca klinik veriler kaydedildi.";
+    $("tab-entry").hidden = true; $("receipt").hidden = false;
+  } catch (e) { $("err").textContent = e.message; }
+  window.__AUTILEARN_EXTRACT_PROGRESS = null;
+  $("next").disabled = false; $("next").textContent = "Katkıyı gönder";
+}
+$("again").onclick = () => {
+  form.reset();
+  image.onchange();
+  video.onchange();
+  $("receipt").hidden = true;
+  $("tab-entry").hidden = false;
+  show(0);
+};
+$("withdraw").onclick = async () => {
+  if (!confirm("Bu kayıt kalıcı olarak silinsin mi?")) return;
+  const fd = new FormData(); fd.append("id", lastId);
+  const res = await fetch("/api/expert/delete", { method: "POST", headers: { "X-Access-Code": accessCode }, body: fd });
+  if (res.ok) { renderStats((await res.json()).stats); $("receipt-note").textContent = "Kayıt silindi."; $("withdraw").hidden = true; }
+};
+$("export").onclick = async () => {
+  const res = await fetch("/api/expert/export.csv", { method: "POST", headers: { "X-Access-Code": accessCode } });
+  const url = URL.createObjectURL(await res.blob());
+  Object.assign(document.createElement("a"), { href: url, download: "expert_contributions.csv" }).click();
+};
+show(0);
+</script>
+
+<script src="/projeler/autilearn/static/ui.js?v=20261208d" defer></script>
+
+</body>
+</html>

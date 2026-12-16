@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 256">
+  <title>Spektra — Açık Zemin Tam Logo</title>
+  <g transform="translate(8 16) scale(3.5)">
+    <path d="M32 3c14 0 29 8 29 28 0 21-14 30-29 30S3 52 3 32C3 12 18 3 32 3z" fill="#1d5a55"/>
+    <path d="M32 32c-4-6-8-9-12-9a9 9 0 1 0 0 18c4 0 8-3 12-9zm0 0c4 6 8 9 12 9a9 9 0 1 0 0-18c-4 0-8 3-12 9z" fill="none" stroke="#fffaf0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>
+    <circle cx="44" cy="32" r="4.6" fill="#e8894a"/>
+    <circle cx="32" cy="12.5" r="2.6" fill="#d3e3cf"/>
+  </g>
+  <text x="268" y="150" font-family="'Bricolage Grotesque', -apple-system, system-ui, sans-serif" font-size="112" font-weight="800" letter-spacing="-3" fill="#172320">Spektra</text>
+  <text x="272" y="200" font-family="'SF Pro Text', 'Figtree', -apple-system, system-ui, sans-serif" font-size="29" font-weight="500" letter-spacing="0.1" fill="#4F6964">Erken fark etmek, birlikte öğrenmek</text>
+</svg>

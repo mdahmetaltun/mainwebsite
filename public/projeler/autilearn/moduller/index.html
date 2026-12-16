@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <script src="/projeler/autilearn/static/standalone-runtime.js?v=20261209e"></script>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Eğitim modülleri — Spektra</title>
+    <meta name="description" content="Spektra: Otizm tarama desteği, aile eğitim yol haritası ve kimliksiz uzman araştırma prototipi. Tıbbi tanı aracı değildir.">
+    <meta name="theme-color" content="#1d5a55">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Spektra · Otizm Tarama &amp; Aile Eğitim Portalı">
+    <meta property="og:description" content="AQ-10 tarama desteği, kişiselleştirilmiş aile eğitim yol haritası ve kimliksiz uzman araştırma alanı.">
+    <link rel="manifest" href="/projeler/autilearn/static/manifest.webmanifest">
+    <link rel="icon" href="/projeler/autilearn/static/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/projeler/autilearn/static/logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/projeler/autilearn/static/style.css?v=20261209c">
+    <link rel="stylesheet" href="/projeler/autilearn/static/sitenav.css?v=20261209c">
+<script>
+      /* Sakin mod, ilk boyamadan önce uygulanır: kayıtlı tercih, yoksa işletim sistemi "hareketi azalt" ayarı */
+      (function () {
+        var v = null; try { v = localStorage.getItem('calm'); } catch (e) {}
+        var on = v === null ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : v === '1';
+        document.documentElement.dataset.calm = on ? '1' : '0';
+      })();
+    </script>
+    <link rel="stylesheet" href="/projeler/autilearn/static/portal.css?v=20261208d">
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script><link rel="stylesheet" href="/projeler/autilearn/static/catalog.css?v=20261208b">
+</head>
+<body>
+<div class="wrap">
+    
+<header class="site-nav" id="siteNav">
+    <a class="logo" href="/projeler/autilearn/"><img src="/projeler/autilearn/static/logo.svg" alt="" width="42" height="42">Spektra</a>
+    <nav class="nav-links" id="siteMenu" aria-label="Ana gezinme">
+        <a href="/projeler/autilearn/screen/">Tarama</a>
+        <a href="/projeler/autilearn/learn/">Eğitim</a>
+        <a href="/projeler/autilearn/moduller/">Modüller</a>
+        <a href="/projeler/autilearn/uzmanlar/">Uzmanlar</a>
+        <a href="/projeler/autilearn/research/">Araştırma</a>
+        <span class="nav-ink" aria-hidden="true"></span>
+    </nav>
+    
+    <a class="login-pill" href="/projeler/autilearn/giris/">Giriş</a>
+    
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="siteMenu" aria-label="Menüyü aç"><i></i><i></i></button>
+</header>
+    
+<main class="portal catalog">
+    <div class="scroll-bar" aria-hidden="true"></div>
+<div class="code-banner" id="newCodeBanner" hidden role="status">
+    <b>Hesabınız ve ilk çocuk kaydınız hazır.</b> Yedek kodunuz: <output id="newCodeValue"></output> <small>(Google hesabınıza bağlı; yine de bir yere not edin.)</small>
+    <button class="chip" id="newCodeClose" type="button">Tamam</button>
+</div>
+<div class="tools">
+    
+    
+    <button class="chip" id="calmToggle" type="button" aria-pressed="false" title="Animasyonları kapatır, ekranı sadeleştirir"><i data-lucide="leaf"></i><span>Sakin mod</span></button>
+</div>
+
+    <header class="catalog-intro">
+        <div>
+            <h1 class="reveal">Eğitim modülleri</h1>
+            <p class="reveal">Aileler için hazırlanan dersleri hesap oluşturmadan inceleyin. Konuya göre arayın veya aşamalara göz atın.</p>
+        </div>
+        <div class="catalog-totals reveal" aria-label="Gösterilen içerik">
+            <span><b>16</b> modül</span>
+            <span><b>105</b> ders</span>
+        </div>
+    </header>
+    <p class="catalog-notice"><b>İçerik hakkında:</b> Önizleme olarak işaretlenen dersler henüz uzman onayından geçmemiştir. İçerikler genel bilgilendirme amaçlıdır; tanı veya tedavinin yerine geçmez.</p>
+    <form class="catalog-search" action="/projeler/autilearn/moduller/" method="get" role="search">
+        <label for="catalog-query">Modül veya ders ara</label>
+        <div><input id="catalog-query" name="q" value="" maxlength="160" placeholder="Örneğin iletişim" type="search">
+            <button type="submit">Ara</button></div>
+    </form>
+    
+    
+    <section class="catalog-phase" aria-labelledby="phase-1">
+        <div class="catalog-phase-heading"><h2 id="phase-1">Anlama ve aile iyiliği</h2><span>3 modül</span></div>
+        <div class="catalog-modules">
+        
+            <details class="catalog-module" open>
+                <summary>
+                    <span class="catalog-module-title"><b>Otizmi bilimle anlamak</b><span>Spektrum, sayılar ve destek düzeyleri: temel bilgiler.</span></span>
+                    <span class="catalog-module-meta">4 ders <span aria-hidden="true">+</span></span>
+                </summary>
+                <ul class="catalog-lessons">
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/e46ad798d133/"><span>Spektrum bir çizgi değil, bir profildir<small>Önizleme · uzman onayı yok</small></span><span>6 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/d2ca25a573b6/"><span>Rakamlarla otizm<small>Önizleme · uzman onayı yok</small></span><span>6 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/0a6c83d6898d/"><span>Destek düzeyleri ne anlama gelir?<small>Önizleme · uzman onayı yok</small></span><span>7 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/6b6f37853be5/"><span>Gözlem haftası: çocuğunuzu veriyle tanıyın<small>Önizleme · uzman onayı yok</small></span><span>8 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                </ul>
+            </details>
+        
+            <details class="catalog-module" >
+                <summary>
+                    <span class="catalog-module-title"><b>Aile iyiliği ve destek ağı</b><span>Bakım verenin dayanıklılığı da eğitim planının bir parçasıdır.</span></span>
+                    <span class="catalog-module-meta">7 ders <span aria-hidden="true">+</span></span>
+                </summary>
+                <ul class="catalog-lessons">
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/5abb042a3ff5/"><span>Önce kendi oksijen maskenizi takın<small>Önizleme · uzman onayı yok</small></span><span>6 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/36d59ef1a79e/"><span>Uzman ekibiniz ve rolleri<small>Önizleme · uzman onayı yok</small></span><span>7 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/36f74a820bf8/"><span>Türkiye&#39;de destek yolu: genel harita<small>Önizleme · uzman onayı yok</small></span><span>6 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/7af4d13a2b1a/"><span>Tükenmişliği tanımak<small>Önizleme · uzman onayı yok</small></span><span>6 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/ab1a0ca8acc3/"><span>Mola ve yardım isteme planı<small>Önizleme · uzman onayı yok</small></span><span>5 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/b2bfcc01e16f/"><span>Doğru bilgiyi seçmek: mucize vaatlerine karşı<small>Önizleme · uzman onayı yok</small></span><span>7 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/a73351ab6571/"><span>Belgeler, haklar ve evrak dosyası<small>Önizleme · uzman onayı yok</small></span><span>5 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                </ul>
+            </details>
+        
+            <details class="catalog-module" >
+                <summary>
+                    <span class="catalog-module-title"><b>Tanı sonrası ilk aylar</b><span>Duyguları, aile içi konuşmaları ve kardeşleri bilinçli yönetmek.</span></span>
+                    <span class="catalog-module-meta">4 ders <span aria-hidden="true">+</span></span>
+                </summary>
+                <ul class="catalog-lessons">
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/169b000e03ce/"><span>Tanıyı karşılamak: duygular bir süreçtir<small>Önizleme · uzman onayı yok</small></span><span>6 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/6de278029a36/"><span>Aile içinde konuşmak: eş, büyükanne ve büyükbaba<small>Önizleme · uzman onayı yok</small></span><span>6 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/9897f938e6ed/"><span>Kardeşler: anlatmak ve ortak zaman kurmak<small>Önizleme · uzman onayı yok</small></span><span>6 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/379c3290bf4e/"><span>Çocuğa tanısını anlatmak<small>Önizleme · uzman onayı yok</small></span><span>6 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                </ul>
+            </details>
+        
+        </div>
+    </section>
+    
+    <section class="catalog-phase" aria-labelledby="phase-2">
+        <div class="catalog-phase-heading"><h2 id="phase-2">Ortam ve rutin</h2><span>6 modül</span></div>
+        <div class="catalog-modules">
+        
+            <details class="catalog-module" open>
+                <summary>
+                    <span class="catalog-module-title"><b>Görsel destekler ve rutin</b><span>Günü resim ve sembollerle öngörülebilir kılmak.</span></span>
+                    <span class="catalog-module-meta">6 ders <span aria-hidden="true">+</span></span>
+                </summary>
+                <ul class="catalog-lessons">
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/b28ffc4a4950/"><span>Görsel gün programı hazırlamak<small>Önizleme · uzman onayı yok</small></span><span>8 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/13cd382a057f/"><span>Önce-Sonra panosu<small>Önizleme · uzman onayı yok</small></span><span>6 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/0e560352b151/"><span>Küçük adımlarla rutin kurmak<small>Önizleme · uzman onayı yok</small></span><span>6 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/2e37974a03a7/"><span>Haftalık plan ve rutin kartları<small>Önizleme · uzman onayı yok</small></span><span>6 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/9cbbaeeacd69/"><span>Zamanlayıcılar ve ‘bitti’ kavramı<small>Önizleme · uzman onayı yok</small></span><span>5 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/f9bcf8dbb439/"><span>Günlük rutinlerin görsel adımları: diş, banyo, el yıkama<small>Önizleme · uzman onayı yok</small></span><span>6 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                </ul>
+            </details>
+        
+            <details class="catalog-module" >
+                <summary>
+                    <span class="catalog-module-title"><b>Duyusal dostu ev</b><span>Ev ortamını çocuğun duyusal ihtiyaçlarına göre uyarlamak.</span></span>
+                    <span class="catalog-module-meta">6 ders <span aria-hidden="true">+</span></span>
+                </summary>
+                <ul class="catalog-lessons">
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/ab1f5f580e0a/"><span>Duyusal tetikleyicileri bulmak<small>Önizleme · uzman onayı yok</small></span><span>8 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/5214280a2572/"><span>Sakin köşe kurmak<small>Önizleme · uzman onayı yok</small></span><span>7 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/a2573ae236eb/"><span>Yoğun ortamlara hazırlık<small>Önizleme · uzman onayı yok</small></span><span>7 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/ed5f91b5eae0/"><span>Duyusal profil: arayan mı, kaçınan mı?<small>Önizleme · uzman onayı yok</small></span><span>6 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/10eebd078d68/"><span>Ses, ışık ve kalabalık: pratik uyarlamalar<small>Önizleme · uzman onayı yok</small></span><span>6 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/94d3d96b2541/"><span>Kıyafet, hijyen ve dokular<small>Önizleme · uzman onayı yok</small></span><span>6 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                </ul>
+            </details>
+        
+            <details class="catalog-module" >
+                <summary>
+                    <span class="catalog-module-title"><b>Öngörülebilirlik ve geçişler</b><span>Değişikliklere hazırlanmak ve geçişleri yumuşatmak.</span></span>
+                    <span class="catalog-module-meta">3 ders <span aria-hidden="true">+</span></span>
+                </summary>
+                <ul class="catalog-lessons">
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/d5b09bfee614/"><span>Geçişten önce uyarı vermek<small>Önizleme · uzman onayı yok</small></span><span>7 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/f5bbd6a93f5b/"><span>Beklenmedik değişikliklere hazırlık<small>Önizleme · uzman onayı yok</small></span><span>7 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/85adc7489deb/"><span>Uyku düzeni<small>Önizleme · uzman onayı yok</small></span><span>7 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                </ul>
+            </details>
+        
+            <details class="catalog-module" >
+                <summary>
+                    <span class="catalog-module-title"><b>Uyku</b><span>Uyku ortamı, akşam rutini ve gece uyanmaları.</span></span>
+                    <span class="catalog-module-meta">4 ders <span aria-hidden="true">+</span></span>
+                </summary>
+                <ul class="catalog-lessons">
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/8644f9bd97b1/"><span>Uyku ortamını hazırlamak<small>Önizleme · uzman onayı yok</small></span><span>6 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/347e13083649/"><span>Akşam rutini: görsel uyku programı<small>Önizleme · uzman onayı yok</small></span><span>6 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/59f3ee79a5c3/"><span>Gece uyanmaları ve erken uyanma<small>Önizleme · uzman onayı yok</small></span><span>6 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/13b6dc7c854f/"><span>Melatonin ve ilaç sorusu: hekimle birlikte karar<small>Önizleme · uzman onayı yok</small></span><span>5 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                </ul>
+            </details>
+        
+            <details class="catalog-module" >
+                <summary>
+                    <span class="catalog-module-title"><b>Güvenli ve düzenli ev</b><span>Güvenlik kontrolleri, kaçma riski, su ve acil durum planı.</span></span>
+                    <span class="catalog-module-meta">4 ders <span aria-hidden="true">+</span></span>
+                </summary>
+                <ul class="catalog-lessons">
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/2becc2e10d5e/"><span>Evde güvenlik turu<small>Önizleme · uzman onayı yok</small></span><span>6 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/c46003b108f0/"><span>Kaçma ve kaybolma riski<small>Önizleme · uzman onayı yok</small></span><span>6 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/0383c202542f/"><span>Su güvenliği ve yüzme<small>Önizleme · uzman onayı yok</small></span><span>5 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/de43a5c1e8bd/"><span>Acil durum planı ve çevreyle paylaşım<small>Önizleme · uzman onayı yok</small></span><span>6 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                </ul>
+            </details>
+        
+            <details class="catalog-module" >
+                <summary>
+                    <span class="catalog-module-title"><b>Ekran ve teknoloji</b><span>Ekranı gözlemlemek, öğrenme aracı yapmak ve geçişi kolaylaştırmak.</span></span>
+                    <span class="catalog-module-meta">3 ders <span aria-hidden="true">+</span></span>
+                </summary>
+                <ul class="catalog-lessons">
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/7f432e43ea9b/"><span>Ekran zamanını gözlemlemek<small>Önizleme · uzman onayı yok</small></span><span>5 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/925f3d999e81/"><span>Teknolojiyi öğrenme aracına çevirmek<small>Önizleme · uzman onayı yok</small></span><span>6 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/5a9060041b30/"><span>Ekranı bırakma: geçişi kolaylaştırmak<small>Önizleme · uzman onayı yok</small></span><span>5 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                </ul>
+            </details>
+        
+        </div>
+    </section>
+    
+    <section class="catalog-phase" aria-labelledby="phase-3">
+        <div class="catalog-phase-heading"><h2 id="phase-3">Beceri geliştirme</h2><span>4 modül</span></div>
+        <div class="catalog-modules">
+        
+            <details class="catalog-module" open>
+                <summary>
+                    <span class="catalog-module-title"><b>İletişimin ilk adımları</b><span>Çocuğun kendini ifade etmesini destekleyen günlük stratejiler.</span></span>
+                    <span class="catalog-module-meta">11 ders <span aria-hidden="true">+</span></span>
+                </summary>
+                <ul class="catalog-lessons">
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/dd8cecec7c6a/"><span>İletişim merdiveni: çocuğunuz hangi basamakta?<small>Önizleme · uzman onayı yok</small></span><span>8 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/710cd6e3f6eb/"><span>Çocuğun peşinden gitmek<small>Önizleme · uzman onayı yok</small></span><span>7 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/f0479e811053/"><span>Seçenek sunarak iletişim<small>Önizleme · uzman onayı yok</small></span><span>6 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/8d427576514e/"><span>Resimle iletişim ve alternatif araçlar (AAC)<small>Önizleme · uzman onayı yok</small></span><span>8 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/7f04660e8342/"><span>Cümle genişletme<small>Önizleme · uzman onayı yok</small></span><span>6 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/db86479724bb/"><span>Sohbeti sürdürmek ve akran ilişkileri<small>Önizleme · uzman onayı yok</small></span><span>7 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/48466d071dd6/"><span>PECS: resim değişimiyle iletişim, aşama aşama<small>Önizleme · uzman onayı yok</small></span><span>7 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/42a997badc1a/"><span>Jestler, işaretler ve beden dili<small>Önizleme · uzman onayı yok</small></span><span>6 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/fe85739663d0/"><span>Ekolali: tekrarlanan sözcükler ne anlatır?<small>Önizleme · uzman onayı yok</small></span><span>6 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/5ef2ccc602ff/"><span>Konuşmayı destekleyen günlük rutinler<small>Önizleme · uzman onayı yok</small></span><span>6 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/e05424697918/"><span>İletişim panosu tasarlamak (AAC)<small>Önizleme · uzman onayı yok</small></span><span>7 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                </ul>
+            </details>
+        
+            <details class="catalog-module" >
+                <summary>
+                    <span class="catalog-module-title"><b>Ortak dikkat ve oyun</b><span>Birlikte bakma, sıra alma ve karşılıklı oyun.</span></span>
+                    <span class="catalog-module-meta">9 ders <span aria-hidden="true">+</span></span>
+                </summary>
+                <ul class="catalog-lessons">
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/598b1da11748/"><span>Sıra alma oyunları<small>Önizleme · uzman onayı yok</small></span><span>7 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/cdfbd9b0f9c8/"><span>Birlikte bakmak ve paylaşmak<small>Önizleme · uzman onayı yok</small></span><span>7 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/9b60fc0314e0/"><span>Akranlarla ilk buluşmalar<small>Önizleme · uzman onayı yok</small></span><span>7 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/c30e74e0053f/"><span>Oyunun aşamaları: yan yana oynamaktan birlikte oynamaya<small>Önizleme · uzman onayı yok</small></span><span>6 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/6691343acc2a/"><span>Kardeşler ve akranlarla yapılandırılmış oyun<small>Önizleme · uzman onayı yok</small></span><span>6 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/dff85ab20370/"><span>Sosyal hikâyeler: yazmak ve kullanmak<small>Önizleme · uzman onayı yok</small></span><span>7 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/7071c3153ec3/"><span>Video modelleme<small>Önizleme · uzman onayı yok</small></span><span>6 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/0ef338f59094/"><span>Ergenlikte arkadaşlık ve sosyal ipuçları<small>Önizleme · uzman onayı yok</small></span><span>7 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/7404b50303b3/"><span>Zorbalıktan korunmak ve kendini savunmak<small>Önizleme · uzman onayı yok</small></span><span>7 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                </ul>
+            </details>
+        
+            <details class="catalog-module" >
+                <summary>
+                    <span class="catalog-module-title"><b>Duygu tanıma ve düzenleme</b><span>Duyguları adlandırmak, sakinleşme yolları ve davranışı anlamak.</span></span>
+                    <span class="catalog-module-meta">15 ders <span aria-hidden="true">+</span></span>
+                </summary>
+                <ul class="catalog-lessons">
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/357f0f2aa150/"><span>Duygu kartlarıyla çalışmak<small>Önizleme · uzman onayı yok</small></span><span>7 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/11ea886f8706/"><span>Davranış bir mesajdır: ABC ile anlamak<small>Önizleme · uzman onayı yok</small></span><span>8 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/4da26d1e488e/"><span>Sakinleşme araç kutusu<small>Önizleme · uzman onayı yok</small></span><span>8 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/1e25fd1c52ca/"><span>Kriz anında ne yapmalı?<small>Önizleme · uzman onayı yok</small></span><span>8 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/c077273cb6b5/"><span>Kaygıyı fark etmek<small>Önizleme · uzman onayı yok</small></span><span>8 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/545fef89529c/"><span>Nefes ve topraklama: iki basit beceri<small>Önizleme · uzman onayı yok</small></span><span>6 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/2c578a213ca5/"><span>Duygu termometresi<small>Önizleme · uzman onayı yok</small></span><span>6 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/69bf3e02c1a6/"><span>Trafik ışığı: dur, nefes al, devam et<small>Önizleme · uzman onayı yok</small></span><span>6 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/a54f4566153c/"><span>Aşırı yüklenme ve kapanma: ne olur, ne yapılır?<small>Önizleme · uzman onayı yok</small></span><span>7 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/e50f15c626de/"><span>Tantrum ile meltdown: aynı şey değil<small>Önizleme · uzman onayı yok</small></span><span>6 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/01fefa09636f/"><span>Pekiştirme ilkeleri: neyi, ne zaman, nasıl ödüllendirmeli?<small>Önizleme · uzman onayı yok</small></span><span>6 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/50cb5815e77d/"><span>Jeton sistemi: kurulum ve sürdürme<small>Önizleme · uzman onayı yok</small></span><span>6 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/b1e462e181f1/"><span>Kaygı ve korkularla çalışmak<small>Önizleme · uzman onayı yok</small></span><span>7 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/3594632b4de4/"><span>Sakin şişe ve vücut taraması<small>Önizleme · uzman onayı yok</small></span><span>5 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/7fd20cc7d924/"><span>Ne zaman uzmana başvurmalı? Kendine zarar ve ciddi davranışlar<small>Önizleme · uzman onayı yok</small></span><span>6 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                </ul>
+            </details>
+        
+            <details class="catalog-module" >
+                <summary>
+                    <span class="catalog-module-title"><b>Günlük yaşam becerileri</b><span>Küçük adımlarla bağımsızlık.</span></span>
+                    <span class="catalog-module-meta">13 ders <span aria-hidden="true">+</span></span>
+                </summary>
+                <ul class="catalog-lessons">
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/c6329f1b42a1/"><span>Becerileri küçük adımlara bölmek<small>Önizleme · uzman onayı yok</small></span><span>8 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/366161514eed/"><span>Tuvalet eğitimine hazırlık<small>Önizleme · uzman onayı yok</small></span><span>8 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/c71913cc213b/"><span>Güvenlik becerileri<small>Önizleme · uzman onayı yok</small></span><span>8 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/99ab3245c796/"><span>Seçici yeme: baskısız yaklaşım<small>Önizleme · uzman onayı yok</small></span><span>8 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/a43f919e0b85/"><span>Bağımsızlığa doğru: özgüven ve kendini savunma<small>Önizleme · uzman onayı yok</small></span><span>8 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/c27444b30436/"><span>Diş fırçalama ve ağız bakımı<small>Önizleme · uzman onayı yok</small></span><span>6 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/bd182dc772f5/"><span>Giyinme: zincirleme öğretim<small>Önizleme · uzman onayı yok</small></span><span>6 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/814b4d1a9ab9/"><span>Banyo ve kişisel bakım rutini<small>Önizleme · uzman onayı yok</small></span><span>6 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/9a646e316b7a/"><span>Yemek masası: oturmak, beklemek, birlikte yemek<small>Önizleme · uzman onayı yok</small></span><span>7 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/4cbea8ac4d64/"><span>Alışveriş, ulaşım ve toplum içinde beceriler<small>Önizleme · uzman onayı yok</small></span><span>6 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/dd4fc5aa837a/"><span>Para, zaman ve planlama becerileri<small>Önizleme · uzman onayı yok</small></span><span>6 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/ed7196f7c4bd/"><span>Hareket, spor ve motor beceriler<small>Önizleme · uzman onayı yok</small></span><span>6 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/23ec3935a4a9/"><span>Sağlık hizmetleri: doktor ve diş hekimi ziyareti<small>Önizleme · uzman onayı yok</small></span><span>7 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                </ul>
+            </details>
+        
+        </div>
+    </section>
+    
+    <section class="catalog-phase" aria-labelledby="phase-4">
+        <div class="catalog-phase-heading"><h2 id="phase-4">Pekiştirme ve genelleme</h2><span>3 modül</span></div>
+        <div class="catalog-modules">
+        
+            <details class="catalog-module" open>
+                <summary>
+                    <span class="catalog-module-title"><b>Becerileri genellemek</b><span>Öğrenilenleri farklı ortam ve kişilerde kullanabilmek.</span></span>
+                    <span class="catalog-module-meta">3 ders <span aria-hidden="true">+</span></span>
+                </summary>
+                <ul class="catalog-lessons">
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/bcef988013de/"><span>Evden dışarıya: genelleme<small>Önizleme · uzman onayı yok</small></span><span>8 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/331c429a91ee/"><span>Başarıyı kutlamak<small>Önizleme · uzman onayı yok</small></span><span>6 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/f1ed15052ea6/"><span>Tatil ve yaz dönemi: öğrenileni korumak<small>Önizleme · uzman onayı yok</small></span><span>6 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                </ul>
+            </details>
+        
+            <details class="catalog-module" >
+                <summary>
+                    <span class="catalog-module-title"><b>Okul ve yeni ortamlara geçiş</b><span>Okul, ergenlik ve yetişkinliğe hazırlanmak.</span></span>
+                    <span class="catalog-module-meta">10 ders <span aria-hidden="true">+</span></span>
+                </summary>
+                <ul class="catalog-lessons">
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/8c59497abda3/"><span>Okula hazırlık<small>Önizleme · uzman onayı yok</small></span><span>8 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/74a044ff2d8c/"><span>Ergenlik ve mahremiyet<small>Önizleme · uzman onayı yok</small></span><span>8 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/80b99b0b1e30/"><span>Yetişkinliğe geçiş planı<small>Önizleme · uzman onayı yok</small></span><span>8 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/3c12dcc9ae5c/"><span>BEP toplantısına hazırlanmak<small>Önizleme · uzman onayı yok</small></span><span>7 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/f4f07c133aef/"><span>Okul-aile iletişim defteri<small>Önizleme · uzman onayı yok</small></span><span>5 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/96cdc8c9c224/"><span>Okul günü ve geçişler<small>Önizleme · uzman onayı yok</small></span><span>6 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/cc371a8f6b8b/"><span>Ödev, sınav ve öğrenme desteği<small>Önizleme · uzman onayı yok</small></span><span>6 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/2ef564f604cb/"><span>Ergenlikte beden değişimleri ve hijyen<small>Önizleme · uzman onayı yok</small></span><span>7 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/3e4e93b3d5cd/"><span>İnternet güvenliği ve dijital mahremiyet<small>Önizleme · uzman onayı yok</small></span><span>6 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/8844195f22aa/"><span>Meslek ve bağımsız yaşama hazırlık<small>Önizleme · uzman onayı yok</small></span><span>7 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                </ul>
+            </details>
+        
+            <details class="catalog-module" >
+                <summary>
+                    <span class="catalog-module-title"><b>İlerlemeyi izlemek</b><span>Hedefleri gözden geçirmek ve planı güncellemek.</span></span>
+                    <span class="catalog-module-meta">3 ders <span aria-hidden="true">+</span></span>
+                </summary>
+                <ul class="catalog-lessons">
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/67bda5a7364f/"><span>Hedef ölçekleme ile ilerlemeyi görmek<small>Önizleme · uzman onayı yok</small></span><span>8 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/787b6010746c/"><span>Yıllık gözden geçirme ve yeni hedefler<small>Önizleme · uzman onayı yok</small></span><span>6 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                    <li><a href="/projeler/autilearn/moduller/ders/cc86652ef7de/"><span>Plato ve gerileme: ne zaman endişelenmeli?<small>Önizleme · uzman onayı yok</small></span><span>6 dk <span aria-hidden="true">↗</span></span></a></li>
+                
+                </ul>
+            </details>
+        
+        </div>
+    </section>
+    
+</main>
+
+    <footer class="foot">
+        <span>Araştırma prototipi. Sonuçlar tanı değildir; yalnızca uzman değerlendirmesine yönlendirme amaçlıdır.</span>
+        <span style="display:flex;gap:14px;flex-wrap:wrap">
+            <a href="/projeler/autilearn/kvkk/">KVKK &amp; Gizlilik</a>
+            <a href="/projeler/autilearn/cerezler/">Çerezler</a>
+            <a href="/projeler/autilearn/about/">Araştırma protokolü</a>
+        </span>
+    </footer>
+</div>
+<script type="module" src="/projeler/autilearn/static/portal.js?v=20261208b"></script>
+<script src="/projeler/autilearn/static/games.js" defer></script>
+<script src="/projeler/autilearn/static/ui.js?v=20261208d" defer></script>
+
+</body>
+</html>

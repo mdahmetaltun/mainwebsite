@@ -1,0 +1,68 @@
+{
+ "v": 5,
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "Calcium Channels and Their Unknown Story",
+ "order": [
+  "01-cover",
+  "02-calcium-earth-metal",
+  "03-ion-gradient-paradox",
+  "04-unknown-story-atp",
+  "05-biological-functions",
+  "06-calcium-channels-taxonomy",
+  "07-vgcc-electrophysiology",
+  "08-vgcc-tissue-genes",
+  "09-vgcc-blockers-toxins",
+  "10-vgcc-3d-structure",
+  "11-vgcc-2d-structure",
+  "12-alpha1-subunit",
+  "13-2d-vs-3d-structure",
+  "14-ccb-binding-sites",
+  "15-tissue-selection",
+  "16-voltage-vs-use-dependent",
+  "17-ccb-classification-1",
+  "18-ccb-classification-2",
+  "19-closing"
+ ],
+ "cover": "01-cover",
+ "sections": {
+  "s0": {
+   "description": "Calcium as an Earth Metal, Ion Gradients & the ATP–Calcium Phosphate Story",
+   "start": "01-cover"
+  },
+  "s1": {
+   "description": "Biological Functions, Taxonomy, Electrophysiology & VGCC Subtypes",
+   "start": "05-biological-functions"
+  },
+  "s2": {
+   "description": "3D, 2D, α1 Subunit & Cryo-EM Structural Biology",
+   "start": "10-vgcc-3d-structure"
+  },
+  "s3": {
+   "description": "Binding Sites, Tissue Selectivity, Voltage vs. Use Dependence & CCB Classification",
+   "start": "14-ccb-binding-sites"
+  }
+ },
+ "faces": {
+  "bricolage-grotesque": {
+   "family": "Bricolage Grotesque",
+   "href": "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400..800&display=swap"
+  },
+  "instrument-sans": {
+   "family": "Instrument Sans",
+   "href": "https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+  },
+  "jetbrains-mono": {
+   "family": "JetBrains Mono",
+   "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap"
+  }
+ },
+ "designSystems": [],
+ "layout": "prezi",
+ "preziAccent": "#38BDF8"
+}

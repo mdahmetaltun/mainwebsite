@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Spektra — Koyu Zemin Amblemi</title>
+  <defs>
+    <linearGradient id="spd-t" x1="20" y1="60" x2="236" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3BA498"/>
+      <stop offset="100%" stop-color="#7EE0CE"/>
+    </linearGradient>
+    <linearGradient id="spd-m" x1="20" y1="140" x2="236" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EE8548"/>
+      <stop offset="55%" stop-color="#F6A65B"/>
+      <stop offset="100%" stop-color="#FBD074"/>
+    </linearGradient>
+    <linearGradient id="spd-b" x1="36" y1="204" x2="220" y2="152" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5EC9B8"/>
+      <stop offset="100%" stop-color="#B6F0E4"/>
+    </linearGradient>
+  </defs>
+  <path d="M52 104 C82 54, 152 40, 212 68 C170 70, 114 82, 74 124 C62 122, 54 114, 52 104 Z" fill="url(#spd-t)"/>
+  <path d="M32 150 C76 106, 156 96, 224 106 C180 132, 108 148, 52 170 C40 166, 33 159, 32 150 Z" fill="url(#spd-m)"/>
+  <path d="M46 192 C98 164, 162 152, 206 148 C180 186, 118 214, 62 208 C52 206, 47 200, 46 192 Z" fill="url(#spd-b)"/>
+  <circle cx="204" cy="48" r="11" fill="#FBD074"/>
+</svg>

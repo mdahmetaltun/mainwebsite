@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Devir · Canlı Mobil Uygulama Simülatörü</title>
+  <meta name="description" content="Devir YBÜ-Servis SBAR hemşire hasta devir teslim mobil uygulamasını doğrudan tarayıcıda test edin." />
+  <link rel="icon" type="image/svg+xml" href="/projeler/devir/logo.svg" />
+  <link rel="stylesheet" href="/projeler/mobil-sim.css" />
+  <style>:root { --accent: #14b8a6; --accent-2: #38bdf8; }</style>
+</head>
+<body>
+  <header class="sim-bar">
+    <div class="sim-brand">
+      <a class="sim-back" href="/#projeler">← Siteye Dön</a>
+      <img class="sim-logo" src="/projeler/devir/logo.svg" alt="" />
+      <div class="sim-title-wrap">
+        <h1 class="sim-title">Devir Handoff Mobil</h1>
+        <span class="sim-live-pill"><span class="sim-live-dot"></span>Canlı Simülatör</span>
+      </div>
+    </div>
+    <div class="sim-actions">
+      <button type="button" class="sim-btn" id="btn-reload" title="Simülatörü sıfırla">↻ Sıfırla</button>
+      <button type="button" class="sim-btn sim-btn-expand" id="btn-expand">⛶ Genişlet</button>
+      <a class="sim-btn sim-btn-primary" href="/projeler/devir/?demo=1">Web Paneli ↗</a>
+    </div>
+  </header>
+
+  <main class="sim-stage">
+    <div class="phone-wrap">
+      <div class="phone-frame">
+        <div class="phone-screen">
+          <div class="phone-island" aria-hidden="true"></div>
+          <div class="phone-loader" id="loader">
+            <div class="sim-spinner"></div>
+            <strong>Devir başlatılıyor…</strong>
+            <p>Gerçek Flutter mobil uygulaması tarayıcıda yükleniyor.</p>
+          </div>
+          <iframe id="sim-frame" src="./app/index.html" title="Devir Mobil Uygulama Simülatörü" allow="clipboard-write"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <aside class="sim-guide">
+      <p class="sim-guide-eyebrow">Etkileşimli Mobil Önizleme</p>
+      <h2>Devir · SBAR Hemşire Hasta Devir Teslimi</h2>
+      <p class="sim-guide-desc">
+        Yoğun bakımdan servislere yapılandırılmış SBAR hasta devir teslimi, ön bilgi bildirimi, kart içi sohbet ve QR/PIN devri doğrudan tarayıcıda test edin.
+      </p>
+      <ol class="sim-tips">
+        <li><span class="sim-tip-num">1</span><span><strong>İki Farklı Rol ile Demo:</strong> Girişte <em>YBÜ Hemşiresi (Gönderen)</em> veya <em>Servis Hemşiresi (Teslim Alan)</em> seçerek her iki akışı deneyimleyin.</span></li>
+        <li><span class="sim-tip-num">2</span><span><strong>SBAR Kartı &amp; Sohbet:</strong> Hasta kartlarına dokunup vital bulguları, kırmızı bayrakları, sohbeti ve yeni kart oluşturmayı deneyin.</span></li>
+        <li><span class="sim-tip-num">3</span><span><strong>QR &amp; 6 Haneli PIN Devir:</strong> Bir kartta devir oturumu açın; Servis Hemşiresi modunda <strong>482913</strong> koduyla veya örnek QR ile devralın.</span></li>
+      </ol>
+      <p class="sim-guide-note">
+        Demo Modu tamamen kurgusal örnek hasta kartlarıyla yerel bellekte çalışır; çıkış yapıp rol değiştirebilirsiniz.
+      </p>
+      <div class="sim-guide-links">
+        <a class="sim-btn sim-btn-primary" href="/projeler/devir/?demo=1">Web Paneline Geç ↗</a>
+        <a class="sim-btn" href="./app/index.html" target="_blank" rel="noopener">Ayrı Sekmede Aç</a>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    const frame = document.getElementById('sim-frame');
+    const loader = document.getElementById('loader');
+    const hideLoader = () => loader.classList.add('is-ready');
+    frame.addEventListener('load', () => setTimeout(hideLoader, 900));
+    setTimeout(hideLoader, 5000);
+    document.getElementById('btn-reload').addEventListener('click', () => {
+      loader.classList.remove('is-ready');
+      frame.src = './app/index.html?r=' + Date.now();
+    });
+    document.getElementById('btn-expand').addEventListener('click', (e) => {
+      const expanded = document.body.classList.toggle('is-expanded');
+      e.currentTarget.textContent = expanded ? '⊟ Normal' : '⛶ Genişlet';
+    });
+  </script>
+</body>
+</html>

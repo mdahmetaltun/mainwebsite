@@ -1,0 +1,75 @@
+{
+ "v": 5,
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "Kanser Tedavisinde Hedef Olarak DNA Onarım Mekanizmaları",
+ "order": [
+  "01-kapak",
+  "02-olcek",
+  "03-proofreading",
+  "04-harita",
+  "05-tek-zincir",
+  "06-cift-zincir",
+  "07-ara-parp",
+  "08-parp1-yapi",
+  "09-parp1-roller",
+  "10-parp-trapping",
+  "11-parp-ailesi-nad",
+  "12-parp-ssbr",
+  "13-brca-deney",
+  "14-sentetik-letalite",
+  "15-ara-mono",
+  "16-fong-olaparib",
+  "17-audeh-gelmon",
+  "17b-gelmon-over",
+  "18-ledermann-pfs",
+  "19-direnc",
+  "20-ara-kombinasyon",
+  "21-iniparib-dersi",
+  "22-rucaparib-melanom",
+  "23-stratejiler-ajanlar",
+  "23b-klinik-parp-ajanlari",
+  "24-ozet-kapanis"
+ ],
+ "cover": "01-kapak",
+ "sections": {
+  "s0": {
+   "description": "Giriş, DNA hasarı ölçeği ve temel onarım yolları",
+   "start": "01-kapak"
+  },
+  "s1": {
+   "description": "PARP1 biyolojisi, trapping ve sentetik letalite",
+   "start": "07-ara-parp"
+  },
+  "s2": {
+   "description": "Monoterapide PARP inhibitörleri ve direnç mekanizmaları",
+   "start": "15-ara-mono"
+  },
+  "s3": {
+   "description": "Kombinasyon tedavisi, klinik stratejiler ve özet",
+   "start": "20-ara-kombinasyon"
+  }
+ },
+ "faces": {
+  "bricolage-grotesque": {
+   "family": "Bricolage Grotesque",
+   "href": "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400..800&display=swap"
+  },
+  "instrument-sans": {
+   "family": "Instrument Sans",
+   "href": "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap"
+  },
+  "jetbrains-mono": {
+   "family": "JetBrains Mono",
+   "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap"
+  }
+ },
+ "designSystems": [],
+ "layout": "prezi",
+ "preziAccent": "#34D399"
+}

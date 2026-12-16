@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Spektra — Uygulama Rozeti</title>
+  <defs>
+    <linearGradient id="spb-bg" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#174642"/>
+      <stop offset="100%" stop-color="#0E2D2A"/>
+    </linearGradient>
+    <linearGradient id="spb-t" x1="20" y1="60" x2="236" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3BA498"/>
+      <stop offset="100%" stop-color="#7EE0CE"/>
+    </linearGradient>
+    <linearGradient id="spb-m" x1="20" y1="140" x2="236" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EE8548"/>
+      <stop offset="55%" stop-color="#F6A65B"/>
+      <stop offset="100%" stop-color="#FBD074"/>
+    </linearGradient>
+    <linearGradient id="spb-b" x1="36" y1="204" x2="220" y2="152" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5EC9B8"/>
+      <stop offset="100%" stop-color="#B6F0E4"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="248" height="248" rx="56" fill="url(#spb-bg)"/>
+  <g transform="translate(20 20) scale(0.844)">
+    <path d="M52 104 C82 54, 152 40, 212 68 C170 70, 114 82, 74 124 C62 122, 54 114, 52 104 Z" fill="url(#spb-t)"/>
+    <path d="M32 150 C76 106, 156 96, 224 106 C180 132, 108 148, 52 170 C40 166, 33 159, 32 150 Z" fill="url(#spb-m)"/>
+    <path d="M46 192 C98 164, 162 152, 206 148 C180 186, 118 214, 62 208 C52 206, 47 200, 46 192 Z" fill="url(#spb-b)"/>
+    <circle cx="204" cy="48" r="11" fill="#FBD074"/>
+  </g>
+</svg>

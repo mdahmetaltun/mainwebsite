@@ -1,0 +1,864 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <script src="/projeler/autilearn/static/standalone-runtime.js?v=20261209e"></script>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Spektra — Erken fark etmek, birlikte öğrenmek</title>
+    <meta name="description" content="Spektra: Otizm erken farkındalık tarama desteği, 105 derslik aile eğitim yol haritası, onaylı uzman ağı ve kimliksiz araştırma prototipi. Tıbbi tanı aracı değildir.">
+    <meta name="theme-color" content="#1d5a55">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Spektra · Otizm Erken Farkındalık &amp; Aile Eğitim Portalı">
+    <meta property="og:description" content="Erken fark etmek, birlikte öğrenmek. 2 dakikalık tarama desteği, 105 derslik aile eğitim yol haritası ve onaylı uzman ağı.">
+    <meta property="og:image" content="https://ahmetaltun.cumhuriyet.edu.tr/projeler/autilearn/static/media/spektra-afis-16x9.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://ahmetaltun.cumhuriyet.edu.tr/projeler/autilearn/static/media/spektra-afis-16x9.jpg">
+    <link rel="manifest" href="/projeler/autilearn/static/manifest.webmanifest">
+    <link rel="icon" href="/projeler/autilearn/static/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/projeler/autilearn/static/logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/projeler/autilearn/static/style.css?v=20261209c">
+    <link rel="stylesheet" href="/projeler/autilearn/static/sitenav.css?v=20261209c">
+<script>
+      /* Sakin mod, ilk boyamadan önce uygulanır: kayıtlı tercih, yoksa işletim sistemi "hareketi azalt" ayarı */
+      (function () {
+        var v = null; try { v = localStorage.getItem('calm'); } catch (e) {}
+        var on = v === null ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : v === '1';
+        document.documentElement.dataset.calm = on ? '1' : '0';
+      })();
+    </script>
+    
+    <style>
+      /* Hero Write-On Kinetic Typography — mobile-safe rAF write-on with zero layout shift */
+      .hero-k-wrap { position: relative; min-width: 0; max-width: 100%; }
+      .hero .hero-k-title {
+        display: grid;
+        margin: 0;
+        min-width: 0;
+        max-width: 100%;
+        font-size: clamp(29px, 8.2vw, 72px);
+        line-height: 1.1;
+        letter-spacing: -.022em;
+        font-kerning: none;
+      }
+      .hero-sizer,
+      .hero-live {
+        grid-area: 1 / 1;
+        display: block;
+        min-width: 0;
+        max-width: 100%;
+        overflow-wrap: break-word;
+      }
+      .hero-sizer {
+        visibility: hidden;
+        pointer-events: none;
+        user-select: none;
+      }
+      .hero-live {
+        position: relative;
+      }
+      .hero-live .kt-w {
+        display: inline-block;
+        white-space: nowrap;
+        max-width: 100%;
+      }
+      .hero-live .kt-ch {
+        display: inline-block;
+        opacity: 0;
+        transform: translateY(4px);
+        transition: opacity .12s ease-out, transform .16s cubic-bezier(.22, 1, .36, 1);
+      }
+      .hero-live .kt-ch.is-sp { display: inline; transform: none; }
+      .hero-live .kt-ch.is-on { opacity: 1; transform: translateY(0); }
+      .hero-live .kt-ch.is-erasing { transition: opacity .08s linear; }
+      .hero-live em {
+        position: relative;
+        display: inline;
+        font-style: italic;
+        color: var(--apricot);
+        background-image: linear-gradient(transparent 84%, rgba(232, 137, 74, .34) 84%, rgba(232, 137, 74, .34) 97%, transparent 97%);
+        background-repeat: no-repeat;
+        background-size: 0% 100%;
+        transition: background-size .6s cubic-bezier(.22, 1, .36, 1);
+      }
+      .hero-live em.is-underlined { background-size: 100% 100%; }
+      .kt-caret {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 3px;
+        height: .86em;
+        border-radius: 3px;
+        background: var(--apricot);
+        box-shadow: 0 0 10px rgba(232, 137, 74, .55);
+        pointer-events: none;
+        opacity: 0;
+        transform: translate3d(0, 0, 0);
+        transition: transform 55ms cubic-bezier(.22, 1, .36, 1), opacity .15s ease;
+        will-change: transform, opacity;
+      }
+      .kt-caret.is-vis { opacity: 1; }
+      .kt-caret.is-blink { animation: ktBlink 1.05s steps(1) infinite; }
+      @keyframes ktBlink { 0%, 54% { opacity: 1; } 55%, 100% { opacity: 0; } }
+      .hero-k-dots {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 8px;
+      }
+      .hero-k-dot {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        width: 40px;
+        height: 36px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+        transition: width .35s cubic-bezier(.22, 1, .36, 1);
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+      }
+      .hero-k-dot::before {
+        content: "";
+        display: block;
+        width: 100%;
+        height: 5px;
+        border-radius: 99px;
+        background: var(--line);
+        transition: background-color .25s;
+      }
+      .hero-k-dot.on {
+        width: 66px;
+      }
+      .hero-k-dot.on::before {
+        background: linear-gradient(90deg, var(--teal), var(--apricot));
+      }
+      .hero-k-dot:focus-visible { outline: 2px solid var(--apricot); outline-offset: 2px; border-radius: 8px; }
+      .hero-cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 22px;
+        align-items: center;
+      }
+      .hero-calm-sub { display: none; }
+      html[data-calm="1"] .kt-caret,
+      html[data-calm="1"] .hero-k-dots { display: none; }
+      html[data-calm="1"] .hero-live .kt-ch { opacity: 1; transform: none; transition: none; }
+      html[data-calm="1"] .hero-live em { background-size: 100% 100%; transition: none; }
+      html[data-calm="1"] .hero-calm-sub {
+        display: block;
+        margin-top: 10px;
+        font: 600 clamp(18px, 2.4vw, 26px)/1.25 var(--display);
+        color: var(--teal);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html:not([data-calm="0"]) .kt-caret,
+        html:not([data-calm="0"]) .hero-k-dots { display: none; }
+        html:not([data-calm="0"]) .hero-live .kt-ch { opacity: 1; transform: none; transition: none; }
+        html:not([data-calm="0"]) .hero-live em { background-size: 100% 100%; transition: none; }
+        html:not([data-calm="0"]) .hero-calm-sub {
+          display: block;
+          margin-top: 10px;
+          font: 600 clamp(18px, 2.4vw, 26px)/1.25 var(--display);
+          color: var(--teal);
+        }
+      }
+      @media (max-width: 640px) {
+        .hero .hero-k-title { font-size: clamp(28px, 8.2vw, 42px); line-height: 1.12; }
+        .hero-cta-row { margin-top: 18px; gap: 10px; }
+        .hero-cta-row .btn { width: 100%; }
+      }
+      @media (max-width: 360px) {
+        .hero .hero-k-title { font-size: 26px; }
+      }
+
+      /* Spektra Tanıtım Filmi & Afiş Vitrini */
+      .sp-showcase {
+        margin: 44px 0 38px;
+        background: var(--card);
+        border: 1.5px solid var(--line);
+        border-radius: 30px;
+        padding: clamp(20px, 3.2vw, 34px);
+        box-shadow: 0 22px 54px -32px rgba(23, 37, 35, .24);
+      }
+      .sp-sc-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 22px;
+      }
+      .sp-sc-head h2 {
+        font-size: clamp(24px, 3.4vw, 34px);
+        line-height: 1.15;
+        margin: 6px 0 0;
+      }
+      .sp-sc-tabs {
+        display: inline-flex;
+        gap: 4px;
+        padding: 4px;
+        border-radius: 999px;
+        background: var(--paper);
+        border: 1.5px solid var(--line);
+      }
+      .sp-sc-tab {
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font: 600 13.5px/1 var(--body);
+        padding: 9px 15px;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: background-color .2s, color .2s, transform .15s;
+      }
+      .sp-sc-tab:hover { color: var(--teal); }
+      .sp-sc-tab.on { background: var(--teal); color: #fff; }
+      .sp-sc-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.48fr) minmax(270px, 1fr);
+        gap: 24px;
+        align-items: center;
+      }
+      .sp-sc-grid.is-portrait-mode {
+        grid-template-columns: minmax(260px, 310px) minmax(0, 1fr);
+        align-items: center;
+      }
+      .sp-stage {
+        position: relative;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        border-radius: 22px;
+        overflow: hidden;
+        background: #0f1b19;
+        aspect-ratio: 16 / 9;
+        display: grid;
+        place-items: center;
+        box-shadow: 0 18px 42px -20px rgba(15, 27, 25, .45);
+        transition: border-radius .3s ease, box-shadow .3s ease;
+      }
+      .sp-stage.is-portrait {
+        aspect-ratio: 9 / 16;
+        max-width: 310px;
+        justify-self: center;
+        border-radius: 30px;
+        border: 5px solid #162825;
+        box-shadow: 0 24px 54px -20px rgba(15, 27, 25, .52), 0 0 0 1px rgba(255, 255, 255, .08);
+      }
+      .sp-stage video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .sp-stage video[hidden] {
+        display: none;
+      }
+      .sp-play-btn {
+        position: absolute;
+        z-index: 2;
+        display: inline-flex;
+        align-items: center;
+        gap: 11px;
+        padding: 13px 22px 13px 16px;
+        border: 1px solid rgba(255, 255, 255, .36);
+        border-radius: 999px;
+        background: rgba(15, 27, 25, .74);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        color: #fff;
+        font: 700 15px/1 var(--body);
+        cursor: pointer;
+        box-shadow: 0 16px 36px -12px rgba(0, 0, 0, .55);
+        transition: transform .25s cubic-bezier(.22, 1, .36, 1), background-color .2s, opacity .25s;
+      }
+      .sp-play-btn:hover { transform: scale(1.04); background: rgba(29, 90, 85, .92); }
+      .sp-play-btn .tri {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: var(--apricot);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-size: 13px;
+        padding-left: 2px;
+      }
+      .sp-stage.is-playing .sp-play-btn { opacity: 0; pointer-events: none; transform: scale(.92); }
+      .sp-side {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 16px;
+        background: var(--paper);
+        border: 1.5px solid var(--line);
+        border-radius: 22px;
+        padding: 20px 22px;
+      }
+      .sp-side-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font: 700 12.5px/1 var(--body);
+        letter-spacing: .04em;
+        color: var(--teal);
+        background: var(--sage);
+        padding: 6px 12px;
+        border-radius: 999px;
+        width: fit-content;
+      }
+      .sp-side h3 {
+        font-size: 22px;
+        line-height: 1.22;
+        margin: 10px 0 8px;
+      }
+      .sp-side p {
+        font-size: 14.5px;
+        line-height: 1.58;
+        color: var(--muted);
+        margin: 0;
+      }
+      .sp-kit-links {
+        display: grid;
+        gap: 8px;
+        padding-top: 14px;
+        border-top: 1px solid var(--line);
+      }
+      .sp-kit-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 14px;
+        border-radius: 14px;
+        background: var(--card);
+        border: 1.5px solid var(--line);
+        color: var(--ink);
+        text-decoration: none;
+        font: 600 14px/1.3 var(--body);
+        transition: border-color .2s, transform .2s, color .2s;
+      }
+      .sp-kit-link:hover { border-color: var(--teal); color: var(--teal); transform: translateX(2px); }
+      .sp-kit-link span.fine { font-size: 12px; font-weight: 600; }
+      @media (max-width: 880px) {
+        .sp-sc-grid,
+        .sp-sc-grid.is-portrait-mode { grid-template-columns: 1fr; }
+        .sp-stage.is-portrait { max-width: 320px; margin: 0 auto; }
+      }
+      html[data-theme="dark"] .sp-showcase { background: #162422; border-color: var(--line); }
+      html[data-theme="dark"] .sp-side,
+      html[data-theme="dark"] .sp-sc-tabs { background: #101b19; }
+      html[data-theme="dark"] .sp-kit-link { background: #172724; }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    
+<header class="site-nav" id="siteNav">
+    <a class="logo" href="/projeler/autilearn/"><img src="/projeler/autilearn/static/logo.svg" alt="" width="42" height="42">Spektra</a>
+    <nav class="nav-links" id="siteMenu" aria-label="Ana gezinme">
+        <a href="/projeler/autilearn/screen/">Tarama</a>
+        <a href="/projeler/autilearn/learn/">Eğitim</a>
+        <a href="/projeler/autilearn/moduller/">Modüller</a>
+        <a href="/projeler/autilearn/uzmanlar/">Uzmanlar</a>
+        <a href="/projeler/autilearn/research/">Araştırma</a>
+        <span class="nav-ink" aria-hidden="true"></span>
+    </nav>
+    
+    <a class="login-pill" href="/projeler/autilearn/giris/">Giriş</a>
+    
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="siteMenu" aria-label="Menüyü aç"><i></i><i></i></button>
+</header>
+    
+<section class="hero">
+    <div class="hero-k-wrap" id="heroKinetic">
+        <span class="eyebrow">Otizm erken tarama ve aile eğitimi · Araştırma prototipi</span>
+        <h1 class="hero-k-title" data-no-i18n="1" aria-label="Çocuğunuz spektrumun neresinde? Erken fark etmek, birlikte öğrenmek.">
+            <span class="hero-sizer" aria-hidden="true">Çocuğunuz <em>spektrumun</em> neresinde?</span>
+            <span class="hero-sizer" aria-hidden="true">Erken fark etmek, <em>birlikte</em> öğrenmek.</span>
+            <span class="hero-live" id="heroLive" aria-hidden="true"><span id="heroText">Çocuğunuz <em>spektrumun</em> neresinde?</span><span class="kt-caret" id="heroCaret"></span></span>
+        </h1>
+        <p class="hero-calm-sub">Erken fark etmek, birlikte öğrenmek.</p>
+        <div class="hero-k-dots" role="tablist" aria-label="Başlık geçişi">
+            <button type="button" class="hero-k-dot on" data-go="0" role="tab" aria-selected="true" aria-label="Çocuğunuz spektrumun neresinde?"></button>
+            <button type="button" class="hero-k-dot" data-go="1" role="tab" aria-selected="false" aria-label="Erken fark etmek, birlikte öğrenmek."></button>
+        </div>
+        <p class="lead">Aileler için 2 dakikalık tarama desteği ve kişiselleştirilmiş eğitim yol haritası; uzmanlar için fotoğraf saklamadan güvenli veri katkısı.</p>
+        <div class="hero-cta-row">
+            <a class="btn btn-primary" href="/projeler/autilearn/screen/"><span>2 dakikalık taramaya başla</span><span aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="/projeler/autilearn/learn/"><span>Eğitim yol haritamı oluştur</span></a>
+        </div>
+    </div>
+    <div class="blobs" aria-hidden="true"><span class="blob a"></span><span class="blob b"></span><span class="blob c"></span><span class="blob d"></span></div>
+</section>
+<script>
+(function () {
+  var wrap = document.getElementById('heroKinetic');
+  var liveEl = document.getElementById('heroLive');
+  var textEl = document.getElementById('heroText');
+  var caretEl = document.getElementById('heroCaret');
+  if (!wrap || !liveEl || !textEl || !caretEl) return;
+
+  var title = wrap.querySelector('.hero-k-title');
+  var sizers = wrap.querySelectorAll('.hero-sizer');
+  var dots = Array.prototype.slice.call(wrap.querySelectorAll('.hero-k-dot'));
+  var isEn = document.documentElement.lang === 'en';
+  var nowMs = function () { return (window.performance && performance.now) ? performance.now() : Date.now(); };
+
+  var PHRASES = isEn
+    ? [
+        [['Where is your child on the ', false], ['spectrum', true], ['?', false]],
+        [['Recognizing early, learning ', false], ['together', true], ['.', false]],
+      ]
+    : [
+        [['Çocuğunuz ', false], ['spektrumun', true], [' neresinde?', false]],
+        [['Erken fark etmek, ', false], ['birlikte', true], [' öğrenmek.', false]],
+      ];
+
+  function plainHtml(segs, underlined) {
+    return segs.map(function (s) {
+      return s[1] ? '<em class="' + (underlined ? 'is-underlined' : '') + '">' + s[0] + '</em>' : s[0];
+    }).join('');
+  }
+
+  if (isEn) {
+    title.setAttribute('aria-label', 'Where is your child on the spectrum? Recognizing early, learning together.');
+    if (sizers[0]) sizers[0].innerHTML = plainHtml(PHRASES[0], false);
+    if (sizers[1]) sizers[1].innerHTML = plainHtml(PHRASES[1], false);
+    if (dots[0]) dots[0].setAttribute('aria-label', 'Where is your child on the spectrum?');
+    if (dots[1]) dots[1].setAttribute('aria-label', 'Recognizing early, learning together.');
+  }
+
+  var calmAttr = document.documentElement.dataset.calm;
+  var calm = calmAttr === '1' ||
+    (calmAttr !== '0' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if (calm) {
+    textEl.innerHTML = plainHtml(PHRASES[0], true);
+    return;
+  }
+
+  // Pre-build character spans once per phrase so every character sits at its final wrapped position (zero mid-word wrap jumps)
+  var chars = [];
+  var emNode = null;
+  var emEndIdx = -1;
+
+  function mountPhrase(idx) {
+    var segs = PHRASES[idx];
+    var frag = document.createDocumentFragment();
+    chars = [];
+    emNode = null;
+    emEndIdx = -1;
+
+    segs.forEach(function (seg) {
+      var txt = seg[0];
+      var isEm = seg[1];
+      var parent = isEm ? document.createElement('em') : frag;
+      if (isEm) emNode = parent;
+
+      var tokens = txt.split(/( +)/);
+      tokens.forEach(function (tok) {
+        if (!tok) return;
+        if (/^ +$/.test(tok)) {
+          var sp = document.createElement('span');
+          sp.className = 'kt-ch is-sp';
+          sp.textContent = tok;
+          parent.appendChild(sp);
+          chars.push(sp);
+        } else {
+          var w = document.createElement('span');
+          w.className = 'kt-w';
+          for (var i = 0; i < tok.length; i++) {
+            var span = document.createElement('span');
+            span.className = 'kt-ch';
+            span.textContent = tok.charAt(i);
+            w.appendChild(span);
+            chars.push(span);
+          }
+          parent.appendChild(w);
+        }
+      });
+
+      if (isEm) {
+        emEndIdx = chars.length;
+        frag.appendChild(parent);
+      }
+    });
+
+    textEl.textContent = '';
+    textEl.appendChild(frag);
+  }
+
+  function measureBox(el) {
+    if (!el) return null;
+    var r = el.getBoundingClientRect();
+    var host = (el.parentElement && el.parentElement.classList.contains('kt-w')) ? el.parentElement : el;
+    var hr = host.getBoundingClientRect();
+    return { left: r.left, right: r.right, width: r.width, top: hr.height > 0 ? hr.top : r.top, height: hr.height > 0 ? hr.height : r.height };
+  }
+
+  function moveCaretTo(count) {
+    if (!chars.length) return;
+    var liveRect = liveEl.getBoundingClientRect();
+    if (liveRect.width <= 0) return;
+
+    var box, x, y, h;
+    if (count <= 0) {
+      var fi = 0;
+      box = measureBox(chars[fi]);
+      while (fi < chars.length - 1 && (!box || box.height <= 0)) {
+        fi++;
+        box = measureBox(chars[fi]);
+      }
+      if (!box || box.height <= 0) return;
+      x = box.left - liveRect.left - 1;
+      y = box.top - liveRect.top;
+      h = box.height;
+    } else {
+      var ci = Math.min(count - 1, chars.length - 1);
+      box = measureBox(chars[ci]);
+      while (ci > 0 && (!box || box.width <= 0 || box.height <= 0)) {
+        ci--;
+        box = measureBox(chars[ci]);
+      }
+      if (!box || box.height <= 0) return;
+      x = box.right - liveRect.left + 2;
+      y = box.top - liveRect.top;
+      h = box.height;
+    }
+
+    var maxX = Math.max(0, liveRect.width - 3);
+    if (x < 0) x = 0;
+    if (x > maxX) x = maxX;
+    caretEl.style.height = Math.round(h * 0.84) + 'px';
+    caretEl.style.transform = 'translate3d(' + Math.round(x) + 'px,' + Math.round(y + h * 0.08) + 'px,0)';
+    caretEl.classList.add('is-vis');
+  }
+
+  function setDot(idx) {
+    dots.forEach(function (d, i) {
+      d.classList.toggle('on', i === idx);
+      d.setAttribute('aria-selected', String(i === idx));
+    });
+  }
+
+  // vsync-locked state machine driven strictly by monotonic nowMs()
+  var WRITE_MS = 38;   // smooth ~26 chars/sec write-on
+  var ERASE_MS = 18;   // brisk ~55 chars/sec smooth erase
+  var GAP_MS = 200;    // clean breath between phrases
+  var HOLD_MS = [2800, 3400];
+
+  var phraseIdx = 0;
+  var shown = 0;
+  var state = 'gap'; // 'gap' | 'write' | 'hold' | 'erase'
+  var stateStart = 0;
+  var hovered = false;
+  var rafId = 0;
+
+  function enterState(next, now) {
+    state = next;
+    stateStart = now;
+    if (next === 'write') {
+      caretEl.classList.remove('is-blink');
+      for (var i = 0; i < chars.length; i++) chars[i].classList.remove('is-erasing');
+    } else if (next === 'hold') {
+      caretEl.classList.add('is-blink');
+    } else if (next === 'erase') {
+      caretEl.classList.remove('is-blink');
+      if (emNode) emNode.classList.remove('is-underlined');
+      for (var j = 0; j < chars.length; j++) chars[j].classList.add('is-erasing');
+    } else if (next === 'gap') {
+      caretEl.classList.add('is-blink');
+    }
+  }
+
+  function applyCount(rawCount) {
+    var nextCount = Math.max(0, Math.min(chars.length, rawCount));
+    if (nextCount === shown) return;
+    if (nextCount > shown) {
+      for (var i = shown; i < nextCount; i++) chars[i].classList.add('is-on');
+      if (emNode && emEndIdx > 0 && nextCount >= emEndIdx) {
+        emNode.classList.add('is-underlined');
+      }
+    } else {
+      for (var j = shown - 1; j >= nextCount; j--) chars[j].classList.remove('is-on');
+    }
+    shown = nextCount;
+    moveCaretTo(shown);
+  }
+
+  function tick() {
+    rafId = requestAnimationFrame(tick);
+    var now = nowMs();
+    if (document.hidden) { stateStart = now; return; }
+    var elapsed = Math.max(0, now - stateStart);
+
+    if (state === 'gap') {
+      if (!caretEl.classList.contains('is-vis')) moveCaretTo(0);
+      if (elapsed >= GAP_MS) enterState('write', now);
+      return;
+    }
+
+    if (state === 'write') {
+      var target = Math.min(chars.length, Math.floor(elapsed / WRITE_MS) + 1);
+      applyCount(target);
+      if (shown >= chars.length) enterState('hold', now);
+      return;
+    }
+
+    if (state === 'hold') {
+      if (hovered) { stateStart = now - Math.min(elapsed, HOLD_MS[phraseIdx] - 350); return; }
+      if (elapsed >= HOLD_MS[phraseIdx]) enterState('erase', now);
+      return;
+    }
+
+    if (state === 'erase') {
+      var removed = Math.floor(elapsed / ERASE_MS) + 1;
+      var targetLeft = Math.max(0, chars.length - removed);
+      applyCount(targetLeft);
+      if (shown <= 0) {
+        phraseIdx = (phraseIdx + 1) % PHRASES.length;
+        setDot(phraseIdx);
+        mountPhrase(phraseIdx);
+        shown = 0;
+        moveCaretTo(0);
+        enterState('gap', now);
+      }
+    }
+  }
+
+  function jumpTo(idx) {
+    hovered = false;
+    phraseIdx = idx;
+    setDot(phraseIdx);
+    mountPhrase(phraseIdx);
+    shown = 0;
+    moveCaretTo(0);
+    enterState('write', nowMs());
+  }
+
+  dots.forEach(function (d, i) {
+    d.addEventListener('click', function () { jumpTo(i); });
+  });
+
+  // Pause ONLY for true mouse hover — mobile touch fires pointerenter without pointerleave
+  var canHover = !window.matchMedia || window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (canHover) {
+    wrap.addEventListener('pointerenter', function (e) {
+      if (!e || e.pointerType === 'mouse') hovered = true;
+    });
+    wrap.addEventListener('pointerleave', function () { hovered = false; });
+    wrap.addEventListener('pointercancel', function () { hovered = false; });
+  }
+
+  var resync = function () { moveCaretTo(shown); };
+  window.addEventListener('resize', resync, { passive: true });
+  window.addEventListener('orientationchange', function () { setTimeout(resync, 120); }, { passive: true });
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) {
+      stateStart = nowMs();
+      moveCaretTo(shown);
+    }
+  });
+  window.addEventListener('pageshow', function (e) {
+    hovered = false;
+    stateStart = nowMs();
+    moveCaretTo(shown);
+    if (e && e.persisted && !rafId) rafId = requestAnimationFrame(tick);
+  });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(resync);
+  }
+
+  setDot(0);
+  mountPhrase(0);
+  requestAnimationFrame(function () {
+    moveCaretTo(0);
+    enterState('gap', nowMs());
+    rafId = requestAnimationFrame(tick);
+  });
+})();
+</script>
+
+<section class="doors">
+    <a class="door" href="/projeler/autilearn/screen/">
+        <span class="tag">Aileler ve bakım verenler</span>
+        <h2>Tarama desteği</h2>
+        <p>10 kısa soru, her ekranda tek soru. İsterseniz fotoğraf ekleyin. Yaklaşık 2 dakika sürer.</p>
+        <span class="go">Başla</span>
+    </a>
+    <a class="door" href="/projeler/autilearn/learn/">
+        <span class="tag">Aileler için</span>
+        <h2>Aile eğitim portalı</h2>
+        <p>Gelişim profilinize göre kişisel, 4 aşamalı bir eğitim yol haritası. İsim ya da e-posta gerekmez.</p>
+        <span class="go">Portala git</span>
+    </a>
+    <a class="door expert" href="/projeler/autilearn/expert/">
+        <span class="tag">Klinisyenler ve araştırmacılar</span>
+        <h2>Uzman veri alanı</h2>
+        <p>Yaş, cinsiyet, klinik bulgular ve tanı etiketini girin. Fotoğraf sunucuda saklanmaz.</p>
+        <span class="go">Veri katkısı ver</span>
+    </a>
+</section>
+
+<section class="sp-showcase" id="spektraTanitim" aria-label="Spektra tanıtım filmi ve afişler">
+    <div class="sp-sc-head">
+        <div>
+            <span class="eyebrow">Spektra · Yeni Marka Kimliği</span>
+            <h2>21 saniyede Spektra'yı keşfedin</h2>
+        </div>
+        <div class="sp-sc-tabs" role="tablist" aria-label="Video formatı">
+            <button type="button" class="sp-sc-tab on" data-sp-fmt="landscape" role="tab" aria-selected="true">16:9 Yatay Film</button>
+            <button type="button" class="sp-sc-tab" data-sp-fmt="portrait" role="tab" aria-selected="false">9:16 Dikey Reels</button>
+        </div>
+    </div>
+    <div class="sp-sc-grid" id="spGrid">
+        <div class="sp-stage" id="spStage">
+            <video id="spVideoLand" controls playsinline preload="metadata" poster="/projeler/autilearn/static/media/spektra-afis-16x9.jpg">
+                <source src="/projeler/autilearn/static/media/spektra-tanitim-16x9.mp4" type="video/mp4">
+            </video>
+            <video id="spVideoPort" controls playsinline preload="metadata" poster="/projeler/autilearn/static/media/spektra-story-9x16.jpg" hidden>
+                <source src="/projeler/autilearn/static/media/spektra-tanitim-9x16.mp4" type="video/mp4">
+            </video>
+            <button type="button" class="sp-play-btn" id="spPlayBtn" aria-label="Spektra tanıtım filmini oynat">
+                <span class="tri" aria-hidden="true">▶</span>
+                <span>Tanıtım Filmini İzle</span>
+            </button>
+        </div>
+        <div class="sp-side">
+            <div>
+                <span class="sp-side-tag">Erken fark etmek, birlikte öğrenmek</span>
+                <h3>Her çocuk benzersiz, her adım değerli.</h3>
+                <p>AUTI-LEARN araştırma altyapımız artık <b>Spektra</b> markasıyla yayında. 2 dakikalık tarama desteği, 105 derslik aile eğitim yol haritası ve onaylı uzman ağı tek çatı altında.</p>
+            </div>
+            <div class="sp-kit-links">
+                <a class="sp-kit-link" href="/projeler/autilearn/static/media/spektra-afis-16x9.jpg" target="_blank" rel="noopener">
+                    <span>Lansman Afişi (16:9 · QR Kodlu)</span>
+                    <span class="fine">Görüntüle ↗</span>
+                </a>
+                <a class="sp-kit-link" href="/projeler/autilearn/static/media/spektra-story-9x16.jpg" target="_blank" rel="noopener">
+                    <span>Story / Dikey Afiş (9:16 · QR Kodlu)</span>
+                    <span class="fine">Görüntüle ↗</span>
+                </a>
+                <a class="sp-kit-link" href="/projeler/autilearn/static/media/spektra-tanitim-9x16.mp4" download="spektra-tanitim-9x16.mp4">
+                    <span>Reels / Shorts Videosunu İndir (60fps)</span>
+                    <span class="fine">MP4 ↓</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+<script>
+(function () {
+  var grid = document.getElementById('spGrid');
+  var stage = document.getElementById('spStage');
+  var vLand = document.getElementById('spVideoLand');
+  var vPort = document.getElementById('spVideoPort');
+  var playBtn = document.getElementById('spPlayBtn');
+  if (!grid || !stage || !vLand || !vPort) return;
+  var activeFmt = 'landscape';
+  function activeVideo() { return activeFmt === 'portrait' ? vPort : vLand; }
+  function syncPlayState() {
+    var v = activeVideo();
+    var playing = !v.paused && !v.ended;
+    stage.classList.toggle('is-playing', playing);
+  }
+  [vLand, vPort].forEach(function (v) {
+    v.addEventListener('play', syncPlayState);
+    v.addEventListener('pause', syncPlayState);
+    v.addEventListener('ended', syncPlayState);
+  });
+  if (playBtn) {
+    playBtn.addEventListener('click', function () {
+      activeVideo().play().catch(function () {});
+    });
+  }
+  document.querySelectorAll('[data-sp-fmt]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var nextFmt = btn.dataset.spFmt === 'portrait' ? 'portrait' : 'landscape';
+      if (nextFmt === activeFmt) return;
+      var wasPlaying = !activeVideo().paused && !activeVideo().ended;
+      vLand.pause();
+      vPort.pause();
+      activeFmt = nextFmt;
+      var isPort = activeFmt === 'portrait';
+      vLand.hidden = isPort;
+      vPort.hidden = !isPort;
+      stage.classList.toggle('is-portrait', isPort);
+      grid.classList.toggle('is-portrait-mode', isPort);
+      document.querySelectorAll('[data-sp-fmt]').forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-selected', String(on));
+      });
+      syncPlayState();
+      if (wasPlaying) activeVideo().play().catch(function () {});
+    });
+  });
+})();
+</script>
+
+<section class="eco-section" aria-label="Platform kaynakları ve uzman ağı">
+    <div class="eco-head">
+        <h2>Bilgi, Eğitim &amp; Uzman Ağı</h2>
+        <span class="fine">Onaylı uzman profilleri, 105 derslik aile eğitimi ve şeffaf araştırma verileri</span>
+    </div>
+    <div class="eco-grid">
+        <a class="eco-card" href="/projeler/autilearn/uzmanlar/">
+            <span class="eco-pill"><i class="eco-dot" aria-hidden="true"></i>Onaylı rehber</span>
+            <h3>Spektra Uzmanları</h3>
+            <p>Yönetici onaylı çocuk psikiyatrisi, özel eğitim, dil-konuşma ve gelişim uzmanlarının profillerini inceleyin.</p>
+            <span class="eco-go">Uzmanları incele →</span>
+        </a>
+        <a class="eco-card" href="/projeler/autilearn/moduller/">
+            <span class="eco-pill"><i class="eco-dot" aria-hidden="true"></i>105 ücretsiz ders</span>
+            <h3>Eğitim Modülleri Kataloğu</h3>
+            <p>İletişim, sosyal etkileşim, duyusal düzenleme, davranış ve günlük yaşam için 4 aşamalı kanıta dayalı eğitim kütüphanesi.</p>
+            <span class="eco-go">Modülleri keşfet →</span>
+        </a>
+        <a class="eco-card" href="/projeler/autilearn/research/">
+            <span class="eco-pill warm"><i class="eco-dot" aria-hidden="true"></i>Açık bilim</span>
+            <h3>Araştırma &amp; Model Panosu</h3>
+            <p>AQ-10 ve yapay zeka destekli tarama modelinin doğrulama metrikleri, açık protokol ve metodoloji şeffaflığı.</p>
+            <span class="eco-go">Panoyu incele →</span>
+        </a>
+    </div>
+</section>
+
+<section class="staff-strip" aria-label="Uzman ve yönetici girişi">
+    <div><b>Uzman ya da yönetici misiniz?</b><br><span class="fine">Uzman veri alanı, kapalı uzman teknik forumu ve içerik yönetimi için Google ile giriş yapın; rolünüze göre menüde açılır.</span></div>
+    <a class="btn btn-primary" href="/projeler/autilearn/giris/"><span>Uzman / Yönetici girişi</span></a>
+</section>
+
+<section class="promise">
+    <div>
+        <h2>Görüntü bizde kalmaz, yalnızca sayılar gelir.</h2>
+        <p style="margin-top:18px;opacity:.8">Uzman fotoğraf yüklediğinde görüntü bellekte sayısal özelliklere dönüştürülür ve hemen atılır. Diske yazılmaz.</p>
+    </div>
+    <ul>
+        <li><span class="tick">✓</span><div><b>Saklanan</b><span>Yaş, cinsiyet, tanı etiketi, klinik bulgu işaretleri, kısa hikâye, yüzden çıkarılmış sayısal özellikler</span></div></li>
+        <li><span class="tick no">✕</span><div><b>Saklanmayan</b><span>Fotoğraf, dosya adı, ad-soyad, kimlik / telefon / e-posta (metinde bulunursa kayıt reddedilir)</span></div></li>
+        <li><span class="tick">✓</span><div><b>Geri çekme hakkı</b><span>Her katkıya bir makbuz kodu verilir; kod ile kayıt silinebilir</span></div></li>
+    </ul>
+</section>
+
+    <footer class="foot">
+        <span>Araştırma prototipi. Sonuçlar tanı değildir; yalnızca uzman değerlendirmesine yönlendirme amaçlıdır.</span>
+        <span style="display:flex;gap:14px;flex-wrap:wrap">
+            <a href="/projeler/autilearn/kvkk/">KVKK &amp; Gizlilik</a>
+            <a href="/projeler/autilearn/cerezler/">Çerezler</a>
+            <a href="/projeler/autilearn/about/">Araştırma protokolü</a>
+        </span>
+    </footer>
+</div>
+
+<script src="/projeler/autilearn/static/ui.js?v=20261208d" defer></script>
+
+</body>
+</html>

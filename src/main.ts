@@ -15,6 +15,8 @@ interface Project {
   url?: string;
   about_url?: string;
   demo_url?: string;
+  mobile_url?: string;
+  mobile_image?: string;
   repo?: string;
   hidden?: boolean;
   featured?: boolean;
@@ -118,6 +120,45 @@ function renderFilters() {
     .join('');
 }
 
+const PHONE_ICON =
+  '<svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><line x1="10.5" y1="5.5" x2="13.5" y2="5.5"/><circle cx="12" cy="18.2" r="0.8" fill="currentColor" stroke="none"/></svg>';
+
+function renderPreviewStage(p: Project, inDialog = false) {
+  const external = /^https?:/.test(p.url ?? '');
+  const attrs = external ? ' target="_blank" rel="noopener"' : '';
+  if (p.image && p.mobile_image && p.mobile_url) {
+    return `
+      <div class="dual-preview${inDialog ? ' is-dialog' : ''}">
+        <a class="dual-web" href="${esc(p.url ?? '#')}"${attrs} aria-label="${esc(p.title)} ${t('web yönetim panelini aç', 'open web management panel')}">
+          <span class="dual-browser-bar" aria-hidden="true">
+            <span class="dual-dots"><i></i><i></i><i></i></span>
+            <span class="dual-bar-label">${t('Web Paneli', 'Web Panel')}</span>
+            <span class="dual-bar-go">↗</span>
+          </span>
+          <span class="dual-web-img">
+            <img src="${esc(p.image)}" alt="${esc(p.title)} ${t('web panel ön izlemesi', 'web panel preview')}" loading="lazy" decoding="async" />
+          </span>
+          <span class="dual-web-cta">${t('Web Panelini Aç', 'Open Web Panel')} ↗</span>
+        </a>
+        <a class="dual-phone" href="${esc(p.mobile_url)}" aria-label="${esc(p.title)} ${t('canlı mobil uygulama simülatörünü aç', 'open live mobile app simulator')}">
+          <span class="dual-phone-bezel">
+            <span class="dual-phone-island" aria-hidden="true"></span>
+            <img src="${esc(p.mobile_image)}" alt="${esc(p.title)} ${t('mobil uygulama ön izlemesi', 'mobile app preview')}" loading="lazy" decoding="async" />
+          </span>
+          <span class="dual-phone-cta"><span class="dual-live-dot" aria-hidden="true"></span>${t('Simülatör', 'Simulator')} ▶</span>
+        </a>
+      </div>`;
+  }
+  if (!p.image) return '';
+  if (inDialog) {
+    return `<img class="dlg-shot" src="${esc(p.image)}" alt="" loading="lazy" />`;
+  }
+  return `
+      <a class="featured-shot" href="${esc(p.url ?? '#')}"${attrs}>
+        <img src="${esc(p.image)}" alt="${esc(p.title)} ${t('ön izlemesi', 'preview')}" loading="lazy" decoding="async" />
+      </a>`;
+}
+
 function renderFeatured() {
   const items = projects.filter((p) => p.featured && p.image);
   const el = $<HTMLElement>('[data-bind="featured"]');
@@ -127,12 +168,14 @@ function renderFeatured() {
     .map((f) => {
       const external = /^https?:/.test(f.url ?? '');
       const attrs = external ? ' target="_blank" rel="noopener"' : '';
-      const cta = external ? t('Siteyi ziyaret et', 'Visit the site') : t('Uygulamayı aç', 'Open app');
+      const cta = external
+        ? t('Siteyi ziyaret et', 'Visit the site')
+        : f.mobile_url
+          ? t('Web panelini aç', 'Open web panel')
+          : t('Uygulamayı aç', 'Open app');
       return `
-    <article class="featured">
-      <a class="featured-shot" href="${esc(f.url ?? '#')}"${attrs}>
-        <img src="${esc(f.image!)}" alt="${esc(f.title)} ${t('ön izlemesi', 'preview')}" loading="lazy" decoding="async" />
-      </a>
+    <article class="featured${f.mobile_url ? ' has-mobile' : ''}">
+      ${renderPreviewStage(f)}
       <div class="featured-copy">
         <div class="featured-brand">
           ${f.logo ? `<img class="proj-logo" src="${esc(f.logo)}" alt="" loading="lazy" decoding="async" />` : ''}
@@ -145,7 +188,8 @@ function renderFeatured() {
         <p class="project-meta">${(f.tags ?? []).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</p>
         <div class="dlg-actions">
           ${f.url ? `<a class="btn btn-solid" href="${esc(f.url)}"${attrs}>${cta}</a>` : ''}
-          ${f.demo_url ? `<a class="btn btn-line" href="${esc(f.demo_url)}">${t('Demo ile incele', 'Try demo')}</a>` : ''}
+          ${f.mobile_url ? `<a class="btn btn-sim" href="${esc(f.mobile_url)}">${PHONE_ICON}${t('Mobil Simülatör', 'Mobile Simulator')}</a>` : ''}
+          ${f.demo_url ? `<a class="btn btn-line" href="${esc(f.demo_url)}">${t('Web Demo', 'Web Demo')}</a>` : ''}
           ${f.about_url ? `<a class="btn btn-line" href="${esc(f.about_url)}">${t('Proje detayları', 'Project details')}</a>` : ''}
         </div>
       </div>
@@ -184,8 +228,9 @@ function openProject(slug: string) {
   if (!p) return;
   const dlg = $<HTMLDialogElement>('.project-dialog');
   const actions = [
-    p.url ? `<a class="btn btn-solid" href="${esc(p.url)}"${/^https?:/.test(p.url) ? ' target="_blank" rel="noopener"' : ''}>${t('Projeyi aç', 'Open project')}</a>` : '',
-    p.demo_url ? `<a class="btn btn-line" href="${esc(p.demo_url)}">${t('Demo ile incele', 'Try demo')}</a>` : '',
+    p.url ? `<a class="btn btn-solid" href="${esc(p.url)}"${/^https?:/.test(p.url) ? ' target="_blank" rel="noopener"' : ''}>${p.mobile_url ? t('Web panelini aç', 'Open web panel') : t('Projeyi aç', 'Open project')}</a>` : '',
+    p.mobile_url ? `<a class="btn btn-sim" href="${esc(p.mobile_url)}">${PHONE_ICON}${t('Mobil Simülatör', 'Mobile Simulator')}</a>` : '',
+    p.demo_url ? `<a class="btn btn-line" href="${esc(p.demo_url)}">${t('Web Demo', 'Web Demo')}</a>` : '',
     p.about_url ? `<a class="btn btn-line" href="${esc(p.about_url)}">${t('Proje detayları', 'Project details')}</a>` : '',
     p.repo ? `<a class="btn btn-line" href="${esc(p.repo)}" target="_blank" rel="noopener">${t('Kaynak kod', 'Source code')}</a>` : '',
   ].join('');
@@ -199,7 +244,7 @@ function openProject(slug: string) {
     </div>
     <p class="dlg-desc">${esc(p.description ?? p.summary)}</p>
     <p class="project-meta">${(p.tags ?? []).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</p>
-    ${p.image ? `<img class="dlg-shot" src="${esc(p.image)}" alt="" loading="lazy" />` : ''}
+    ${renderPreviewStage(p, true)}
     ${actions ? `<div class="dlg-actions">${actions}</div>` : ''}`;
   dlg.showModal();
   history.replaceState(null, '', `#proje/${slug}`);
@@ -262,7 +307,6 @@ function renderStrata() {
   const tallest = Math.max(...[...byYear.values()].map((v) => v.length));
   const H = tallest * cell + 40;
   let dots = '', labels = '';
-  const meta: { cy: number; r: number; delay: number; phase: number }[] = [];
   for (let y = min; y <= max; y++) {
     const x = (y - min) * colW + colW / 2;
     const list = (byYear.get(y) ?? []).sort((a, b) => (a.scope === b.scope ? (b.cites ?? 0) - (a.cites ?? 0) : a.scope === 'intl' ? -1 : 1));
@@ -271,9 +315,8 @@ function renderStrata() {
       const cy = H - 30 - i * cell - cell / 2;
       const idx = pubs.indexOf(p);
       const delay = (y - min) * 55 + i * 18;
-      const phase = (y - min) * 0.38 + i * 0.22;
-      meta.push({ cy, r, delay, phase });
-      dots += `<circle class="${p.scope}" cx="${x.toFixed(1)}" cy="${(cy - 110).toFixed(1)}" r="${(r * 0.4).toFixed(2)}" opacity="0" data-i="${idx}" tabindex="0" role="img" aria-label="${p.year}: ${esc(p.title)}" />`;
+      const phaseMs = (y - min) * 125 + i * 85;
+      dots += `<circle class="${p.scope}" cx="${x.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(2)}" style="--d:${delay}ms;--ph:${phaseMs}ms" data-i="${idx}" tabindex="0" role="img" aria-label="${p.year}: ${esc(p.title)}" />`;
     });
     if ((y - min) % (cols > 14 ? 2 : 1) === 0) labels += `<text x="${x.toFixed(1)}" y="${H - 8}">${y}</text>`;
   }
@@ -281,80 +324,21 @@ function renderStrata() {
   plot.innerHTML =
     `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax meet">${dots}<g class="axis">${labels}</g></svg>`;
 
-  const circles = [...plot.querySelectorAll<SVGCircleElement>('circle')];
   const fig = $<HTMLElement>('.strata');
-  let enteredAt = 0;
   let visible = false;
-  let raf = 0;
-  let hotEl: SVGCircleElement | null = null;
-
-  const easeOutBack = (u: number) => {
-    const c1 = 1.70158;
-    const c3 = c1 + 1;
-    return 1 + c3 * Math.pow(u - 1, 3) + c1 * Math.pow(u - 1, 2);
-  };
-
-  const step = (now: number) => {
-    if (!enteredAt) enteredAt = now;
-    const elapsed = now - enteredAt;
-    for (let k = 0; k < circles.length; k++) {
-      const el = circles[k];
-      const m = meta[k];
-      const dt = elapsed - m.delay;
-      if (dt <= 0) continue;
-      if (dt < 750) {
-        const u = dt / 750;
-        const p = easeOutBack(u);
-        const cy = m.cy - (1 - p) * 110;
-        const r = m.r * (0.4 + 0.6 * Math.min(1.15, p));
-        el.setAttribute('cy', cy.toFixed(2));
-        el.setAttribute('r', r.toFixed(2));
-        el.setAttribute('opacity', Math.min(1, u * 1.8).toFixed(2));
-      } else {
-        el.setAttribute('opacity', '1');
-        if (el === hotEl) {
-          el.setAttribute('cy', m.cy.toFixed(2));
-          el.setAttribute('r', (m.r * 1.65).toFixed(2));
-        } else {
-          const w = ((dt - 750) * 0.0021) - m.phase;
-          const s = Math.sin(w);
-          const cy = m.cy - s * 5.8;
-          const r = m.r * (1 + s * 0.09);
-          el.setAttribute('cy', cy.toFixed(2));
-          el.setAttribute('r', r.toFixed(2));
-        }
-      }
-    }
-    raf = visible && !document.hidden ? requestAnimationFrame(step) : 0;
-  };
-
-  const kick = () => {
-    if (!raf && visible && !document.hidden) raf = requestAnimationFrame(step);
-  };
-  const checkVisible = () => {
-    const r = fig.getBoundingClientRect();
-    const inView = r.bottom > -80 && r.top < window.innerHeight + 80;
-    visible = inView;
-    if (visible) {
-      fig.classList.add('in');
-      kick();
-    }
+  const syncPlay = () => {
+    fig.classList.toggle('is-playing', visible && !document.hidden);
   };
   new IntersectionObserver((entries) => {
     visible = entries[entries.length - 1].isIntersecting;
-    if (visible) {
-      fig.classList.add('in');
-      kick();
-    }
+    if (visible) fig.classList.add('in');
+    syncPlay();
   }, { rootMargin: '80px 0px' }).observe(fig);
-  window.addEventListener('scroll', checkVisible, { passive: true });
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) checkVisible(); });
-  checkVisible();
+  document.addEventListener('visibilitychange', syncPlay);
 
   const tip = $<HTMLElement>('.strata-tip');
   const show = (el: Element | null) => {
-    if (!(el instanceof SVGCircleElement)) { hotEl = null; tip.hidden = true; return; }
-    hotEl = el;
+    if (!(el instanceof SVGCircleElement)) { tip.hidden = true; return; }
     const p = pubs[Number(el.dataset.i)];
     tip.innerHTML = `<b>${esc(p.title)}</b><span>${esc(p.journal)}, ${p.year}${p.cites ? `, ${p.cites} ${t('atıf', 'citations')}` : ''}</span>`;
     tip.hidden = false;
@@ -364,9 +348,9 @@ function renderStrata() {
     tip.style.top = `${r.top - host.top}px`;
   };
   plot.addEventListener('pointerover', (e) => show(e.target as Element));
-  plot.addEventListener('pointerleave', () => { hotEl = null; tip.hidden = true; });
+  plot.addEventListener('pointerleave', () => { tip.hidden = true; });
   plot.addEventListener('focusin', (e) => show(e.target as Element));
-  plot.addEventListener('focusout', () => { hotEl = null; tip.hidden = true; });
+  plot.addEventListener('focusout', () => { tip.hidden = true; });
   plot.addEventListener('click', (e) => {
     const el = e.target as Element;
     if (el instanceof SVGCircleElement) { const p = pubs[Number(el.dataset.i)]; if (p.doi) window.open(doiUrl(p.doi), '_blank', 'noopener'); }
@@ -395,18 +379,24 @@ function renderPubs() {
 interface Talk {
   slug: string;
   title: string;
+  title_en?: string;
   event?: string;
+  event_en?: string;
   date?: string;
   lang?: string;
   tags?: string[];
+  tags_en?: string[];
   slides?: number;
   kind?: 'deck' | 'web';
   url: string;
   cover: string;
   featured?: boolean;
+  _search?: string;
 }
 let talks: Talk[] = [];
 let talkTag = ALL;
+let talkQuery = '';
+let talkLang: 'all' | 'tr' | 'en' = 'all';
 
 const MONTHS_TR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
 const MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -416,12 +406,83 @@ function fmtMonth(d?: string) {
   return `${t(MONTHS_TR[+m[2] - 1], MONTHS_EN[+m[2] - 1])} ${m[1]}`;
 }
 
+function foldSearch(s = ''): string {
+  return s
+    .replace(/[İI]/g, 'i')
+    .replace(/ı/g, 'i')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[ğ]/g, 'g')
+    .replace(/[ş]/g, 's')
+    .replace(/[ö]/g, 'o')
+    .replace(/[ü]/g, 'u')
+    .replace(/[ç]/g, 'c');
+}
+
+function highlightMatch(rawText: string, terms: string[]): string {
+  const text = rawText.normalize('NFC');
+  if (!terms.length || !text) return esc(text);
+  const folded = foldSearch(text);
+  const ranges: [number, number][] = [];
+  for (const term of terms) {
+    if (!term) continue;
+    let start = 0;
+    while (start < folded.length) {
+      const idx = folded.indexOf(term, start);
+      if (idx === -1) break;
+      ranges.push([idx, idx + term.length]);
+      start = idx + term.length;
+    }
+  }
+  if (!ranges.length) return esc(text);
+  ranges.sort((a, b) => a[0] - b[0]);
+  const merged: [number, number][] = [];
+  for (const [s, e] of ranges) {
+    const prev = merged[merged.length - 1];
+    if (prev && s <= prev[1]) prev[1] = Math.max(prev[1], e);
+    else merged.push([s, e]);
+  }
+  let out = '';
+  let pos = 0;
+  for (const [s, e] of merged) {
+    if (s > pos) out += esc(text.slice(pos, s));
+    out += `<mark class="talk-hl">${esc(text.slice(s, e))}</mark>`;
+    pos = e;
+  }
+  if (pos < text.length) out += esc(text.slice(pos));
+  return out;
+}
+
+function matchesTalkQuery(x: Talk, terms: string[]): boolean {
+  if (!terms.length) return true;
+  const hay = x._search ?? '';
+  return terms.every((term) => hay.includes(term));
+}
+
 function renderTalks() {
+  const terms = foldSearch(talkQuery).trim().split(/\s+/).filter(Boolean);
+  const byQueryAndLang = talks.filter((x) => {
+    if (talkLang !== 'all' && (x.lang ?? 'tr') !== talkLang) return false;
+    return matchesTalkQuery(x, terms);
+  });
+
   const tags = [ALL, ...new Set(talks.flatMap((x) => x.tags ?? []))];
   $('.talk-filters').innerHTML = tags
-    .map((tag) => `<button type="button" class="chip" aria-pressed="${tag === talkTag}" data-tag="${esc(tag)}">${esc(tag)}</button>`)
+    .map((tag) => {
+      const n = tag === ALL ? byQueryAndLang.length : byQueryAndLang.filter((x) => x.tags?.includes(tag)).length;
+      const dim = n === 0 && tag !== talkTag ? ' is-zero' : '';
+      return `<button type="button" class="chip${dim}" aria-pressed="${tag === talkTag}" data-tag="${esc(tag)}"><span>${esc(tag)}</span><span class="chip-count">${n}</span></button>`;
+    })
     .join('');
-  const shown = talkTag === ALL ? talks : talks.filter((x) => x.tags?.includes(talkTag));
+
+  document.querySelectorAll<HTMLButtonElement>('.talk-lang-filter .lang-pill').forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.lang === talkLang));
+  });
+
+  const shown = talkTag === ALL ? byQueryAndLang : byQueryAndLang.filter((x) => x.tags?.includes(talkTag));
+  const isFiltered = terms.length > 0 || talkTag !== ALL || talkLang !== 'all';
+
   $('[data-bind="talks"]').innerHTML = shown
     .map((x) => {
       const meta = [fmtMonth(x.date), x.kind === 'web' ? t('Etkileşimli', 'Interactive') : x.slides ? `${x.slides} ${t('slayt', 'slides')}` : '']
@@ -431,15 +492,24 @@ function renderTalks() {
           <span class="talk-media"><img src="${esc(x.cover)}" alt="" loading="lazy" decoding="async" width="1200" height="675" />
             ${x.lang === 'en' ? '<span class="talk-lang" title="English">EN</span>' : ''}</span>
           <span class="talk-body">
-            <span class="talk-event">${esc(x.event ?? '')}</span>
-            <span class="talk-title">${esc(x.title)}</span>
+            <span class="talk-event">${highlightMatch(x.event ?? '', terms)}</span>
+            <span class="talk-title">${highlightMatch(x.title, terms)}</span>
             <span class="talk-meta">${esc(meta)}</span>
           </span>
         </a>
       </li>`;
     })
     .join('');
-  $('.talks-count').textContent = `${shown.length} ${t('sunum', shown.length === 1 ? 'talk' : 'talks')}`;
+
+  const clearBtn = document.querySelector<HTMLButtonElement>('[data-bind="talkq-clear"]');
+  if (clearBtn) clearBtn.hidden = talkQuery.length === 0;
+
+  const emptyEl = document.querySelector<HTMLElement>('[data-bind="talks-empty"]');
+  if (emptyEl) emptyEl.hidden = shown.length > 0;
+
+  $('.talks-count').textContent = isFiltered
+    ? t(`${shown.length} / ${talks.length} sunum`, `${shown.length} of ${talks.length} talks`)
+    : `${shown.length} ${t('sunum', shown.length === 1 ? 'talk' : 'talks')}`;
 }
 
 function wireTalks() {
@@ -447,6 +517,49 @@ function wireTalks() {
     const b = (e.target as Element).closest<HTMLButtonElement>('.chip');
     if (!b) return;
     talkTag = b.dataset.tag!;
+    withTransition(renderTalks);
+  });
+
+  const langBox = document.querySelector('.talk-lang-filter');
+  langBox?.addEventListener('click', (e) => {
+    const b = (e.target as Element).closest<HTMLButtonElement>('.lang-pill');
+    if (!b) return;
+    const next = b.dataset.lang as 'all' | 'tr' | 'en';
+    if (next === talkLang) return;
+    talkLang = next;
+    withTransition(renderTalks);
+  });
+
+  const input = document.querySelector<HTMLInputElement>('[data-bind="talkq"]');
+  if (input) {
+    input.addEventListener('input', () => {
+      talkQuery = input.value;
+      renderTalks();
+    });
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && talkQuery) {
+        e.preventDefault();
+        talkQuery = '';
+        input.value = '';
+        renderTalks();
+      }
+    });
+  }
+
+  document.querySelector('[data-bind="talkq-clear"]')?.addEventListener('click', () => {
+    talkQuery = '';
+    if (input) {
+      input.value = '';
+      input.focus();
+    }
+    renderTalks();
+  });
+
+  document.querySelector('[data-bind="talks-reset"]')?.addEventListener('click', () => {
+    talkQuery = '';
+    talkTag = ALL;
+    talkLang = 'all';
+    if (input) input.value = '';
     withTransition(renderTalks);
   });
 }
@@ -481,9 +594,14 @@ async function boot() {
     getJSON<Pub[]>('/data/publications.json', []),
     getJSON<Talk[]>('/data/presentations.json', []),
   ]);
+
+  const hasHash = location.hash.length > 1;
+  const yieldFrame = () =>
+    hasHash ? Promise.resolve() : new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+
   renderSite(site);
-  pubs = pubList;
-  renderPubs();
+  await yieldFrame();
+
   projects = list.filter((p) => !p.hidden).map((p) => ({
     ...p, title: L(p, 'title'), summary: L(p, 'summary'), description: L(p, 'description'), tags: L(p, 'tags'), status: L(p, 'status'),
   }));
@@ -498,14 +616,36 @@ async function boot() {
         image: p.image!,
         logo: p.logo,
         href: p.url!,
+        mobileImage: p.mobile_image,
+        mobileHref: p.mobile_url,
         external: /^https?:/.test(p.url!),
       })),
   );
   renderFilters();
   renderList();
+  await yieldFrame();
+
+  pubs = pubList;
+  renderPubs();
+  await yieldFrame();
 
   talks = talkList
-    .map((x) => ({ ...x, title: L(x, 'title'), event: L(x, 'event'), tags: L(x, 'tags') }))
+    .map((x) => {
+      const trDate = x.date?.match(/^(\d{4})-(\d{2})/);
+      const monthNames = trDate ? `${MONTHS_TR[+trDate[2] - 1]} ${MONTHS_EN[+trDate[2] - 1]} ${trDate[1]}` : '';
+      const langWords = (x.lang ?? 'tr') === 'en' ? 'en english ingilizce' : 'tr turkce turkish';
+      const searchParts = [
+        x.title, x.title_en, x.event, x.event_en, x.slug, x.date, monthNames, langWords,
+        ...(x.tags ?? []), ...(x.tags_en ?? []),
+      ].filter(Boolean).join(' ');
+      return {
+        ...x,
+        title: L(x, 'title'),
+        event: L(x, 'event'),
+        tags: L(x, 'tags'),
+        _search: foldSearch(searchParts),
+      };
+    })
     .sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
   renderTalks();
   projectReel(

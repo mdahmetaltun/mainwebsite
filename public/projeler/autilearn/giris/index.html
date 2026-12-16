@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <script src="/projeler/autilearn/static/standalone-runtime.js?v=20261209e"></script>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Giriş — Spektra</title>
+    <meta name="description" content="Spektra: Otizm tarama desteği, aile eğitim yol haritası ve kimliksiz uzman araştırma prototipi. Tıbbi tanı aracı değildir.">
+    <meta name="theme-color" content="#1d5a55">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Spektra · Otizm Tarama &amp; Aile Eğitim Portalı">
+    <meta property="og:description" content="AQ-10 tarama desteği, kişiselleştirilmiş aile eğitim yol haritası ve kimliksiz uzman araştırma alanı.">
+    <link rel="manifest" href="/projeler/autilearn/static/manifest.webmanifest">
+    <link rel="icon" href="/projeler/autilearn/static/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/projeler/autilearn/static/logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/projeler/autilearn/static/style.css?v=20261209c">
+    <link rel="stylesheet" href="/projeler/autilearn/static/sitenav.css?v=20261209c">
+<script>
+      /* Sakin mod, ilk boyamadan önce uygulanır: kayıtlı tercih, yoksa işletim sistemi "hareketi azalt" ayarı */
+      (function () {
+        var v = null; try { v = localStorage.getItem('calm'); } catch (e) {}
+        var on = v === null ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : v === '1';
+        document.documentElement.dataset.calm = on ? '1' : '0';
+      })();
+    </script>
+    <link rel="stylesheet" href="/projeler/autilearn/static/portal.css?v=20261208d">
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+    
+<header class="site-nav" id="siteNav">
+    <a class="logo" href="/projeler/autilearn/"><img src="/projeler/autilearn/static/logo.svg" alt="" width="42" height="42">Spektra</a>
+    <nav class="nav-links" id="siteMenu" aria-label="Ana gezinme">
+        <a href="/projeler/autilearn/screen/">Tarama</a>
+        <a href="/projeler/autilearn/learn/">Eğitim</a>
+        <a href="/projeler/autilearn/moduller/">Modüller</a>
+        <a href="/projeler/autilearn/uzmanlar/">Uzmanlar</a>
+        <a href="/projeler/autilearn/research/">Araştırma</a>
+        <span class="nav-ink" aria-hidden="true"></span>
+    </nav>
+    
+    <a class="login-pill" href="/projeler/autilearn/giris/">Giriş</a>
+    
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="siteMenu" aria-label="Menüyü aç"><i></i><i></i></button>
+</header>
+    
+<main class="portal">
+<section class="acct-page login-page">
+    <span class="eyebrow">Giriş</span>
+    <h1 style="font-size:clamp(34px,5vw,56px);margin:14px 0 10px">Tek giriş, rolünüze göre açılır.</h1>
+    <p class="lead" style="font-size:19px;max-width:640px">Google ile giriş yapın: aileler çocuklarının yol haritasına, uzmanlar uzman alanına, yöneticiler yönetim merkezine yönlenir. Verileriniz hesabınıza bağlı kalır ve yeniden girişte karşınıza çıkar.</p>
+
+    <div class="acct-grid">
+        <article class="acct-card">
+            <h3><i data-lucide="log-in"></i> Google ile giriş</h3>
+            <p>İlk girişinizde hesabınız ve ilk çocuk kaydınız otomatik açılır. Uzman olmak isterseniz girdikten sonra Hesabım sayfasından başvurabilirsiniz.</p>
+            <div class="cta-row"><button class="btn btn-primary" data-google-all type="button"><i data-lucide="log-in"></i><span>Google ile devam et</span></button></div>
+            <p class="msg" data-msg="google" role="alert"></p>
+        </article>
+        <article class="acct-card">
+            <h3><i data-lucide="key-round"></i> Aile koduyla devam</h3>
+            <p>Hesap açmak istemeyenler için: daha önce aldığınız aile kodunu girin.</p>
+            <form id="codeForm"><input class="field-in" id="codeIn" autocomplete="off" placeholder="Aile kodu" aria-label="Aile kodu" style="text-transform:uppercase">
+            <p class="msg" id="codeMsg" role="alert"></p>
+            <button class="btn btn-ghost btn-sm" type="submit"><span>Kodla gir</span></button></form>
+            <p class="fine" style="margin-top:12px">Kodunuz yoksa <a href="/projeler/autilearn/learn/">aile portalından</a> oluşturabilirsiniz.</p>
+        </article>
+    </div>
+    
+    <article class="acct-card" style="margin-top:22px;max-width:760px">
+        <h3><i data-lucide="plug-zap"></i> Google ile giriş henüz açık değil</h3>
+        <ul class="checklist-setup">
+            <li class="todo"><i data-lucide="circle-dashed"></i><div><b>Proje kimliği (FIREBASE_PROJECT_ID)</b><small>Örn. auti-learn-29bb7</small></div></li><li class="todo"><i data-lucide="circle-dashed"></i><div><b>Web yapılandırması (FIREBASE_WEB_CONFIG)</b><small>Firebase Konsolu &gt; Proje ayarları &gt; Web uygulaması yapılandırması (apiKey, authDomain, projectId, appId)</small></div></li><li class="todo"><i data-lucide="circle-dashed"></i><div><b>Sunucu paketi (firebase-admin)</b><small>pip install -r requirements.txt</small></div></li><li class="todo"><i data-lucide="circle-dashed"></i><div><b>İlk yönetici e-postası (FIREBASE_ADMIN_EMAILS)</b><small>Google ile giriş yapacağınız adres; ilk girişte otomatik yönetici olur</small></div></li>
+        </ul>
+        <p class="fine">Kurulum için <code>.env.example</code> dosyasını <code>~/.auti-learn/.env</code> olarak kopyalayıp sunucuyu yeniden başlatın.</p>
+        <p class="fine">Geliştirme modu: Firebase kapalıyken uzman/yönetim alanları <a href="/projeler/autilearn/yonetim/">erişim koduyla</a> açılır.</p>
+    </article>
+    
+</section>
+</main>
+
+    <footer class="foot">
+        <span>Araştırma prototipi. Sonuçlar tanı değildir; yalnızca uzman değerlendirmesine yönlendirme amaçlıdır.</span>
+        <span style="display:flex;gap:14px;flex-wrap:wrap">
+            <a href="/projeler/autilearn/kvkk/">KVKK &amp; Gizlilik</a>
+            <a href="/projeler/autilearn/cerezler/">Çerezler</a>
+            <a href="/projeler/autilearn/about/">Araştırma protokolü</a>
+        </span>
+    </footer>
+</div>
+<script type="module" src="/projeler/autilearn/static/portal.js?v=20261208b"></script>
+<script src="/projeler/autilearn/static/games.js" defer></script>
+<script src="/projeler/autilearn/static/ui.js?v=20261208d" defer></script>
+
+</body>
+</html>

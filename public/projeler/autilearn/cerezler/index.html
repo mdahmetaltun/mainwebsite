@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <script src="/projeler/autilearn/static/standalone-runtime.js?v=20261209e"></script>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Çerez Politikası — Spektra</title>
+    <meta name="description" content="Spektra: Otizm tarama desteği, aile eğitim yol haritası ve kimliksiz uzman araştırma prototipi. Tıbbi tanı aracı değildir.">
+    <meta name="theme-color" content="#1d5a55">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Spektra · Otizm Tarama &amp; Aile Eğitim Portalı">
+    <meta property="og:description" content="AQ-10 tarama desteği, kişiselleştirilmiş aile eğitim yol haritası ve kimliksiz uzman araştırma alanı.">
+    <link rel="manifest" href="/projeler/autilearn/static/manifest.webmanifest">
+    <link rel="icon" href="/projeler/autilearn/static/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/projeler/autilearn/static/logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/projeler/autilearn/static/style.css?v=20261209c">
+    <link rel="stylesheet" href="/projeler/autilearn/static/sitenav.css?v=20261209c">
+<script>
+      /* Sakin mod, ilk boyamadan önce uygulanır: kayıtlı tercih, yoksa işletim sistemi "hareketi azalt" ayarı */
+      (function () {
+        var v = null; try { v = localStorage.getItem('calm'); } catch (e) {}
+        var on = v === null ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : v === '1';
+        document.documentElement.dataset.calm = on ? '1' : '0';
+      })();
+    </script>
+    
+</head>
+<body>
+<div class="wrap">
+    
+<header class="site-nav" id="siteNav">
+    <a class="logo" href="/projeler/autilearn/"><img src="/projeler/autilearn/static/logo.svg" alt="" width="42" height="42">Spektra</a>
+    <nav class="nav-links" id="siteMenu" aria-label="Ana gezinme">
+        <a href="/projeler/autilearn/screen/">Tarama</a>
+        <a href="/projeler/autilearn/learn/">Eğitim</a>
+        <a href="/projeler/autilearn/moduller/">Modüller</a>
+        <a href="/projeler/autilearn/uzmanlar/">Uzmanlar</a>
+        <a href="/projeler/autilearn/research/">Araştırma</a>
+        <span class="nav-ink" aria-hidden="true"></span>
+    </nav>
+    
+    <a class="login-pill" href="/projeler/autilearn/giris/">Giriş</a>
+    
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="siteMenu" aria-label="Menüyü aç"><i></i><i></i></button>
+</header>
+    
+<article class="prose">
+    <span class="eyebrow">Çerezler</span>
+    <h1>Yalnızca zorunlu oturum çerezleri.</h1>
+    <p class="lead">Spektra reklam, davranışsal izleme veya üçüncü taraf analitik çerezi kullanmaz. Google Analytics veya benzeri takip betikleri bilerek kapalıdır.</p>
+
+    <h2>Kullanılan zorunlu depolama ögeleri</h2>
+    <ul>
+        <li><strong><code>session</code> (Zorunlu HTTP çerezi):</strong> Aile kodu veya Google girişi oturumunuzu korumak için kullanılır. <code>HttpOnly</code> ve <code>SameSite=Lax</code> bayraklarıyla korunur; HTTPS yayında <code>Secure</code> zorunludur.</li>
+        <li><strong><code>calm</code> (Tarayıcı <code>localStorage</code>):</strong> Sakin mod (animasyonları kapatma) tercihinizi cihazınızda hatırlar; sunucuya gönderilmez.</li>
+        <li><strong><code>games:&lt;ders&gt;</code> (Tarayıcı <code>localStorage</code>):</strong> Derslerdeki “Anladım mı?” oyunlarından hangilerini tamamladığınızı yalnızca bu cihazda hatırlar; kişisel bilgi içermez ve sunucuya gönderilmez.</li>
+        <li><strong><code>screenResult</code> / <code>newCode</code> (Tarayıcı <code>sessionStorage</code>):</strong> Tarama sonucunu eğitim portalına aktarmak için geçici olarak kullanılır, aktarım sonrası veya sekme kapanınca silinir.</li>
+    </ul>
+
+    <p>Tarayıcı ayarlarınızdan çerezleri dilediğiniz zaman temizleyebilirsiniz; bu durumda aktif oturumunuz kapatılır ve yeniden giriş yapmanız gerekir.</p>
+    <p><a href="/projeler/autilearn/kvkk/">KVKK Aydınlatma ve Gizlilik Politikası →</a></p>
+</article>
+
+    <footer class="foot">
+        <span>Araştırma prototipi. Sonuçlar tanı değildir; yalnızca uzman değerlendirmesine yönlendirme amaçlıdır.</span>
+        <span style="display:flex;gap:14px;flex-wrap:wrap">
+            <a href="/projeler/autilearn/kvkk/">KVKK &amp; Gizlilik</a>
+            <a href="/projeler/autilearn/cerezler/">Çerezler</a>
+            <a href="/projeler/autilearn/about/">Araştırma protokolü</a>
+        </span>
+    </footer>
+</div>
+
+<script src="/projeler/autilearn/static/ui.js" defer></script>
+
+</body>
+</html>

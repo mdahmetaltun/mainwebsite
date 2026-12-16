@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="AUTI-LEARN">
+  <style>
+    .al-bg { transform-origin: 32px 32px; animation: al-breathe 6.5s ease-in-out infinite; }
+    .al-flow { stroke-dasharray: 20 80; stroke-dashoffset: 0; animation: al-glide 4.8s linear infinite; }
+    .al-flow2 { stroke-dasharray: 10 90; stroke-dashoffset: -50; animation: al-glide2 4.8s linear infinite; }
+    .al-orb { transform-origin: 44px 32px; animation: al-orb 3.8s ease-in-out infinite; }
+    .al-halo { transform-origin: 44px 32px; animation: al-halo 3.8s ease-out infinite; }
+    .al-spark { transform-origin: 32px 12.5px; animation: al-spark 3.4s ease-in-out infinite; }
+
+    @keyframes al-breathe {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.022); }
+    }
+    @keyframes al-glide {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: -100; }
+    }
+    @keyframes al-glide2 {
+      from { stroke-dashoffset: -50; }
+      to { stroke-dashoffset: -150; }
+    }
+    @keyframes al-orb {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.13); }
+    }
+    @keyframes al-halo {
+      0% { transform: scale(1); opacity: 0.55; }
+      70% { transform: scale(1.95); opacity: 0; }
+      100% { transform: scale(1.95); opacity: 0; }
+    }
+    @keyframes al-spark {
+      0%, 100% { transform: translateY(0) scale(0.92); opacity: 0.72; }
+      50% { transform: translateY(-2px) scale(1.18); opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .al-bg, .al-flow, .al-flow2, .al-orb, .al-halo, .al-spark { animation: none !important; }
+      .al-flow, .al-flow2, .al-halo { opacity: 0; }
+    }
+  </style>
+  <path class="al-bg" d="M32 3c14 0 29 8 29 28 0 21-14 30-29 30S3 52 3 32C3 12 18 3 32 3z" fill="#1d5a55"/>
+  <path d="M32 32c-4-6-8-9-12-9a9 9 0 1 0 0 18c4 0 8-3 12-9zm0 0c4 6 8 9 12 9a9 9 0 1 0 0-18c-4 0-8 3-12 9z" fill="none" stroke="#fffaf0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+  <path class="al-flow" pathLength="100" d="M32 32c-4-6-8-9-12-9a9 9 0 1 0 0 18c4 0 8-3 12-9zm0 0c4 6 8 9 12 9a9 9 0 1 0 0-18c-4 0-8 3-12 9z" fill="none" stroke="#f6b279" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="al-flow2" pathLength="100" d="M32 32c-4-6-8-9-12-9a9 9 0 1 0 0 18c4 0 8-3 12-9zm0 0c4 6 8 9 12 9a9 9 0 1 0 0-18c-4 0-8 3-12 9z" fill="none" stroke="#d3e3cf" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+  <circle class="al-halo" cx="44" cy="32" r="4.6" fill="none" stroke="#e8894a" stroke-width="1.6"/>
+  <circle class="al-orb" cx="44" cy="32" r="4.6" fill="#e8894a"/>
+  <circle class="al-spark" cx="32" cy="12.5" r="2.6" fill="#d3e3cf"/>
+</svg>

@@ -28,6 +28,12 @@ function initTabs() {
             document.getElementById(targetId).classList.add("active");
         });
     });
+
+    const reqTab = new URLSearchParams(location.search).get("tab");
+    if (reqTab) {
+        const btn = document.querySelector(`.tab-btn[data-tab='${reqTab}']`);
+        if (btn) btn.click();
+    }
 }
 
 // Upload & Drag-and-Drop
@@ -296,6 +302,15 @@ async function fetchSystemStatus() {
 
         // Render Model Performance Metrics (from real training/test stats)
         renderModelPerformance(status.training_stats);
+
+        // Update training tab chart with real epoch history
+        if (trainingChartInstance && status.training_stats && Array.isArray(status.training_stats.history) && status.training_stats.history.length) {
+            const hist = status.training_stats.history;
+            trainingChartInstance.data.labels = hist.map(h => `Epok ${h.epoch}`);
+            trainingChartInstance.data.datasets[0].data = hist.map(h => h.dev_acc ?? h.train_acc ?? 0);
+            trainingChartInstance.data.datasets[1].data = hist.map(h => h.dev_loss ?? h.train_loss ?? 0);
+            trainingChartInstance.update();
+        }
     } catch (err) {}
 }
 
@@ -733,6 +748,7 @@ function renderDomainMetrics(domainBreakdown) {
         "mite": "Mite (Akar)",
         "inaturalist_real_world": "iNaturalist Kene",
         "microscope_rig": "Mikroskop Rig",
+        "microscope_rig_background": "Mikroskop Arka Plan",
         "other_insect": "Diğer Böcek",
         "generic_negative": "Genel Negatif",
         "dark_field_species_reference": "Karanlık Alan Referans"

@@ -1,0 +1,111 @@
+{
+ "v": 5,
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "Genel Farmakoloji",
+ "order": [
+  "01-kapak",
+  "02-iki-faz",
+  "03-membran-transport",
+  "04-absorpsiyon-parametreleri",
+  "05-lipofilite-pka",
+  "06-iyon-tuzagi",
+  "07-idrar-ph-atilim",
+  "08-absorpsiyon-kinetigi",
+  "09-kararli-durum-css",
+  "10-biyoyararlanim-soru",
+  "11-mutlak-relatif-f",
+  "12-biyoesdegerlilik",
+  "13-presistemik-eliminasyon",
+  "14-enterohepatik-sirkulasyon",
+  "15-dagilim-albumin",
+  "16-protein-listeler",
+  "17-varfarin-nefrotik",
+  "18-diger-proteinler",
+  "19-ara-tekrar-1a",
+  "20-ara-tekrar-1b",
+  "21-sekestrasyon",
+  "22-vd-redistribusyon",
+  "23-ara-metabolizma",
+  "24-on-ilaclar",
+  "25-aktif-metabolit-degismeden",
+  "26-faz1-faz2",
+  "27-oksidasyon-enzimleri",
+  "28-enzim-inhibisyon-induksiyon",
+  "29-rifampisin-vakalari",
+  "30-cyp-izoenzimler",
+  "31-indirgenme-kopma",
+  "32-dekarboksilasyon",
+  "33-konjugasyon-glukuronik",
+  "34-metilasyon-asetilasyon",
+  "35-eliminasyon-kinetigi",
+  "36-ilaclarin-itrahi",
+  "37-ara-tekrar-2",
+  "38-uygulama-sekilleri",
+  "39-transdermal-sublingual-rektal",
+  "40-ara-farmakodinami",
+  "41-etki-mekanizmalari-1",
+  "42-etki-mekanizmalari-2",
+  "43-reseptor-aileleri-gpcr",
+  "44-gs-reseptor",
+  "45-gi-reseptor",
+  "46-gq-reseptor",
+  "47-iyon-kanali-reseptorleri",
+  "48-enzim-kenetli-reseptorler",
+  "49-intraseluler-reseptor",
+  "50-ikinci-haberciler-ap",
+  "51-ara-tekrar-3",
+  "52-doz-cevap-turleri",
+  "53-potens-pd2",
+  "54-parsiyel-agonizma",
+  "55-nmk-antagonizma",
+  "56-antagonizma-egrileri",
+  "57-antagonistik-etkilesimler",
+  "58-antagonizma-sorulari",
+  "59-agonistik-etkilesimler",
+  "60-tolerans-tasiflaksi",
+  "61-reseptor-regulasyonu",
+  "62-terapotik-indeks",
+  "63-klinik-fazlar",
+  "64-final-tekrar-kapanis"
+ ],
+ "cover": "01-kapak",
+ "sections": {
+  "s0": {
+   "description": "Farmakokinetik: Absorpsiyon, biyoyararlanım ve dağılım",
+   "start": "01-kapak"
+  },
+  "s1": {
+   "description": "Metabolizma, CYP450, eliminasyon kinetiği ve uygulama yolları",
+   "start": "23-ara-metabolizma"
+  },
+  "s2": {
+   "description": "Farmakodinamik faz, reseptörler ve ikinci haberciler",
+   "start": "40-ara-farmakodinami"
+  },
+  "s3": {
+   "description": "Doz-cevap, antagonizma, etkileşimler, terminoloji ve klinik fazlar",
+   "start": "52-doz-cevap-turleri"
+  }
+ },
+ "faces": {
+  "bricolage-grotesque": {
+   "family": "Bricolage Grotesque",
+   "href": "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400..800&display=swap"
+  },
+  "instrument-sans": {
+   "family": "Instrument Sans",
+   "href": "https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+  },
+  "jetbrains-mono": {
+   "family": "JetBrains Mono",
+   "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap"
+  }
+ },
+ "designSystems": []
+}

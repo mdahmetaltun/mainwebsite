@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <script src="/projeler/autilearn/static/standalone-runtime.js?v=20261209e"></script>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kardeşler: anlatmak ve ortak zaman kurmak — Spektra</title>
+    <meta name="description" content="Spektra: Otizm tarama desteği, aile eğitim yol haritası ve kimliksiz uzman araştırma prototipi. Tıbbi tanı aracı değildir.">
+    <meta name="theme-color" content="#1d5a55">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Spektra · Otizm Tarama &amp; Aile Eğitim Portalı">
+    <meta property="og:description" content="AQ-10 tarama desteği, kişiselleştirilmiş aile eğitim yol haritası ve kimliksiz uzman araştırma alanı.">
+    <link rel="manifest" href="/projeler/autilearn/static/manifest.webmanifest">
+    <link rel="icon" href="/projeler/autilearn/static/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/projeler/autilearn/static/logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/projeler/autilearn/static/style.css?v=20261209c">
+    <link rel="stylesheet" href="/projeler/autilearn/static/sitenav.css?v=20261209c">
+<script>
+      /* Sakin mod, ilk boyamadan önce uygulanır: kayıtlı tercih, yoksa işletim sistemi "hareketi azalt" ayarı */
+      (function () {
+        var v = null; try { v = localStorage.getItem('calm'); } catch (e) {}
+        var on = v === null ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : v === '1';
+        document.documentElement.dataset.calm = on ? '1' : '0';
+      })();
+    </script>
+    <link rel="stylesheet" href="/projeler/autilearn/static/portal.css?v=20261208d">
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+    
+<header class="site-nav" id="siteNav">
+    <a class="logo" href="/projeler/autilearn/"><img src="/projeler/autilearn/static/logo.svg" alt="" width="42" height="42">Spektra</a>
+    <nav class="nav-links" id="siteMenu" aria-label="Ana gezinme">
+        <a href="/projeler/autilearn/screen/">Tarama</a>
+        <a href="/projeler/autilearn/learn/">Eğitim</a>
+        <a href="/projeler/autilearn/moduller/">Modüller</a>
+        <a href="/projeler/autilearn/uzmanlar/">Uzmanlar</a>
+        <a href="/projeler/autilearn/research/">Araştırma</a>
+        <span class="nav-ink" aria-hidden="true"></span>
+    </nav>
+    
+    <details class="acct-chip" id="acctChip">
+        <summary aria-label="Hesap menüsü"><span class="av" aria-hidden="true">A</span><span class="who">Aile oturumu</span><span class="role role-family">Aile oturumu</span></summary>
+        <div class="acct-menu">
+            <a href="/projeler/autilearn/account/">Hesabım</a>
+            <a href="/projeler/autilearn/learn/path/">Yol haritam</a>
+            
+            
+            
+            <button type="button" data-signout>Çıkış yap</button>
+        </div>
+    </details>
+    
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="siteMenu" aria-label="Menüyü aç"><i></i><i></i></button>
+</header>
+    
+
+<main class="portal">
+<div class="scroll-bar" aria-hidden="true"></div>
+<div class="code-banner" id="newCodeBanner" hidden role="status">
+    <b>Hesabınız ve ilk çocuk kaydınız hazır.</b> Yedek kodunuz: <output id="newCodeValue"></output> <small>(Google hesabınıza bağlı; yine de bir yere not edin.)</small>
+    <button class="chip" id="newCodeClose" type="button">Tamam</button>
+</div>
+<div class="tools">
+    
+    <details class="kids" id="kidSwitcher">
+        <summary class="chip" aria-label="Çocuk seç">
+            <i data-lucide="users"></i>
+            <span>Çocuk 1 · 6-11 yaş</span>
+        </summary>
+        <div class="kids-menu" role="menu">
+            
+            <button type="button" role="menuitem" data-switch="c74d53eae4af" class="on">
+                <b>Çocuk 1</b><small>6-11 yaş</small>
+            </button>
+            
+            <button type="button" role="menuitem" data-add-child class="add"><i data-lucide="plus"></i><b>Çocuk ekle</b><small>Her çocuğun kendi kodu ve yol haritası olur</small></button>
+            <p class="fine kids-note">Ortak bir bilgisayarda işiniz bitince <a href="/projeler/autilearn/account/">Hesap</a> sayfasından çıkış yapın.</p>
+        </div>
+    </details>
+    
+    <a class="chip" href="/projeler/autilearn/learn/path/"><i data-lucide="route"></i>Yol haritam</a>
+    <button class="chip" id="calmToggle" type="button" aria-pressed="false" title="Animasyonları kapatır, ekranı sadeleştirir"><i data-lucide="leaf"></i><span>Sakin mod</span></button>
+</div>
+
+<dialog class="sheet" id="childDialog">
+    <h3 id="childTitle">Yeni çocuk eklendi</h3>
+    <p>Bu çocuğun kendi kodu var. <b>Kaybederseniz bu çocuğun ilerlemesine ulaşamazsınız</b>, o yüzden kaydedin. Google hesabınızı bağladıysanız çocuk otomatik olarak hesabınıza eklenir.</p>
+    <div class="code-box"><output id="childCode"></output>
+        <span style="display:flex;gap:8px"><button class="chip" id="childCopy" type="button"><i data-lucide="copy"></i><span>Kopyala</span></button><button class="chip" id="childPrint" type="button"><i data-lucide="printer"></i><span>Yazdır</span></button></span></div>
+    <div class="cta-row"><button class="btn btn-primary btn-sm" id="childGo" type="button"><span>Gelişim profiline geç</span></button></div>
+    <p class="msg" id="childMsg" role="alert"></p>
+</dialog>
+
+<div class="lesson-grid">
+    <aside class="l-side">
+        <div class="box"><span class="fine">Aşama 1</span><br><b>Tanı sonrası ilk aylar</b>
+            <div class="mini-bar"><i id="sideBar" style="width:0%"></i></div><span class="fine" id="sideProgress">0 / 98 ders</span></div>
+        <a class="chip" href="/projeler/autilearn/learn/path/"><i data-lucide="arrow-left"></i>Yol haritam</a>
+    </aside>
+    <article class="l-main" data-tts-root>
+        
+<header class="lesson-hero dom-genel reveal">
+    <span class="lesson-dom"><i data-lucide="compass" aria-hidden="true"></i>Genel</span>
+    <h1>Kardeşler: anlatmak ve ortak zaman kurmak</h1>
+    <div class="meta"><span class="badge"><i data-lucide="clock"></i>6 dakika</span>
+        <span class="badge play"><i data-lucide="puzzle"></i>2 küçük oyun</span>
+        
+        <span class="badge draft"><i data-lucide="eye"></i>Önizleme yayını · uzman onayı yok</span>
+        </div>
+</header>
+<p class="preview-note"><b>Önizleme:</b> Bu ders henüz bir uzman tarafından onaylanmadı; genel bilgilendirme amaçlı bir taslak olarak gösteriliyor.</p>
+
+<section class="kisaca block"><h2><i data-lucide="sparkles" aria-hidden="true"></i>Kısaca</h2><ul><li>Kardeşler hem <strong>gurur</strong> hem <strong>kıskançlık</strong> hissedebilir; ikisi de doğal.</li><li>Kardeşe her gün <strong>10 dakikalık bölünmeyen ilgi</strong> verin.</li><li>Kardeşten <strong>bakıcı olmasını beklemeyin</strong>; o da bir çocuk.</li></ul></section>
+
+<div class="lesson-body lesson-intro reveal"><p>Kardeşler, otizmli çocuğun en uzun süreli arkadaşlarıdır; ama onlar da sevgi, ilgi ve açıklama ister. Çoğu kardeş hem <strong>gurur ve şefkat</strong> hem de <strong>kıskançlık ve utanç</strong> hissedebilir.</p>
+</div>
+<figure class="viz block fig-siblings" data-viz><svg viewBox="0 0 420 260" class="illus" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="404" height="224" rx="22" fill="#fffaf0" stroke="#e0d4ba" stroke-width="2"/><text x="210.0" y="34" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1c2a29" >Kardeşlerle ortak zaman: üç küçük alan</text><g class="pop" style="--i:0"><rect x="24" y="54" width="108" height="150" rx="16" fill="#d3e3cf"/><text x="38" y="82" text-anchor="start" font-size="14.5" font-weight="700" fill="#1c2a29" font-family="Fraunces,serif">Ortak oyun</text><text x="38" y="102" text-anchor="start" font-size="11.2" font-weight="500" fill="#1c2a29" >sıra + net kurallar</text></g><g transform="translate(78 130) scale(0.8)"><circle cx="0" cy="0" r="20" fill="#2f7d75"/><rect x="-18" y="22" width="36" height="46" rx="15" fill="#2f7d75"/><circle cx="-7" cy="-3" r="2.8" fill="#1c2a29"/><circle cx="7" cy="-3" r="2.8" fill="#1c2a29"/><path d="M-7 8 q7 7 14 0" stroke="#1c2a29" stroke-width="2.4" fill="none" stroke-linecap="round"/></g><g transform="translate(104 140) scale(0.62)"><circle cx="0" cy="0" r="20" fill="#e8894a"/><rect x="-18" y="22" width="36" height="46" rx="15" fill="#e8894a"/><circle cx="-7" cy="-3" r="2.8" fill="#1c2a29"/><circle cx="7" cy="-3" r="2.8" fill="#1c2a29"/><path d="M-7 8 q7 7 14 0" stroke="#1c2a29" stroke-width="2.4" fill="none" stroke-linecap="round"/></g><g class="pop" style="--i:1"><rect x="156" y="54" width="108" height="150" rx="16" fill="#fbe3cd"/><text x="170" y="82" text-anchor="start" font-size="14.5" font-weight="700" fill="#1c2a29" font-family="Fraunces,serif">Sakin köşe</text><text x="170" y="102" text-anchor="start" font-size="11.2" font-weight="500" fill="#1c2a29" >kardeşten mola</text></g><path d="M178 190 Q210 150 242 190 Z" fill="#2f7d75" opacity=".7"/><g class="pop" style="--i:2"><rect x="288" y="54" width="112" height="150" rx="16" fill="#f4e2b8"/><text x="302" y="82" text-anchor="start" font-size="14.5" font-weight="700" fill="#1c2a29" font-family="Fraunces,serif">Birebir zaman</text><text x="302" y="102" text-anchor="start" font-size="11.2" font-weight="500" fill="#1c2a29" >her çocuğa 10 dk</text></g><g transform="translate(344 134) scale(0.8)"><circle cx="0" cy="0" r="20" fill="#1d5a55"/><rect x="-18" y="22" width="36" height="46" rx="15" fill="#1d5a55"/><circle cx="-7" cy="-3" r="2.8" fill="#1c2a29"/><circle cx="7" cy="-3" r="2.8" fill="#1c2a29"/><path d="M-7 8 q7 7 14 0" stroke="#1c2a29" stroke-width="2.4" fill="none" stroke-linecap="round"/></g><path d="M340 118 c-8 -12 -24 0 0 18 c24 -18 8 -30 0 -18z" fill="#c2564b" transform="translate(372 100) scale(.7)"/><text x="210" y="226" text-anchor="middle" font-size="11" font-weight="500" fill="#6a736d" >Herkesin bir ihtiyacı, köşesi ve size ait zamanı olur.</text></svg><figcaption>Üç küçük alan: ortak oyun, sakin köşe ve birebir zaman.</figcaption></figure><section class="steps-block block" data-viz><h3>Kardeşe açıklama yapmak</h3><ol><li class="reveal-step" style="--i:0"><span class="n">1</span><div><b>Sakin bir an seçin</b><p>Kriz sırasında değil, sakinken.</p></div></li><li class="reveal-step" style="--i:1"><span class="n">2</span><div><b>Kısa ve somut anlatın</b><p>Tanı adını bilmesi gerekmeyebilir; davranışın nedenini anlatın.</p></div></li><li class="reveal-step" style="--i:2"><span class="n">3</span><div><b>Duygusunu kabul edin</b><p>“Bazen sinirlenmen çok doğal.”</p></div></li><li class="reveal-step" style="--i:3"><span class="n">4</span><div><b>Rolünü netleştirin</b><p>Yardım isteğe bağlı; çocuk olarak kalma hakkı vardır.</p></div></li></ol></section><aside class="callout tip block"><span class="tag">Uygulama ipucu</span><b>Özel an</b><p>Haftada bir gün, yalnızca kardeşin seçtiği bir etkinlik: şekerlemeli parkta oyun, bisiklet, yemek hazırlama.</p></aside>
+<div class="lesson-body lesson-secs"><section class="sec sec-neden"><h3><i data-lucide="heart" aria-hidden="true"></i>Neden önemli</h3>
+<p>Kardeşin “ihmal edildiğini” hissetmesi, ev içi çatışmayı artırabilir. Yaşına uygun bir açıklama ve ona ait zaman bu riski azaltır.</p>
+</section><section class="sec sec-evde"><h3><i data-lucide="house" aria-hidden="true"></i>Evde nasıl uygularsınız</h3>
+<ul>
+<li><strong>Yaşa uygun anlatım:</strong> “Kardeşinin beyni dünyayı biraz farklı algılıyor. Sesler ona daha yüksek gelebilir, bu yüzden bazen kulaklarını kapatıyor.”</li>
+<li><strong>Soru sormaya izin verin:</strong> “Bu bulaşıcı mı?”, “Büyüyünce geçecek mi?” gibi sorulara dürüst, sade yanıt verin.</li>
+<li><strong>Birebir zaman:</strong> Kardeşe her gün 10 dakikalık bölünmeyen ilgi.</li>
+<li><strong>Roller:</strong> Kardeşten bakıcı olmasını beklemeyin; yardımcı olabileceği işleri isteğe bağlı bırakın.</li>
+<li><strong>Ortak oyun için net kurallar:</strong> sıra, süre ve “bitti” işareti.</li>
+</ul>
+</section><section class="sec sec-hata"><h3><i data-lucide="circle-alert" aria-hidden="true"></i>Sık yapılan hatalar</h3>
+<p>“Sen büyüksün, anla” demek; kardeşin duygularını görmezden gelmek; her çatışmada onu suçlamak.</p>
+</section><section class="sec sec-uzman"><h3><i data-lucide="stethoscope" aria-hidden="true"></i>Ne zaman uzmana danışın</h3>
+<p>Kardeşte uzun süren içe kapanma, okul sorunları veya kaygı belirtileri varsa çocuk psikoloğuna danışın.</p></section></div>
+
+
+<section class="anladim" id="anladim" data-games="2" data-lesson="9897f938e6ed" aria-labelledby="anladimTitle">
+    <div class="anladim-head">
+        <h2 id="anladimTitle">Anladım mı?</h2>
+        <p>Kısa oyunlar; puan ya da süre yok. Yanlış seçim de öğretir, istediğiniz kadar deneyin.</p>
+        <p class="anladim-progress" aria-live="polite" data-tts-skip><span class="anladim-dots" aria-hidden="true"><i></i><i></i></span><span class="anladim-txt">Tamamlanan: 0 / 2</span></p>
+    </div>
+    <section class="game game-choice block" data-game="choice"><p class="game-label"><i data-lucide="message-circle-question" aria-hidden="true"></i>Ne yapardınız?</p><p class="game-situation">Kardeş size kızgın: “Hep onunla ilgileniyorsun!” diyor.</p><h3 class="game-q">Ne dersiniz?</h3><div class="game-opts"><button type="button" class="opt" data-grade="best"><span class="opt-t">“Böyle hissetmen çok doğal. Yarın sadece ikimizin olduğu bir zaman ayıralım.”</span><span class="why" hidden>Duyguyu kabul edip ona ait bir zaman sunmak derste önerilir.</span></button><button type="button" class="opt" data-grade="no"><span class="opt-t">“Sen büyüksün, anlamalısın.”</span><span class="why" hidden>Ders bunu sık yapılan hata olarak sayıyor.</span></button><button type="button" class="opt" data-grade="ok"><span class="opt-t">“Kardeşinin ihtiyacı daha çok, sabret.”</span><span class="why" hidden>Doğru olabilir ama kardeşin duygusunu görmezden gelir.</span></button></div><div class="game-fb" aria-live="polite" data-tts-skip></div><details class="game-nojs"><summary>Cevabı gör</summary><p><b>“Böyle hissetmen çok doğal. Yarın sadece ikimizin olduğu bir zaman ayıralım.”</b> Duyguyu kabul edip ona ait bir zaman sunmak derste önerilir.</p></details></section><section class="game game-sort block" data-game="sort"><p class="game-label"><i data-lucide="split" aria-hidden="true"></i>Ayır bakalım</p><h3 class="game-q">Kardeşle konuşurken bunlar işe yarar mı?</h3><ul class="sort-items"><li class="sort-item" data-bin="0"><p class="sort-t">Sakin bir anda, kısa ve somut anlatmak</p><div class="sort-btns"><button type="button" class="sort-pick" data-pick="0">İşe yarar</button><button type="button" class="sort-pick" data-pick="1">Zorlaştırır</button></div><p class="sort-fb" aria-live="polite" data-tts-skip></p><span class="why" hidden>Kriz sırasında değil, sakinken konuşmak önerilir.</span></li><li class="sort-item" data-bin="1"><p class="sort-t">Kardeşten bakıcı gibi davranmasını beklemek</p><div class="sort-btns"><button type="button" class="sort-pick" data-pick="0">İşe yarar</button><button type="button" class="sort-pick" data-pick="1">Zorlaştırır</button></div><p class="sort-fb" aria-live="polite" data-tts-skip></p><span class="why" hidden>Kardeşin de çocuk olarak kalma hakkı var.</span></li><li class="sort-item" data-bin="0"><p class="sort-t">Sorularına dürüst ve sade cevap vermek</p><div class="sort-btns"><button type="button" class="sort-pick" data-pick="0">İşe yarar</button><button type="button" class="sort-pick" data-pick="1">Zorlaştırır</button></div><p class="sort-fb" aria-live="polite" data-tts-skip></p><span class="why" hidden>“Bulaşıcı mı?” gibi sorular dürüstçe yanıtlanır.</span></li><li class="sort-item" data-bin="1"><p class="sort-t">Her tartışmada onu suçlamak</p><div class="sort-btns"><button type="button" class="sort-pick" data-pick="0">İşe yarar</button><button type="button" class="sort-pick" data-pick="1">Zorlaştırır</button></div><p class="sort-fb" aria-live="polite" data-tts-skip></p><span class="why" hidden>Derste sık yapılan hatalar arasında.</span></li></ul><details class="game-nojs"><summary>Cevapları gör</summary><ul><li><b>İşe yarar:</b> Sakin bir anda, kısa ve somut anlatmak</li><li><b>Zorlaştırır:</b> Kardeşten bakıcı gibi davranmasını beklemek</li><li><b>İşe yarar:</b> Sorularına dürüst ve sade cevap vermek</li><li><b>Zorlaştırır:</b> Her tartışmada onu suçlamak</li></ul></details></section>
+    <div class="anladim-done" hidden>
+        <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#e8894a"/><path d="M20 33l8 8 16-18" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><b>Hepsini tamamladınız.</b><p>Bu dersin ana fikirleri sizde. Şimdi küçük bir adımı evde denemeye hazırsınız.</p></div>
+    </div>
+</section>
+
+<div class="checklist reveal"><h3>Denediklerim</h3><p class="fine">Evde denediklerinizi işaretleyin.</p><label><input type="checkbox"><span>Kardeşle 10 dakikalık birebir zaman koydum</span></label><label><input type="checkbox"><span>Kardeşin sorusunu dinleyip dürüstçe yanıtladım</span></label></div>
+
+        <div class="lesson-actions reveal">
+            <button id="doneBtn" class="btn btn-primary" type="button" data-lesson="9897f938e6ed" data-done="0"><i data-lucide="check-circle-2"></i><span>Dersi tamamladım</span></button>
+            <a class="chip" href="/projeler/autilearn/learn/lesson/6de278029a36/"><i data-lucide="arrow-left"></i>Önceki</a>
+            <a class="chip" href="/projeler/autilearn/learn/lesson/379c3290bf4e/">Sonraki<i data-lucide="arrow-right"></i></a>
+        </div>
+        <p class="fine" style="margin-top:30px;max-width:640px">Bu içerik genel bilgilendirme amaçlıdır ve tanı ya da tedavi değildir. Çocuğunuzun uzman ekibiyle birlikte uyarlayın.</p>
+    </article>
+</div>
+</main>
+
+    <footer class="foot">
+        <span>Araştırma prototipi. Sonuçlar tanı değildir; yalnızca uzman değerlendirmesine yönlendirme amaçlıdır.</span>
+        <span style="display:flex;gap:14px;flex-wrap:wrap">
+            <a href="/projeler/autilearn/kvkk/">KVKK &amp; Gizlilik</a>
+            <a href="/projeler/autilearn/cerezler/">Çerezler</a>
+            <a href="/projeler/autilearn/about/">Araştırma protokolü</a>
+        </span>
+    </footer>
+</div>
+<script type="module" src="/projeler/autilearn/static/portal.js?v=20261207d"></script>
+<script src="/projeler/autilearn/static/games.js" defer></script><script src="/projeler/autilearn/static/tts.js?v=20261207d" defer></script>
+<script src="/projeler/autilearn/static/ui.js" defer></script>
+
+</body>
+</html>

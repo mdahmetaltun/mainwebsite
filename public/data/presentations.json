@@ -1,5 +1,203 @@
 [
  {
+  "slug": "tip-egitiminde-program-tasarimi",
+  "title": "Tıp Eğitiminde Program Tasarımı",
+  "title_en": "Curriculum & Learning Objectives Design in Medical Education",
+  "event": "Tıp Eğitimi Semineri",
+  "event_en": "Medical Education Seminar",
+  "date": "2026-12",
+  "lang": "tr",
+  "tags": [
+   "Tıp eğitimi",
+   "Araştırma"
+  ],
+  "tags_en": [
+   "Medical education",
+   "Research"
+  ],
+  "kind": "deck",
+  "url": "/sunumlar/tip-egitiminde-program-tasarimi/",
+  "cover": "/sunumlar/tip-egitiminde-program-tasarimi/cover.jpg",
+  "featured": true,
+  "slides": 37
+ },
+ {
+  "slug": "photodynamic-therapy-breast-cancer",
+  "title": "Doksorubisin Dirençli Meme Kanserinde Fotodinamik Terapi",
+  "title_en": "Photodynamic Therapy on Doxorubicin Resistant Breast Cancer",
+  "event": "Onkolojik Farmakoloji Semineri",
+  "event_en": "Oncology Pharmacology Seminar",
+  "date": "2026-12",
+  "lang": "en",
+  "tags": [
+   "Farmakoloji",
+   "Araştırma"
+  ],
+  "tags_en": [
+   "Pharmacology",
+   "Research"
+  ],
+  "kind": "deck",
+  "url": "/sunumlar/photodynamic-therapy-breast-cancer/",
+  "cover": "/sunumlar/photodynamic-therapy-breast-cancer/cover.jpg",
+  "featured": true,
+  "slides": 35
+ },
+ {
+  "slug": "photodynamic-therapy-clinical-overview",
+  "title": "Fotodinamik Terapi: Mekanizma, FDA Endikasyonları ve Klinik Profil",
+  "title_en": "Photodynamic Therapy: Mechanism, FDA Indications & Clinical Profile",
+  "event": "Klinik Fotofarmakoloji Semineri",
+  "event_en": "Clinical Photopharmacology Seminar",
+  "date": "2026-12",
+  "lang": "en",
+  "tags": [
+   "Farmakoloji",
+   "Araştırma"
+  ],
+  "tags_en": [
+   "Pharmacology",
+   "Research"
+  ],
+  "kind": "deck",
+  "url": "/sunumlar/photodynamic-therapy-clinical-overview/",
+  "cover": "/sunumlar/photodynamic-therapy-clinical-overview/cover.jpg",
+  "featured": true,
+  "slides": 10
+ },
+ {
+  "slug": "calcium-channels-unknown-story",
+  "title": "Kalsiyum Kanalları ve Bilinmeyen Hikayeleri",
+  "title_en": "Calcium Channels and Their Unknown Story",
+  "event": "Moleküler Farmakoloji Semineri",
+  "event_en": "Molecular Pharmacology Seminar",
+  "date": "2026-12",
+  "lang": "en",
+  "tags": [
+   "Farmakoloji",
+   "Araştırma"
+  ],
+  "tags_en": [
+   "Pharmacology",
+   "Research"
+  ],
+  "kind": "deck",
+  "url": "/sunumlar/calcium-channels-unknown-story/",
+  "cover": "/sunumlar/calcium-channels-unknown-story/cover.jpg",
+  "featured": true,
+  "slides": 19
+ },
+ {
+  "slug": "acil-geriatri-ve-polifarmasi",
+  "title": "Acil Geriatri ve Polifarmasi: İlaç Etkileşimleri",
+  "title_en": "Emergency Geriatrics and Polypharmacy: Drug Interactions",
+  "event": "Geriatrik Farmakoloji Semineri",
+  "event_en": "Geriatric Pharmacology Seminar",
+  "date": "2026-12",
+  "lang": "tr",
+  "tags": [
+   "Farmakoloji",
+   "Tıp eğitimi"
+  ],
+  "tags_en": [
+   "Pharmacology",
+   "Medical education"
+  ],
+  "kind": "deck",
+  "url": "/sunumlar/acil-geriatri-ve-polifarmasi/",
+  "cover": "/sunumlar/acil-geriatri-ve-polifarmasi/cover.jpg",
+  "featured": true,
+  "slides": 75
+ },
+ {
+  "slug": "genel-farmakoloji",
+  "title": "Genel Farmakoloji",
+  "title_en": "General Pharmacology",
+  "event": "Tıbbi Farmakoloji Dersi",
+  "event_en": "Medical Pharmacology Lecture",
+  "date": "2026-12",
+  "lang": "tr",
+  "tags": [
+   "Farmakoloji",
+   "Tıp eğitimi"
+  ],
+  "tags_en": [
+   "Pharmacology",
+   "Medical education"
+  ],
+  "kind": "deck",
+  "url": "/sunumlar/genel-farmakoloji/",
+  "cover": "/sunumlar/genel-farmakoloji/cover.jpg",
+  "featured": true,
+  "slides": 64
+ },
+ {
+  "slug": "akilci-ilac-kullanimi-ve-ilac-etkilesimleri",
+  "title": "Akılcı İlaç Kullanımı ve İlaç Etkileşimleri",
+  "title_en": "Rational Drug Use and Drug Interactions",
+  "event": "Klinik Farmakoloji Semineri",
+  "event_en": "Clinical Pharmacology Seminar",
+  "date": "2026-12",
+  "lang": "tr",
+  "tags": [
+   "Farmakoloji",
+   "Tıp eğitimi"
+  ],
+  "tags_en": [
+   "Pharmacology",
+   "Medical education"
+  ],
+  "kind": "deck",
+  "url": "/sunumlar/akilci-ilac-kullanimi-ve-ilac-etkilesimleri/",
+  "cover": "/sunumlar/akilci-ilac-kullanimi-ve-ilac-etkilesimleri/cover.jpg",
+  "featured": true,
+  "slides": 27
+ },
+ {
+  "slug": "dna-onarim-mekanizmalari",
+  "title": "Kanser Tedavisinde Hedef Olarak DNA Onarım Mekanizmaları",
+  "title_en": "DNA Repair Mechanisms as Targets in Cancer Therapy",
+  "event": "Farmakoloji ve Onkoloji Semineri",
+  "event_en": "Pharmacology & Oncology Seminar",
+  "date": "2026-12",
+  "lang": "tr",
+  "tags": [
+   "Farmakoloji",
+   "Araştırma"
+  ],
+  "tags_en": [
+   "Pharmacology",
+   "Research"
+  ],
+  "kind": "deck",
+  "url": "/sunumlar/dna-onarim-mekanizmalari/",
+  "cover": "/sunumlar/dna-onarim-mekanizmalari/cover.jpg",
+  "featured": true,
+  "slides": 26
+ },
+ {
+  "slug": "etkili-sunum-teknikleri",
+  "title": "Etkili Sunum Teknikleri",
+  "title_en": "Effective Presentation Techniques",
+  "event": "Akademik İletişim Semineri",
+  "event_en": "Academic Communication Seminar",
+  "date": "2026-12",
+  "lang": "tr",
+  "tags": [
+   "Tıp eğitimi",
+   "Araştırma"
+  ],
+  "tags_en": [
+   "Medical education",
+   "Research"
+  ],
+  "kind": "deck",
+  "url": "/sunumlar/etkili-sunum-teknikleri/",
+  "cover": "/sunumlar/etkili-sunum-teknikleri/cover.jpg",
+  "featured": true,
+  "slides": 26
+ },
+ {
   "slug": "saglikta-yapay-zeka",
   "title": "Sağlıkta Yapay Zeka Uygulamaları: Beceri Eğitiminde Kullanımı",
   "title_en": "AI in Healthcare: Its Use in Skills Training",

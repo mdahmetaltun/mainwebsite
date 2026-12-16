@@ -33,8 +33,8 @@
   const json = (p) => fetch(BASE + p).then((r) => r.json());
   const tickReady = (async () => {
     await ortPaths;
-    thresholds = await json('models/decision_threshold.json');
-    tickSession = await ort.InferenceSession.create(BASE + 'models/tick.onnx', { executionProviders: ['wasm'] });
+    thresholds = await json('models/decision_threshold.json?v=20261210');
+    tickSession = await ort.InferenceSession.create(BASE + 'models/tick.onnx?v=20261210', { executionProviders: ['wasm'] });
   })();
   tickReady.catch((e) => console.error('Model yüklenemedi', e));
   const cvReady = new Promise((resolve) => {
@@ -263,8 +263,8 @@
   window.fetch = async function (input, init = {}) {
     const url = typeof input === 'string' ? input : input.url;
     const path = new URL(url, location.href).pathname;
-    if (path === '/api/status') return realFetch(BASE + 'api/status.json');
-    if (path === '/api/dataset-breakdown') return realFetch(BASE + 'api/dataset-breakdown.json');
+    if (path === '/api/status') return realFetch(BASE + 'api/status.json?v=20261211');
+    if (path === '/api/dataset-breakdown') return realFetch(BASE + 'api/dataset-breakdown.json?v=20261211');
     if (path === '/api/predict') {
       const file = init.body instanceof FormData ? init.body.get('file') : null;
       if (!file) return respond({ status: 'error', error: 'Görsel bulunamadı.' });
@@ -286,7 +286,7 @@
   window.EventSource = function (url) {
     if (!String(url).includes('/api/stream-logs')) return new RealES(url);
     const es = { onmessage: null, close() {}, addEventListener() {} };
-    json('api/status.json').then((s) => {
+    json('api/status.json?v=20261211').then((s) => {
       const t = s.training_stats || {};
       const lines = ['[SİSTEM] Çevrimiçi sürüm: analiz tamamen tarayıcınızda çalışır, görseller hiçbir sunucuya gönderilmez.',
         `[SİSTEM] Son eğitim kaydı (${t.total_epochs ?? '?'} epok):`];

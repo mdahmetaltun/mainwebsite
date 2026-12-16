@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <script src="/projeler/autilearn/static/standalone-runtime.js?v=20261209e"></script>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Yıllık gözden geçirme ve yeni hedefler — Spektra</title>
+    <meta name="description" content="Spektra: Otizm tarama desteği, aile eğitim yol haritası ve kimliksiz uzman araştırma prototipi. Tıbbi tanı aracı değildir.">
+    <meta name="theme-color" content="#1d5a55">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Spektra · Otizm Tarama &amp; Aile Eğitim Portalı">
+    <meta property="og:description" content="AQ-10 tarama desteği, kişiselleştirilmiş aile eğitim yol haritası ve kimliksiz uzman araştırma alanı.">
+    <link rel="manifest" href="/projeler/autilearn/static/manifest.webmanifest">
+    <link rel="icon" href="/projeler/autilearn/static/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/projeler/autilearn/static/logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/projeler/autilearn/static/style.css?v=20261209c">
+    <link rel="stylesheet" href="/projeler/autilearn/static/sitenav.css?v=20261209c">
+<script>
+      /* Sakin mod, ilk boyamadan önce uygulanır: kayıtlı tercih, yoksa işletim sistemi "hareketi azalt" ayarı */
+      (function () {
+        var v = null; try { v = localStorage.getItem('calm'); } catch (e) {}
+        var on = v === null ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : v === '1';
+        document.documentElement.dataset.calm = on ? '1' : '0';
+      })();
+    </script>
+    <link rel="stylesheet" href="/projeler/autilearn/static/portal.css?v=20261208d">
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+    
+<header class="site-nav" id="siteNav">
+    <a class="logo" href="/projeler/autilearn/"><img src="/projeler/autilearn/static/logo.svg" alt="" width="42" height="42">Spektra</a>
+    <nav class="nav-links" id="siteMenu" aria-label="Ana gezinme">
+        <a href="/projeler/autilearn/screen/">Tarama</a>
+        <a href="/projeler/autilearn/learn/">Eğitim</a>
+        <a href="/projeler/autilearn/moduller/">Modüller</a>
+        <a href="/projeler/autilearn/uzmanlar/">Uzmanlar</a>
+        <a href="/projeler/autilearn/research/">Araştırma</a>
+        <span class="nav-ink" aria-hidden="true"></span>
+    </nav>
+    
+    <details class="acct-chip" id="acctChip">
+        <summary aria-label="Hesap menüsü"><span class="av" aria-hidden="true">A</span><span class="who">Aile oturumu</span><span class="role role-family">Aile oturumu</span></summary>
+        <div class="acct-menu">
+            <a href="/projeler/autilearn/account/">Hesabım</a>
+            <a href="/projeler/autilearn/learn/path/">Yol haritam</a>
+            
+            
+            
+            <button type="button" data-signout>Çıkış yap</button>
+        </div>
+    </details>
+    
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="siteMenu" aria-label="Menüyü aç"><i></i><i></i></button>
+</header>
+    
+
+<main class="portal">
+<div class="scroll-bar" aria-hidden="true"></div>
+<div class="code-banner" id="newCodeBanner" hidden role="status">
+    <b>Hesabınız ve ilk çocuk kaydınız hazır.</b> Yedek kodunuz: <output id="newCodeValue"></output> <small>(Google hesabınıza bağlı; yine de bir yere not edin.)</small>
+    <button class="chip" id="newCodeClose" type="button">Tamam</button>
+</div>
+<div class="tools">
+    
+    <details class="kids" id="kidSwitcher">
+        <summary class="chip" aria-label="Çocuk seç">
+            <i data-lucide="users"></i>
+            <span>Çocuk 1 · 6-11 yaş</span>
+        </summary>
+        <div class="kids-menu" role="menu">
+            
+            <button type="button" role="menuitem" data-switch="c74d53eae4af" class="on">
+                <b>Çocuk 1</b><small>6-11 yaş</small>
+            </button>
+            
+            <button type="button" role="menuitem" data-add-child class="add"><i data-lucide="plus"></i><b>Çocuk ekle</b><small>Her çocuğun kendi kodu ve yol haritası olur</small></button>
+            <p class="fine kids-note">Ortak bir bilgisayarda işiniz bitince <a href="/projeler/autilearn/account/">Hesap</a> sayfasından çıkış yapın.</p>
+        </div>
+    </details>
+    
+    <a class="chip" href="/projeler/autilearn/learn/path/"><i data-lucide="route"></i>Yol haritam</a>
+    <button class="chip" id="calmToggle" type="button" aria-pressed="false" title="Animasyonları kapatır, ekranı sadeleştirir"><i data-lucide="leaf"></i><span>Sakin mod</span></button>
+</div>
+
+<dialog class="sheet" id="childDialog">
+    <h3 id="childTitle">Yeni çocuk eklendi</h3>
+    <p>Bu çocuğun kendi kodu var. <b>Kaybederseniz bu çocuğun ilerlemesine ulaşamazsınız</b>, o yüzden kaydedin. Google hesabınızı bağladıysanız çocuk otomatik olarak hesabınıza eklenir.</p>
+    <div class="code-box"><output id="childCode"></output>
+        <span style="display:flex;gap:8px"><button class="chip" id="childCopy" type="button"><i data-lucide="copy"></i><span>Kopyala</span></button><button class="chip" id="childPrint" type="button"><i data-lucide="printer"></i><span>Yazdır</span></button></span></div>
+    <div class="cta-row"><button class="btn btn-primary btn-sm" id="childGo" type="button"><span>Gelişim profiline geç</span></button></div>
+    <p class="msg" id="childMsg" role="alert"></p>
+</dialog>
+
+<div class="lesson-grid">
+    <aside class="l-side">
+        <div class="box"><span class="fine">Aşama 4</span><br><b>İlerlemeyi izlemek</b>
+            <div class="mini-bar"><i id="sideBar" style="width:0%"></i></div><span class="fine" id="sideProgress">0 / 98 ders</span></div>
+        <a class="chip" href="/projeler/autilearn/learn/path/"><i data-lucide="arrow-left"></i>Yol haritam</a>
+    </aside>
+    <article class="l-main" data-tts-root>
+        
+<header class="lesson-hero dom-genel reveal">
+    <span class="lesson-dom"><i data-lucide="compass" aria-hidden="true"></i>Genel</span>
+    <h1>Yıllık gözden geçirme ve yeni hedefler</h1>
+    <div class="meta"><span class="badge"><i data-lucide="clock"></i>6 dakika</span>
+        <span class="badge play"><i data-lucide="puzzle"></i>2 küçük oyun</span>
+        
+        <span class="badge draft"><i data-lucide="eye"></i>Önizleme yayını · uzman onayı yok</span>
+        </div>
+</header>
+<p class="preview-note"><b>Önizleme:</b> Bu ders henüz bir uzman tarafından onaylanmadı; genel bilgilendirme amaçlı bir taslak olarak gösteriliyor.</p>
+
+<section class="kisaca block"><h2><i data-lucide="sparkles" aria-hidden="true"></i>Kısaca</h2><ul><li>Yılda bir kez <strong>neler geliştiğine</strong> birlikte bakın.</li><li>Üç soru: <strong>ne gelişti, ne gelişmedi, neye ihtiyaç var?</strong></li><li>Yeni yıl için <strong>3 öncelik</strong> seçin; aile iyiliğini de unutmayın.</li></ul></section>
+
+<div class="lesson-body lesson-intro reveal"><p>Yılda en az bir kez, çocuğun profilini, desteklerini ve hedeflerini <strong>birlikte gözden geçirmek</strong>, yeni gelişim dönemine hazırlanmanın en iyi yoludur.</p>
+</div>
+<div class="tbl block"><div class="tbl-scroll"><table><caption>Yıllık gözden geçirme formu</caption><thead><tr><th>Alan</th><th>Bu yıl</th><th>Gelecek yıl</th></tr></thead><tbody><tr><td>İletişim</td><td>Ne gelişti?</td><td>Hedef</td></tr><tr><td>Sosyal</td><td>…</td><td>…</td></tr><tr><td>Duyusal / duygu</td><td>…</td><td>…</td></tr><tr><td>Günlük yaşam</td><td>…</td><td>…</td></tr><tr><td>Aile iyiliği</td><td>…</td><td>…</td></tr></tbody></table></div><p class="viz-note">Her alan için 1-2 cümle yeterli.</p></div><figure class="viz block" data-viz><figcaption class=viz-title>Örnek profil (başlangıç ve 1 yıl sonra)</figcaption><div class="viz-art" role="img" aria-label="Örnek profil (başlangıç ve 1 yıl sonra)"><svg viewBox="0 0 540 360" class="chart radar"><polygon fill="none" stroke="#e0d4ba" points="270.0,139.0 304.2,163.9 291.2,204.1 248.8,204.1 235.8,163.9"/><polygon fill="none" stroke="#e0d4ba" points="270.0,103.0 338.5,152.8 312.3,233.2 227.7,233.2 201.5,152.8"/><polygon fill="none" stroke="#e0d4ba" points="270.0,67.0 372.7,141.6 333.5,262.4 206.5,262.4 167.3,141.6"/><line x1="270" y1="175" x2="270.0" y2="67.0" stroke="#e0d4ba"/><line x1="270" y1="175" x2="372.7" y2="141.6" stroke="#e0d4ba"/><line x1="270" y1="175" x2="333.5" y2="262.4" stroke="#e0d4ba"/><line x1="270" y1="175" x2="206.5" y2="262.4" stroke="#e0d4ba"/><line x1="270" y1="175" x2="167.3" y2="141.6" stroke="#e0d4ba"/><polygon class="shape" points="270.0,103.0 304.2,163.9 333.5,262.4 227.7,233.2 201.5,152.8" fill="#2f7d75" fill-opacity=".28" stroke="#1d5a55" stroke-width="3" stroke-linejoin="round"/><circle cx="270.0" cy="103.0" r="4.5" fill="#e8894a"/><circle cx="304.2" cy="163.9" r="4.5" fill="#e8894a"/><circle cx="333.5" cy="262.4" r="4.5" fill="#e8894a"/><circle cx="227.7" cy="233.2" r="4.5" fill="#e8894a"/><circle cx="201.5" cy="152.8" r="4.5" fill="#e8894a"/><text x="270.0" y="51.1" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1c2a29">İletişim</text><text x="397.4" y="137.6" text-anchor="start" font-size="12.5" font-weight="600" fill="#1c2a29">Sosyal</text><text x="348.7" y="287.3" text-anchor="start" font-size="12.5" font-weight="600" fill="#1c2a29">Duyusal</text><text x="191.3" y="287.3" text-anchor="end" font-size="12.5" font-weight="600" fill="#1c2a29">Davranış</text><text x="142.6" y="137.6" text-anchor="end" font-size="12.5" font-weight="600" fill="#1c2a29">Günlük yaşam</text></svg></div><table class="sr-only"><caption>Örnek profil (başlangıç ve 1 yıl sonra)</caption><tr><th>İletişim</th><td>2 </td></tr><tr><th>Sosyal</th><td>1 </td></tr><tr><th>Duyusal</th><td>3 </td></tr><tr><th>Davranış</th><td>2 </td></tr><tr><th>Günlük yaşam</th><td>2 </td></tr></table><p class=viz-note>Örnek veri: kendi puanlarınızı ekleyerek güçlü yanların görünür olmasını sağlayın.</p></figure>
+<div class="lesson-body lesson-secs"><section class="sec sec-evde"><h3><i data-lucide="house" aria-hidden="true"></i>Evde nasıl uygularsınız</h3>
+<ul>
+<li><strong>Kayıtları toplayın:</strong> hedef ölçekleme puanları, notlar, raporlar, fotoğraflar.</li>
+<li><strong>Üç soru:</strong> ne gelişti, ne gelişmedi, neye ihtiyaç duyuluyor?</li>
+<li><strong>Güçlü yanları görünür kılın:</strong> artan beceriler.</li>
+<li><strong>Yeni 3 öncelik:</strong> önümüzdeki yıl için.</li>
+<li><strong>Uzmanla paylaşın:</strong> yıllık değerlendirme görüşmesi.</li>
+<li><strong>Aile iyiliği:</strong> aile olarak ne yoruyor, neye ihtiyaç var?</li>
+</ul>
+</section><section class="sec sec-hata"><h3><i data-lucide="circle-alert" aria-hidden="true"></i>Sık yapılan hatalar</h3>
+<p>Sadece eksiklere bakmak; çocuğu başkalarıyla kıyaslamak.</p>
+</section><section class="sec sec-ornek"><h3><i data-lucide="book-open" aria-hidden="true"></i>Örnek bir senaryo (kurgusal)</h3>
+<p>Aile yıllık formu dolduruyor: iletişimde ‘iki sözcük’ başarısı, günlük yaşamda ‘dişini kendi fırçalıyor’ görülüyor. Yeni yıl için 3 hedef: sıra alma, mola isteme, okul geçişleri.</p>
+</section><section class="sec sec-hafta"><h3><i data-lucide="calendar-check" aria-hidden="true"></i>Bu hafta deneyin</h3>
+<p>Bu hafta formu doldurun ve üç öncelik seçin.</p></section></div>
+
+
+<section class="anladim" id="anladim" data-games="2" data-lesson="787b6010746c" aria-labelledby="anladimTitle">
+    <div class="anladim-head">
+        <h2 id="anladimTitle">Anladım mı?</h2>
+        <p>Kısa oyunlar; puan ya da süre yok. Yanlış seçim de öğretir, istediğiniz kadar deneyin.</p>
+        <p class="anladim-progress" aria-live="polite" data-tts-skip><span class="anladim-dots" aria-hidden="true"><i></i><i></i></span><span class="anladim-txt">Tamamlanan: 0 / 2</span></p>
+    </div>
+    <section class="game game-sort block" data-game="sort"><p class="game-label"><i data-lucide="split" aria-hidden="true"></i>Ayır bakalım</p><h3 class="game-q">Yıllık gözden geçirmede bunlar işe yarar mı?</h3><ul class="sort-items"><li class="sort-item" data-bin="0"><p class="sort-t">Artan becerileri görünür yapmak</p><div class="sort-btns"><button type="button" class="sort-pick" data-pick="0">İşe yarar</button><button type="button" class="sort-pick" data-pick="1">Zorlaştırır</button></div><p class="sort-fb" aria-live="polite" data-tts-skip></p><span class="why" hidden>Güçlü yanlar da görülmeli.</span></li><li class="sort-item" data-bin="1"><p class="sort-t">Sadece eksiklere bakmak</p><div class="sort-btns"><button type="button" class="sort-pick" data-pick="0">İşe yarar</button><button type="button" class="sort-pick" data-pick="1">Zorlaştırır</button></div><p class="sort-fb" aria-live="polite" data-tts-skip></p><span class="why" hidden>Ders bunu sık yapılan hata olarak sayıyor.</span></li><li class="sort-item" data-bin="1"><p class="sort-t">Çocuğu başka çocuklarla kıyaslamak</p><div class="sort-btns"><button type="button" class="sort-pick" data-pick="0">İşe yarar</button><button type="button" class="sort-pick" data-pick="1">Zorlaştırır</button></div><p class="sort-fb" aria-live="polite" data-tts-skip></p><span class="why" hidden>Bu da bir hata.</span></li><li class="sort-item" data-bin="0"><p class="sort-t">Puanları ve notları toplamak</p><div class="sort-btns"><button type="button" class="sort-pick" data-pick="0">İşe yarar</button><button type="button" class="sort-pick" data-pick="1">Zorlaştırır</button></div><p class="sort-fb" aria-live="polite" data-tts-skip></p><span class="why" hidden>Kayıtlar resmi netleştirir.</span></li></ul><details class="game-nojs"><summary>Cevapları gör</summary><ul><li><b>İşe yarar:</b> Artan becerileri görünür yapmak</li><li><b>Zorlaştırır:</b> Sadece eksiklere bakmak</li><li><b>Zorlaştırır:</b> Çocuğu başka çocuklarla kıyaslamak</li><li><b>İşe yarar:</b> Puanları ve notları toplamak</li></ul></details></section><section class="game game-choice block" data-game="choice"><p class="game-label"><i data-lucide="circle-help" aria-hidden="true"></i>Küçük bir soru</p><h3 class="game-q">Yeni yıl için kaç öncelik seçmek öneriliyor?</h3><div class="game-opts"><button type="button" class="opt" data-grade="best"><span class="opt-t">Üç</span><span class="why" hidden>Dersteki örnekte de üç hedef seçiliyor.</span></button><button type="button" class="opt" data-grade="no"><span class="opt-t">On</span><span class="why" hidden>Çok hedef, odağı dağıtır.</span></button></div><div class="game-fb" aria-live="polite" data-tts-skip></div><details class="game-nojs"><summary>Cevabı gör</summary><p><b>Üç</b> Dersteki örnekte de üç hedef seçiliyor.</p></details></section>
+    <div class="anladim-done" hidden>
+        <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#e8894a"/><path d="M20 33l8 8 16-18" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><b>Hepsini tamamladınız.</b><p>Bu dersin ana fikirleri sizde. Şimdi küçük bir adımı evde denemeye hazırsınız.</p></div>
+    </div>
+</section>
+
+<div class="checklist reveal"><h3>Denediklerim</h3><p class="fine">Evde denediklerinizi işaretleyin.</p><label><input type="checkbox"><span>Yıllık gözden geçirme formunu doldurdum</span></label></div>
+<details class="refs-wrap"><summary><i data-lucide="library" aria-hidden="true"></i>Bilimsel kaynaklar</summary><section class="refs block"><h3>Kaynaklar</h3><ol><li>Kiresuk TJ, Sherman RE. Goal attainment scaling: a general method for evaluating comprehensive community mental health programs. Community Ment Health J 1968;4:443-453.</li></ol></section></details>
+        <div class="lesson-actions reveal">
+            <button id="doneBtn" class="btn btn-primary" type="button" data-lesson="787b6010746c" data-done="0"><i data-lucide="check-circle-2"></i><span>Dersi tamamladım</span></button>
+            <a class="chip" href="/projeler/autilearn/learn/lesson/67bda5a7364f/"><i data-lucide="arrow-left"></i>Önceki</a>
+            <a class="chip" href="/projeler/autilearn/learn/lesson/cc86652ef7de/">Sonraki<i data-lucide="arrow-right"></i></a>
+        </div>
+        <p class="fine" style="margin-top:30px;max-width:640px">Bu içerik genel bilgilendirme amaçlıdır ve tanı ya da tedavi değildir. Çocuğunuzun uzman ekibiyle birlikte uyarlayın.</p>
+    </article>
+</div>
+</main>
+
+    <footer class="foot">
+        <span>Araştırma prototipi. Sonuçlar tanı değildir; yalnızca uzman değerlendirmesine yönlendirme amaçlıdır.</span>
+        <span style="display:flex;gap:14px;flex-wrap:wrap">
+            <a href="/projeler/autilearn/kvkk/">KVKK &amp; Gizlilik</a>
+            <a href="/projeler/autilearn/cerezler/">Çerezler</a>
+            <a href="/projeler/autilearn/about/">Araştırma protokolü</a>
+        </span>
+    </footer>
+</div>
+<script type="module" src="/projeler/autilearn/static/portal.js?v=20261207d"></script>
+<script src="/projeler/autilearn/static/games.js" defer></script><script src="/projeler/autilearn/static/tts.js?v=20261207d" defer></script>
+<script src="/projeler/autilearn/static/ui.js" defer></script>
+
+</body>
+</html>

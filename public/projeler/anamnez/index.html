@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anamnez Analiz · Klinik İletişim &amp; Kötü Haber Değerlendirme</title>
+<meta name="description" content="Anamnez ve kötü haber görüşmelerinin yapay zekâ destekli ön-değerlendirme masası">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="preload" href="static/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="static/fonts/ibm-plex-sans-latin-ext-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>try { const t = localStorage.getItem('anamnez-tema'); if (t === 'dark') document.documentElement.dataset.theme = t; } catch { /* depolama kapalı */ }</script>
+<link rel="stylesheet" href="static/app.css?v=20261214b">
+<link rel="stylesheet" href="static/ui-upgrade.css?v=20261214k">
+<link rel="stylesheet" href="static/landing.css?v=20261214h">
+</head>
+<body>
+<a class="skip" href="#sheet">İçeriğe geç</a>
+<div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="app">
+  <nav class="rail" aria-label="Ekranlar">
+    <a class="rail-brand" href="#kayitlar" aria-label="Anamnez Analiz — kayıtlar">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6.5h9.5M7.5 13.5H17"/><circle cx="15.5" cy="6.5" r="1.7" fill="currentColor" stroke="none"/><circle cx="4.5" cy="13.5" r="1.7" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a class="rail-item" href="#kayitlar" data-nav="list">
+      <span class="rail-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="4" width="15" height="12" rx="2.5"/><path d="M8.5 7.75v4.5l3.75-2.25z" fill="currentColor" stroke="none"/></svg><span class="count num" id="nav-count"></span></span>
+      <span class="rail-label">Kayıtlar</span>
+    </a>
+    <a class="rail-item" href="#altin" data-nav="gold">
+      <span class="rail-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5h8M3 9.5h6M3 13.5h4"/><path d="M14.25 7.5a1.5 1.5 0 0 1 2.1 2.1L11 15l-2.6.6.6-2.6z"/></svg></span>
+      <span class="rail-label">Transkript düzelt</span>
+    </a>
+    <a class="rail-item" href="#rubrik" data-nav="rubric">
+      <span class="rail-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="4" y="2.75" width="12" height="14.5" rx="2"/><path d="M7 7l1.1 1.1L10.4 5.8M7 12h6M12 7.25h1"/></svg></span>
+      <span class="rail-label">Rubrik</span>
+    </a>
+    <a class="rail-item" href="#kotu-haber" data-nav="badnews">
+      <span class="rail-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5 17 6.25v4.5c0 3.2-2.4 5.6-7 6.75-4.6-1.15-7-3.55-7-6.75v-4.5z"/><path d="M10 6v4M10 13.2v.1"/></svg></span>
+      <span class="rail-label">Kötü haber</span>
+    </a>
+    <a class="rail-item" href="#sistem" data-nav="system">
+      <span class="rail-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10h3.5l2-5 5 10 2-5H18"/></svg><span class="rail-dot" id="sys-dot" aria-hidden="true"></span></span>
+      <span class="rail-label">Sistem</span>
+    </a>
+    <a class="rail-item" href="#kullanicilar" data-nav="users" id="nav-users" hidden>
+      <span class="rail-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="6.5" r="2.75"/><path d="M2.75 16c.5-2.7 2.5-4.25 5.25-4.25s4.75 1.55 5.25 4.25"/><path d="M14.5 7.5a2.25 2.25 0 1 1 0 4.5M17.25 16c-.3-1.7-1.3-2.9-2.75-3.4"/></svg></span>
+      <span class="rail-label">Kullanıcılar</span>
+    </a>
+    <a class="rail-item" href="/" style="margin-top:auto" title="Ana web sitesine dön">
+      <span class="rail-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 5 7.5 10l5 5"/><path d="M8 10h8.5"/></svg></span>
+      <span class="rail-label">Ana site</span>
+    </a>
+    <span class="rail-sr sr" id="sys-mini" aria-live="polite"></span>
+  </nav>
+
+  <header class="topbar">
+    <a class="home-pill" href="/" title="ahmetaltun.cumhuriyet.edu.tr ana sayfasına dön">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/><path d="M6 8h7"/></svg>
+      <span>Ana sayfaya dön</span>
+    </a>
+    <div class="search" role="search">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.75"/><path d="m10.5 10.5 3 3" stroke-linecap="round"/></svg>
+      <input id="search" type="search" placeholder="Başlık, dosya, tarih veya senaryo ara" aria-label="Kayıtlarda ara" autocomplete="off">
+      <kbd aria-hidden="true">/</kbd>
+    </div>
+    <div class="right">
+      <span class="privacy" id="privacy-badge" title="Videolar, transkriptler ve raporlar yetkili oturum kapsamında işlenir.">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.75"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>
+        <span id="privacy-text">Veriler bu bilgisayarda</span>
+      </span>
+      <div class="user-chip" id="auth-user" hidden></div>
+      <button class="btn ghost icon-btn" id="theme" aria-label="Tema: sistem">
+        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="9" cy="9" r="6.25"/><path d="M9 2.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor" stroke="none"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="sheet" id="sheet" tabindex="-1">
+    <div class="sheet-inner" id="view" aria-live="polite"></div>
+  </main>
+</div>
+<div class="auth-gate" id="auth-gate" hidden></div>
+<script src="static/config.js?v=20261214b"></script>
+<script type="module" src="static/firebase-auth.js?v=20261214e"></script>
+<script defer src="static/charts.js?v=20261214b"></script>
+<script defer src="static/app.js?v=20261214k"></script>
+</body>
+</html>

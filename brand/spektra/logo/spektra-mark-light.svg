@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Spektra — Açık Zemin Amblemi</title>
+  <defs>
+    <linearGradient id="sp-t" x1="20" y1="60" x2="236" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#144541"/>
+      <stop offset="100%" stop-color="#2E867E"/>
+    </linearGradient>
+    <linearGradient id="sp-m" x1="20" y1="140" x2="236" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#DF7337"/>
+      <stop offset="55%" stop-color="#EC944E"/>
+      <stop offset="100%" stop-color="#F5BC56"/>
+    </linearGradient>
+    <linearGradient id="sp-b" x1="36" y1="204" x2="220" y2="152" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2E867E"/>
+      <stop offset="100%" stop-color="#58B9A8"/>
+    </linearGradient>
+  </defs>
+  <!-- Three harmonious spectrum ribbons forming a gentle S-prism wave -->
+  <path d="M52 104 C82 54, 152 40, 212 68 C170 70, 114 82, 74 124 C62 122, 54 114, 52 104 Z" fill="url(#sp-t)"/>
+  <path d="M32 150 C76 106, 156 96, 224 106 C180 132, 108 148, 52 170 C40 166, 33 159, 32 150 Z" fill="url(#sp-m)"/>
+  <path d="M46 192 C98 164, 162 152, 206 148 C180 186, 118 214, 62 208 C52 206, 47 200, 46 192 Z" fill="url(#sp-b)"/>
+  <!-- Early dawn spark -->
+  <circle cx="204" cy="48" r="11" fill="#F2B950"/>
+</svg>

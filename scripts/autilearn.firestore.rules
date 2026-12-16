@@ -1,0 +1,143 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+    function myEmail() {
+      return request.auth.token.email.lower();
+    }
+    function isBootstrapAdmin() {
+      return signedIn() && (
+        myEmail() == 'md.ahmetaltun.38@gmail.com' ||
+        myEmail() == 'md.ahmetaltun@gmail.com'
+      );
+    }
+    function hasUserDoc() {
+      return signedIn() && exists(/databases/$(database)/documents/autilearn_users/$(request.auth.uid));
+    }
+    function userDoc() {
+      return get(/databases/$(database)/documents/autilearn_users/$(request.auth.uid)).data;
+    }
+    function isRevoked() {
+      return hasUserDoc() && userDoc().role == 'revoked';
+    }
+    function isAdmin() {
+      return isBootstrapAdmin() || (hasUserDoc() && userDoc().role == 'admin');
+    }
+    function isExpert() {
+      return isAdmin() || (hasUserDoc() && userDoc().role == 'expert');
+    }
+    function hasInvite(email) {
+      return exists(/databases/$(database)/documents/autilearn_invites/$(email));
+    }
+    function inviteRole(email) {
+      return get(/databases/$(database)/documents/autilearn_invites/$(email)).data.role;
+    }
+
+    // Kullanıcılar ve roller:
+    // - Revoked (erişimi kapatılmış) kullanıcı kendini tekrar parent/expert yapamaz.
+    // - Rol yükseltme yalnızca yönetici veya geçerli ön-yetkilendirme davetiyle mümkündür.
+    match /autilearn_users/{uid} {
+      allow read: if isAdmin() || (signedIn() && request.auth.uid == uid);
+      allow create: if isAdmin() || (
+        signedIn() && request.auth.uid == uid && (
+          request.resource.data.role == 'parent' ||
+          (hasInvite(myEmail()) && request.resource.data.role == inviteRole(myEmail()))
+        )
+      );
+      allow update: if isAdmin() || (
+        signedIn() && request.auth.uid == uid && !isRevoked() && (
+          request.resource.data.role == resource.data.role ||
+          (hasInvite(myEmail()) && request.resource.data.role == inviteRole(myEmail()))
+        )
+      );
+      allow delete: if isAdmin();
+    }
+
+    // Yönetici Gmail davetleri (ön-yetkilendirme)
+    match /autilearn_invites/{email} {
+      allow read: if isAdmin() || (signedIn() && myEmail() == email);
+      allow create, update: if isAdmin();
+      allow delete: if isAdmin() || (signedIn() && myEmail() == email);
+    }
+
+    // Google hesabına bağlı aile profilleri (yalnızca hesap sahibine açık)
+    match /autilearn_families/{uid} {
+      allow read, write: if signedIn() && request.auth.uid == uid && !isRevoked();
+    }
+
+    // Ailelerle paylaşılabilir onaylı uzman profilleri
+    match /autilearn_expert_profiles/{uid} {
+      allow read: if resource.data.published == true || isAdmin() || (signedIn() && request.auth.uid == uid);
+      allow create, update: if isAdmin() || (isExpert() && request.auth.uid == uid);
+      allow delete: if isAdmin();
+    }
+
+    // Kimliksizleştirilmiş etiketli klinik veriler + 512 boyutlu yüz embedding vektörleri
+    match /autilearn_contributions/{recId} {
+      allow read: if isExpert();
+      allow create: if isExpert() && request.resource.data.owner_uid == request.auth.uid;
+      allow delete: if isAdmin() || (isExpert() && resource.data.owner_uid == request.auth.uid);
+      allow update: if isAdmin();
+    }
+
+    // Uzman -> Aile tek kullanımlık değerlendirme paylaşım kodları
+    // Girişsiz aile yalnızca süresi dolmamış açık kodu 'claimed' yapabilir; diğer alanları değiştiremez.
+    match /autilearn_share_codes/{code} {
+      allow get: if true;
+      allow list: if isExpert();
+      allow create: if isExpert() && request.resource.data.owner_uid == request.auth.uid;
+      allow update: if isAdmin() || (
+        resource.data.status == 'open' &&
+        request.resource.data.status == 'claimed' &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'claimed_at']) &&
+        (!('expires_at' in resource.data) || resource.data.expires_at > request.time.toMillis() / 1000)
+      );
+      allow delete: if isAdmin();
+    }
+
+    // Uzman eğitim incelemeleri / geri bildirimleri:
+    // Tüm kayıtları yalnızca yönetici görebilir; uzman yalnızca kendi gönderdiği kaydı görebilir ve yeni kayıt oluşturabilir.
+    match /autilearn_reviews/{reviewId} {
+      allow read: if isAdmin() || (isExpert() && resource.data.owner_uid == request.auth.uid);
+      allow create: if isExpert() && request.resource.data.owner_uid == request.auth.uid && request.resource.data.status == 'pending';
+      allow update: if isAdmin();
+      allow delete: if isAdmin() || (isExpert() && resource.data.owner_uid == request.auth.uid && resource.data.status == 'pending');
+    }
+
+    // Uzman yeni eğitim modülü önerileri:
+    // Yalnızca yönetici onaylayıp yayına alabilir; uzman yalnızca kendi önerisini oluşturup durumunu görebilir.
+    match /autilearn_module_proposals/{propId} {
+      allow read: if isAdmin() || (isExpert() && resource.data.owner_uid == request.auth.uid);
+      allow create: if isExpert() && request.resource.data.owner_uid == request.auth.uid && request.resource.data.status == 'pending';
+      allow update: if isAdmin();
+      allow delete: if isAdmin() || (isExpert() && resource.data.owner_uid == request.auth.uid && resource.data.status == 'pending');
+    }
+
+    // Kapalı Uzman Teknik Forumu başlıkları (yalnızca onaylı uzmanlar ve yöneticiler):
+    match /autilearn_forum_threads/{threadId} {
+      allow read: if isExpert();
+      allow create: if isExpert() && request.resource.data.scope == 'expert' && request.resource.data.author_uid == request.auth.uid;
+      allow update: if isAdmin()
+        || (isExpert() && resource.data.author_uid == request.auth.uid && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['pinned', 'locked', 'scope', 'author_uid']))
+        || (isExpert() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reply_count', 'last_reply_at', 'helpful_uids']));
+      allow delete: if isAdmin() || (isExpert() && resource.data.author_uid == request.auth.uid);
+    }
+
+    // Kapalı Uzman Teknik Forumu yanıtları
+    match /autilearn_forum_replies/{replyId} {
+      allow read: if isExpert();
+      allow create: if isExpert() && request.resource.data.scope == 'expert' && request.resource.data.author_uid == request.auth.uid;
+      allow update: if isAdmin()
+        || (isExpert() && resource.data.author_uid == request.auth.uid)
+        || (isExpert() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['helpful_uids']));
+      allow delete: if isAdmin() || (isExpert() && resource.data.author_uid == request.auth.uid);
+    }
+
+    // Yönetici işlem günlüğü
+    match /autilearn_audit/{id} {
+      allow read, write: if isAdmin();
+    }
+  }
+}

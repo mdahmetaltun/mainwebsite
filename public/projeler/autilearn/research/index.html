@@ -1,0 +1,1154 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <script src="/projeler/autilearn/static/standalone-runtime.js?v=20261209e"></script>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5eedf">
+    <title>Spektra — Araştırma Panosu</title>
+<script>
+      /* Sakin mod, ilk boyamadan önce uygulanır: kayıtlı tercih, yoksa işletim sistemi "hareketi azalt" ayarı */
+      (function () {
+        var v = null; try { v = localStorage.getItem('calm'); } catch (e) {}
+        var on = v === null ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : v === '1';
+        document.documentElement.dataset.calm = on ? '1' : '0';
+      })();
+    </script>
+    <link rel="icon" href="/projeler/autilearn/static/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/projeler/autilearn/static/sitenav.css?v=20261209c">
+    <style>
+        :root {
+            color-scheme: light;
+            --ink: #17251f;
+            --muted: #728078;
+            --paper: #f5f4ee;
+            --card: #fffefa;
+            --line: #e5e4db;
+            --green: #3d6b50;
+            --green-soft: #e5eee6;
+            --amber: #9b6022;
+            --amber-soft: #f5ead8;
+            --red: #995442;
+            --red-soft: #f5e6df;
+            --serif: "Iowan Old Style", "Baskerville", "Palatino Linotype", Georgia, serif;
+            --sans: "Avenir Next", "Segoe UI", sans-serif;
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; scrollbar-gutter: stable; }
+        body { margin: 0; background: var(--paper); color: var(--ink); font: 14px/1.55 var(--sans); }
+        a { color: inherit; text-decoration: none; }
+        button { font: inherit; }
+        .shell { min-height: 100vh; padding-top: 86px; }
+        .sidebar {
+            position: fixed; inset: 86px auto 0 0; z-index: 3; display: flex; width: 238px;
+            flex-direction: column; padding: 28px 18px 20px; background: var(--ink); color: #f7f5ec;
+        }
+        .brand { display: flex; align-items: center; gap: 12px; padding: 0 10px 34px; }
+        .brand-mark { display: grid; width: 37px; height: 37px; place-items: center; border: 1px solid #748977; border-radius: 50%; color: #d5bd88; font: 18px var(--serif); }
+        .brand strong { display: block; font-size: 13px; letter-spacing: .11em; }
+        .brand span { display: block; margin-top: 2px; color: #aab6aa; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
+        .nav-caption { padding: 0 12px 9px; color: #88968b; font-size: 9px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+        .side-nav { display: grid; gap: 5px; }
+        .side-nav a { display: flex; align-items: center; gap: 11px; padding: 11px 12px; border-radius: 7px; color: #c1cbc1; font-size: 12px; transition: background .2s, color .2s; }
+        .side-nav a:hover, .side-nav a.active { background: #2b3b31; color: #fffefa; }
+        .nav-icon { width: 17px; color: #c4b180; text-align: center; font-size: 15px; }
+        .side-spacer { flex: 1; }
+        .side-note { padding: 15px 14px; border: 1px solid #37483c; border-radius: 8px; background: #202f25; }
+        .side-note .live-dot { display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: #cfab5c; vertical-align: 1px; }
+        .side-note strong { font-size: 11px; font-weight: 600; }
+        .side-note p { margin: 8px 0 0; color: #b2bdb3; font-size: 10px; line-height: 1.6; }
+        .side-footer { padding: 19px 10px 0; color: #89968b; font-size: 10px; }
+        .main { max-width: 1530px; margin-left: 238px; padding: 0 48px 52px; }
+        .topbar { display: flex; min-height: 74px; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+        .crumb { color: var(--muted); font-size: 11px; }
+        .crumb b { color: var(--ink); font-weight: 600; }
+        .top-right { display: flex; align-items: center; gap: 15px; }
+        .date { color: var(--muted); font-size: 10px; }
+        .safety-chip { padding: 7px 10px; border: 1px solid #ddc8a8; border-radius: 4px; background: #fbf5e9; color: #805521; font-size: 9px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+        .intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding: 38px 0 27px; }
+        .eyebrow { margin: 0 0 8px; color: var(--green); font-size: 9px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+        h1, h2, h3, p { margin-top: 0; }
+        h1 { margin-bottom: 7px; font: 42px/1.06 var(--serif); letter-spacing: -.035em; }
+        .intro-copy { max-width: 600px; margin-bottom: 0; color: var(--muted); font-size: 12px; }
+        .stamp { flex: none; padding: 10px 13px; border: 1px solid var(--line); background: #f9f8f2; color: #778077; font-size: 9px; letter-spacing: .09em; text-transform: uppercase; }
+        .alert {
+            display: grid; grid-template-columns: 37px 1fr auto; align-items: center; gap: 14px;
+            padding: 17px 20px; border: 1px solid #e5d2b5; border-radius: 8px; background: #fbf3e5;
+        }
+        .alert-icon { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 50%; background: #efdfc3; color: var(--amber); font: 18px var(--serif); }
+        .alert h2 { margin-bottom: 2px; font-size: 12px; }
+        .alert p { margin-bottom: 0; color: #766b59; font-size: 10px; }
+        .alert-tag { color: var(--amber); font-size: 9px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+        .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; margin: 17px 0 30px; }
+        .stat { min-height: 113px; padding: 17px 18px; border: 1px solid var(--line); border-radius: 7px; background: var(--card); }
+        .stat-head { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 10px; }
+        .stat-symbol { color: #b1a37f; font: 17px var(--serif); }
+        .stat-value { margin: 11px 0 2px; font: 30px/1 var(--serif); letter-spacing: -.04em; }
+        .stat-foot { color: #899188; font-size: 9px; }
+        .section-title { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+        .section-title h2 { margin-bottom: 3px; font: 23px/1.1 var(--serif); letter-spacing: -.02em; }
+        .section-title p { margin-bottom: 0; color: var(--muted); font-size: 10px; }
+        .section-index { color: #a99b76; font: 18px var(--serif); }
+        .grid-main { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(270px, .8fr); gap: 15px; }
+        .panel { border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+        .panel-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 18px 13px; border-bottom: 1px solid var(--line); }
+        .panel-head h3 { margin: 0; font-size: 11px; font-weight: 700; }
+        .panel-head span { color: var(--muted); font-size: 9px; }
+        .steps { padding: 2px 18px; }
+        .step { display: grid; grid-template-columns: 27px 1fr auto; align-items: center; gap: 12px; min-height: 60px; border-bottom: 1px solid #efeee7; }
+        .step:last-child { border-bottom: 0; }
+        .step-mark { display: grid; width: 25px; height: 25px; place-items: center; border: 1px solid #c8d5ca; border-radius: 50%; background: var(--green-soft); color: var(--green); font-size: 11px; }
+        .step.pending .step-mark { border-color: #e6d7be; background: #faf2e5; color: var(--amber); }
+        .step h4 { margin: 0 0 2px; font-size: 10px; font-weight: 650; }
+        .step p { margin: 0; color: var(--muted); font-size: 9px; }
+        .step-status { padding: 5px 8px; border-radius: 3px; background: var(--green-soft); color: var(--green); font-size: 8px; font-weight: 700; letter-spacing: .06em; white-space: nowrap; }
+        .step.pending .step-status { background: var(--amber-soft); color: var(--amber); }
+        .side-panel { padding-bottom: 5px; }
+        .side-panel-body { padding: 16px 18px; }
+        .readiness-title { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; font: 19px var(--serif); }
+        .readiness-title .dot { width: 8px; height: 8px; border-radius: 50%; background: #d29b4d; }
+        .readiness-text { margin-bottom: 17px; color: var(--muted); font-size: 10px; }
+        .readiness-row { display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-top: 1px solid #efeee7; font-size: 9px; }
+        .readiness-row span:first-child { color: #667169; }
+        .readiness-row b { font-size: 9px; font-weight: 650; text-align: right; }
+        .not-yet { color: var(--amber); }
+        .done { color: var(--green); }
+        .lower { margin-top: 31px; }
+        .lower-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .file-list { padding: 3px 18px; }
+        .file-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 47px; border-bottom: 1px solid #efeee7; }
+        .file-row:last-child { border-bottom: 0; }
+        .file-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+        .file-icon { display: grid; width: 27px; height: 27px; flex: none; place-items: center; border: 1px solid var(--line); color: var(--green); font: 12px var(--serif); }
+        .file-name { overflow: hidden; font-size: 9px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+        .file-kind { color: var(--muted); font-size: 8px; }
+        .file-link { color: var(--green); font-size: 9px; font-weight: 650; white-space: nowrap; }
+        .ethics-body { padding: 15px 18px 17px; }
+        .ethics-quote { margin: 0 0 13px; padding-left: 13px; border-left: 2px solid #cbb887; color: #58645b; font: 15px/1.45 var(--serif); }
+        .ethics-meta { display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: 9px; }
+        .ethics-meta b { color: var(--amber); font-size: 8px; letter-spacing: .07em; text-transform: uppercase; }
+        .command { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; padding: 10px 11px; border-radius: 5px; background: #202f26; color: #f3f1e8; }
+        .command code { overflow: auto; color: #d6d1bd; font: 9px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: nowrap; }
+        .copy-btn { flex: none; padding: 5px 8px; border: 1px solid #516355; border-radius: 3px; background: transparent; color: #f3f1e8; cursor: pointer; font-size: 8px; }
+        .copy-btn:hover { background: #354a3b; }
+        .footnote { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 23px; padding-top: 13px; border-top: 1px solid var(--line); color: #8a9188; font-size: 9px; }
+        .footnote strong { color: #626d64; font-weight: 600; }
+        .task-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .task-card { padding: 15px 18px 17px; }
+        .task-card h3 { margin: 0 0 2px; font-size: 12px; }
+        .task-meta { color: var(--muted); font-size: 9px; margin-bottom: 10px; }
+        .model-provenance { margin: 8px 0 10px; padding: 9px 10px; border-radius: 5px; background: #f6f3e9; color: #5e675e; font-size: 9px; }
+        .model-provenance p { margin: 0 0 4px; }
+        .model-provenance p:last-child { margin-bottom: 0; }
+        .model-provenance strong { color: var(--ink); }
+        .model-warning { color: #805521; }
+        .task-metrics { display: flex; gap: 18px; margin: 8px 0 10px; }
+        .task-metrics .m b { display: block; font: 22px var(--serif); color: var(--green); }
+        .task-metrics .m span { color: var(--muted); font-size: 8px; letter-spacing: .08em; text-transform: uppercase; }
+        .split-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+        .chip { padding: 3px 7px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: #55635a; font-size: 8px; }
+        .task-report-img { display: block; width: 100%; border: 1px solid var(--line); border-radius: 5px; }
+        .demo-box { margin-top: 12px; padding: 12px; border: 1px dashed #c9c6b8; border-radius: 6px; }
+        .demo-box-asd { border-color: #d8b090; background: #fdf8f2; }
+        .landmark-panel { display: none; margin-top: 12px; gap: 12px; }
+        .landmark-panel.visible { display: grid; grid-template-columns: 1fr; gap: 16px; }
+        .landmark-stage { position: relative; width: 100%; max-width: 640px; margin: 0 auto; box-shadow: 0 10px 30px rgba(23,37,31,.18); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: #202f26; }
+        .landmark-stage img { display: block; width: 100%; height: auto; }
+        .landmark-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+        .measure-list { display: grid; gap: 7px; align-content: start; }
+        .measure-row { display: grid; grid-template-columns: 150px 1fr 48px; align-items: center; gap: 10px; font-size: 13px; }
+        .measure-row span:first-child { color: #667169; }
+        .measure-bar { height: 5px; border-radius: 3px; background: #eceae0; overflow: hidden; }
+        .measure-bar i { display: block; height: 100%; border-radius: 3px; background: var(--green); }
+        .measure-row b { font-weight: 650; text-align: right; }
+        .measure-title { margin: 14px 0 6px; font-size: 13px; color: var(--ink, #17251f); }
+        .landmark-note { margin-top: 8px; color: var(--muted); font-size: 11px; }
+        .deca-preview { display: none; width: min(100%, 224px); margin-top: 12px; border: 1px solid var(--line); border-radius: 5px; background: #202f26; }
+        .deca-preview.visible { display: block; }
+        .deca-mesh { display: none; width: 100%; max-width: 640px; height: 480px; max-height: 75vw; min-height: 220px; aspect-ratio: 4 / 3; margin-top: 12px; border: 1px solid var(--line); border-radius: 5px; background: #202f26; touch-action: none; cursor: grab; }
+        .deca-mesh.visible { display: block; }
+        .deca-status { margin-top: 6px; color: var(--muted); font-size: 11px; }
+        .region-legend { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+        .region-legend span { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: #55635a; }
+        .region-legend i { width: 7px; height: 7px; border-radius: 50%; }
+        .demo-box h4 { margin: 0 0 6px; font-size: 10px; }
+        .demo-box p { margin: 0 0 9px; color: var(--muted); font-size: 9px; }
+        .demo-row { display: flex; gap: 8px; align-items: center; }
+        .demo-row input[type="file"] { font-size: 9px; max-width: 220px; }
+        .demo-btn { padding: 6px 12px; border: 0; border-radius: 4px; background: var(--green); color: #fff; cursor: pointer; font-size: 9px; }
+        .demo-btn:disabled { opacity: .5; cursor: wait; }
+        .demo-result { margin-top: 9px; font-size: 9px; white-space: pre-line; }
+        .demo-error { color: var(--red); }
+        .survey-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 15px; }
+        .survey-form { padding: 15px 18px 17px; }
+        .survey-form h3 { margin: 0 0 2px; font-size: 12px; }
+        .q-row { display: grid; grid-template-columns: 22px 1fr auto; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid #efeee7; }
+        .q-row:last-of-type { border-bottom: 0; }
+        .q-num { display: grid; width: 20px; height: 20px; place-items: center; border-radius: 50%; background: var(--green-soft); color: var(--green); font-size: 9px; font-weight: 700; }
+        .q-text { font-size: 10px; line-height: 1.4; }
+        .q-chips { display: flex; gap: 5px; }
+        .q-chip { padding: 5px 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); cursor: pointer; font-size: 9px; transition: all .15s; }
+        .q-chip:hover { border-color: var(--green); }
+        .q-chip.active { border-color: var(--green); background: var(--green); color: #fff; }
+        .q-meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px 0; }
+        .q-meta label { display: grid; gap: 3px; color: var(--muted); font-size: 8px; letter-spacing: .06em; text-transform: uppercase; }
+        .q-meta input, .q-meta select { padding: 6px 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--card); font: 10px var(--sans); }
+        .survey-result { padding: 15px 18px 17px; }
+        .r-row { margin-bottom: 12px; }
+        .r-row-head { display: flex; justify-content: space-between; font-size: 9px; margin-bottom: 4px; }
+        .r-row-head b { font-weight: 650; }
+        .r-bar { height: 8px; border-radius: 4px; background: #eceae0; overflow: hidden; }
+        .r-bar i { display: block; height: 100%; border-radius: 4px; background: var(--green); transition: width .5s ease; }
+        .r-bar.fused i { background: #b98a2f; }
+        .risk-chip { display: inline-block; margin-top: 4px; padding: 5px 12px; border-radius: 999px; font-size: 10px; font-weight: 650; }
+        .risk-dusuk { background: var(--green-soft); color: var(--green); }
+        .risk-orta { background: var(--amber-soft); color: var(--amber); }
+        .risk-yuksek { background: var(--red-soft); color: var(--red); }
+        .survey-note { margin-top: 10px; color: var(--muted); font-size: 8px; }
+        .survey-photo { margin: 12px 0; padding: 10px; border: 1px dashed #c9c6b8; border-radius: 6px; font-size: 9px; }
+        @media (max-width: 1050px) {
+            .sidebar { width: 205px; }
+            .main { margin-left: 205px; padding-right: 28px; padding-left: 28px; }
+            .grid-main, .task-grid { grid-template-columns: minmax(0, 1fr); }
+        }
+        @media (max-width: 760px) {
+            .sidebar { position: static; inset: auto; width: auto; height: auto; flex-direction: row; align-items: center; padding: 12px 16px; }
+            .brand { padding: 0; }
+            .brand-mark { width: 33px; height: 33px; }
+            .nav-caption, .side-nav, .side-spacer, .side-note, .side-footer { display: none; }
+            .main { margin: 0; padding: 0 18px 30px; }
+            .topbar { min-height: 55px; }
+            .date { display: none; }
+            .intro { align-items: flex-start; padding-top: 27px; }
+            h1 { font-size: 34px; }
+            .stamp { display: none; }
+            .alert { grid-template-columns: 32px 1fr; padding: 14px; }
+            .alert-tag { grid-column: 2; }
+            .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-bottom: 25px; }
+            .stat { min-height: 101px; padding: 13px; }
+            .stat-value { font-size: 27px; }
+            .step { grid-template-columns: 25px 1fr; gap: 9px; padding: 9px 0; }
+            .step-status { grid-column: 2; justify-self: start; }
+            .lower-grid, .task-grid { grid-template-columns: minmax(0, 1fr); }
+            .task-card, .panel { min-width: 0; }
+            select, input, textarea, label { max-width: 100%; min-width: 0; }
+            .footnote { align-items: flex-start; flex-direction: column; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+        }
+
+        /* Spektra ortak tema: diğer sayfalarla aynı palet ve tipografi */
+        :root {
+            --ink: #1c2a29; --muted: #6a736d; --paper: #f5eedf; --card: #fffaf0; --line: #e0d4ba;
+            --green: #1d5a55; --green-soft: #d3e3cf; --amber: #b9692c; --amber-soft: #fbe3cd;
+            --red: #c2564b; --red-soft: #f6dcd6;
+            --serif: "Fraunces", "Iowan Old Style", Georgia, serif; --sans: "Figtree", "Avenir Next", "Segoe UI", sans-serif;
+        }
+        html[data-theme="dark"] {
+            color-scheme: dark;
+            --ink: #eef2eb; --muted: #93a79e; --paper: #0f1716; --card: #172523; --line: #273b37;
+            --green: #4db5a7; --green-soft: #1b3530; --amber: #f09a5e; --amber-soft: #332418;
+            --red: #e57a6f; --red-soft: #361d1b;
+        }
+        body { font: 16px/1.6 var(--sans); background-image: radial-gradient(900px 500px at 92% -8%, #f9d9b8 0, transparent 60%), radial-gradient(700px 500px at -6% 30%, #d9e8d2 0, transparent 60%); background-attachment: fixed; }
+        html[data-theme="dark"] body { background-image: radial-gradient(900px 500px at 92% -8%, rgba(232,137,74,.11) 0, transparent 60%), radial-gradient(700px 500px at -6% 30%, rgba(47,125,117,.16) 0, transparent 60%); }
+        .site-bar { position: sticky; top: 0; z-index: 48; background: transparent; border: 0; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; pointer-events: none; }
+        .site-bar-in { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+        .shell { display: flex; align-items: flex-start; max-width: 1360px; margin: 0 auto; padding-top: 6px; }
+        .sidebar { position: sticky; top: 84px; inset: 84px auto auto 0; flex: none; width: 226px; height: calc(100vh - 84px); overflow-y: auto; background: transparent; color: var(--ink); border-right: 1px solid var(--line); padding-top: 26px; }
+        .sidebar .brand { display: none; }
+        .brand-mark { border-color: var(--green); color: var(--green); }
+        .brand span, .nav-caption, .side-footer { color: var(--muted); }
+        .side-nav a { color: var(--muted); font-size: 14px; font-weight: 600; border-radius: 999px; }
+        .side-nav a:hover, .side-nav a.active { background: var(--green); color: #fff; }
+        html[data-theme="dark"] .side-nav a:hover, html[data-theme="dark"] .side-nav a.active { background: #1d665e; color: #fff; }
+        .nav-icon { color: #e8894a; }
+        .side-nav a.active .nav-icon, .side-nav a:hover .nav-icon { color: #fff; }
+        .side-note { background: var(--card); border-color: var(--line); border-radius: 18px; }
+        .side-note p { color: var(--muted); }
+        .side-note .live-dot { background: #e8894a; }
+        .main { flex: 1; min-width: 0; margin-left: 0; max-width: 1320px; }
+        .main section[id], .main article[id], #overview { scroll-margin-top: 96px; }
+        .topbar { min-height: 56px; }
+        .crumb, .date { font-size: 13px; }
+        .safety-chip { border-radius: 999px; border-color: #e8c9a4; background: var(--amber-soft); color: var(--amber); font-size: 11px; }
+        h1 { font-size: 52px; font-weight: 600; letter-spacing: -.02em; }
+        .intro-copy { font-size: 17px; }
+        .eyebrow { color: #e8894a; font-size: 12px; }
+        .stamp { border-radius: 999px; background: var(--card); font-size: 11px; }
+        .alert { border-radius: 22px; background: var(--amber-soft); border-color: #eccaa5; }
+        .alert h2 { font-size: 16px; } .alert p { font-size: 14px; color: #7a5d42; } .alert-tag { font-size: 11px; }
+        .stat, .panel { border-radius: 22px; background: var(--card); }
+        .stat-head { font-size: 13px; } .stat-value { font-size: 40px; font-weight: 600; } .stat-foot { font-size: 12px; }
+        .section-title h2 { font-size: 32px; font-weight: 600; } .section-title p { font-size: 14px; }
+        .panel-head h3 { font-size: 15px; } .panel-head span { font-size: 12px; }
+        .step, .readiness-row, .file-row, .q-row { border-bottom-color: var(--line); border-top-color: var(--line); }
+        .step h4 { font-size: 14px; } .step p { font-size: 12.5px; } .step-status { font-size: 10px; border-radius: 999px; }
+        .readiness-title { font-size: 22px; } .readiness-text, .readiness-row { font-size: 13.5px; }
+        .stat-symbol, .section-index { color: #e8894a; }
+        .file-name, .file-link, .ethics-meta, .task-meta, .model-provenance, .demo-box p, .demo-result, .survey-photo, .r-row-head, .step p { font-size: 13px; }
+        .file-kind, .ethics-meta b, .task-metrics .m span, .q-meta label, .survey-note { font-size: 11px; }
+        .demo-box h4 { font-size: 15px; } .q-text, .demo-row input[type="file"], .chip, .risk-chip, .demo-btn, .copy-btn, .q-chip, .footnote { font-size: 13px; }
+        .demo-btn, #survey-run { border-radius: 999px; padding: 9px 20px !important; }
+        .demo-box { border-radius: 18px; }
+        .command { background: #1c2a29; color: #f3f1e8; border-radius: 14px; border: 1px solid #2d423e; } .command code { font-size: 12px; } .ethics-quote { border-left-color: #e8894a; font-size: 18px; }
+        .main a:focus-visible, button:focus-visible { outline: 2px solid #e8894a; outline-offset: 2px; }
+        html[data-theme="dark"] .safety-chip { border-color: #5b4024; }
+        html[data-theme="dark"] .alert { border-color: #553b21; }
+        html[data-theme="dark"] .alert p { color: #d6c3a8; }
+        html[data-theme="dark"] .model-warning { color: #f0b878; }
+        html[data-theme="dark"] .demo-box, html[data-theme="dark"] .survey-photo { border-color: #354e49; }
+        html[data-theme="dark"] .demo-box-asd { border-color: #5b3e28; background: #221b16; }
+        html[data-theme="dark"] .q-chip { background: #14211f; color: var(--ink); border-color: var(--line); }
+        html[data-theme="dark"] .q-chip.active, html[data-theme="dark"] .demo-btn { background: #1d665e; border-color: #298178; color: #fff; }
+        html[data-theme="dark"] .q-meta input, html[data-theme="dark"] .q-meta select { background: #121d1b; color: var(--ink); border-color: var(--line); }
+        html[data-theme="dark"] .chip { background: #14211f; color: var(--muted); border-color: var(--line); }
+        html[data-theme="dark"] .step-mark { border-color: #2b4c43; }
+        html[data-theme="dark"] .command { background: #0b1312; border-color: #273b37; }
+        html[data-theme="dark"] .sidebar { background: transparent; border-right-color: var(--line); }
+        @media (max-width: 1050px) { .sidebar { width: 200px; } .survey-grid { grid-template-columns: minmax(0, 1fr); } }
+        @media (max-width: 760px) {
+            .shell { display: block; }
+            .sidebar { position: static; inset: auto; width: auto; height: auto; border-right: 0; border-bottom: 1px solid var(--line); padding-top: 12px; }
+            .main { margin: 0; }
+            h1 { font-size: 38px; }
+            .q-meta { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="site-bar"><div class="site-bar-in">
+<header class="site-nav" id="siteNav">
+    <a class="logo" href="/projeler/autilearn/"><img src="/projeler/autilearn/static/logo.svg" alt="" width="42" height="42">Spektra</a>
+    <nav class="nav-links" id="siteMenu" aria-label="Ana gezinme">
+        <a href="/projeler/autilearn/screen/">Tarama</a>
+        <a href="/projeler/autilearn/learn/">Eğitim</a>
+        <a href="/projeler/autilearn/moduller/">Modüller</a>
+        <a href="/projeler/autilearn/uzmanlar/">Uzmanlar</a>
+        <a href="/projeler/autilearn/research/">Araştırma</a>
+        <span class="nav-ink" aria-hidden="true"></span>
+    </nav>
+    
+    <a class="login-pill" href="/projeler/autilearn/giris/">Giriş</a>
+    
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="siteMenu" aria-label="Menüyü aç"><i></i><i></i></button>
+</header>
+</div></div>
+<div class="shell">
+    <aside class="sidebar" aria-label="Ana gezinme">
+        <a class="brand" href="/projeler/autilearn/" aria-label="Spektra ana sayfa">
+            <span class="brand-mark" aria-hidden="true">s.</span>
+            <span><strong>Spektra</strong><span>Araştırma alanı</span></span>
+        </a>
+        <div class="nav-caption">Çalışma alanı</div>
+        <nav class="side-nav">
+            <a class="active" href="#overview"><span class="nav-icon">◫</span>Genel bakış</a>
+            <a href="#models"><span class="nav-icon">▦</span>Veri ve modeller</a>
+            <a href="#survey"><span class="nav-icon">✎</span>Tarama anketi</a>
+            <a href="#workflow"><span class="nav-icon">◎</span>İş akışı</a>
+            <a href="#files"><span class="nav-icon">▤</span>Proje dosyaları</a>
+            <a href="#review"><span class="nav-icon">✳</span>Etik ve klinik inceleme</a>
+        </nav>
+        <div class="side-spacer"></div>
+        <div class="side-note">
+            <strong><span class="live-dot"></span>Araştırma demosu</strong>
+            <p>Demolar model çıktısı üretir; tanı, tarama veya klinik karar aracı değildir.</p>
+        </div>
+        <div class="side-footer">Sürüm 01 · Araştırma prototipi</div>
+    </aside>
+
+    <main class="main" id="overview">
+        <header class="topbar">
+            <div class="crumb">Çalışma alanı <span aria-hidden="true">/</span> <b>Araştırma panosu</b></div>
+            <div class="top-right">
+                <span class="date">Güncel proje durumu</span>
+                <span class="safety-chip">Araştırma amaçlı · Klinik araç değildir</span>
+            </div>
+        </header>
+
+        <section class="intro" aria-labelledby="page-title">
+            <div>
+                <p class="eyebrow">Spektra · Yöntem ve güvenlik</p>
+                <h1 id="page-title">Araştırma panosu</h1>
+                <p class="intro-copy">Prototipte tamamlanan güvenlik adımları ve veri, değerlendirme, uzman incelemesi için kalan işler.</p>
+            </div>
+            <div class="stamp">Proje durumu · 2026-12-06</div>
+        </section>
+
+        <section class="alert" aria-label="Önemli kullanım sınırı">
+            <div class="alert-icon" aria-hidden="true">!</div>
+            <div>
+                <h2>Demo yalnızca araştırma amaçlıdır</h2>
+                <p>ASD sınıflandırma demosu model olasılığı üretir; tanı, tarama veya risk sonucu değildir. Kişiler hakkında karar vermek için kullanılamaz.</p>
+            </div>
+            <div class="alert-tag">Güvenli kullanım sınırı</div>
+        </section>
+
+        <section class="stats" aria-label="Proje özeti">
+            <article class="stat">
+                <div class="stat-head"><span>Birleştirilmiş görsel kayıtları</span><span class="stat-symbol">▧</span></div>
+                <div class="stat-value">17.161</div>
+                <div class="stat-foot">
+                    ASD 6.232
+                    + duygu 10.929 görev kaydı ·
+                    diskte 0 görsel dosya
+                </div>
+            </article>
+            <article class="stat">
+                <div class="stat-head"><span>Doğrulanmış test metriği</span><span class="stat-symbol">⌁</span></div>
+                <div class="stat-value">—</div>
+                <div class="stat-foot">Henüz değerlendirme çalıştırılmadı</div>
+            </article>
+            <article class="stat">
+                <div class="stat-head"><span>Uzman incelemesi</span><span class="stat-symbol">✳</span></div>
+                <div class="stat-value">Bekliyor</div>
+                <div class="stat-foot">Klinik, yöntem ve etik değerlendirme</div>
+            </article>
+            <article class="stat">
+                <div class="stat-head"><span>Demo erişimi</span><span class="stat-symbol">◉</span></div>
+                <div class="stat-value">Açık</div>
+                <div class="stat-foot">Yalnızca araştırma demosu · klinik kullanım yok</div>
+            </article>
+        </section>
+
+        <section id="models" aria-labelledby="models-title">
+            <div class="section-title">
+                <div>
+                    <p class="eyebrow">Birleştirilmiş veri ve eğitim</p>
+                    <h2 id="models-title">Veri kümeleri ve model sonuçları</h2>
+                    <p>Birden çok kaynaktan birleştirilen, hash ile tekilleştirilmiş görseller ve eğitilen modellerin ayrılmış test kümesi sonuçları.</p>
+                </div>
+                <span class="section-index">01 / 05</span>
+            </div>
+            <div class="task-grid">
+                
+                <article class="panel task-card">
+                    <h3>Otizm / tipik gelişim sınıflandırması</h3>
+                    <div class="task-meta">6232 tekil görsel · 5 kaynak</div>
+                    
+                    <div class="split-chips">
+                        
+                        <span class="chip">test/autistic: 250</span>
+                        
+                        <span class="chip">test/non_autistic: 250</span>
+                        
+                        <span class="chip">train/autistic: 2801</span>
+                        
+                        <span class="chip">train/non_autistic: 2631</span>
+                        
+                        <span class="chip">valid/autistic: 150</span>
+                        
+                        <span class="chip">valid/non_autistic: 150</span>
+                        
+                    </div>
+                    
+                    
+                    
+                    <div class="model-provenance">
+                        
+                        <p><strong>Çalışan checkpoint:</strong> dee7d926b335 · test metriğiyle SHA-256 eşleşiyor</p>
+                        
+                        <p><strong>Test bölme yöntemi:</strong> Eski, görsel bazlı bölme</p>
+                        
+                        <p class="model-warning"><strong>Yeni, gruplu eğitim checkpoint’i bulunmuyor.</strong> 90.4% sonucu eski görsel-bazlı test bölmesinden; bu checkpoint’in yakın-kopya gruplu yöntemle eğitildiği doğrulanmamıştır.</p>
+                        
+                    </div>
+                    
+                    <div class="task-metrics">
+                        <div class="m"><b>90.4%</b><span>Eski test doğruluğu</span></div>
+                        <div class="m"><b>0.90</b><span>Makro F1</span></div>
+                        <div class="m"><b>10</b><span>Epoch</span></div>
+                    </div>
+                    
+                    <img class="task-report-img" src="/projeler/autilearn/report-image/asd_binary.png" alt="Otizm / tipik gelişim sınıflandırması eğitim raporu" loading="lazy">
+                    
+                    
+                    
+                    
+                    <div class="demo-box demo-box-asd">
+                        <h4>ASD görsel sınıflandırma demosu (araştırma prototipi)</h4>
+                        <p>Bir yüz fotoğrafı yükleyin; model autistic / non_autistic olasılıkları döndürür. <strong>Bu sonuç tanı, tarama veya risk değerlendirmesi değildir; kişiler hakkında karar vermek için kullanılamaz.</strong></p>
+                        <div class="demo-row">
+                            <input type="file" id="demo-file-asd_binary" accept="image/*">
+                            <button class="demo-btn" data-task="asd_binary" type="button">Sınıflandır</button>
+                        </div>
+                        <div class="demo-result" id="demo-result-asd_binary" aria-live="polite"></div>
+                        <div class="landmark-panel" id="landmark-panel-asd_binary">
+                            <div>
+                                <div class="landmark-stage">
+                                    <img id="landmark-img-asd_binary" alt="Yüklenen görsel">
+                                    <canvas id="landmark-canvas-asd_binary"></canvas>
+                                </div>
+                                <div class="region-legend" id="landmark-legend-asd_binary"></div>
+                            </div>
+                            <div>
+                                <div class="measure-list" id="measure-list-asd_binary"></div>
+                                <h4 class="measure-title">Pozdan bağımsız 3B oranlar (birincil yöntem)</h4>
+                                <div class="measure-list" id="invariant-list-asd_binary"></div>
+                                <div class="deca-status" id="pose-note-asd_binary"></div>
+                                <div class="landmark-note">478 noktalı yüz ağı (MediaPipe Face Mesh) ve geometrik ölçümler. Tanısal ölçüm değildir.</div>
+                                <img class="deca-preview" id="deca-preview-asd_binary" alt="DECA ile pozdan arındırılmış nötr 3B yüz rekonstrüksiyonu">
+                                <canvas class="deca-mesh" id="deca-mesh-asd_binary" aria-label="Sürükleyerek döndürülebilen ayrıntılı 3B yüz ağı"></canvas>
+                                <div class="deca-status" id="deca-status-asd_binary" aria-live="polite"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </article>
+                
+                <article class="panel task-card">
+                    <h3>Duygu tanıma (6 sınıf)</h3>
+                    <div class="task-meta">10929 tekil görsel · 5 kaynak</div>
+                    
+                    <div class="split-chips">
+                        
+                        <span class="chip">test/anger: 154</span>
+                        
+                        <span class="chip">test/fear: 67</span>
+                        
+                        <span class="chip">test/joy: 969</span>
+                        
+                        <span class="chip">test/neutral: 171</span>
+                        
+                        <span class="chip">test/sadness: 440</span>
+                        
+                        <span class="chip">test/surprise: 142</span>
+                        
+                        <span class="chip">train/anger: 652</span>
+                        
+                        <span class="chip">train/fear: 320</span>
+                        
+                        <span class="chip">train/joy: 4309</span>
+                        
+                        <span class="chip">train/neutral: 792</span>
+                        
+                        <span class="chip">train/sadness: 2115</span>
+                        
+                        <span class="chip">train/surprise: 657</span>
+                        
+                        <span class="chip">valid/fear: 1</span>
+                        
+                        <span class="chip">valid/joy: 81</span>
+                        
+                        <span class="chip">valid/neutral: 9</span>
+                        
+                        <span class="chip">valid/sadness: 35</span>
+                        
+                        <span class="chip">valid/surprise: 15</span>
+                        
+                    </div>
+                    
+                    
+                    
+                    <div class="task-metrics">
+                        <div class="m"><b>64.1%</b><span>Test doğruluğu</span></div>
+                        <div class="m"><b>0.46</b><span>Makro F1</span></div>
+                        <div class="m"><b>10</b><span>Epoch</span></div>
+                    </div>
+                    
+                    <img class="task-report-img" src="/projeler/autilearn/report-image/emotion.png" alt="Duygu tanıma (6 sınıf) eğitim raporu" loading="lazy">
+                    
+                    
+                    
+                    <div class="demo-box">
+                        <h4>Duygu tanıma demosu (eğitim amaçlı)</h4>
+                        <p>Bir yüz fotoğrafı yükleyin; model yalnızca ifade sınıfı döndürür. Otizm değerlendirmesi yapmaz.</p>
+                        <div class="demo-row">
+                            <input type="file" id="demo-file-emotion" accept="image/*">
+                            <button class="demo-btn" data-task="emotion" type="button">Sınıflandır</button>
+                        </div>
+                        <div class="demo-result" id="demo-result-emotion" aria-live="polite"></div>
+                        <div class="landmark-panel" id="landmark-panel-emotion">
+                            <div>
+                                <div class="landmark-stage">
+                                    <img id="landmark-img-emotion" alt="Yüklenen görsel">
+                                    <canvas id="landmark-canvas-emotion"></canvas>
+                                </div>
+                                <div class="region-legend" id="landmark-legend-emotion"></div>
+                            </div>
+                            <div>
+                                <div class="measure-list" id="measure-list-emotion"></div>
+                                <h4 class="measure-title">Pozdan bağımsız 3B oranlar (birincil yöntem)</h4>
+                                <div class="measure-list" id="invariant-list-emotion"></div>
+                                <div class="deca-status" id="pose-note-emotion"></div>
+                                <div class="landmark-note">478 noktalı yüz ağı (MediaPipe Face Mesh) ve geometrik ölçümler. Tanısal ölçüm değildir.</div>
+                                <img class="deca-preview" id="deca-preview-emotion" alt="DECA ile pozdan arındırılmış nötr 3B yüz rekonstrüksiyonu">
+                                <canvas class="deca-mesh" id="deca-mesh-emotion" aria-label="Sürükleyerek döndürülebilen ayrıntılı 3B yüz ağı"></canvas>
+                                <div class="deca-status" id="deca-status-emotion" aria-live="polite"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    
+                </article>
+                
+            </div>
+        </section>
+
+        <section id="survey" aria-labelledby="survey-title">
+            <div class="section-title">
+                <div>
+                    <p class="eyebrow">Multimodal tarama desteği</p>
+                    <h2 id="survey-title">Tarama destek anketi (AQ-10 Çocuk)</h2>
+                    <p>10 kısa soru + isteğe bağlı yüz fotoğrafı. Anket ve görüntü modelleri geç füzyonla birleştirilir (ağırlık: yüz 0.55 / anket 0.45). Sonuç tarama destek skorudur, tanı değildir.</p>
+                </div>
+                <span class="section-index">02 / 05</span>
+            </div>
+            <div class="survey-grid">
+                <article class="panel survey-form">
+                    <h3>Veli anketi · 4–11 yaş</h3>
+                    <p class="task-meta">AQ-10 Çocuk kısa formu · kesme puanı ≥ 6</p>
+                    <div id="survey-questions"></div>
+                    <div class="q-meta">
+                        <label>Yaş<input type="number" id="s-age" min="1" max="18" value="8"></label>
+                        <label>Cinsiyet<select id="s-sex"><option value="m">Erkek</option><option value="f">Kız</option><option value="unknown">Belirtilmedi</option></select></label>
+                        <label>Yenidoğan sarılığı<select id="s-jaundice"><option value="unknown">Bilmiyorum</option><option value="yes">Evet</option><option value="no">Hayır</option></select></label>
+                        <label>Ailede ASD<select id="s-family"><option value="unknown">Bilmiyorum</option><option value="yes">Evet</option><option value="no">Hayır</option></select></label>
+                    </div>
+                    <div class="survey-photo">
+                        <b>İsteğe bağlı:</b> yüz fotoğrafı ekleyerek multimodal füzyonu etkinleştirin.<br>
+                        <input type="file" id="s-image" accept="image/*" style="margin-top:6px">
+                    </div>
+                    <button class="demo-btn" id="survey-run" type="button" style="font-size:10px; padding:8px 16px">Değerlendir</button>
+                </article>
+                <article class="panel survey-result" id="survey-result-panel">
+                    <h3 style="margin:0 0 2px; font-size:12px">Sonuç</h3>
+                    <p class="task-meta" id="survey-status">Anketi doldurup Değerlendir'e basın.</p>
+                    <div id="survey-bars" style="display:none">
+                        <div class="r-row"><div class="r-row-head"><span>AQ-10 anket skoru</span><b id="r-aq10">—</b></div><div class="r-bar"><i id="r-aq10-bar"></i></div></div>
+                        <div class="r-row"><div class="r-row-head"><span>Anket modeli olasılığı</span><b id="r-quest">—</b></div><div class="r-bar"><i id="r-quest-bar"></i></div></div>
+                        <div class="r-row" id="r-face-row" style="display:none"><div class="r-row-head"><span>Yüz modeli olasılığı</span><b id="r-face">—</b></div><div class="r-bar"><i id="r-face-bar"></i></div></div>
+                        <div class="r-row"><div class="r-row-head"><span><b>Birleşik tarama skoru</b></span><b id="r-fused">—</b></div><div class="r-bar fused"><i id="r-fused-bar"></i></div></div>
+                        <div>Risk bandı: <span class="risk-chip" id="r-band">—</span></div>
+                        <p class="survey-note">Bu skor bir tarama destek göstergesidir; tıbbi tanı değildir. Yüksek skor, uzman değerlendirmesi önerisi anlamına gelir. Model performansı: birleşik test doğruluğu %92 (eşleştirilmiş yerel test kümesi).</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="workflow" aria-labelledby="workflow-title">
+            <div class="section-title">
+                <div>
+                    <p class="eyebrow">Uygulama durumu</p>
+                    <h2 id="workflow-title">Araştırma iş akışı</h2>
+                    <p>Gerçek dosya ve kayıt durumuna göre; tamamlanmayan işler tamamlandı gösterilmez.</p>
+                </div>
+                <span class="section-index">03 / 05</span>
+            </div>
+            <div class="grid-main">
+                <article class="panel">
+                    <div class="panel-head"><h3>Güvenli araştırma altyapısı</h3><span>Prototip kontrol listesi</span></div>
+                    <div class="steps">
+                        <div class="step">
+                            <span class="step-mark" aria-hidden="true">✓</span>
+                            <div><h4>Bireysel çıktı yalnızca araştırma demosu</h4><p>Yüklenen görsel geçici işlenir, saklanmaz; skorlar tanı değildir. Eski /predict ve komut satırı tahmini devre dışı.</p></div>
+                            <span class="step-status">PROTOTİP</span>
+                        </div>
+                        <div class="step">
+                            <span class="step-mark" aria-hidden="true">✓</span>
+                            <div><h4>Veri manifesti denetimleri eklendi</h4><p>İzin, onam, etiket kaynağı ve katılımcı ayrımı kontrol edilir.</p></div>
+                            <span class="step-status">TAMAMLANDI</span>
+                        </div>
+                        <div class="step">
+                            <span class="step-mark" aria-hidden="true">✓</span>
+                            <div><h4>Görüntü kalite kontrolleri eklendi</h4><p>Bozuk, çok küçük ve aşırı oranlı görseller elenir.</p></div>
+                            <span class="step-status">TAMAMLANDI</span>
+                        </div>
+                        <div class="step">
+                            <span class="step-mark" aria-hidden="true">✓</span>
+                            <div><h4>Katılımcı bazlı metrik hesabı eklendi</h4><p>Test kümesi için duyarlılık, özgüllük ve karışıklık sayıları.</p></div>
+                            <span class="step-status">TAMAMLANDI</span>
+                        </div>
+                        <div class="step pending">
+                            <span class="step-mark" aria-hidden="true">→</span>
+                            <div><h4>Yetkili veri ve çalışma onayları</h4><p>Bu çalışma alanında onaylı görsel / manifest bulunmuyor.</p></div>
+                            <span class="step-status">BEKLİYOR</span>
+                        </div>
+                        <div class="step pending">
+                            <span class="step-mark" aria-hidden="true">→</span>
+                            <div><h4>Eğitim ve bağımsız test değerlendirmesi</h4><p>Veri olmadan eğitim sonucu veya performans iddiası yok.</p></div>
+                            <span class="step-status">BEKLİYOR</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="panel side-panel">
+                    <div class="panel-head"><h3>Hazırlık durumu</h3><span>Canlı dosya kontrolü</span></div>
+                    <div class="side-panel-body">
+                        <div class="readiness-title"><span class="dot" aria-hidden="true"></span>Veri bekleniyor</div>
+                        <p class="readiness-text">Model eğitimi başlatılmadan önce çalışma ekibi veri erişimini ve etik koşulları doğrulamalıdır.</p>
+                        <div class="readiness-row"><span>Veri manifesti</span><b class="not-yet">Bulunamadı</b></div>
+                        <div class="readiness-row"><span>Ham / işlenmiş görseller (diskte)</span><b class="not-yet">0 dosya</b></div>
+                        <div class="readiness-row"><span>Eğitim raporu</span><b class="not-yet">Henüz yok</b></div>
+                        <div class="readiness-row"><span>Uzman onayı kaydı</span><b class="not-yet">Henüz yok</b></div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="lower" id="files" aria-labelledby="files-title">
+            <div class="section-title">
+                <div>
+                    <p class="eyebrow">Başvuru ve yöntem</p>
+                    <h2 id="files-title">Proje dosyaları</h2>
+                    <p>İş akışını ve araştırma sınırlarını açıklayan temel belgeler.</p>
+                </div>
+                <span class="section-index">04 / 05</span>
+            </div>
+            <div class="lower-grid">
+                <article class="panel">
+                    <div class="panel-head"><h3>Bu prototipte yapılanlar</h3><span>Yerel dosyalar</span></div>
+                    <div class="file-list">
+                        <div class="file-row"><div class="file-left"><span class="file-icon">01</span><div><div class="file-name">RESEARCH_PROTOCOL.md</div><div class="file-kind">Onam, izin ve uzman incelemesi protokolü</div></div></div><a class="file-link" href="/projeler/autilearn/about/">Görüntüle ↗</a></div>
+                        <div class="file-row"><div class="file-left"><span class="file-icon">02</span><div><div class="file-name">research_pipeline.py</div><div class="file-kind">Çevrimdışı model eğitim ve değerlendirme akışı</div></div></div><span class="file-kind">Hazır</span></div>
+                        <div class="file-row"><div class="file-left"><span class="file-icon">03</span><div><div class="file-name">test_research_pipeline.py</div><div class="file-kind">Güvenlik ve metrik testleri</div></div></div><span class="file-kind">18 test</span></div>
+                    </div>
+                </article>
+                <article class="panel" id="review">
+                    <div class="panel-head"><h3>Uzman ve etik incelemesi</h3><span>Uygulamadan önce gerekli</span></div>
+                    <div class="ethics-body">
+                        <p class="ethics-quote">“Teknik bir metrik, klinik geçerlilik veya bireysel tanı anlamına gelmez.”</p>
+                        <div class="ethics-meta"><span>Klinik uzman · yöntem uzmanı · etik kurul</span><b>İnceleme bekliyor</b></div>
+                    </div>
+                </article>
+            </div>
+            <div class="command" aria-label="Eğitim komutu">
+                <code>python research_pipeline.py --manifest /path/to/manifest.csv --output-dir research_results</code>
+                <button class="copy-btn" id="copy-command" type="button">Komutu kopyala</button>
+            </div>
+        </section>
+
+        <footer class="footnote">
+            <span><strong>Spektra</strong> · Araştırma prototipi</span>
+            <span>Otizm yüz görünümünden teşhis edilemez. Kişisel kararlar için kullanmayın.</span>
+        </footer>
+    </main>
+</div>
+<script>
+    const copyButton = document.getElementById("copy-command");
+    copyButton.addEventListener("click", async () => {
+        const command = "python research_pipeline.py --manifest /path/to/manifest.csv --output-dir research_results";
+        try {
+            await navigator.clipboard.writeText(command);
+            copyButton.textContent = "Kopyalandı ✓";
+            window.setTimeout(() => { copyButton.textContent = "Komutu kopyala"; }, 1800);
+        } catch {
+            copyButton.textContent = "Kopyalanamadı";
+        }
+    });
+
+    const REGION_COLORS = {
+        face_oval: "#9aa5b1",
+        lips: "#e2557a",
+        left_eye: "#5fae7f",
+        right_eye: "#5fae7f",
+        left_eyebrow: "#d8a23f",
+        right_eyebrow: "#d8a23f",
+        nose: "#5b8dd9",
+    };
+    const REGION_NAMES = {
+        face_oval: "Yüz çerçevesi",
+        lips: "Dudaklar",
+        left_eye: "Sol göz",
+        right_eye: "Sağ göz",
+        left_eyebrow: "Sol kaş",
+        right_eyebrow: "Sağ kaş",
+        nose: "Burun",
+    };
+    const MEASURE_LABELS = {
+        eye_aspect_left: ["Sol göz açıklığı (EAR)", 0.5],
+        eye_aspect_right: ["Sağ göz açıklığı (EAR)", 0.5],
+        eye_aspect_ratio_left: ["Sol göz açıklığı (EAR)", 0.5],
+        eye_aspect_ratio_right: ["Sağ göz açıklığı (EAR)", 0.5],
+        mouth_width_ratio: ["Ağız genişliği oranı", 1.0],
+        mouth_aspect_ratio: ["Ağız açıklığı (MAR)", 1.0],
+        inter_ocular_ratio: ["Göz arası mesafe (norm.)", 1.0],
+        inter_eye_distance_norm: ["Göz arası mesafe (norm.)", 1.0],
+        eyebrow_height_ratio: ["Kaş yüksekliği oranı", 0.5],
+        jaw_width_ratio: ["Çene genişliği oranı", 1.0],
+        face_symmetry: ["Yüz simetri skoru", 1.0],
+        symmetry_score: ["Simetri skoru", 1.0],
+    };
+
+    const INVARIANT_LABELS = {
+        inter_ocular_3d: "Gözler arası mesafe (3B)",
+        mouth_width_3d: "Ağız genişliği (3B)",
+        nose_length_3d: "Burun uzunluğu (3B)",
+        face_height_3d: "Yüz yüksekliği (3B)",
+        jaw_width_3d: "Çene genişliği (3B)",
+        inter_outer_canthal: "Dış göz köşeleri arası",
+        inter_inner_canthal: "İç göz köşeleri arası",
+        nose_width: "Burun genişliği",
+        mouth_width: "Ağız genişliği",
+        face_height: "Yüz yüksekliği",
+        nose_to_chin: "Burun–çene",
+        nose_to_forehead: "Burun–alın",
+        brow_gap: "Kaşlar arası",
+        nose_to_mouth: "Burun–ağız",
+    };
+
+    // Sidebar scrollspy & click active state
+    (function () {
+        const sideLinks = [...document.querySelectorAll(".side-nav a[href^='#']")];
+        const sections = sideLinks.map((a) => ({ a, el: document.getElementById(a.getAttribute("href").slice(1)) })).filter((x) => x.el);
+        const setActive = (targetA) => sideLinks.forEach((a) => a.classList.toggle("active", a === targetA));
+        sideLinks.forEach((a) => a.addEventListener("click", () => setActive(a)));
+        if ("IntersectionObserver" in window && sections.length) {
+            const io = new IntersectionObserver((entries) => {
+                const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+                if (visible.length) {
+                    const hit = sections.find((s) => s.el === visible[0].target);
+                    if (hit) setActive(hit.a);
+                }
+            }, { rootMargin: "-100px 0px -55% 0px", threshold: [0, 0.25, 0.5] });
+            sections.forEach((s) => io.observe(s.el));
+        }
+    })();
+
+    const decaViewers = new WeakMap();
+
+    function createDecaViewer(canvas) {
+        const gl = canvas.getContext("webgl", { alpha: false, antialias: true });
+        if (!gl || !gl.getExtension("OES_element_index_uint")) {
+            throw new Error("Bu tarayıcı ayrıntılı 3B yüz ağını gösteremiyor (WebGL gerekli).");
+        }
+        const compile = (type, source) => {
+            const shader = gl.createShader(type);
+            gl.shaderSource(shader, source);
+            gl.compileShader(shader);
+            if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+                throw new Error(gl.getShaderInfoLog(shader) || "3B görünüm başlatılamadı.");
+            }
+            return shader;
+        };
+        const program = gl.createProgram();
+        gl.attachShader(program, compile(gl.VERTEX_SHADER, `
+            attribute vec3 aPosition;
+            uniform float uYaw;
+            uniform float uPitch;
+            uniform float uAspect;
+            varying float vLight;
+            void main() {
+                float cy = cos(uYaw), sy = sin(uYaw);
+                float cp = cos(uPitch), sp = sin(uPitch);
+                vec3 p = vec3(cy*aPosition.x + sy*aPosition.z, aPosition.y, -sy*aPosition.x + cy*aPosition.z);
+                p = vec3(p.x, cp*p.y - sp*p.z, sp*p.y + cp*p.z);
+                gl_Position = vec4(p.x / uAspect * 1.65, p.y * 1.65, p.z, 1.0);
+                vLight = 0.38 + 0.62 * max(dot(normalize(p + vec3(0.0, 0.0, 0.35)), normalize(vec3(-0.35, 0.5, 1.0))), 0.0);
+            }
+        `));
+        gl.attachShader(program, compile(gl.FRAGMENT_SHADER, `
+            precision mediump float;
+            varying float vLight;
+            void main() { gl_FragColor = vec4(vec3(0.76, 0.67, 0.59) * vLight, 1.0); }
+        `));
+        gl.linkProgram(program);
+        if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+            throw new Error(gl.getProgramInfoLog(program) || "3B görünüm başlatılamadı.");
+        }
+        const viewer = {
+            gl,
+            program,
+            yaw: 0,
+            pitch: 0,
+            dragging: false,
+            positions: gl.createBuffer(),
+            indices: gl.createBuffer(),
+            indexCount: 0,
+        };
+        canvas.addEventListener("pointerdown", (event) => {
+            viewer.dragging = true;
+            viewer.lastX = event.clientX;
+            viewer.lastY = event.clientY;
+            canvas.setPointerCapture(event.pointerId);
+            canvas.style.cursor = "grabbing";
+        });
+        canvas.addEventListener("pointermove", (event) => {
+            if (!viewer.dragging) return;
+            viewer.yaw += (event.clientX - viewer.lastX) * 0.01;
+            viewer.pitch = Math.max(-1.3, Math.min(1.3, viewer.pitch + (event.clientY - viewer.lastY) * 0.01));
+            viewer.lastX = event.clientX;
+            viewer.lastY = event.clientY;
+            drawDecaViewer(canvas, viewer);
+        });
+        const release = () => { viewer.dragging = false; canvas.style.cursor = "grab"; };
+        canvas.addEventListener("pointerup", release);
+        canvas.addEventListener("pointercancel", release);
+        return viewer;
+    }
+
+    function drawDecaViewer(canvas, viewer) {
+        const gl = viewer.gl;
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        const width = Math.max(1, Math.round(canvas.clientWidth * ratio));
+        const height = Math.max(1, Math.round(canvas.clientHeight * ratio));
+        if (canvas.width !== width || canvas.height !== height) {
+            canvas.width = width;
+            canvas.height = height;
+        }
+        gl.viewport(0, 0, width, height);
+        gl.clearColor(0.125, 0.184, 0.149, 1);
+        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+        gl.enable(gl.DEPTH_TEST);
+        gl.useProgram(viewer.program);
+        gl.bindBuffer(gl.ARRAY_BUFFER, viewer.positions);
+        const position = gl.getAttribLocation(viewer.program, "aPosition");
+        gl.enableVertexAttribArray(position);
+        gl.vertexAttribPointer(position, 3, gl.FLOAT, false, 0, 0);
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, viewer.indices);
+        gl.uniform1f(gl.getUniformLocation(viewer.program, "uYaw"), viewer.yaw);
+        gl.uniform1f(gl.getUniformLocation(viewer.program, "uPitch"), viewer.pitch);
+        gl.uniform1f(gl.getUniformLocation(viewer.program, "uAspect"), width / height);
+        gl.drawElements(gl.TRIANGLES, viewer.indexCount, gl.UNSIGNED_INT, 0);
+    }
+
+    async function showDecaMesh(canvas, reconstruction) {
+        const compressed = Uint8Array.from(atob(reconstruction.mesh_zlib_base64), (char) => char.charCodeAt(0));
+        const stream = new Blob([compressed]).stream().pipeThrough(new DecompressionStream("deflate"));
+        const bytes = new Uint8Array(await new Response(stream).arrayBuffer());
+        const vertexBytes = reconstruction.dense_vertex_count * 3 * 4;
+        const positions = new Float32Array(bytes.buffer, bytes.byteOffset, vertexBytes / 4);
+        const indexCount = reconstruction.dense_face_count * 3;
+        const indices = new Uint32Array(bytes.buffer, bytes.byteOffset + vertexBytes, indexCount);
+        let viewer = decaViewers.get(canvas);
+        if (!viewer) {
+            viewer = createDecaViewer(canvas);
+            decaViewers.set(canvas, viewer);
+        }
+        viewer.gl.bindBuffer(viewer.gl.ARRAY_BUFFER, viewer.positions);
+        viewer.gl.bufferData(viewer.gl.ARRAY_BUFFER, positions, viewer.gl.STATIC_DRAW);
+        viewer.gl.bindBuffer(viewer.gl.ELEMENT_ARRAY_BUFFER, viewer.indices);
+        viewer.gl.bufferData(viewer.gl.ELEMENT_ARRAY_BUFFER, indices, viewer.gl.STATIC_DRAW);
+        viewer.indexCount = indexCount;
+        canvas.classList.add("visible");
+        drawDecaViewer(canvas, viewer);
+    }
+
+    async function runLandmarkAnalysis(task, file) {
+        const panel = document.getElementById("landmark-panel-" + task);
+        if (!panel) return;
+        const form = new FormData();
+        form.append("image", file);
+        try {
+            const response = await fetch("/api/landmarks", { method: "POST", body: form });
+            const data = await response.json();
+            if (!data.success) throw new Error(data.error || "Yüz analizi başarısız.");
+
+            const decaStatus = document.getElementById("deca-status-" + task);
+            const decaPreview = document.getElementById("deca-preview-" + task);
+            if (data.reconstruction) {
+                decaPreview.src = data.reconstruction.preview_data_url;
+                decaPreview.classList.add("visible");
+                try {
+                    await showDecaMesh(
+                        document.getElementById("deca-mesh-" + task),
+                        data.reconstruction
+                    );
+                    decaStatus.textContent =
+                        `DECA nötr ön görünüm · ${data.reconstruction.landmark_count} 3B landmark · ` +
+                        `${data.reconstruction.dense_vertex_count.toLocaleString("tr-TR")} ağ noktası. ` +
+                        data.reconstruction.note + " Ağı sürükleyerek döndürebilirsiniz.";
+                } catch (error) {
+                    decaStatus.textContent = error.message;
+                }
+            } else {
+                decaPreview.removeAttribute("src");
+                decaPreview.classList.remove("visible");
+                document.getElementById("deca-mesh-" + task).classList.remove("visible");
+                decaStatus.textContent = data.reconstruction_status?.reason || "";
+            }
+
+            const img = document.getElementById("landmark-img-" + task);
+            const canvas = document.getElementById("landmark-canvas-" + task);
+            if (img.dataset.objUrl) URL.revokeObjectURL(img.dataset.objUrl);
+            const objUrl = URL.createObjectURL(file);
+            img.dataset.objUrl = objUrl;
+            img.src = objUrl;
+            await img.decode();
+            canvas.width = img.naturalWidth;
+            canvas.height = img.naturalHeight;
+            const ctx = canvas.getContext("2d");
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const radius = Math.max(1.2, canvas.width / 110);
+            for (const [region, points] of Object.entries(data.regions || {})) {
+                ctx.fillStyle = REGION_COLORS[region] || "#ffffff";
+                for (const [x, y] of points) {
+                    ctx.beginPath();
+                    ctx.arc(x * canvas.width, y * canvas.height, radius, 0, 2 * Math.PI);
+                    ctx.fill();
+                }
+            }
+            const legend = document.getElementById("landmark-legend-" + task);
+            legend.innerHTML = Object.keys(data.regions || {})
+                .map((r) => `<span><i style="background:${REGION_COLORS[r]}"></i>${REGION_NAMES[r] || r}</span>`)
+                .join("");
+
+            const list = document.getElementById("measure-list-" + task);
+            list.innerHTML = Object.entries(data.measures || {})
+                .map(([key, value]) => {
+                    const [label, max] = MEASURE_LABELS[key] || [key, 1];
+                    const pct = Math.max(0, Math.min(100, (value / max) * 100));
+                    return `<div class="measure-row"><span>${label}</span><div class="measure-bar"><i style="width:${pct}%"></i></div><b>${value}</b></div>`;
+                })
+                .join("");
+            document.getElementById("invariant-list-" + task).innerHTML = Object.entries(
+                data.pose_invariant_measures || {}
+            )
+                .map(([key, value]) => {
+                    const label = INVARIANT_LABELS[key] || key;
+                    const pct = Math.max(0, Math.min(100, value * 100));
+                    return `<div class="measure-row"><span>${label}</span><div class="measure-bar"><i style="width:${pct}%"></i></div><b>${value}</b></div>`;
+                })
+                .join("");
+            const pose = data.head_pose_deg;
+            document.getElementById("pose-note-" + task).textContent = pose
+                ? `Yöntem: ${data.method}. Tahmini baş duruşu: yaw ${pose.yaw}°, pitch ${pose.pitch}°, roll ${pose.roll}°. ` +
+                  "Oranlar yüz genişliğine bölünmüş 3B mesafelerdir; tanısal değildir."
+                : "";
+            panel.classList.add("visible");
+        } catch (error) {
+            const status = document.getElementById("deca-status-" + task);
+            status.textContent = error.message;
+        }
+    }
+
+    const AQ10_QUESTIONS = [
+        ["Başkalarının fark etmediği küçük sesleri fark eder mi?", "yes"],
+        ["Genellikle ayrıntılardan çok bütüne odaklanır mı?", "no"],
+        ["Sosyal bir ortamda birkaç kişinin konuşmasını aynı anda kolayca takip edebilir mi?", "no"],
+        ["Farklı etkinlikler arasında kolayca geçiş yapabilir mi?", "no"],
+        ["Kendisini dinleyen birinin sıkılmaya başladığını anlar mı?", "no"],
+        ["Karşısındakinin söyledikleriyle ilgilenip ilgilenmediğini anlar mı?", "no"],
+        ["Bir hikâye okunduğunda karakterlerin niyetlerini veya duygularını anlamakta zorlanır mı?", "yes"],
+        ["Belirli kategorilerde (araba, kuş, tren, bitki türleri gibi) bilgi toplamayı çok sever mi?", "yes"],
+        ["Sadece yüzüne bakarak birinin ne düşündüğünü veya ne hissettiğini kolayca anlayabilir mi?", "no"],
+        ["İnsanların niyetlerini anlamakta zorlanır mı?", "yes"],
+    ];
+    const surveyContainer = document.getElementById("survey-questions");
+    if (surveyContainer) {
+        const answers = new Array(10).fill(null);
+        AQ10_QUESTIONS.forEach(([text, scoreWhen], index) => {
+            const row = document.createElement("div");
+            row.className = "q-row";
+            row.innerHTML = `<span class="q-num">${index + 1}</span><span class="q-text">${text}</span>
+                <span class="q-chips">
+                    <button type="button" class="q-chip" data-v="yes">Evet</button>
+                    <button type="button" class="q-chip" data-v="no">Hayır</button>
+                </span>`;
+            row.querySelectorAll(".q-chip").forEach((chip) => {
+                chip.addEventListener("click", () => {
+                    row.querySelectorAll(".q-chip").forEach((c) => c.classList.remove("active"));
+                    chip.classList.add("active");
+                    const saidYes = chip.dataset.v === "yes";
+                    answers[index] = (saidYes === (scoreWhen === "yes")) ? 1 : 0;
+                });
+            });
+            surveyContainer.appendChild(row);
+        });
+
+        const runBtn = document.getElementById("survey-run");
+        const statusEl = document.getElementById("survey-status");
+        const barsEl = document.getElementById("survey-bars");
+        const setBar = (id, value) => {
+            document.getElementById(id).style.width = Math.round(value * 100) + "%";
+        };
+        runBtn.addEventListener("click", async () => {
+            const missing = answers.findIndex((a) => a === null);
+            if (missing >= 0) {
+                statusEl.textContent = `Lütfen tüm soruları yanıtlayın (eksik: soru ${missing + 1}).`;
+                return;
+            }
+            const form = new FormData();
+            answers.forEach((a, i) => form.append(`a${i + 1}`, a));
+            form.append("age", document.getElementById("s-age").value || 8);
+            form.append("sex", document.getElementById("s-sex").value);
+            form.append("jaundice", document.getElementById("s-jaundice").value);
+            form.append("family_asd", document.getElementById("s-family").value);
+            const imageInput = document.getElementById("s-image");
+            if (imageInput.files.length) form.append("image", imageInput.files[0]);
+
+            runBtn.disabled = true;
+            statusEl.textContent = imageInput.files.length ? "Model hazırlanıyor…" : "Değerlendiriliyor…";
+            window.__AUTILEARN_EXTRACT_PROGRESS = (msg) => { statusEl.textContent = msg; };
+            try {
+                const response = await fetch("/api/screen-demo", { method: "POST", body: form });
+                const data = await response.json();
+                window.__AUTILEARN_EXTRACT_PROGRESS = null;
+                if (!data.success) throw new Error(data.error || "Bilinmeyen hata");
+
+                document.getElementById("r-aq10").textContent = `${data.aq10_score}/10 (kesme: ≥${data.aq10_cutoff})`;
+                setBar("r-aq10-bar", data.aq10_score / 10);
+                document.getElementById("r-quest").textContent = "%" + (data.questionnaire_prob * 100).toFixed(1);
+                setBar("r-quest-bar", data.questionnaire_prob);
+                const faceRow = document.getElementById("r-face-row");
+                if (data.face_prob !== null) {
+                    faceRow.style.display = "";
+                    document.getElementById("r-face").textContent = "%" + (data.face_prob * 100).toFixed(1);
+                    setBar("r-face-bar", data.face_prob);
+                } else {
+                    faceRow.style.display = "none";
+                }
+                document.getElementById("r-fused").textContent = "%" + (data.fused_prob * 100).toFixed(1);
+                setBar("r-fused-bar", data.fused_prob);
+                const band = document.getElementById("r-band");
+                const bandKey = data.risk_band.replace(/ü/g, "u").replace(/ş/g, "s");
+                band.textContent = data.risk_band.toUpperCase();
+                band.className = "risk-chip risk-" + bandKey;
+                statusEl.textContent = data.face_prob !== null
+                    ? "Multimodal füzyon (yüz + anket) uygulandı."
+                    : "Yalnızca anket modeli kullanıldı (fotoğraf eklenmedi).";
+                barsEl.style.display = "";
+            } catch (error) {
+                statusEl.textContent = "Hata: " + error.message;
+            } finally {
+                window.__AUTILEARN_EXTRACT_PROGRESS = null;
+                runBtn.disabled = false;
+            }
+        });
+    }
+
+    document.querySelectorAll(".demo-btn[data-task]").forEach((demoRun) => {
+        const task = demoRun.dataset.task;
+        const demoFile = document.getElementById("demo-file-" + task);
+        const demoResult = document.getElementById("demo-result-" + task);
+        demoRun.addEventListener("click", async () => {
+            if (!demoFile.files.length) {
+                demoResult.textContent = "Önce bir görsel seçin.";
+                demoResult.className = "demo-result demo-error";
+                return;
+            }
+            const file = demoFile.files[0];
+            const form = new FormData();
+            form.append("image", file);
+            demoRun.disabled = true;
+            demoResult.textContent = "Model hazırlanıyor…";
+            demoResult.className = "demo-result";
+            window.__AUTILEARN_EXTRACT_PROGRESS = (msg) => { demoResult.textContent = msg; };
+            try {
+                const response = await fetch("/api/" + (task === "asd_binary" ? "asd-demo" : "emotion-demo"), { method: "POST", body: form });
+                const data = await response.json();
+                window.__AUTILEARN_EXTRACT_PROGRESS = null;
+                if (!data.success) throw new Error(data.error || "Bilinmeyen hata");
+                demoResult.textContent = data.predictions
+                    .map((p) => `${p.label}: %${(p.probability * 100).toFixed(1)}`)
+                    .join("\n");
+                runLandmarkAnalysis(task, file);
+            } catch (error) {
+                demoResult.textContent = "Hata: " + error.message;
+                demoResult.className = "demo-result demo-error";
+            } finally {
+                window.__AUTILEARN_EXTRACT_PROGRESS = null;
+                demoRun.disabled = false;
+            }
+        });
+    });
+</script>
+<script src="/projeler/autilearn/static/ui.js?v=20261208d" defer></script>
+</body>
+</html>

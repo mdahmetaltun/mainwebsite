@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <script src="/projeler/autilearn/static/standalone-runtime.js?v=20261209e"></script>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kaçma ve kaybolma riski — Spektra</title>
+    <meta name="description" content="Spektra: Otizm tarama desteği, aile eğitim yol haritası ve kimliksiz uzman araştırma prototipi. Tıbbi tanı aracı değildir.">
+    <meta name="theme-color" content="#1d5a55">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Spektra · Otizm Tarama &amp; Aile Eğitim Portalı">
+    <meta property="og:description" content="AQ-10 tarama desteği, kişiselleştirilmiş aile eğitim yol haritası ve kimliksiz uzman araştırma alanı.">
+    <link rel="manifest" href="/projeler/autilearn/static/manifest.webmanifest">
+    <link rel="icon" href="/projeler/autilearn/static/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/projeler/autilearn/static/logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/projeler/autilearn/static/style.css?v=20261209c">
+    <link rel="stylesheet" href="/projeler/autilearn/static/sitenav.css?v=20261209c">
+<script>
+      /* Sakin mod, ilk boyamadan önce uygulanır: kayıtlı tercih, yoksa işletim sistemi "hareketi azalt" ayarı */
+      (function () {
+        var v = null; try { v = localStorage.getItem('calm'); } catch (e) {}
+        var on = v === null ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : v === '1';
+        document.documentElement.dataset.calm = on ? '1' : '0';
+      })();
+    </script>
+    <link rel="stylesheet" href="/projeler/autilearn/static/portal.css?v=20261208d">
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+    
+<header class="site-nav" id="siteNav">
+    <a class="logo" href="/projeler/autilearn/"><img src="/projeler/autilearn/static/logo.svg" alt="" width="42" height="42">Spektra</a>
+    <nav class="nav-links" id="siteMenu" aria-label="Ana gezinme">
+        <a href="/projeler/autilearn/screen/">Tarama</a>
+        <a href="/projeler/autilearn/learn/">Eğitim</a>
+        <a href="/projeler/autilearn/moduller/">Modüller</a>
+        <a href="/projeler/autilearn/uzmanlar/">Uzmanlar</a>
+        <a href="/projeler/autilearn/research/">Araştırma</a>
+        <span class="nav-ink" aria-hidden="true"></span>
+    </nav>
+    
+    <details class="acct-chip" id="acctChip">
+        <summary aria-label="Hesap menüsü"><span class="av" aria-hidden="true">A</span><span class="who">Aile oturumu</span><span class="role role-family">Aile oturumu</span></summary>
+        <div class="acct-menu">
+            <a href="/projeler/autilearn/account/">Hesabım</a>
+            <a href="/projeler/autilearn/learn/path/">Yol haritam</a>
+            
+            
+            
+            <button type="button" data-signout>Çıkış yap</button>
+        </div>
+    </details>
+    
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="siteMenu" aria-label="Menüyü aç"><i></i><i></i></button>
+</header>
+    
+
+<main class="portal">
+<div class="scroll-bar" aria-hidden="true"></div>
+<div class="code-banner" id="newCodeBanner" hidden role="status">
+    <b>Hesabınız ve ilk çocuk kaydınız hazır.</b> Yedek kodunuz: <output id="newCodeValue"></output> <small>(Google hesabınıza bağlı; yine de bir yere not edin.)</small>
+    <button class="chip" id="newCodeClose" type="button">Tamam</button>
+</div>
+<div class="tools">
+    
+    <details class="kids" id="kidSwitcher">
+        <summary class="chip" aria-label="Çocuk seç">
+            <i data-lucide="users"></i>
+            <span>Çocuk 1 · 6-11 yaş</span>
+        </summary>
+        <div class="kids-menu" role="menu">
+            
+            <button type="button" role="menuitem" data-switch="c74d53eae4af" class="on">
+                <b>Çocuk 1</b><small>6-11 yaş</small>
+            </button>
+            
+            <button type="button" role="menuitem" data-add-child class="add"><i data-lucide="plus"></i><b>Çocuk ekle</b><small>Her çocuğun kendi kodu ve yol haritası olur</small></button>
+            <p class="fine kids-note">Ortak bir bilgisayarda işiniz bitince <a href="/projeler/autilearn/account/">Hesap</a> sayfasından çıkış yapın.</p>
+        </div>
+    </details>
+    
+    <a class="chip" href="/projeler/autilearn/learn/path/"><i data-lucide="route"></i>Yol haritam</a>
+    <button class="chip" id="calmToggle" type="button" aria-pressed="false" title="Animasyonları kapatır, ekranı sadeleştirir"><i data-lucide="leaf"></i><span>Sakin mod</span></button>
+</div>
+
+<dialog class="sheet" id="childDialog">
+    <h3 id="childTitle">Yeni çocuk eklendi</h3>
+    <p>Bu çocuğun kendi kodu var. <b>Kaybederseniz bu çocuğun ilerlemesine ulaşamazsınız</b>, o yüzden kaydedin. Google hesabınızı bağladıysanız çocuk otomatik olarak hesabınıza eklenir.</p>
+    <div class="code-box"><output id="childCode"></output>
+        <span style="display:flex;gap:8px"><button class="chip" id="childCopy" type="button"><i data-lucide="copy"></i><span>Kopyala</span></button><button class="chip" id="childPrint" type="button"><i data-lucide="printer"></i><span>Yazdır</span></button></span></div>
+    <div class="cta-row"><button class="btn btn-primary btn-sm" id="childGo" type="button"><span>Gelişim profiline geç</span></button></div>
+    <p class="msg" id="childMsg" role="alert"></p>
+</dialog>
+
+<div class="lesson-grid">
+    <aside class="l-side">
+        <div class="box"><span class="fine">Aşama 2</span><br><b>Güvenli ve düzenli ev</b>
+            <div class="mini-bar"><i id="sideBar" style="width:0%"></i></div><span class="fine" id="sideProgress">0 / 98 ders</span></div>
+        <a class="chip" href="/projeler/autilearn/learn/path/"><i data-lucide="arrow-left"></i>Yol haritam</a>
+    </aside>
+    <article class="l-main" data-tts-root>
+        
+<header class="lesson-hero dom-gunluk reveal">
+    <span class="lesson-dom"><i data-lucide="sun" aria-hidden="true"></i>Günlük yaşam becerileri</span>
+    <h1>Kaçma ve kaybolma riski</h1>
+    <div class="meta"><span class="badge"><i data-lucide="clock"></i>6 dakika</span>
+        <span class="badge play"><i data-lucide="puzzle"></i>2 küçük oyun</span>
+        
+        <span class="badge draft"><i data-lucide="eye"></i>Önizleme yayını · uzman onayı yok</span>
+        </div>
+</header>
+<p class="preview-note"><b>Önizleme:</b> Bu ders henüz bir uzman tarafından onaylanmadı; genel bilgilendirme amaçlı bir taslak olarak gösteriliyor.</p>
+
+<section class="kisaca block"><h2><i data-lucide="sparkles" aria-hidden="true"></i>Kısaca</h2><ul><li>Bazı çocuklar <strong>kapıdan çıkıp uzaklaşabilir</strong>; su ve trafik yüzünden bu çok tehlikelidir.</li><li>Kapı alarmı ya da kilidi, <strong>adı ve telefonunuzun yazdığı</strong> bir bileklik işe yarar.</li><li>Kaybolursa <strong>önce su ve trafiğe</strong> bakın, hemen <strong>112 / 155</strong>&#x27;i arayın.</li></ul></section>
+
+<div class="lesson-body lesson-intro reveal"><p>Bazı otizmli çocuklar kapıdan çıkıp <strong>uzaklaşma</strong> (elopement/kaçma) eğilimi gösterebilir; bu, su ve trafik tehlikesi nedeniyle özellikle risklidir. Nedenleri genellikle bir şeyden <strong>kaçmak</strong> (gürültü, kalabalık) ya da bir şeye <strong>ulaşmak</strong> (sevilen yer, su) olabilir.</p>
+</div>
+<section class="steps-block block" data-viz><h3>Kaybolma durumunda ilk dakikalar</h3><ol><li class="reveal-step" style="--i:0"><span class="n">1</span><div><b>Sakin kalın, birini görevlendirin</b><p>Biri aramaya, biri evi/çevreyi kontrole.</p></div></li><li class="reveal-step" style="--i:1"><span class="n">2</span><div><b>Önce su ve trafik</b><p>En yüksek risk noktalarına bakın.</p></div></li><li class="reveal-step" style="--i:2"><span class="n">3</span><div><b>112 / 155&#x27;i arayın</b><p>Çocuğun tanımını ve iletişim zorluğunu söyleyin.</p></div></li><li class="reveal-step" style="--i:3"><span class="n">4</span><div><b>Komşuları bilgilendirin</b><p>Fotoğraf ve kısa tanım.</p></div></li><li class="reveal-step" style="--i:4"><span class="n">5</span><div><b>Sonra bulunduğunda</b><p>Sakin olun; neden kaçtığını gözlemleyin.</p></div></li></ol></section><figure class="viz block fig-safe-home" data-viz><svg viewBox="0 0 420 260" class="illus" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="404" height="224" rx="22" fill="#fffaf0" stroke="#e0d4ba" stroke-width="2"/><text x="210.0" y="34" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1c2a29" >Güvenli ev: 5 kontrol noktası</text><path d="M60 90 L210 44 L360 90 V204 H60 Z" fill="#fbe3cd" stroke="#1d5a55" stroke-width="3" stroke-linejoin="round"/><g class="pop" style="--i:0"><circle cx="98" cy="150" r="13" fill="#e8894a"/><text x="98" y="155" text-anchor="middle" font-size="14" font-weight="700" fill="#2b1706" >1</text><text x="98" y="180" text-anchor="middle" font-size="11" font-weight="600" fill="#1c2a29" >Kapı kilidi</text></g><g class="pop" style="--i:1"><circle cx="172" cy="172" r="13" fill="#e8894a"/><text x="172" y="177" text-anchor="middle" font-size="14" font-weight="700" fill="#2b1706" >2</text><text x="172" y="202" text-anchor="middle" font-size="11" font-weight="600" fill="#1c2a29" >Ocak koruması</text></g><g class="pop" style="--i:2"><circle cx="280" cy="124" r="13" fill="#e8894a"/><text x="280" y="129" text-anchor="middle" font-size="14" font-weight="700" fill="#2b1706" >3</text><text x="280" y="154" text-anchor="middle" font-size="11" font-weight="600" fill="#1c2a29" >Pencere kilidi</text></g><g class="pop" style="--i:3"><circle cx="312" cy="172" r="13" fill="#e8894a"/><text x="312" y="177" text-anchor="middle" font-size="14" font-weight="700" fill="#2b1706" >4</text><text x="312" y="202" text-anchor="middle" font-size="11" font-weight="600" fill="#1c2a29" >Priz kapağı</text></g><g class="pop" style="--i:4"><circle cx="150" cy="112" r="13" fill="#e8894a"/><text x="150" y="117" text-anchor="middle" font-size="14" font-weight="700" fill="#2b1706" >5</text><text x="150" y="142" text-anchor="middle" font-size="11" font-weight="600" fill="#1c2a29" >Banyo / su</text></g></svg><figcaption>Kapı ve pencere kontrolü kaçma riskinde ilk savunmadır.</figcaption></figure><aside class="callout tip block"><span class="tag">Uygulama ipucu</span><b>Önceden hazırlayın</b><p>Çocuğunuzun güncel fotoğrafını, kısa tanımını ve iletişim bilgilerini içeren bir ‘acil kart’ hazırlayın.</p></aside>
+<div class="lesson-body lesson-secs"><section class="sec sec-evde"><h3><i data-lucide="house" aria-hidden="true"></i>Evde nasıl uygularsınız</h3>
+<ul>
+<li><strong>Önleme:</strong> kapı alarmı/kilidi, çit, kapıda görsel “DUR” işareti.</li>
+<li><strong>Tanıtım:</strong> bileklik veya kıyafet etiketi: çocuğun adı, bakım veren numarası, “iletişim kurmakta zorlanabilir”.</li>
+<li><strong>Komşular ve okul:</strong> haberdar edin; fotoğraf ve kısa tanım hazır bulundurun.</li>
+<li><strong>Gündüz becerisi:</strong> “yanımda yürü”, “dur” ve “bekle” becerileri oyunla öğretilir.</li>
+<li><strong>Kaybolursa:</strong> ilk dakikalarda <strong>suyu</strong> (havuz, dere, göl) ve trafiği kontrol edin; hemen 112/155'i arayın.</li>
+</ul>
+</section><section class="sec sec-uzman"><h3><i data-lucide="stethoscope" aria-hidden="true"></i>Ne zaman uzmana danışın</h3>
+<p>Sık kaçma varsa davranış analisti/uzman destekli bir plan oluşturun.</p></section></div>
+
+
+<section class="anladim" id="anladim" data-games="2" data-lesson="c46003b108f0" aria-labelledby="anladimTitle">
+    <div class="anladim-head">
+        <h2 id="anladimTitle">Anladım mı?</h2>
+        <p>Kısa oyunlar; puan ya da süre yok. Yanlış seçim de öğretir, istediğiniz kadar deneyin.</p>
+        <p class="anladim-progress" aria-live="polite" data-tts-skip><span class="anladim-dots" aria-hidden="true"><i></i><i></i></span><span class="anladim-txt">Tamamlanan: 0 / 2</span></p>
+    </div>
+    <section class="game game-sort block" data-game="sort"><p class="game-label"><i data-lucide="split" aria-hidden="true"></i>Ayır bakalım</p><h3 class="game-q">Kaybolduğunu fark ettiniz. İlk dakikalarda bunlar doğru mu?</h3><ul class="sort-items"><li class="sort-item" data-bin="0"><p class="sort-t">Bir kişi 112 / 155&#x27;i ararken diğeri aramaya başlar</p><div class="sort-btns"><button type="button" class="sort-pick" data-pick="0">Hemen yapılır</button><button type="button" class="sort-pick" data-pick="1">Yapılmamalı</button></div><p class="sort-fb" aria-live="polite" data-tts-skip></p><span class="why" hidden>Ders görevi bölüşmeyi öneriyor: biri arar, biri bakar. Aramak hiç ertelenmez.</span></li><li class="sort-item" data-bin="0"><p class="sort-t">Önce su kaynaklarına ve trafiğe bakmak</p><div class="sort-btns"><button type="button" class="sort-pick" data-pick="0">Hemen yapılır</button><button type="button" class="sort-pick" data-pick="1">Yapılmamalı</button></div><p class="sort-fb" aria-live="polite" data-tts-skip></p><span class="why" hidden>En yüksek riskli yerler bunlar.</span></li><li class="sort-item" data-bin="1"><p class="sort-t">Polisi aramadan önce bir saat kendi başına aramak</p><div class="sort-btns"><button type="button" class="sort-pick" data-pick="0">Hemen yapılır</button><button type="button" class="sort-pick" data-pick="1">Yapılmamalı</button></div><p class="sort-fb" aria-live="polite" data-tts-skip></p><span class="why" hidden>İlk dakikalar çok önemli; yardım hemen çağrılır.</span></li><li class="sort-item" data-bin="0"><p class="sort-t">Komşulara fotoğraf ve kısa tanım vermek</p><div class="sort-btns"><button type="button" class="sort-pick" data-pick="0">Hemen yapılır</button><button type="button" class="sort-pick" data-pick="1">Yapılmamalı</button></div><p class="sort-fb" aria-live="polite" data-tts-skip></p><span class="why" hidden>Daha çok göz, çocuğu daha çabuk bulur.</span></li></ul><details class="game-nojs"><summary>Cevapları gör</summary><ul><li><b>Hemen yapılır:</b> Bir kişi 112 / 155&#x27;i ararken diğeri aramaya başlar</li><li><b>Hemen yapılır:</b> Önce su kaynaklarına ve trafiğe bakmak</li><li><b>Yapılmamalı:</b> Polisi aramadan önce bir saat kendi başına aramak</li><li><b>Hemen yapılır:</b> Komşulara fotoğraf ve kısa tanım vermek</li></ul></details></section><section class="game game-choice block" data-game="choice"><p class="game-label"><i data-lucide="circle-help" aria-hidden="true"></i>Küçük bir soru</p><h3 class="game-q">Kaybolan çocuğu ararken ilk nereye bakılmalı?</h3><div class="game-opts"><button type="button" class="opt" data-grade="best"><span class="opt-t">Su kaynaklarına (havuz, dere, göl) ve trafiğe</span><span class="why" hidden>Ders en yüksek riskli noktalara önce bakmayı söylüyor.</span></button><button type="button" class="opt" data-grade="no"><span class="opt-t">Önce evdeki dolaplara</span><span class="why" hidden>Ev de kontrol edilir, ama en büyük risk su ve trafiktir.</span></button><button type="button" class="opt" data-grade="no"><span class="opt-t">Bir saat bekleyip sonra aramaya başlamak</span><span class="why" hidden>İlk dakikalar çok önemli; hemen harekete geçilir.</span></button></div><div class="game-fb" aria-live="polite" data-tts-skip></div><details class="game-nojs"><summary>Cevabı gör</summary><p><b>Su kaynaklarına (havuz, dere, göl) ve trafiğe</b> Ders en yüksek riskli noktalara önce bakmayı söylüyor.</p></details></section>
+    <div class="anladim-done" hidden>
+        <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#e8894a"/><path d="M20 33l8 8 16-18" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><b>Hepsini tamamladınız.</b><p>Bu dersin ana fikirleri sizde. Şimdi küçük bir adımı evde denemeye hazırsınız.</p></div>
+    </div>
+</section>
+
+<div class="checklist reveal"><h3>Denediklerim</h3><p class="fine">Evde denediklerinizi işaretleyin.</p><label><input type="checkbox"><span>Acil kartı hazırladım</span></label><label><input type="checkbox"><span>Komşuları bilgilendirdim</span></label></div>
+
+        <div class="lesson-actions reveal">
+            <button id="doneBtn" class="btn btn-primary" type="button" data-lesson="c46003b108f0" data-done="0"><i data-lucide="check-circle-2"></i><span>Dersi tamamladım</span></button>
+            <a class="chip" href="/projeler/autilearn/learn/lesson/2becc2e10d5e/"><i data-lucide="arrow-left"></i>Önceki</a>
+            <a class="chip" href="/projeler/autilearn/learn/lesson/0383c202542f/">Sonraki<i data-lucide="arrow-right"></i></a>
+        </div>
+        <p class="fine" style="margin-top:30px;max-width:640px">Bu içerik genel bilgilendirme amaçlıdır ve tanı ya da tedavi değildir. Çocuğunuzun uzman ekibiyle birlikte uyarlayın.</p>
+    </article>
+</div>
+</main>
+
+    <footer class="foot">
+        <span>Araştırma prototipi. Sonuçlar tanı değildir; yalnızca uzman değerlendirmesine yönlendirme amaçlıdır.</span>
+        <span style="display:flex;gap:14px;flex-wrap:wrap">
+            <a href="/projeler/autilearn/kvkk/">KVKK &amp; Gizlilik</a>
+            <a href="/projeler/autilearn/cerezler/">Çerezler</a>
+            <a href="/projeler/autilearn/about/">Araştırma protokolü</a>
+        </span>
+    </footer>
+</div>
+<script type="module" src="/projeler/autilearn/static/portal.js?v=20261207d"></script>
+<script src="/projeler/autilearn/static/games.js" defer></script><script src="/projeler/autilearn/static/tts.js?v=20261207d" defer></script>
+<script src="/projeler/autilearn/static/ui.js" defer></script>
+
+</body>
+</html>

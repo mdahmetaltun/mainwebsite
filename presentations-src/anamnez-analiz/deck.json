@@ -54,5 +54,8 @@
    "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap"
   }
  },
- "designSystems": []
+ "designSystems": [],
+ "layout": "prezi",
+ "preziAccent": "#7FC9C2",
+ "kinetic": true
 }

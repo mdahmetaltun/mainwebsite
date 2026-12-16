@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <script src="/projeler/autilearn/static/standalone-runtime.js?v=20261209e"></script>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tarama desteği — Spektra</title>
+    <meta name="description" content="Spektra: Otizm tarama desteği, aile eğitim yol haritası ve kimliksiz uzman araştırma prototipi. Tıbbi tanı aracı değildir.">
+    <meta name="theme-color" content="#1d5a55">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Spektra · Otizm Tarama &amp; Aile Eğitim Portalı">
+    <meta property="og:description" content="AQ-10 tarama desteği, kişiselleştirilmiş aile eğitim yol haritası ve kimliksiz uzman araştırma alanı.">
+    <link rel="manifest" href="/projeler/autilearn/static/manifest.webmanifest">
+    <link rel="icon" href="/projeler/autilearn/static/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/projeler/autilearn/static/logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/projeler/autilearn/static/style.css?v=20261209c">
+    <link rel="stylesheet" href="/projeler/autilearn/static/sitenav.css?v=20261209c">
+<script>
+      /* Sakin mod, ilk boyamadan önce uygulanır: kayıtlı tercih, yoksa işletim sistemi "hareketi azalt" ayarı */
+      (function () {
+        var v = null; try { v = localStorage.getItem('calm'); } catch (e) {}
+        var on = v === null ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : v === '1';
+        document.documentElement.dataset.calm = on ? '1' : '0';
+      })();
+    </script>
+    
+</head>
+<body>
+<div class="wrap">
+    
+<header class="site-nav" id="siteNav">
+    <a class="logo" href="/projeler/autilearn/"><img src="/projeler/autilearn/static/logo.svg" alt="" width="42" height="42">Spektra</a>
+    <nav class="nav-links" id="siteMenu" aria-label="Ana gezinme">
+        <a href="/projeler/autilearn/screen/">Tarama</a>
+        <a href="/projeler/autilearn/learn/">Eğitim</a>
+        <a href="/projeler/autilearn/moduller/">Modüller</a>
+        <a href="/projeler/autilearn/uzmanlar/">Uzmanlar</a>
+        <a href="/projeler/autilearn/research/">Araştırma</a>
+        <span class="nav-ink" aria-hidden="true"></span>
+    </nav>
+    
+    <a class="login-pill" href="/projeler/autilearn/giris/">Giriş</a>
+    
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="siteMenu" aria-label="Menüyü aç"><i></i><i></i></button>
+</header>
+    
+<div class="page-head">
+    <h1>Birkaç soruyla başlayalım.</h1>
+    <p>Her ekranda tek soru var. Doğru ya da yanlış cevap yoktur; çocuğunuzu en iyi tanıyan sizsiniz.</p>
+    
+    <p class="hint" style="margin-top:8px">Tarama ve görsel analizi tamamen cihazınızda çalışır; yüklenen fotoğraf hiçbir sunucuya gönderilmez.</p>
+    
+</div>
+<section class="card" style="margin-bottom:60px">
+    <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+    <div class="stage" id="stage" aria-live="polite"></div>
+</section>
+
+    <footer class="foot">
+        <span>Araştırma prototipi. Sonuçlar tanı değildir; yalnızca uzman değerlendirmesine yönlendirme amaçlıdır.</span>
+        <span style="display:flex;gap:14px;flex-wrap:wrap">
+            <a href="/projeler/autilearn/kvkk/">KVKK &amp; Gizlilik</a>
+            <a href="/projeler/autilearn/cerezler/">Çerezler</a>
+            <a href="/projeler/autilearn/about/">Araştırma protokolü</a>
+        </span>
+    </footer>
+</div>
+
+<script>
+const Q = [
+  ["Başkalarının fark etmediği küçük sesleri fark eder mi?", "yes"],
+  ["Genellikle ayrıntılardan çok bütüne odaklanır mı?", "no"],
+  ["Sosyal bir ortamda birkaç kişinin konuşmasını aynı anda kolayca takip edebilir mi?", "no"],
+  ["Farklı etkinlikler arasında kolayca geçiş yapabilir mi?", "no"],
+  ["Kendisini dinleyen birinin sıkılmaya başladığını anlar mı?", "no"],
+  ["Karşısındakinin söyledikleriyle ilgilenip ilgilenmediğini anlar mı?", "no"],
+  ["Bir hikâye okunduğunda karakterlerin niyetlerini veya duygularını anlamakta zorlanır mı?", "yes"],
+  ["Belirli kategorilerde (araba, kuş, tren, bitki türleri gibi) bilgi toplamayı çok sever mi?", "yes"],
+  ["Sadece yüzüne bakarak birinin ne düşündüğünü veya ne hissettiğini kolayca anlayabilir mi?", "no"],
+  ["İnsanların niyetlerini anlamakta zorlanır mı?", "yes"],
+];
+const stage = document.getElementById("stage");
+const bar = document.getElementById("bar");
+const state = { step: 0, answers: Array(10).fill(null), profile: { age: 8, sex: "unknown", jaundice: "unknown", family_asd: "unknown" }, image: null };
+const TOTAL = 12;
+
+function setProgress() { bar.style.width = Math.min(100, (state.step / TOTAL) * 100) + "%"; }
+function choice(name, value, label, checked) {
+  return `<label class="choice"><input type="radio" name="${name}" value="${value}" ${checked ? "checked" : ""}><span>${label}</span></label>`;
+}
+
+function renderProfile() {
+  stage.innerHTML = `
+    <span class="qnum">Önce küçük bir tanışma</span>
+    <h2 class="question">Çocuğunuz hakkında</h2>
+    <div class="row2">
+      <div class="field"><label for="age">Yaş</label><input id="age" type="number" min="1" max="18" value="${state.profile.age}"></div>
+      <div class="field"><span class="lab">Cinsiyet</span><div class="choices">
+        ${choice("sex","m","Erkek",state.profile.sex==="m")}${choice("sex","f","Kız",state.profile.sex==="f")}${choice("sex","unknown","Belirtmek istemiyorum",state.profile.sex==="unknown")}
+      </div></div>
+    </div>
+    <div class="row2">
+      <div class="field"><span class="lab">Yenidoğan sarılığı oldu mu?</span><div class="choices">
+        ${choice("jaundice","yes","Evet",state.profile.jaundice==="yes")}${choice("jaundice","no","Hayır",state.profile.jaundice==="no")}${choice("jaundice","unknown","Bilmiyorum",state.profile.jaundice==="unknown")}
+      </div></div>
+      <div class="field"><span class="lab">Ailede otizm var mı?</span><div class="choices">
+        ${choice("family_asd","yes","Evet",state.profile.family_asd==="yes")}${choice("family_asd","no","Hayır",state.profile.family_asd==="no")}${choice("family_asd","unknown","Bilmiyorum",state.profile.family_asd==="unknown")}
+      </div></div>
+    </div>
+    <div class="actions"><span></span><button class="btn btn-primary" id="next">Sorulara geç →</button></div>`;
+  document.getElementById("next").onclick = () => {
+    state.profile.age = document.getElementById("age").value || 8;
+    for (const k of ["sex", "jaundice", "family_asd"]) state.profile[k] = stage.querySelector(`input[name=${k}]:checked`).value;
+    go(1);
+  };
+}
+
+function renderQuestion(i) {
+  const [text, scoreWhen] = Q[i];
+  const sel = state.answers[i] === null ? null : ((state.answers[i] === 1) === (scoreWhen === "yes") ? "yes" : "no");
+  stage.innerHTML = `
+    <span class="qnum">Soru ${i + 1} / 10</span>
+    <h2 class="question">${text}</h2>
+    <div class="answers">
+      <button data-v="yes" class="${sel === "yes" ? "sel" : ""}">Evet</button>
+      <button data-v="no" class="${sel === "no" ? "sel" : ""}">Hayır</button>
+    </div>
+    <div class="actions"><button class="btn btn-ghost btn-sm" id="back">← Geri</button><span class="hint">Cevap verince otomatik ilerler</span></div>`;
+  let locked = false;
+  stage.querySelectorAll(".answers button").forEach((b) => b.onclick = () => {
+    if (locked) return;
+    locked = true;
+    stage.querySelectorAll(".answers button").forEach((x) => { x.disabled = true; });
+    const yes = b.dataset.v === "yes";
+    state.answers[i] = yes === (scoreWhen === "yes") ? 1 : 0;
+    b.classList.add("sel");
+    setTimeout(() => go(i + 2), 220);
+  });
+  document.getElementById("back").onclick = () => go(i);
+}
+
+function renderPhoto() {
+  stage.innerHTML = `
+    <span class="qnum">Son adım · isteğe bağlı</span>
+    <h2 class="question">Fotoğraf eklemek ister misiniz?</h2>
+    <div class="notice" style="margin-bottom:18px">Fotoğraf modeli <b>deneysel</b> ve tek başına güvenilir değildir; ana sonuç sorulardan gelir. Atlayabilirsiniz.</div>
+    <label class="drop" id="drop"><input type="file" id="file" accept="image/*"><strong id="dropname">Bir yüz fotoğrafı seçin</strong><span class="hint">Yüklenen görsel yalnızca bu değerlendirme için kullanılır, saklanmaz.</span></label>
+    <div class="actions"><button class="btn btn-ghost btn-sm" id="back">← Geri</button><button class="btn btn-warm" id="run">Sonucu göster</button></div>
+    <p class="hint" id="err" style="margin-top:12px;color:var(--rose)"></p>`;
+  const file = document.getElementById("file");
+  file.onchange = () => { state.image = file.files[0] || null; document.getElementById("dropname").textContent = state.image ? state.image.name : "Bir yüz fotoğrafı seçin"; };
+  document.getElementById("back").onclick = () => go(10);
+  document.getElementById("run").onclick = submit;
+}
+
+async function submit() {
+  const run = document.getElementById("run");
+  run.disabled = true; run.textContent = state.image ? "Model hazırlanıyor…" : "Değerlendiriliyor…";
+  window.__AUTILEARN_EXTRACT_PROGRESS = (msg) => { run.textContent = msg; };
+  const form = new FormData();
+  state.answers.forEach((a, i) => form.append(`a${i + 1}`, a));
+  Object.entries(state.profile).forEach(([k, v]) => form.append(k, v));
+  if (state.image) form.append("image", state.image);
+  try {
+    const res = await fetch("/api/screen-demo", { method: "POST", body: form });
+    const data = await res.json();
+    if (!data.success) throw new Error(data.error || "Bir sorun oluştu.");
+    // Portala taşınacak özet (yalnızca skor, düzey ve yaş; fotoğraf ve model skorları değil). Sunucu imzalar.
+    try { sessionStorage.setItem("screenResult", JSON.stringify({ handoff: data.handoff, aq10_score: data.aq10_score, band: data.risk_band })); } catch (e) {}
+    window.__AUTILEARN_EXTRACT_PROGRESS = null;
+    renderResult(data);
+  } catch (e) {
+    window.__AUTILEARN_EXTRACT_PROGRESS = null;
+    run.disabled = false; run.textContent = "Sonucu göster";
+    document.getElementById("err").textContent = e.message;
+  }
+}
+
+const BAND = {
+  "düşük": ["low", "Düşük", "Cevaplarınız belirgin bir işaret göstermiyor. Yine de endişeniz sürüyorsa çocuk doktorunuza danışın."],
+  "orta": ["mid", "Orta", "Bazı işaretler var. Bir çocuk doktoru veya gelişim uzmanıyla görüşmeniz iyi olur."],
+  "yüksek": ["high", "Yüksek", "Uzman değerlendirmesi önerilir. Bu bir tanı değildir; yalnızca yönlendirme amaçlıdır."],
+};
+function renderResult(d) {
+  const [cls, label, text] = BAND[d.risk_band] || BAND["orta"];
+  state.step = TOTAL; setProgress();
+  const faceRow = d.face_prob === null ? "" : `<div class="r"><div><span>Fotoğraf modeli (deneysel)</span><b>${Math.round(d.face_prob * 100)}%</b></div><div class="bar"><i class="warm" data-w="${d.face_prob}"></i></div></div>`;
+  stage.innerHTML = `
+    <span class="qnum">Sonuç</span>
+    <div class="result-big" style="margin:10px 0 6px">${d.aq10_score}<small> / 10 işaret</small></div>
+    <p><span class="pill ${cls}">${label} düzey</span> &nbsp;${text}</p>
+    <div class="gauge"><i id="needle"></i></div>
+    <div class="gauge-scale"><span>Düşük</span><span>Orta</span><span>Yüksek</span></div>
+    <div class="mini-bars">
+      <div class="r"><div><span>Anket modeli</span><b>${Math.round(d.questionnaire_prob * 100)}%</b></div><div class="bar"><i data-w="${d.questionnaire_prob}"></i></div></div>
+      ${faceRow}
+      <div class="r"><div><span><b>Birleşik skor</b></span><b>${Math.round(d.fused_prob * 100)}%</b></div><div class="bar"><i data-w="${d.fused_prob}"></i></div></div>
+    </div>
+    <div class="notice">${d.disclaimer}</div>
+    <div class="next-steps">
+      <h3>Şimdi ne yapabilirsiniz?</h3>
+      <a class="next-opt primary" href="/projeler/autilearn/learn/"><b>Sonucumu eğitim portalına taşı</b><span>Taramanız portalda saklanır; kısa bir gelişim profili doldurup çocuğunuza uygun yol haritasını görürsünüz. İsim ya da e-posta gerekmez.</span></a>
+      <a class="next-opt" href="/projeler/autilearn/learn/#paths"><b>Portalı önce keşfetmek istiyorum</b><span>Sonucunuz bu tarayıcıda hazır bekler; hazır olduğunuzda ekleyebilirsiniz.</span></a>
+      <a class="next-opt" href="/projeler/autilearn/expert/"><b>Uzmanım</b><span>Veri katkısı verin ya da aileyle değerlendirme paylaşın.</span></a>
+    </div>
+    <div class="actions"><button class="btn btn-ghost" onclick="location.reload()">Taramayı yenile</button></div>
+    <p style="margin-top:14px;font-size:14px;color:var(--muted)">Eğitim portalı bu tarama skorunu ya da fotoğrafı yerleştirmede kullanmaz; yol haritası gelişim profilinizden oluşturulur. Tarama yalnızca size hatırlatma olarak eklenir.</p>`;
+  requestAnimationFrame(() => {
+    document.getElementById("needle").style.left = Math.round(d.fused_prob * 100) + "%";
+    stage.querySelectorAll(".bar i").forEach((el) => el.style.width = Math.round(el.dataset.w * 100) + "%");
+  });
+}
+
+function go(step) {
+  state.step = step; setProgress();
+  if (step === 0) renderProfile();
+  else if (step <= 10) renderQuestion(step - 1);
+  else renderPhoto();
+}
+go(0);
+</script>
+
+<script src="/projeler/autilearn/static/ui.js?v=20261208d" defer></script>
+
+</body>
+</html>

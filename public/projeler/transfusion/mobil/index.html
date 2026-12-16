@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Transfusion · Canlı Mobil Uygulama Simülatörü</title>
+  <meta name="description" content="Masif Transfüzyon Protokolü (MTP) mobil uygulamasını doğrudan tarayıcıda test edin." />
+  <link rel="icon" type="image/png" href="/projeler/transfusion/logo.png" />
+  <link rel="stylesheet" href="/projeler/mobil-sim.css" />
+  <style>:root { --accent: #dc2626; --accent-2: #f97316; }</style>
+</head>
+<body>
+  <header class="sim-bar">
+    <div class="sim-brand">
+      <a class="sim-back" href="/#projeler">← Siteye Dön</a>
+      <img class="sim-logo" src="/projeler/transfusion/logo.png" alt="" />
+      <div class="sim-title-wrap">
+        <h1 class="sim-title">Transfusion MTP Mobil</h1>
+        <span class="sim-live-pill"><span class="sim-live-dot"></span>Canlı Simülatör</span>
+      </div>
+    </div>
+    <div class="sim-actions">
+      <button type="button" class="sim-btn" id="btn-reload" title="Simülatörü sıfırla">↻ Sıfırla</button>
+      <button type="button" class="sim-btn sim-btn-expand" id="btn-expand">⛶ Genişlet</button>
+      <a class="sim-btn sim-btn-primary" href="/projeler/transfusion/?demo=1">Web Paneli ↗</a>
+    </div>
+  </header>
+
+  <main class="sim-stage">
+    <div class="phone-wrap">
+      <div class="phone-frame">
+        <div class="phone-screen">
+          <div class="phone-island" aria-hidden="true"></div>
+          <div class="phone-loader" id="loader">
+            <div class="sim-spinner"></div>
+            <strong>Transfusion MTP başlatılıyor…</strong>
+            <p>Gerçek Flutter mobil uygulaması tarayıcıda yükleniyor.</p>
+          </div>
+          <iframe id="sim-frame" src="./app/index.html" title="Transfusion MTP Mobil Uygulama Simülatörü" allow="clipboard-write"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <aside class="sim-guide">
+      <p class="sim-guide-eyebrow">Etkileşimli Mobil Önizleme</p>
+      <h2>Transfusion · Masif Transfüzyon Protokolü</h2>
+      <p class="sim-guide-desc">
+        Acil servis ve travma ekipleri için geliştirilen Masif Transfüzyon Protokolü (MTP) mobil uygulamasını giriş yaparak veya tek tıkla Demo Moduyla deneyebilirsiniz.
+      </p>
+      <ol class="sim-tips">
+        <li><span class="sim-tip-num">1</span><span><strong>Demo Modu ile Giriş:</strong> Açılış ekranındaki yeşil <em>Demo Modu ile Giriş Yap</em> butonuna dokunun (hesap gerekmez).</span></li>
+        <li><span class="sim-tip-num">2</span><span><strong>ABC Skoru &amp; Aktivasyon:</strong> Travma kriterlerini seçip MTP aktivasyon kararını ve canlı kronometreyi başlatın.</span></li>
+        <li><span class="sim-tip-num">3</span><span><strong>Kan Ürünü Oranları &amp; Ölümcül Üçlü:</strong> ES / TDP / TSP / Kriyopresipitat ekleyin; pH, sıcaklık, INR ve laktat uyarılarını izleyin.</span></li>
+      </ol>
+      <p class="sim-guide-note">
+        Yetkili kullanıcılar kendi hesaplarıyla da giriş yapabilir; Demo Modu yerel oturumda çalışır.
+      </p>
+      <div class="sim-guide-links">
+        <a class="sim-btn sim-btn-primary" href="/projeler/transfusion/?demo=1">Web Paneline Geç ↗</a>
+        <a class="sim-btn" href="./app/index.html" target="_blank" rel="noopener">Ayrı Sekmede Aç</a>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    const frame = document.getElementById('sim-frame');
+    const loader = document.getElementById('loader');
+    const hideLoader = () => loader.classList.add('is-ready');
+    frame.addEventListener('load', () => setTimeout(hideLoader, 900));
+    setTimeout(hideLoader, 5000);
+    document.getElementById('btn-reload').addEventListener('click', () => {
+      loader.classList.remove('is-ready');
+      frame.src = './app/index.html?r=' + Date.now();
+    });
+    document.getElementById('btn-expand').addEventListener('click', (e) => {
+      const expanded = document.body.classList.toggle('is-expanded');
+      e.currentTarget.textContent = expanded ? '⊟ Normal' : '⛶ Genişlet';
+    });
+  </script>
+</body>
+</html>

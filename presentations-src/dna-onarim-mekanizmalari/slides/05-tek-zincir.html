@@ -1,0 +1,75 @@
+<section id="tek-zincir" class="alt t-mint" data-transition="wipe">
+<div class="head">
+  <p class="eyebrow kw" style="--i:0">TEK ZİNCİR ONARIM MEKANİZMALARI</p>
+  <h2 class="kr" style="--i:1">NER, BER ve MMR: Moleküler İşleyiş</h2>
+</div>
+<div class="grid3" style="margin-top:8px;gap:24px">
+  <!-- NER -->
+  <div class="card c-mint kr" style="--i:2;padding:26px 28px;gap:14px">
+    <span class="pill" style="--acc:#34D399;--acc-rgb:52,211,153">NER · UV &amp; DİMER</span>
+    <h3>Nükleotid Eksizyon Onarımı</h3>
+    <svg width="100%" height="260" viewBox="0 0 480 260">
+      <rect x="10" y="10" width="460" height="240" rx="14" fill="#081424"/>
+      <!-- Damaged dimer bulge -->
+      <path d="M40 72 L180 72 Q240 34 300 72 L440 72" fill="none" stroke="#34D399" stroke-width="5"/>
+      <line x1="40" y1="106" x2="440" y2="106" stroke="#47668C" stroke-width="5"/>
+      <rect x="208" y="42" width="64" height="24" rx="8" fill="#F87171" class="svg-pulse"/>
+      <text x="240" y="59" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="14" font-weight="700" fill="#06101E">T=T UV</text>
+      <!-- Dual incision markers -->
+      <path d="M168 48 L168 92 M312 48 L312 92" stroke="#FBBF24" stroke-width="3" stroke-dasharray="4 4"/>
+      <text x="240" y="138" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="15" fill="#FBBF24">XPF/ERCC1 + XPG (~24–32 nt kesim)</text>
+      <!-- Repaired strand -->
+      <line x1="40" y1="186" x2="170" y2="186" stroke="#34D399" stroke-width="5"/>
+      <line x1="170" y1="186" x2="310" y2="186" stroke="#38BDF8" stroke-width="6" class="svg-draw" style="--L:160;--d:450ms"/>
+      <line x1="310" y1="186" x2="440" y2="186" stroke="#34D399" stroke-width="5"/>
+      <line x1="40" y1="214" x2="440" y2="214" stroke="#47668C" stroke-width="5"/>
+      <text x="240" y="238" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="16" fill="#9CB4CE">Pol δ/ε doldurur · DNA Ligaz kapatır</text>
+    </svg>
+    <p style="font-size:21px;color:#C2D4E6">Büyük sarmal distorsiyonu oluşturan UV pirimidin dimerleri ve platin eklentilerini geniş bir oligonükleotid parçası hâlinde çıkarır.</p>
+  </div>
+
+  <!-- BER -->
+  <div class="card c-cyan kr" style="--i:3;padding:26px 28px;gap:14px">
+    <span class="pill" style="--acc:#38BDF8;--acc-rgb:56,189,248">BER · BAZ HASARI</span>
+    <h3>Baz Eksizyon Onarımı</h3>
+    <svg width="100%" height="260" viewBox="0 0 480 260">
+      <rect x="10" y="10" width="460" height="240" rx="14" fill="#081424"/>
+      <line x1="40" y1="74" x2="215" y2="74" stroke="#38BDF8" stroke-width="5"/>
+      <line x1="265" y1="74" x2="440" y2="74" stroke="#38BDF8" stroke-width="5"/>
+      <line x1="40" y1="106" x2="440" y2="106" stroke="#47668C" stroke-width="5"/>
+      <!-- Excised single base -->
+      <circle cx="240" cy="48" r="16" fill="#F87171" class="svg-float"/>
+      <text x="240" y="53" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="14" font-weight="700" fill="#06101E">U*</text>
+      <text x="240" y="138" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="15" fill="#38BDF8">DNA Glikozilaz → APE1 → PARP1</text>
+      <!-- Repaired -->
+      <line x1="40" y1="186" x2="440" y2="186" stroke="#38BDF8" stroke-width="5"/>
+      <rect x="224" y="176" width="32" height="20" rx="6" fill="#34D399" class="svg-pulse"/>
+      <line x1="40" y1="214" x2="440" y2="214" stroke="#47668C" stroke-width="5"/>
+      <text x="240" y="238" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="16" fill="#9CB4CE">Pol β tek bazı koyar · XRCC1–Ligaz III mühürler</text>
+    </svg>
+    <p style="font-size:21px;color:#C2D4E6">Oksidasyon, alkilasyon ve deaminasyon kaynaklı tek baz kusurlarını düzeltir. <b>PARP1</b> bu yolağın kilit sensörüdür.</p>
+  </div>
+
+  <!-- MMR -->
+  <div class="card c-amber kr" style="--i:4;padding:26px 28px;gap:14px">
+    <span class="pill" style="--acc:#FBBF24;--acc-rgb:251,191,36">MMR · REPLİKASYON</span>
+    <h3>Yanlış Eşleşme Onarımı</h3>
+    <svg width="100%" height="260" viewBox="0 0 480 260">
+      <rect x="10" y="10" width="460" height="240" rx="14" fill="#081424"/>
+      <line x1="40" y1="74" x2="440" y2="74" stroke="#FBBF24" stroke-width="5"/>
+      <line x1="40" y1="106" x2="440" y2="106" stroke="#47668C" stroke-width="5"/>
+      <!-- MSH2/MLH1 clamp -->
+      <rect x="192" y="52" width="96" height="44" rx="22" fill="rgba(251,191,36,0.22)" stroke="#FBBF24" stroke-width="3" class="svg-pulse"/>
+      <text x="240" y="79" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="15" font-weight="700" fill="#FBBF24">G ≠ T</text>
+      <text x="240" y="138" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="15" fill="#FBBF24">MSH2/6 (MutS) + MLH1/PMS2 (MutL)</text>
+      <!-- Repaired -->
+      <line x1="40" y1="186" x2="440" y2="186" stroke="#34D399" stroke-width="5" class="svg-draw" style="--L:400;--d:500ms"/>
+      <line x1="40" y1="214" x2="440" y2="214" stroke="#47668C" stroke-width="5"/>
+      <text x="240" y="238" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="16" fill="#9CB4CE">Yeni sentezlenen hatalı zincir kesilir ve yeniden yazılır</text>
+    </svg>
+    <p style="font-size:21px;color:#C2D4E6">Proofreading'den kaçan baz yanlış eşleşmelerini ve mikrosatellit kaymalarını düzeltir; kaybı <b>MSI-H</b> fenotipine yol açar.</p>
+  </div>
+</div>
+<div class="foot"><p class="src">Tek zincir onarım mekanizmaları — şablon zincir sağlam olduğu için genetik bilgi korunur</p><p class="pg"></p></div>
+<aside>Tek zincir kırık ve hasarlarında karşı zincir sağlam şablon olarak durur. NER büyük UV dimerlerini geniş parçalar hâlinde çıkarır; BER tek baz kusurlarını PARP1 ve Pol beta ile onarır; MMR ise replikasyon sonrası yanlış eşleşmeleri tarar.</aside>
+</section>

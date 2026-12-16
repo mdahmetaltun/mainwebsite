@@ -1,0 +1,77 @@
+<section id="parp-ailesi-nad" class="paper t-amber" data-transition="push">
+<div class="head">
+  <p class="eyebrow kw" style="--i:0">AİLE ÇEŞİTLİLİĞİ &amp; METABOLİK KARAR EKSENİ</p>
+  <h2 class="kr" style="--i:1">PARP Ailesi ve <span class="hl">NAD⁺ / ATP</span> Hücre Kaderi</h2>
+</div>
+<div class="row" style="gap:28px;margin-top:6px;flex:1">
+  <!-- PARP Family summary -->
+  <div class="card kr" style="--i:2;flex:0.88;padding:26px 30px;gap:14px">
+    <span class="pill">PARP SÜPER AİLESİ (17 ÜYE)</span>
+    <h3 style="color:#0C1B2E">DNA-Bağımlı ve Diğer Üyeler</h3>
+    <div class="col" style="gap:12px;margin-top:4px">
+      <div style="background:#EFF6FF;border-left:5px solid #0284C7;border-radius:12px;padding:14px 18px">
+        <p class="mono" style="font-size:18px;font-weight:700;color:#0369A1">DNA-Bağımlı: PARP-1, PARP-2, PARP-3</p>
+        <p style="font-size:19px;color:#334155;margin-top:4px">DNA hasar yanıtının ana yürütücüleri; hücresel PAR aktivitesinin <b>~%90'ı PARP-1</b> kaynaklıdır.</p>
+      </div>
+      <div style="background:#FFFBEB;border-left:5px solid #D97706;border-radius:12px;padding:14px 18px">
+        <p class="mono" style="font-size:18px;font-weight:700;color:#B45309">Tankirazlar: PARP-5a, PARP-5b</p>
+        <p style="font-size:19px;color:#334155;margin-top:4px">ANK tekrarları · Telomer uzunluğu ve Wnt/β-katenin sinyali</p>
+      </div>
+      <div style="background:#F5F3FF;border-left:5px solid #7C3AED;border-radius:12px;padding:14px 18px">
+        <p class="mono" style="font-size:18px;font-weight:700;color:#6D28D9">vPARP, CCCH-PARP &amp; MacroPARP</p>
+        <p style="font-size:19px;color:#334155;margin-top:4px">PARP-4, PARP-7/12/13, PARP-9/14/15 — RNA metabolizması, immün yanıt, transkripsiyon</p>
+      </div>
+      <div style="background:#ECFDF5;border-left:5px solid #059669;border-radius:12px;padding:14px 18px">
+        <p class="mono" style="font-size:18px;font-weight:700;color:#047857">PARG (Poli-ADP-riboz glikohidrolaz)</p>
+        <p style="font-size:19px;color:#334155;margin-top:4px">PAR zincirlerini hızla parçalayarak sinyali sonlandırır ve döngüyü dengeler</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAD+/ATP Fate Gradient SVG -->
+  <div class="card kr" style="--i:3;flex:1.18;padding:26px 32px;background:#091526;color:#EEF4FA;border-color:#1E3554">
+    <span class="pill" style="--acc:#FBBF24;--acc-rgb:251,191,36">DNA HASARI / NAD⁺ DENGESİ</span>
+    <h3 style="color:#FFFFFF">Hücresel Enerji Düzeyi Yanıtı Nasıl Belirler?</h3>
+    <svg width="100%" height="440" viewBox="0 0 880 440">
+      <defs>
+        <linearGradient id="nadGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#34D399"/>
+          <stop offset="50%" stop-color="#FBBF24"/>
+          <stop offset="100%" stop-color="#F87171"/>
+        </linearGradient>
+      </defs>
+      <!-- Left: PARP1 activation -->
+      <rect x="14" y="150" width="210" height="140" rx="18" fill="#10223A" stroke="#38BDF8" stroke-width="2"/>
+      <text x="119" y="196" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="19" font-weight="700" fill="#38BDF8">DNA Hasarı</text>
+      <text x="119" y="228" text-anchor="middle" font-size="18" fill="#CBD8E6">PARP1 Aktivasyonu</text>
+      <text x="119" y="258" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="17" fill="#FBBF24">NAD⁺ tüketimi ↑</text>
+      <path d="M226 220 L316 220" stroke="#FBBF24" stroke-width="4" stroke-dasharray="8 6" class="svg-flow"/>
+
+      <!-- Center: NAD+/ATP Tapered Bar -->
+      <text x="366" y="34" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="20" font-weight="700" fill="#34D399">Yüksek NAD⁺ / ATP</text>
+      <polygon points="326,52 406,52 374,398 358,398" fill="url(#nadGrad)" opacity="0.92"/>
+      <text x="366" y="426" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="18" font-weight="700" fill="#F87171">NAD⁺ / ATP Tükenmesi</text>
+
+      <!-- Branch 1: Survival -->
+      <path d="M406 86 L496 86" stroke="#34D399" stroke-width="4"/>
+      <rect x="504" y="44" width="356" height="90" rx="16" fill="rgba(52,211,153,0.14)" stroke="#34D399" stroke-width="2.5"/>
+      <text x="530" y="80" font-family="Bricolage Grotesque,sans-serif" font-size="28" font-weight="700" fill="#34D399">SAĞKALIM</text>
+      <text x="530" y="112" font-size="19" fill="#DCE7F3">Hafif hasar → DNA onarım proteinleri → Onarım</text>
+
+      <!-- Branch 2: Apoptosis -->
+      <path d="M394 220 L496 220" stroke="#FBBF24" stroke-width="4"/>
+      <rect x="504" y="172" width="356" height="98" rx="16" fill="rgba(251,191,36,0.14)" stroke="#FBBF24" stroke-width="2.5"/>
+      <text x="530" y="210" font-family="Bricolage Grotesque,sans-serif" font-size="28" font-weight="700" fill="#FBBF24">APOPTOZ</text>
+      <text x="530" y="242" font-size="19" fill="#DCE7F3">Kaspaz-3 ile PARP1 kesimi → Kontrollü ölüm</text>
+
+      <!-- Branch 3: Necrosis -->
+      <path d="M380 356 L496 356" stroke="#F87171" stroke-width="4"/>
+      <rect x="504" y="308" width="356" height="94" rx="16" fill="rgba(248,113,113,0.14)" stroke="#F87171" stroke-width="2.5"/>
+      <text x="530" y="346" font-family="Bricolage Grotesque,sans-serif" font-size="28" font-weight="700" fill="#F87171">NEKROZ</text>
+      <text x="530" y="378" font-size="19" fill="#DCE7F3">Aşırı PARP aktivasyonu → Enerji çöküşü (Parthanatos)</text>
+    </svg>
+  </div>
+</div>
+<div class="foot"><p class="src">Kaynak: Schreiber V et al., Nature Reviews Molecular Cell Biology · PARP ailesi ve NAD⁺/ATP ekseni</p><p class="pg"></p></div>
+<aside>PARP ailesi 17 üyeden oluşur; bu nedenle inhibitörlerin diğer aile üyeleri veya protein sentezi yolakları üzerindeki etkileri dikkatle izlenmelidir. Sağda ise DNA hasarının şiddetine ve NAD+/ATP düzeyine göre hücrenin sağkalım, apoptoz veya nekroz arasında nasıl karar verdiğini görüyoruz.</aside>
+</section>

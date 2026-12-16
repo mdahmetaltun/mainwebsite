@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <script src="/projeler/autilearn/static/standalone-runtime.js?v=20261209e"></script>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sakin şişe ve vücut taraması — Spektra</title>
+    <meta name="description" content="Spektra: Otizm tarama desteği, aile eğitim yol haritası ve kimliksiz uzman araştırma prototipi. Tıbbi tanı aracı değildir.">
+    <meta name="theme-color" content="#1d5a55">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Spektra · Otizm Tarama &amp; Aile Eğitim Portalı">
+    <meta property="og:description" content="AQ-10 tarama desteği, kişiselleştirilmiş aile eğitim yol haritası ve kimliksiz uzman araştırma alanı.">
+    <link rel="manifest" href="/projeler/autilearn/static/manifest.webmanifest">
+    <link rel="icon" href="/projeler/autilearn/static/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/projeler/autilearn/static/logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/projeler/autilearn/static/style.css?v=20261209c">
+    <link rel="stylesheet" href="/projeler/autilearn/static/sitenav.css?v=20261209c">
+<script>
+      /* Sakin mod, ilk boyamadan önce uygulanır: kayıtlı tercih, yoksa işletim sistemi "hareketi azalt" ayarı */
+      (function () {
+        var v = null; try { v = localStorage.getItem('calm'); } catch (e) {}
+        var on = v === null ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : v === '1';
+        document.documentElement.dataset.calm = on ? '1' : '0';
+      })();
+    </script>
+    <link rel="stylesheet" href="/projeler/autilearn/static/portal.css?v=20261208d">
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+    
+<header class="site-nav" id="siteNav">
+    <a class="logo" href="/projeler/autilearn/"><img src="/projeler/autilearn/static/logo.svg" alt="" width="42" height="42">Spektra</a>
+    <nav class="nav-links" id="siteMenu" aria-label="Ana gezinme">
+        <a href="/projeler/autilearn/screen/">Tarama</a>
+        <a href="/projeler/autilearn/learn/">Eğitim</a>
+        <a href="/projeler/autilearn/moduller/">Modüller</a>
+        <a href="/projeler/autilearn/uzmanlar/">Uzmanlar</a>
+        <a href="/projeler/autilearn/research/">Araştırma</a>
+        <span class="nav-ink" aria-hidden="true"></span>
+    </nav>
+    
+    <details class="acct-chip" id="acctChip">
+        <summary aria-label="Hesap menüsü"><span class="av" aria-hidden="true">A</span><span class="who">Aile oturumu</span><span class="role role-family">Aile oturumu</span></summary>
+        <div class="acct-menu">
+            <a href="/projeler/autilearn/account/">Hesabım</a>
+            <a href="/projeler/autilearn/learn/path/">Yol haritam</a>
+            
+            
+            
+            <button type="button" data-signout>Çıkış yap</button>
+        </div>
+    </details>
+    
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="siteMenu" aria-label="Menüyü aç"><i></i><i></i></button>
+</header>
+    
+
+<main class="portal">
+<div class="scroll-bar" aria-hidden="true"></div>
+<div class="code-banner" id="newCodeBanner" hidden role="status">
+    <b>Hesabınız ve ilk çocuk kaydınız hazır.</b> Yedek kodunuz: <output id="newCodeValue"></output> <small>(Google hesabınıza bağlı; yine de bir yere not edin.)</small>
+    <button class="chip" id="newCodeClose" type="button">Tamam</button>
+</div>
+<div class="tools">
+    
+    <details class="kids" id="kidSwitcher">
+        <summary class="chip" aria-label="Çocuk seç">
+            <i data-lucide="users"></i>
+            <span>Çocuk 1 · 6-11 yaş</span>
+        </summary>
+        <div class="kids-menu" role="menu">
+            
+            <button type="button" role="menuitem" data-switch="c74d53eae4af" class="on">
+                <b>Çocuk 1</b><small>6-11 yaş</small>
+            </button>
+            
+            <button type="button" role="menuitem" data-add-child class="add"><i data-lucide="plus"></i><b>Çocuk ekle</b><small>Her çocuğun kendi kodu ve yol haritası olur</small></button>
+            <p class="fine kids-note">Ortak bir bilgisayarda işiniz bitince <a href="/projeler/autilearn/account/">Hesap</a> sayfasından çıkış yapın.</p>
+        </div>
+    </details>
+    
+    <a class="chip" href="/projeler/autilearn/learn/path/"><i data-lucide="route"></i>Yol haritam</a>
+    <button class="chip" id="calmToggle" type="button" aria-pressed="false" title="Animasyonları kapatır, ekranı sadeleştirir"><i data-lucide="leaf"></i><span>Sakin mod</span></button>
+</div>
+
+<dialog class="sheet" id="childDialog">
+    <h3 id="childTitle">Yeni çocuk eklendi</h3>
+    <p>Bu çocuğun kendi kodu var. <b>Kaybederseniz bu çocuğun ilerlemesine ulaşamazsınız</b>, o yüzden kaydedin. Google hesabınızı bağladıysanız çocuk otomatik olarak hesabınıza eklenir.</p>
+    <div class="code-box"><output id="childCode"></output>
+        <span style="display:flex;gap:8px"><button class="chip" id="childCopy" type="button"><i data-lucide="copy"></i><span>Kopyala</span></button><button class="chip" id="childPrint" type="button"><i data-lucide="printer"></i><span>Yazdır</span></button></span></div>
+    <div class="cta-row"><button class="btn btn-primary btn-sm" id="childGo" type="button"><span>Gelişim profiline geç</span></button></div>
+    <p class="msg" id="childMsg" role="alert"></p>
+</dialog>
+
+<div class="lesson-grid">
+    <aside class="l-side">
+        <div class="box"><span class="fine">Aşama 3</span><br><b>Duygu tanıma ve düzenleme</b>
+            <div class="mini-bar"><i id="sideBar" style="width:0%"></i></div><span class="fine" id="sideProgress">0 / 98 ders</span></div>
+        <a class="chip" href="/projeler/autilearn/learn/path/"><i data-lucide="arrow-left"></i>Yol haritam</a>
+    </aside>
+    <article class="l-main" data-tts-root>
+        
+<header class="lesson-hero dom-davranis reveal">
+    <span class="lesson-dom"><i data-lucide="heart-handshake" aria-hidden="true"></i>Davranış ve duygu düzenleme</span>
+    <h1>Sakin şişe ve vücut taraması</h1>
+    <div class="meta"><span class="badge"><i data-lucide="clock"></i>5 dakika</span>
+        <span class="badge play"><i data-lucide="puzzle"></i>2 küçük oyun</span>
+        
+        <span class="badge draft"><i data-lucide="eye"></i>Önizleme yayını · uzman onayı yok</span>
+        </div>
+</header>
+<p class="preview-note"><b>Önizleme:</b> Bu ders henüz bir uzman tarafından onaylanmadı; genel bilgilendirme amaçlı bir taslak olarak gösteriliyor.</p>
+
+<section class="kisaca block"><h2><i data-lucide="sparkles" aria-hidden="true"></i>Kısaca</h2><ul><li><strong>Sakin şişe</strong>: çalkala, pulların yavaşça yerleşmesini izle, nefes al.</li><li><strong>Vücut taraması</strong>: ayaktan yüze kadar bedeni sırayla gevşetmek.</li><li>Bunlar ceza değil, <strong>seçenektir</strong>: “Şişeyi izleyelim mi?”</li></ul></section>
+
+<div class="lesson-body lesson-intro reveal"><p>Sakin şişe (glitter şişesi) ve vücut taraması, sakinleşmeyi <strong>görsel ve bedensel</strong> hale getirir. Şişeyi çalkalayıp pulların yavaşça yerleşmesini izlemek, aynı hızla zihnin de yerleşebileceğini gösterir. Vücut taraması ise dikkatini beden bölgelerine sırayla taşır.</p>
+</div>
+<figure class="motion-fig block fig-calm-jar" data-viz><svg viewBox="0 0 480 240" class="illus" xmlns="http://www.w3.org/2000/svg"><path d="M110 50 H190 L200 70 V200 Q200 222 178 222 H122 Q100 222 100 200 V70 Z" fill="#dff0ee" stroke="#1d5a55" stroke-width="3"/><rect x="108" y="36" width="84" height="18" rx="6" fill="#1d5a55"/><circle class="m-glit" style="--d:0;--dx:-18px" cx="118" cy="196" r="3" fill="#e8894a"/><circle class="m-glit" style="--d:1;--dx:-9px" cx="155" cy="190" r="4" fill="#e9c27a"/><circle class="m-glit" style="--d:2;--dx:0px" cx="128" cy="184" r="5" fill="#c2564b"/><circle class="m-glit" style="--d:3;--dx:9px" cx="165" cy="178" r="3" fill="#2f7d75"/><circle class="m-glit" style="--d:4;--dx:18px" cx="138" cy="196" r="4" fill="#fff"/><circle class="m-glit" style="--d:5;--dx:-18px" cx="175" cy="190" r="5" fill="#e8894a"/><circle class="m-glit" style="--d:6;--dx:-9px" cx="148" cy="184" r="3" fill="#e9c27a"/><circle class="m-glit" style="--d:7;--dx:0px" cx="121" cy="178" r="4" fill="#c2564b"/><circle class="m-glit" style="--d:8;--dx:9px" cx="158" cy="196" r="5" fill="#2f7d75"/><circle class="m-glit" style="--d:9;--dx:18px" cx="131" cy="190" r="3" fill="#fff"/><circle class="m-glit" style="--d:10;--dx:-18px" cx="168" cy="184" r="4" fill="#e8894a"/><circle class="m-glit" style="--d:11;--dx:-9px" cx="141" cy="178" r="5" fill="#e9c27a"/><circle class="m-glit" style="--d:12;--dx:0px" cx="178" cy="196" r="3" fill="#c2564b"/><circle class="m-glit" style="--d:13;--dx:9px" cx="151" cy="190" r="4" fill="#2f7d75"/><text x="300" y="100" text-anchor="start" font-size="14" font-weight="700" fill="#1c2a29" >1. Çalkala</text><text x="300" y="130" text-anchor="start" font-size="14" font-weight="700" fill="#1c2a29" >2. İzle</text><text x="300" y="160" text-anchor="start" font-size="14" font-weight="700" fill="#1c2a29" >3. Nefes al, sakinleş</text><text x="300" y="190" text-anchor="start" font-size="11" font-weight="500" fill="#6a736d" >Pullar yerleşir, zihin de.</text></svg><figcaption>Şişeyi çalkala, izle, nefes al: pullar yerleşirken zihin de yerleşir.</figcaption></figure><figure class="motion-fig block fig-body-scan" data-viz><svg viewBox="0 0 420 236" class="illus" xmlns="http://www.w3.org/2000/svg"><circle cx="110" cy="46" r="26" fill="#fbe3cd" stroke="#1d5a55" stroke-width="2.5"/><rect x="76" y="76" width="68" height="84" rx="26" fill="#fbe3cd" stroke="#1d5a55" stroke-width="2.5"/><rect x="84" y="156" width="20" height="62" rx="9" fill="#fbe3cd" stroke="#1d5a55" stroke-width="2.5"/><rect x="116" y="156" width="20" height="62" rx="9" fill="#fbe3cd" stroke="#1d5a55" stroke-width="2.5"/><rect x="46" y="84" width="22" height="64" rx="10" fill="#fbe3cd" stroke="#1d5a55" stroke-width="2.5"/><rect x="152" y="84" width="22" height="64" rx="10" fill="#fbe3cd" stroke="#1d5a55" stroke-width="2.5"/><circle class="m-hl m-hl0" style="--t:12s" cx="110" cy="214" r="20" fill="#e8894a" opacity=".85"/><g class="m-hl m-hl0" style="--t:12s"><text x="250" y="40" text-anchor="start" font-size="14.5" font-weight="700" fill="#1c2a29" >1. Ayaklar</text></g><circle class="m-hl m-hl1" style="--t:12s" cx="110" cy="176" r="16" fill="#e8894a" opacity=".85"/><g class="m-hl m-hl1" style="--t:12s"><text x="250" y="74" text-anchor="start" font-size="14.5" font-weight="700" fill="#1c2a29" >2. Bacaklar</text></g><circle class="m-hl m-hl2" style="--t:12s" cx="110" cy="124" r="22" fill="#e8894a" opacity=".85"/><g class="m-hl m-hl2" style="--t:12s"><text x="250" y="108" text-anchor="start" font-size="14.5" font-weight="700" fill="#1c2a29" >3. Karın</text></g><circle class="m-hl m-hl3" style="--t:12s" cx="57" cy="118" r="13" fill="#e8894a" opacity=".85"/><g class="m-hl m-hl3" style="--t:12s"><text x="250" y="142" text-anchor="start" font-size="14.5" font-weight="700" fill="#1c2a29" >4. Eller</text></g><circle class="m-hl m-hl4" style="--t:12s" cx="110" cy="90" r="14" fill="#e8894a" opacity=".85"/><g class="m-hl m-hl4" style="--t:12s"><text x="250" y="176" text-anchor="start" font-size="14.5" font-weight="700" fill="#1c2a29" >5. Omuzlar</text></g><circle class="m-hl m-hl5" style="--t:12s" cx="110" cy="46" r="18" fill="#e8894a" opacity=".85"/><g class="m-hl m-hl5" style="--t:12s"><text x="250" y="210" text-anchor="start" font-size="14.5" font-weight="700" fill="#1c2a29" >6. Yüz</text></g></svg><figcaption>Vücut taraması: dikkati bölgeden bölgeye taşımak.</figcaption></figure><aside class="callout tip block"><span class="tag">Uygulama ipucu</span><b>Sakinken öğretin</b><p>Becerileri sakin anlarda birlikte deneyin; kriz anında çocuk zaten ‘bildiği’ şeye uzanır.</p></aside>
+<div class="lesson-body lesson-secs"><section class="sec sec-evde"><h3><i data-lucide="house" aria-hidden="true"></i>Evde nasıl uygularsınız</h3>
+<ul>
+<li><strong>Şişe yapımı:</strong> su + sıvı yapıştırıcı + pul; kapağı iyice yapıştırın. Çocuğun seçtiği renk.</li>
+<li><strong>Kullanım:</strong> ceza değil, <strong>seçenek</strong>: ‘Şişeyi çalkalayıp izleyelim mi?’</li>
+<li><strong>Vücut taraması:</strong> ayak → bacak → karın → eller → omuz → yüz sırasıyla gevşetme.</li>
+<li><strong>Süre:</strong> çocuğa göre 1-3 dakika.</li>
+<li><strong>Birlikte yapın:</strong> model olun.</li>
+</ul>
+</section><section class="sec sec-hata"><h3><i data-lucide="circle-alert" aria-hidden="true"></i>Sık yapılan hatalar</h3>
+<p>Şişeyi ödül/ceza yapmak; çocuk bunalmışken ilk defa denemek; çok uzun tutmak.</p></section></div>
+
+
+<section class="anladim" id="anladim" data-games="2" data-lesson="3594632b4de4" aria-labelledby="anladimTitle">
+    <div class="anladim-head">
+        <h2 id="anladimTitle">Anladım mı?</h2>
+        <p>Kısa oyunlar; puan ya da süre yok. Yanlış seçim de öğretir, istediğiniz kadar deneyin.</p>
+        <p class="anladim-progress" aria-live="polite" data-tts-skip><span class="anladim-dots" aria-hidden="true"><i></i><i></i></span><span class="anladim-txt">Tamamlanan: 0 / 2</span></p>
+    </div>
+    <section class="game game-order block" data-game="order" data-n="6"><p class="game-label"><i data-lucide="list-ordered" aria-hidden="true"></i>Sıraya koy</p><h3 class="game-q">Vücut taraması sırası</h3><ol class="order-slots" aria-label="Sizin sıranız"></ol><div class="order-pool"><button type="button" class="order-pick" data-pos="2">Karın</button><button type="button" class="order-pick" data-pos="1">Bacaklar</button><button type="button" class="order-pick" data-pos="0">Ayaklar</button><button type="button" class="order-pick" data-pos="4">Omuzlar</button><button type="button" class="order-pick" data-pos="3">Eller</button><button type="button" class="order-pick" data-pos="5">Yüz</button></div><p class="game-fb" aria-live="polite" data-tts-skip></p><details class="game-nojs"><summary>Doğru sırayı gör</summary><ol><li>Ayaklar</li><li>Bacaklar</li><li>Karın</li><li>Eller</li><li>Omuzlar</li><li>Yüz</li></ol></details></section><section class="game game-choice block" data-game="choice"><p class="game-label"><i data-lucide="circle-help" aria-hidden="true"></i>Küçük bir soru</p><h3 class="game-q">Sakin şişeyi nasıl sunmak doğru?</h3><div class="game-opts"><button type="button" class="opt" data-grade="best"><span class="opt-t">“Şişeyi çalkalayıp birlikte izleyelim mi?”</span><span class="why" hidden>Ders bunu bir seçenek olarak sunmayı öneriyor.</span></button><button type="button" class="opt" data-grade="no"><span class="opt-t">“Şişeye bak ve sus!”</span><span class="why" hidden>Ceza gibi sunmak derste hata olarak geçiyor.</span></button></div><div class="game-fb" aria-live="polite" data-tts-skip></div><details class="game-nojs"><summary>Cevabı gör</summary><p><b>“Şişeyi çalkalayıp birlikte izleyelim mi?”</b> Ders bunu bir seçenek olarak sunmayı öneriyor.</p></details></section>
+    <div class="anladim-done" hidden>
+        <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#e8894a"/><path d="M20 33l8 8 16-18" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><b>Hepsini tamamladınız.</b><p>Bu dersin ana fikirleri sizde. Şimdi küçük bir adımı evde denemeye hazırsınız.</p></div>
+    </div>
+</section>
+
+<div class="checklist reveal"><h3>Denediklerim</h3><p class="fine">Evde denediklerinizi işaretleyin.</p><label><input type="checkbox"><span>Birlikte sakin şişe yaptık</span></label></div>
+
+        <div class="lesson-actions reveal">
+            <button id="doneBtn" class="btn btn-primary" type="button" data-lesson="3594632b4de4" data-done="0"><i data-lucide="check-circle-2"></i><span>Dersi tamamladım</span></button>
+            <a class="chip" href="/projeler/autilearn/learn/lesson/b1e462e181f1/"><i data-lucide="arrow-left"></i>Önceki</a>
+            <a class="chip" href="/projeler/autilearn/learn/lesson/7fd20cc7d924/">Sonraki<i data-lucide="arrow-right"></i></a>
+        </div>
+        <p class="fine" style="margin-top:30px;max-width:640px">Bu içerik genel bilgilendirme amaçlıdır ve tanı ya da tedavi değildir. Çocuğunuzun uzman ekibiyle birlikte uyarlayın.</p>
+    </article>
+</div>
+</main>
+
+    <footer class="foot">
+        <span>Araştırma prototipi. Sonuçlar tanı değildir; yalnızca uzman değerlendirmesine yönlendirme amaçlıdır.</span>
+        <span style="display:flex;gap:14px;flex-wrap:wrap">
+            <a href="/projeler/autilearn/kvkk/">KVKK &amp; Gizlilik</a>
+            <a href="/projeler/autilearn/cerezler/">Çerezler</a>
+            <a href="/projeler/autilearn/about/">Araştırma protokolü</a>
+        </span>
+    </footer>
+</div>
+<script type="module" src="/projeler/autilearn/static/portal.js?v=20261207d"></script>
+<script src="/projeler/autilearn/static/games.js" defer></script><script src="/projeler/autilearn/static/tts.js?v=20261207d" defer></script>
+<script src="/projeler/autilearn/static/ui.js" defer></script>
+
+</body>
+</html>

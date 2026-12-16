@@ -1,0 +1,1894 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kanser Tedavisinde Hedef Olarak DNA Onarım Mekanizmaları · Ahmet Altun</title>
+<meta name="description" content="Farmakoloji ve Onkoloji Semineri">
+<meta property="og:title" content="Kanser Tedavisinde Hedef Olarak DNA Onarım Mekanizmaları">
+<meta property="og:description" content="Farmakoloji ve Onkoloji Semineri">
+<meta property="og:image" content="/sunumlar/dna-onarim-mekanizmalari/cover.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="/sunumlar/_player/player.css?v=4">
+<style>
+:root {
+  --bg0: #06101E;
+  --bg1: #0B192E;
+  --bg2: #112440;
+  --panel: #122642;
+  --panel2: #173052;
+  --line: #274469;
+  --paper: #F5F2EB;
+  --paper2: #EAE4D7;
+  --ink: #0C1B2E;
+  --ink-soft: #435771;
+  --text: #EEF4FA;
+  --muted: #9CB4CE;
+  --cyan: #38BDF8;
+  --mint: #34D399;
+  --coral: #F87171;
+  --amber: #FBBF24;
+  --violet: #A78BFA;
+  --acc: #38BDF8;
+  --acc-rgb: 56, 189, 248;
+}
+
+body {
+  font-family: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+  color: var(--text);
+}
+
+section {
+  counter-increment: page;
+  padding: 76px 104px 104px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  position: relative;
+  background: radial-gradient(1200px 760px at 88% 8%, rgba(var(--acc-rgb), 0.16), transparent 62%),
+              radial-gradient(900px 620px at 6% 96%, rgba(var(--acc-rgb), 0.10), transparent 60%),
+              var(--bg0);
+  color: var(--text);
+}
+
+section.alt {
+  background: radial-gradient(1100px 700px at 90% 10%, rgba(var(--acc-rgb), 0.20), transparent 60%),
+              var(--bg1);
+}
+
+section.paper {
+  background: linear-gradient(135deg, #F7F4EC 0%, #F4F0E5 60%, rgba(var(--acc-rgb), 0.14) 100%);
+  color: var(--ink);
+}
+
+section.divider {
+  justify-content: center;
+  padding: 100px 128px;
+  background: radial-gradient(1100px 760px at 78% 45%, rgba(var(--acc-rgb), 0.26), transparent 62%),
+              linear-gradient(135deg, #040B16 0%, #0A1A32 60%, #102646 100%);
+}
+
+section.cover {
+  padding: 0;
+  background: radial-gradient(1200px 800px at 78% 44%, rgba(56, 189, 248, 0.22), transparent 62%),
+              radial-gradient(900px 650px at 14% 90%, rgba(52, 211, 153, 0.14), transparent 60%),
+              linear-gradient(125deg, #050D1A 0%, #0A182D 52%, #0F2340 100%);
+}
+
+/* Theme accents */
+section.t-cyan   { --acc: #38BDF8; --acc-rgb: 56, 189, 248; }
+section.t-mint   { --acc: #34D399; --acc-rgb: 52, 211, 153; }
+section.t-coral  { --acc: #F87171; --acc-rgb: 248, 113, 113; }
+section.t-amber  { --acc: #FBBF24; --acc-rgb: 251, 191, 36; }
+section.t-violet { --acc: #A78BFA; --acc-rgb: 167, 139, 250; }
+
+/* Typography */
+h1, h2, h3, .disp {
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  margin: 0;
+}
+h1 { font-size: 92px; font-weight: 800; line-height: 1.02; letter-spacing: -2.2px; }
+h2 { font-size: 54px; font-weight: 700; line-height: 1.08; letter-spacing: -1.2px; }
+h3 { font-size: 30px; font-weight: 700; line-height: 1.18; }
+p  { margin: 0; font-size: 25px; line-height: 1.4; }
+.mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+.eyebrow {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 2.6px;
+  text-transform: uppercase;
+  color: var(--acc);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.eyebrow::before {
+  content: '';
+  width: 28px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--acc);
+}
+.paper .eyebrow { color: #0E4D78; }
+.paper .eyebrow::before { background: #0E4D78; }
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 1580px;
+}
+.sub {
+  font-size: 26px;
+  line-height: 1.38;
+  color: var(--muted);
+}
+.paper .sub { color: var(--ink-soft); }
+
+.hl       { color: var(--acc); }
+.hl-cyan  { color: var(--cyan); }
+.hl-mint  { color: var(--mint); }
+.hl-coral { color: var(--coral); }
+.hl-amber { color: var(--amber); }
+.hl-vio   { color: var(--violet); }
+.paper .hl { color: #0B5584; }
+
+.mark {
+  display: inline-block;
+  padding: 2px 14px;
+  border-radius: 10px;
+  background: rgba(var(--acc-rgb), 0.18);
+  color: var(--acc);
+}
+.paper .mark {
+  background: rgba(14, 77, 120, 0.12);
+  color: #0B4A73;
+}
+
+/* Layout helpers */
+.row  { display: flex; gap: 28px; align-items: stretch; }
+.col  { display: flex; flex-direction: column; gap: 20px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.grid5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
+
+/* Cards & Panels */
+.card {
+  background: linear-gradient(160deg, rgba(255,255,255,0.06), rgba(255,255,255,0.015)), var(--panel);
+  border: 1.5px solid rgba(255,255,255,0.10);
+  border-top: 4px solid var(--acc);
+  border-radius: 22px;
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-sizing: border-box;
+}
+.paper .card {
+  background: #FFFFFF;
+  border: 1.5px solid #DED7C8;
+  border-top: 5px solid var(--acc);
+  box-shadow: 0 12px 34px -14px rgba(12, 27, 46, 0.14);
+}
+.card.c-cyan   { border-top-color: var(--cyan); }
+.card.c-mint   { border-top-color: var(--mint); }
+.card.c-coral  { border-top-color: var(--coral); }
+.card.c-amber  { border-top-color: var(--amber); }
+.card.c-violet { border-top-color: var(--violet); }
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: rgba(var(--acc-rgb), 0.16);
+  border: 1.5px solid rgba(var(--acc-rgb), 0.45);
+  color: var(--acc);
+}
+.paper .pill {
+  background: rgba(14, 77, 120, 0.10);
+  border-color: rgba(14, 77, 120, 0.30);
+  color: #0E4D78;
+}
+.pill.solid {
+  background: var(--acc);
+  border-color: var(--acc);
+  color: #06101E;
+}
+
+.stat {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 84px;
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: -2.5px;
+  color: var(--acc);
+}
+.paper .stat { color: #0B4A73; }
+
+.imgframe {
+  background: #FFFFFF;
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: 0 18px 44px -16px rgba(0, 0, 0, 0.55);
+  border: 2px solid rgba(255,255,255,0.16);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-sizing: border-box;
+}
+.imgframe.darkbox {
+  background: #040A14;
+  border-color: rgba(var(--acc-rgb), 0.35);
+}
+.imgframe img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 10px;
+}
+.imgcap {
+  font-size: 19px;
+  color: var(--muted);
+  line-height: 1.3;
+}
+.imgframe:not(.darkbox) .imgcap { color: #3D516A; }
+
+.bul {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.bul .dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--acc);
+  margin-top: 11px;
+  flex: none;
+  box-shadow: 0 0 0 5px rgba(var(--acc-rgb), 0.22);
+}
+
+/* Footer */
+.foot {
+  position: absolute;
+  left: 104px;
+  right: 104px;
+  bottom: 34px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(255,255,255,0.10);
+  padding-top: 14px;
+}
+.paper .foot { border-top-color: rgba(12,27,46,0.12); }
+.foot .src {
+  font-size: 19px;
+  color: var(--muted);
+  max-width: 1480px;
+}
+.paper .foot .src { color: var(--ink-soft); }
+.foot .pg {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--acc);
+}
+.paper .foot .pg { color: #0E4D78; }
+.pg::before { content: counter(page); }
+
+/* Ambient background layer */
+.bgi {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+section > *:not(.bgi):not(.foot) { position: relative; z-index: 1; }
+
+/* Kinetic Typography & Motion Effects */
+@keyframes k-rise   { from { opacity: 0; transform: translateY(38px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes k-blur   { from { opacity: 0; transform: scale(1.12); filter: blur(12px); } to { opacity: 1; transform: scale(1); filter: blur(0); } }
+@keyframes k-wipe   { from { opacity: 0; transform: translateX(-60px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes k-pop    { 0% { opacity: 0; transform: scale(0.76); } 70% { opacity: 1; transform: scale(1.03); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes k-fade   { from { opacity: 0; } to { opacity: 1; } }
+@keyframes k-float  { from { transform: translateY(-12px); } to { transform: translateY(12px); } }
+@keyframes k-pulse  { from { opacity: 0.45; transform: scale(0.95); } to { opacity: 1; transform: scale(1.06); } }
+@keyframes k-spin   { to { transform: rotate(360deg); } }
+@keyframes k-dash   { to { stroke-dashoffset: -48; } }
+@keyframes k-draw   { from { stroke-dashoffset: var(--L, 1200); } to { stroke-dashoffset: 0; } }
+@keyframes k-growy  { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes k-growx  { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes k-sweep  { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes k-glow   { 0%,100% { filter: drop-shadow(0 0 8px rgba(var(--acc-rgb), 0.4)); } 50% { filter: drop-shadow(0 0 22px rgba(var(--acc-rgb), 0.9)); } }
+
+.kr { animation: k-rise 720ms cubic-bezier(.18,.82,.22,1) both; animation-delay: calc(var(--i, 0) * 110ms); }
+.kz { animation: k-blur 860ms cubic-bezier(.18,.82,.22,1) both; animation-delay: calc(var(--i, 0) * 110ms); }
+.kw { animation: k-wipe 680ms cubic-bezier(.18,.82,.22,1) both; animation-delay: calc(var(--i, 0) * 100ms); }
+.kp { animation: k-pop  640ms cubic-bezier(.22,1.2,.36,1) both; animation-delay: calc(var(--i, 0) * 110ms); }
+.kf { animation: k-fade 780ms ease both; animation-delay: calc(var(--i, 0) * 110ms); }
+
+.svg-draw { stroke-dasharray: var(--L, 1200); animation: k-draw 1.6s cubic-bezier(.22,.8,.22,1) both; animation-delay: var(--d, 300ms); }
+.svg-flow { stroke-dasharray: 10 14; animation: k-dash 2.2s linear infinite; }
+.svg-float { transform-box: fill-box; transform-origin: center; animation: k-float 5.5s ease-in-out infinite alternate; }
+.svg-pulse { transform-box: fill-box; transform-origin: center; animation: k-pulse 3.2s ease-in-out infinite alternate; }
+.svg-spin  { transform-box: fill-box; transform-origin: center; animation: k-spin 36s linear infinite; }
+.svg-glow  { animation: k-glow 3.4s ease-in-out infinite; }
+.bar-y     { transform-box: fill-box; transform-origin: bottom; animation: k-growy 1.0s cubic-bezier(.2,.8,.2,1) both; animation-delay: var(--d, 200ms); }
+.bar-x     { transform-box: fill-box; transform-origin: left; animation: k-growx 1.0s cubic-bezier(.2,.8,.2,1) both; animation-delay: var(--d, 200ms); }
+.bar-down  { transform-box: fill-box; transform-origin: top; animation: k-growy 1.0s cubic-bezier(.2,.8,.2,1) both; animation-delay: var(--d, 200ms); }
+
+/* Interactive fragments */
+.fragment {
+  opacity: 0.14;
+  transform: translateY(10px);
+  transition: opacity 420ms ease, transform 420ms cubic-bezier(.2,.8,.2,1), box-shadow 350ms ease;
+}
+.fragment.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.card.fragment.current-fragment {
+  box-shadow: 0 0 0 2.5px var(--acc), 0 18px 40px -12px rgba(var(--acc-rgb), 0.35);
+}
+
+/* Underlined kinetic highlight */
+.u-sweep {
+  position: relative;
+  display: inline-block;
+}
+.u-sweep::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 5px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--acc), var(--mint));
+  transform-origin: left;
+  animation: k-sweep 900ms cubic-bezier(.2,.8,.2,1) 500ms both;
+}
+
+/* ===== UPGRADED KINETIC TYPOGRAPHY & MOTION ENGINE (.ds-cur) ===== */
+@keyframes kt-rise   { from { opacity: 0; transform: translateY(44px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes kt-blur   { from { opacity: 0; transform: scale(1.12) translateY(10px); filter: blur(12px); letter-spacing: 0.04em; } to { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); letter-spacing: normal; } }
+@keyframes kt-wipe   { from { opacity: 0; clip-path: inset(0 100% 0 0); transform: translateX(-28px); } to { opacity: 1; clip-path: inset(0 0 0 0); transform: translateX(0); } }
+@keyframes kt-pop    { 0% { opacity: 0; transform: scale(0.76) translateY(18px); } 68% { opacity: 1; transform: scale(1.035) translateY(-2px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
+@keyframes kt-row    { from { opacity: 0; transform: translateX(-34px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes kt-bar    { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes kt-growy  { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes kt-draw   { from { stroke-dashoffset: var(--L, 1200); } to { stroke-dashoffset: 0; } }
+@keyframes kt-pulse  { 0%, 100% { transform: scale(0.96); opacity: 0.72; } 50% { transform: scale(1.06); opacity: 1; } }
+@keyframes kt-spin   { to { transform: rotate(360deg); } }
+@keyframes kt-float  { 0%, 100% { transform: translateY(-9px); } 50% { transform: translateY(9px); } }
+@keyframes kt-glow   { 0%, 100% { text-shadow: 0 0 0 transparent; } 50% { text-shadow: 0 0 28px rgba(var(--acc-rgb, 56, 189, 248), 0.55); } }
+@keyframes kt-dash   { to { stroke-dashoffset: -48; } }
+@keyframes kt-card   { from { opacity: 0; transform: translateY(36px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+/* Active-slide kinetic triggers (replay every time slide enters!) */
+section.ds-cur .kr { animation: kt-rise 760ms cubic-bezier(.16, 1, .3, 1) calc(var(--i, 0) * 105ms + 120ms) both; }
+section.ds-cur .kz { animation: kt-blur 880ms cubic-bezier(.16, 1, .3, 1) calc(var(--i, 0) * 105ms + 110ms) both; }
+section.ds-cur .kw { animation: kt-wipe 720ms cubic-bezier(.16, 1, .3, 1) calc(var(--i, 0) * 95ms + 90ms) both; }
+section.ds-cur .kp { animation: kt-pop  680ms cubic-bezier(.22, 1.24, .36, 1) calc(var(--i, 0) * 100ms + 140ms) both; }
+section.ds-cur .kf { animation: kt-rise 700ms ease calc(var(--i, 0) * 100ms + 120ms) both; }
+
+/* Kinetic headline & eyebrow micro-motion */
+section.ds-cur .eyebrow::before { transform-origin: left; animation: kt-bar 620ms cubic-bezier(.16, 1, .3, 1) 140ms both; }
+section.ds-cur h1 .hl, section.ds-cur h2 .hl { display: inline-block; animation: kt-pop 760ms cubic-bezier(.22, 1.2, .36, 1) 240ms both, kt-glow 3.8s ease-in-out 1.1s infinite; }
+section.ds-cur .pill { animation: kt-pop 560ms cubic-bezier(.22, 1.2, .36, 1) calc(var(--i, 1) * 90ms + 180ms) both; }
+section.ds-cur .stat { animation: kt-pop 740ms cubic-bezier(.22, 1.25, .36, 1) 280ms both; }
+section.ds-cur .verb-chip { animation: kt-pop 560ms cubic-bezier(.22, 1.22, .36, 1) calc(var(--i, 1) * 75ms + 140ms) both; }
+section.ds-cur .img-frame { animation: kt-card 780ms cubic-bezier(.16, 1, .3, 1) calc(var(--i, 1) * 95ms + 160ms) both; }
+section.ds-cur .note { animation: kt-rise 720ms cubic-bezier(.16, 1, .3, 1) 380ms both; }
+
+/* Cascading table rows */
+section.ds-cur .tbl tbody tr { animation: kt-row 540ms cubic-bezier(.16, 1, .3, 1) both; }
+section.ds-cur .tbl tbody tr:nth-child(1)  { animation-delay: 200ms; }
+section.ds-cur .tbl tbody tr:nth-child(2)  { animation-delay: 270ms; }
+section.ds-cur .tbl tbody tr:nth-child(3)  { animation-delay: 340ms; }
+section.ds-cur .tbl tbody tr:nth-child(4)  { animation-delay: 410ms; }
+section.ds-cur .tbl tbody tr:nth-child(5)  { animation-delay: 480ms; }
+section.ds-cur .tbl tbody tr:nth-child(6)  { animation-delay: 550ms; }
+section.ds-cur .tbl tbody tr:nth-child(7)  { animation-delay: 620ms; }
+section.ds-cur .tbl tbody tr:nth-child(8)  { animation-delay: 690ms; }
+section.ds-cur .tbl tbody tr:nth-child(9)  { animation-delay: 760ms; }
+section.ds-cur .tbl tbody tr:nth-child(10) { animation-delay: 830ms; }
+
+/* SVG & chart motion */
+section.ds-cur .svg-draw  { stroke-dasharray: var(--L, 1200); animation: kt-draw 1.25s cubic-bezier(.22, 1, .36, 1) var(--d, 220ms) both; }
+section.ds-cur .svg-pulse { transform-box: fill-box; transform-origin: center; animation: kt-pulse 3.6s ease-in-out infinite; }
+section.ds-cur .svg-spin  { transform-box: fill-box; transform-origin: center; animation: kt-spin 40s linear infinite; }
+section.ds-cur .svg-float { transform-box: fill-box; transform-origin: center; animation: kt-float 4.2s ease-in-out infinite; }
+section.ds-cur .svg-flow  { stroke-dasharray: 10 14; animation: kt-dash 2.2s linear infinite; }
+section.ds-cur .bar-x     { transform-box: fill-box; transform-origin: left; animation: kt-bar 950ms cubic-bezier(.2, .85, .2, 1) var(--d, 220ms) both; }
+section.ds-cur .bar-y     { transform-box: fill-box; transform-origin: bottom; animation: kt-growy 950ms cubic-bezier(.2, .85, .2, 1) var(--d, 220ms) both; }
+section.ds-cur .bar-down  { transform-box: fill-box; transform-origin: top; animation: kt-growy 950ms cubic-bezier(.2, .85, .2, 1) var(--d, 220ms) both; }
+</style>
+</head>
+<body class="ds-body" data-layout="prezi" style="--ds-accent:#34D399" data-back="/#sunumlar">
+<div id="ds-stage">
+<section id="kapak" class="cover t-cyan" data-transition="zoom">
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;inset:0;width:1920px;height:1080px" aria-label="DNA çift sarmal animasyonu">
+<defs>
+  <linearGradient id="gStrand1_s49" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.2"/>
+    <stop offset="50%" stop-color="#38BDF8" stop-opacity="1"/>
+    <stop offset="100%" stop-color="#A78BFA" stop-opacity="0.35"/>
+  </linearGradient>
+  <linearGradient id="gStrand2_s49" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#34D399" stop-opacity="0.2"/>
+    <stop offset="50%" stop-color="#34D399" stop-opacity="1"/>
+    <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.35"/>
+  </linearGradient>
+  <radialGradient id="gHalo_s49" cx="1480" cy="540" r="420" gradientUnits="userSpaceOnUse">
+    <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22"/>
+    <stop offset="60%" stop-color="#34D399" stop-opacity="0.06"/>
+    <stop offset="100%" stop-color="#050D1A" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<circle cx="1480" cy="540" r="420" fill="url(#gHalo_s49)" class="svg-pulse"/>
+<g opacity="0.16" stroke="#38BDF8" stroke-width="1">
+  <circle cx="1480" cy="540" r="320" fill="none" stroke-dasharray="6 12" class="svg-spin"/>
+  <circle cx="1480" cy="540" r="430" fill="none" stroke-dasharray="3 16"/>
+</g>
+<g class="svg-float">
+  <line x1="1598.3" y1="127.0" x2="1361.7" y2="127.0" stroke="#FBBF24" stroke-opacity="0.67" stroke-width="3.5" stroke-linecap="round"/><line x1="1644.9" y1="183.9" x2="1315.1" y2="183.9" stroke="#38BDF8" stroke-opacity="0.83" stroke-width="3.5" stroke-linecap="round"/><line x1="1591.6" y1="240.9" x2="1368.4" y2="240.9" stroke="#34D399" stroke-opacity="0.65" stroke-width="3.5" stroke-linecap="round"/><line x1="1470.6" y1="297.9" x2="1489.4" y2="297.9" stroke="#38BDF8" stroke-opacity="0.31" stroke-width="3.5" stroke-linecap="round"/><line x1="1355.3" y1="354.8" x2="1604.7" y2="354.8" stroke="#FBBF24" stroke-opacity="0.70" stroke-width="3.5" stroke-linecap="round"/><line x1="1315.6" y1="411.8" x2="1644.4" y2="411.8" stroke="#38BDF8" stroke-opacity="0.83" stroke-width="3.5" stroke-linecap="round"/><line x1="1375.6" y1="468.8" x2="1584.4" y2="468.8" stroke="#FBBF24" stroke-opacity="0.63" stroke-width="3.5" stroke-linecap="round"/><line x1="1498.8" y1="525.8" x2="1454.0" y2="525.8" stroke="#F87171" stroke-width="5" stroke-linecap="round"/><line x1="1506.0" y1="525.8" x2="1461.2" y2="525.8" stroke="#F87171" stroke-width="5" stroke-linecap="round"/><circle cx="1480" cy="525.8" r="22" fill="rgba(248,113,113,0.18)" stroke="#F87171" stroke-width="3" class="svg-pulse"/><circle cx="1480" cy="525.8" r="8" fill="#F87171"/><line x1="1610.7" y1="582.7" x2="1349.3" y2="582.7" stroke="#34D399" stroke-opacity="0.72" stroke-width="3.5" stroke-linecap="round"/><line x1="1643.3" y1="639.7" x2="1316.7" y2="639.7" stroke="#38BDF8" stroke-opacity="0.82" stroke-width="3.5" stroke-linecap="round"/><line x1="1577.0" y1="696.7" x2="1383.0" y2="696.7" stroke="#FBBF24" stroke-opacity="0.60" stroke-width="3.5" stroke-linecap="round"/><line x1="1451.9" y1="753.6" x2="1508.1" y2="753.6" stroke="#38BDF8" stroke-opacity="0.37" stroke-width="3.5" stroke-linecap="round"/><line x1="1343.8" y1="810.6" x2="1616.2" y2="810.6" stroke="#FBBF24" stroke-opacity="0.73" stroke-width="3.5" stroke-linecap="round"/><line x1="1318.3" y1="867.6" x2="1641.7" y2="867.6" stroke="#38BDF8" stroke-opacity="0.82" stroke-width="3.5" stroke-linecap="round"/><line x1="1390.8" y1="924.5" x2="1569.2" y2="924.5" stroke="#34D399" stroke-opacity="0.58" stroke-width="3.5" stroke-linecap="round"/><line x1="1517.4" y1="981.5" x2="1442.6" y2="981.5" stroke="#38BDF8" stroke-opacity="0.40" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M1480.0 70.0 Q1544.2 98.5 1571.3 112.7 Q1598.3 127.0 1616.0 141.2 Q1633.8 155.5 1639.3 169.7 Q1644.9 183.9 1637.5 198.2 Q1630.1 212.4 1610.8 226.7 Q1591.6 240.9 1563.5 255.2 Q1535.4 269.4 1503.0 283.6 Q1470.6 297.9 1438.9 312.1 Q1407.2 326.4 1381.2 340.6 Q1355.3 354.8 1339.2 369.1 Q1323.1 383.3 1319.3 397.6 Q1315.6 411.8 1324.8 426.1 Q1334.1 440.3 1354.8 454.5 Q1375.6 468.8 1404.5 483.0 Q1433.5 497.3 1466.2 511.5 Q1498.8 525.8 1530.0 540.0 Q1561.1 554.2 1585.9 568.5 Q1610.7 582.7 1625.1 597.0 Q1639.6 611.2 1641.4 625.5 Q1643.3 639.7 1632.3 653.9 Q1621.3 668.2 1599.1 682.4 Q1577.0 696.7 1547.2 710.9 Q1517.4 725.2 1484.6 739.4 Q1451.9 753.6 1421.3 767.9 Q1390.8 782.1 1367.3 796.4 Q1343.8 810.6 1331.0 824.8 Q1318.3 839.1 1318.3 853.3 Q1318.3 867.6 1331.0 881.8 Q1343.8 896.1 1367.3 910.3 Q1390.8 924.5 1421.3 938.8 Q1451.9 953.0 1484.6 967.3 Q1517.4 981.5 1547.2 995.8 L1577.0 1010.0" fill="none" stroke="url(#gStrand1_s49)" stroke-width="7" stroke-linecap="round" class="svg-draw" style="--L:1600;--d:150ms"/>
+  <path d="M1480.0 70.0 Q1415.8 98.5 1388.7 112.7 Q1361.7 127.0 1344.0 141.2 Q1326.2 155.5 1320.7 169.7 Q1315.1 183.9 1322.5 198.2 Q1329.9 212.4 1349.2 226.7 Q1368.4 240.9 1396.5 255.2 Q1424.6 269.4 1457.0 283.6 Q1489.4 297.9 1521.1 312.1 Q1552.8 326.4 1578.8 340.6 Q1604.7 354.8 1620.8 369.1 Q1636.9 383.3 1640.7 397.6 Q1644.4 411.8 1635.2 426.1 Q1625.9 440.3 1605.2 454.5 Q1584.4 468.8 1555.5 483.0 Q1526.5 497.3 1493.8 511.5 Q1461.2 525.8 1430.0 540.0 Q1398.9 554.2 1374.1 568.5 Q1349.3 582.7 1334.9 597.0 Q1320.4 611.2 1318.6 625.5 Q1316.7 639.7 1327.7 653.9 Q1338.7 668.2 1360.9 682.4 Q1383.0 696.7 1412.8 710.9 Q1442.6 725.2 1475.4 739.4 Q1508.1 753.6 1538.7 767.9 Q1569.2 782.1 1592.7 796.4 Q1616.2 810.6 1629.0 824.8 Q1641.7 839.1 1641.7 853.3 Q1641.7 867.6 1629.0 881.8 Q1616.2 896.1 1592.7 910.3 Q1569.2 924.5 1538.7 938.8 Q1508.1 953.0 1475.4 967.3 Q1442.6 981.5 1412.8 995.8 L1383.0 1010.0" fill="none" stroke="url(#gStrand2_s49)" stroke-width="7" stroke-linecap="round" class="svg-draw" style="--L:1600;--d:320ms"/>
+  <circle cx="1598.3" cy="127.0" r="8.5" fill="#38BDF8" opacity="0.87"/><circle cx="1361.7" cy="127.0" r="6.0" fill="#34D399" opacity="0.53"/><circle cx="1644.9" cy="183.9" r="7.2" fill="#38BDF8" opacity="0.69"/><circle cx="1315.1" cy="183.9" r="7.3" fill="#34D399" opacity="0.71"/><circle cx="1591.6" cy="240.9" r="6.0" fill="#38BDF8" opacity="0.52"/><circle cx="1368.4" cy="240.9" r="8.5" fill="#34D399" opacity="0.88"/><circle cx="1470.6" cy="297.9" r="5.5" fill="#38BDF8" opacity="0.45"/><circle cx="1489.4" cy="297.9" r="9.0" fill="#34D399" opacity="0.95"/><circle cx="1355.3" cy="354.8" r="6.1" fill="#38BDF8" opacity="0.54"/><circle cx="1604.7" cy="354.8" r="8.4" fill="#34D399" opacity="0.86"/><circle cx="1315.6" cy="411.8" r="7.4" fill="#38BDF8" opacity="0.72"/><circle cx="1644.4" cy="411.8" r="7.1" fill="#34D399" opacity="0.68"/><circle cx="1375.6" cy="468.8" r="8.6" fill="#38BDF8" opacity="0.89"/><circle cx="1584.4" cy="468.8" r="5.9" fill="#34D399" opacity="0.51"/><circle cx="1498.8" cy="525.8" r="9.0" fill="#38BDF8" opacity="0.95"/><circle cx="1461.2" cy="525.8" r="5.5" fill="#34D399" opacity="0.45"/><circle cx="1610.7" cy="582.7" r="8.3" fill="#38BDF8" opacity="0.85"/><circle cx="1349.3" cy="582.7" r="6.2" fill="#34D399" opacity="0.55"/><circle cx="1643.3" cy="639.7" r="7.0" fill="#38BDF8" opacity="0.66"/><circle cx="1316.7" cy="639.7" r="7.5" fill="#34D399" opacity="0.74"/><circle cx="1577.0" cy="696.7" r="5.8" fill="#38BDF8" opacity="0.50"/><circle cx="1383.0" cy="696.7" r="8.7" fill="#34D399" opacity="0.90"/><circle cx="1451.9" cy="753.6" r="5.5" fill="#38BDF8" opacity="0.45"/><circle cx="1508.1" cy="753.6" r="9.0" fill="#34D399" opacity="0.95"/><circle cx="1343.8" cy="810.6" r="6.3" fill="#38BDF8" opacity="0.56"/><circle cx="1616.2" cy="810.6" r="8.2" fill="#34D399" opacity="0.84"/><circle cx="1318.3" cy="867.6" r="7.6" fill="#38BDF8" opacity="0.75"/><circle cx="1641.7" cy="867.6" r="6.9" fill="#34D399" opacity="0.65"/><circle cx="1390.8" cy="924.5" r="8.7" fill="#38BDF8" opacity="0.91"/><circle cx="1569.2" cy="924.5" r="5.8" fill="#34D399" opacity="0.49"/><circle cx="1517.4" cy="981.5" r="9.0" fill="#38BDF8" opacity="0.94"/><circle cx="1442.6" cy="981.5" r="5.5" fill="#34D399" opacity="0.46"/>
+</g>
+<g opacity="0.55">
+  <circle cx="1210" cy="210" r="4" fill="#38BDF8" class="svg-pulse"/>
+  <circle cx="1740" cy="310" r="5" fill="#34D399" class="svg-pulse" style="animation-delay:0.8s"/>
+  <circle cx="1180" cy="790" r="4.5" fill="#FBBF24" class="svg-pulse" style="animation-delay:1.4s"/>
+  <circle cx="1760" cy="830" r="4" fill="#A78BFA" class="svg-pulse" style="animation-delay:0.4s"/>
+</g>
+</svg>
+<div style="position:absolute;left:112px;top:118px;width:1120px;display:flex;flex-direction:column;gap:26px">
+  <p class="eyebrow kw" style="--i:0">MOLEKÜLER ONKOLOJİ &amp; FARMAKOLOJİ</p>
+  <h1 class="kz" style="--i:1;font-size:88px;line-height:1.03;color:#F8FAFC">
+    Kanser Tedavisinde Hedef Olarak<br>
+    <span style="color:#38BDF8">DNA Onarım</span> <span style="color:#34D399">Mekanizmaları</span>
+  </h1>
+  <p class="sub kr" style="--i:3;font-size:32px;max-width:960px;color:#B9CDE2">
+    Tek ve çift zincir kırıklarının moleküler mimarisi, PARP1 inhibisyonu, sentetik letalite ve klinik onkolojide hedefe yönelik stratejiler
+  </p>
+  <div class="row kr" style="--i:4;gap:14px;margin-top:8px">
+    <span class="pill">BER · NER · MMR</span>
+    <span class="pill" style="--acc:#34D399;--acc-rgb:52,211,153">HR · NHEJ</span>
+    <span class="pill" style="--acc:#FBBF24;--acc-rgb:251,191,36">PARP İnhibitörleri</span>
+    <span class="pill" style="--acc:#A78BFA;--acc-rgb:167,139,250">Sentetik Letalite</span>
+  </div>
+</div>
+<div class="kr" style="--i:5;position:absolute;left:112px;bottom:96px;display:flex;align-items:center;gap:26px">
+  <div style="width:6px;height:124px;border-radius:4px;background:linear-gradient(180deg,#38BDF8,#34D399)"></div>
+  <div class="col" style="gap:6px">
+    <p class="disp" style="font-size:38px;font-weight:700;color:#FFFFFF">Prof. Dr. Ahmet Altun</p>
+    <p style="font-size:25px;color:#D4E3F3">Sivas Cumhuriyet Üniversitesi Tıp Fakültesi</p>
+    <p style="font-size:23px;color:#8EAAC8">Tıbbi Farmakoloji Anabilim Dalı</p>
+  </div>
+</div>
+<aside>Hoş geldiniz. Bu sunumda hücrenin her gün karşılaştığı DNA hasarlarını, bunları onaran moleküler mekanizmaları ve kanser hücrelerindeki onarım kusurlarını PARP inhibitörleri aracılığıyla nasıl seçici bir tedavi hedefine dönüştürdüğümüzü ele alacağız.</aside>
+</section>
+<section id="olcek" class="alt t-coral" data-transition="rise">
+<div class="bgi">
+  <svg width="1920" height="1080" viewBox="0 0 1920 1080">
+    <circle cx="1520" cy="540" r="390" fill="none" stroke="rgba(248,113,113,0.14)" stroke-width="2" stroke-dasharray="10 14" class="svg-spin"/>
+    <circle cx="1520" cy="540" r="280" fill="rgba(248,113,113,0.05)" stroke="rgba(248,113,113,0.22)" stroke-width="2" class="svg-pulse"/>
+  </svg>
+</div>
+<div class="head">
+  <p class="eyebrow kw" style="--i:0">GENOMİK STABİLİTE · ÖLÇEK</p>
+  <h2 class="kr" style="--i:1">DNA Hasarı Ne Kadar Yaygın?</h2>
+</div>
+<div class="row" style="gap:32px;margin-top:16px;align-items:stretch">
+  <div class="card c-cyan kr" style="--i:2;flex:1;justify-content:center;align-items:center;text-align:center;padding:42px 32px">
+    <span class="pill" style="--acc:#38BDF8;--acc-rgb:56,189,248;align-self:center">İNSAN VÜCUDU</span>
+    <p class="stat" style="font-size:112px;color:#38BDF8;margin:10px 0">10<sup style="font-size:58px">13</sup></p>
+    <p style="font-size:28px;color:#D6E4F2">yaklaşık toplam hücre sayısı</p>
+  </div>
+  <div style="display:flex;align-items:center;font-family:'Bricolage Grotesque',sans-serif;font-size:74px;font-weight:800;color:#6482A6" class="kf" style="--i:3">×</div>
+  <div class="card c-amber kr" style="--i:3;flex:1;justify-content:center;align-items:center;text-align:center;padding:42px 32px">
+    <span class="pill" style="--acc:#FBBF24;--acc-rgb:251,191,36;align-self:center">HER HÜCREDE / GÜN</span>
+    <p class="stat" style="font-size:112px;color:#FBBF24;margin:10px 0">10.000</p>
+    <p style="font-size:28px;color:#D6E4F2">günlük DNA hasarı olayı (<span class="mono">10⁴</span>)</p>
+  </div>
+</div>
+<div class="card c-coral kp" style="--i:5;margin-top:8px;padding:38px 48px;background:linear-gradient(120deg,rgba(248,113,113,0.18),rgba(251,191,36,0.08)),#141D30;border-color:rgba(248,113,113,0.4)">
+  <div class="row" style="align-items:center;justify-content:space-between">
+    <div class="col" style="gap:10px">
+      <p class="mono" style="font-size:22px;font-weight:700;letter-spacing:2px;color:#F87171">TOPLAM GÜNLÜK DNA HASARI</p>
+      <p class="disp" style="font-size:108px;font-weight:800;line-height:0.95;letter-spacing:-3px;color:#FFFFFF">
+        ~1 <span class="u-sweep" style="color:#F87171">KENTİLYON</span>
+      </p>
+    </div>
+    <div class="col" style="max-width:560px;gap:12px">
+      <p style="font-size:26px;color:#EEF4FA;font-weight:600">Her gün 10¹⁷ moleküler hata — ama organizma hayatta kalır.</p>
+      <p style="font-size:23px;color:#B5CAE0">Bu olağanüstü yük, yüksek doğruluklu ve birbirini yedekleyen DNA onarım ağları sayesinde sürekli temizlenir. Kanser hücreleri bu ağlardaki kusurlarla yaşar.</p>
+    </div>
+  </div>
+</div>
+<div class="foot"><p class="src">Endojen metabolizma (ROS, deaminasyon, replikasyon hataları) ve ekzojen etkenler (UV, iyonize radyasyon, kemoterapötikler)</p><p class="pg"></p></div>
+<aside>İnsan vücudundaki yaklaşık on trilyon hücrenin her birinde her gün yaklaşık on bin DNA hasarı oluşur. Çarpımı yaklaşık bir kentilyon hasar demektir. Yaşamın sürmesi, bu hasarların neredeyse tamamının kusursuz biçimde onarılmasına bağlıdır.</aside>
+</section>
+<section id="proofreading" class="paper t-cyan" data-transition="zoom">
+<div class="head">
+  <p class="eyebrow kw" style="--i:0">BİRİNCİ SAVUNMA HATTI · REPLİKASYON DOĞRULUĞU</p>
+  <h2 class="kr" style="--i:1">Proofreading Konsepti</h2>
+  <p class="sub kr" style="--i:2">DNA polimerazlar sentez sırasında yazdıkları nükleotidleri eşzamanlı kontrol eder; hatalı eşleşmeyi fark ettikleri anda <span class="mark mono">3' → 5' ekzonükleaz</span> aktivitesiyle düzeltirler.</p>
+</div>
+<div class="row" style="gap:28px;margin-top:10px;align-items:stretch">
+  <div class="card kr" style="--i:3;flex:1.55;padding:30px 36px;background:#091526;color:#EEF4FA;border-color:#1E3554">
+    <svg width="100%" height="550" viewBox="0 0 980 550" aria-label="DNA Polimeraz Proofreading üç aşamalı mekanizma">
+      <!-- Step 1 -->
+      <g class="kr" style="--i:3">
+        <rect x="16" y="16" width="948" height="156" rx="18" fill="#10223A" stroke="#234066" stroke-width="2"/>
+        <text x="42" y="54" font-family="JetBrains Mono,monospace" font-size="20" font-weight="700" fill="#38BDF8">01 · YANLIŞ NÜKLEOTİD EKLEME</text>
+        <text x="42" y="88" font-family="Instrument Sans,sans-serif" font-size="22" fill="#CBD8E6">Polimeraz yeni zincire G karşısına yanlışlıkla T nükleotidi ekler.</text>
+        <!-- DNA strand -->
+        <rect x="460" y="56" width="380" height="12" rx="6" fill="#334E70"/>
+        <rect x="460" y="124" width="440" height="12" rx="6" fill="#47668C"/>
+        <text x="430" y="67" font-family="JetBrains Mono,monospace" font-size="18" fill="#9CB4CE">5'</text>
+        <text x="430" y="135" font-family="JetBrains Mono,monospace" font-size="18" fill="#9CB4CE">3'</text>
+        <text x="910" y="135" font-family="JetBrains Mono,monospace" font-size="18" fill="#9CB4CE">5'</text>
+        <!-- Paired bases -->
+        <g font-family="JetBrains Mono,monospace" font-size="19" font-weight="700" text-anchor="middle">
+          <rect x="480" y="68" width="40" height="24" rx="5" fill="#38BDF8"/><text x="500" y="86" fill="#06101E">G</text>
+          <rect x="480" y="100" width="40" height="24" rx="5" fill="#34D399"/><text x="500" y="118" fill="#06101E">C</text>
+          <rect x="536" y="68" width="40" height="24" rx="5" fill="#FBBF24"/><text x="556" y="86" fill="#06101E">T</text>
+          <rect x="536" y="100" width="40" height="24" rx="5" fill="#A78BFA"/><text x="556" y="118" fill="#06101E">A</text>
+          <rect x="592" y="68" width="40" height="24" rx="5" fill="#A78BFA"/><text x="612" y="86" fill="#06101E">A</text>
+          <rect x="592" y="100" width="40" height="24" rx="5" fill="#FBBF24"/><text x="612" y="118" fill="#06101E">T</text>
+          <rect x="648" y="68" width="40" height="24" rx="5" fill="#38BDF8"/><text x="668" y="86" fill="#06101E">G</text>
+          <rect x="648" y="100" width="40" height="24" rx="5" fill="#34D399"/><text x="668" y="118" fill="#06101E">C</text>
+          <!-- Incoming mismatch T -->
+          <rect x="704" y="100" width="40" height="24" rx="5" fill="#38BDF8"/><text x="724" y="118" fill="#06101E">G</text>
+          <g class="svg-float">
+            <rect x="760" y="34" width="44" height="28" rx="6" fill="#F87171"/><text x="782" y="54" fill="#06101E">T</text>
+            <path d="M760 54 Q732 62 726 76" fill="none" stroke="#F87171" stroke-width="3" stroke-dasharray="5 5"/>
+          </g>
+        </g>
+      </g>
+      <!-- Step 2 -->
+      <g class="kr" style="--i:4">
+        <rect x="16" y="196" width="948" height="156" rx="18" fill="#10223A" stroke="#F87171" stroke-width="2" stroke-opacity="0.6"/>
+        <text x="42" y="234" font-family="JetBrains Mono,monospace" font-size="20" font-weight="700" fill="#F87171">02 · YANLIŞ EŞLEŞME ALGILAMA</text>
+        <text x="42" y="268" font-family="Instrument Sans,sans-serif" font-size="22" fill="#CBD8E6">Bozulan sarmal geometrisi polimerazı durdurur (G–T uyumsuzluğu).</text>
+        <rect x="460" y="236" width="248" height="12" rx="6" fill="#334E70"/>
+        <path d="M708 242 L752 224" stroke="#F87171" stroke-width="10" stroke-linecap="round"/>
+        <rect x="460" y="304" width="440" height="12" rx="6" fill="#47668C"/>
+        <g font-family="JetBrains Mono,monospace" font-size="19" font-weight="700" text-anchor="middle">
+          <rect x="480" y="248" width="40" height="24" rx="5" fill="#38BDF8"/><text x="500" y="266" fill="#06101E">G</text>
+          <rect x="480" y="280" width="40" height="24" rx="5" fill="#34D399"/><text x="500" y="298" fill="#06101E">C</text>
+          <rect x="536" y="248" width="40" height="24" rx="5" fill="#FBBF24"/><text x="556" y="266" fill="#06101E">T</text>
+          <rect x="536" y="280" width="40" height="24" rx="5" fill="#A78BFA"/><text x="556" y="298" fill="#06101E">A</text>
+          <rect x="592" y="248" width="40" height="24" rx="5" fill="#A78BFA"/><text x="612" y="266" fill="#06101E">A</text>
+          <rect x="592" y="280" width="40" height="24" rx="5" fill="#FBBF24"/><text x="612" y="298" fill="#06101E">T</text>
+          <rect x="648" y="248" width="40" height="24" rx="5" fill="#38BDF8"/><text x="668" y="266" fill="#06101E">G</text>
+          <rect x="648" y="280" width="40" height="24" rx="5" fill="#34D399"/><text x="668" y="298" fill="#06101E">C</text>
+          <rect x="704" y="280" width="40" height="24" rx="5" fill="#38BDF8"/><text x="724" y="298" fill="#06101E">G</text>
+          <rect x="712" y="232" width="40" height="24" rx="5" fill="#F87171" transform="rotate(-18 732 244)" class="svg-pulse"/>
+          <text x="732" y="250" fill="#06101E" transform="rotate(-18 732 244)">T</text>
+          <circle cx="724" cy="268" r="16" fill="none" stroke="#F87171" stroke-width="2.5" stroke-dasharray="4 4" class="svg-pulse"/>
+        </g>
+      </g>
+      <!-- Step 3 -->
+      <g class="kr" style="--i:5">
+        <rect x="16" y="376" width="948" height="156" rx="18" fill="#10223A" stroke="#34D399" stroke-width="2" stroke-opacity="0.7"/>
+        <text x="42" y="414" font-family="JetBrains Mono,monospace" font-size="20" font-weight="700" fill="#34D399">03 · 3' → 5' EKZONÜKLEAZ İLE ÇIKARMA &amp; DÜZELTME</text>
+        <text x="42" y="448" font-family="Instrument Sans,sans-serif" font-size="22" fill="#CBD8E6">Hatalı T uzaklaştırılır, doğru C yerleştirilir ve sentez devam eder.</text>
+        <rect x="460" y="416" width="320" height="12" rx="6" fill="#34D399"/>
+        <rect x="460" y="484" width="440" height="12" rx="6" fill="#47668C"/>
+        <g font-family="JetBrains Mono,monospace" font-size="19" font-weight="700" text-anchor="middle">
+          <rect x="480" y="428" width="40" height="24" rx="5" fill="#38BDF8"/><text x="500" y="446" fill="#06101E">G</text>
+          <rect x="480" y="460" width="40" height="24" rx="5" fill="#34D399"/><text x="500" y="478" fill="#06101E">C</text>
+          <rect x="536" y="428" width="40" height="24" rx="5" fill="#FBBF24"/><text x="556" y="446" fill="#06101E">T</text>
+          <rect x="536" y="460" width="40" height="24" rx="5" fill="#A78BFA"/><text x="556" y="478" fill="#06101E">A</text>
+          <rect x="592" y="428" width="40" height="24" rx="5" fill="#A78BFA"/><text x="612" y="446" fill="#06101E">A</text>
+          <rect x="592" y="460" width="40" height="24" rx="5" fill="#FBBF24"/><text x="612" y="478" fill="#06101E">T</text>
+          <rect x="648" y="428" width="40" height="24" rx="5" fill="#38BDF8"/><text x="668" y="446" fill="#06101E">G</text>
+          <rect x="648" y="460" width="40" height="24" rx="5" fill="#34D399"/><text x="668" y="478" fill="#06101E">C</text>
+          <rect x="704" y="428" width="40" height="24" rx="5" fill="#34D399" stroke="#FFFFFF" stroke-width="2"/><text x="724" y="446" fill="#06101E">C</text>
+          <rect x="704" y="460" width="40" height="24" rx="5" fill="#38BDF8"/><text x="724" y="478" fill="#06101E">G</text>
+          <!-- Ejected T -->
+          <g class="svg-float">
+            <rect x="822" y="392" width="42" height="26" rx="6" fill="#F87171" opacity="0.75"/><text x="843" y="411" fill="#06101E">T</text>
+            <path d="M768 430 Q796 410 818 405" fill="none" stroke="#F87171" stroke-width="3" stroke-dasharray="5 5"/>
+          </g>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <div class="col" style="flex:0.85;gap:20px">
+    <div class="card c-cyan kr" style="--i:4;flex:1">
+      <p class="pill">HATA ORANI</p>
+      <p class="stat" style="font-size:66px">100×</p>
+      <p style="font-size:23px;color:#3E556F">Proofreading aktivitesi replikasyon hata oranını yaklaşık 100 kat düşürür; geriye kalan kaçak hataları ise <b>Yanlış Eşleşme Onarımı (MMR)</b> temizler.</p>
+    </div>
+    <div class="card c-mint kr" style="--i:5;flex:1">
+      <p class="pill" style="background:rgba(16,185,129,0.12);border-color:rgba(16,185,129,0.35);color:#047857">ANINDA DÜZELTME</p>
+      <h3 style="color:#0C1B2E">Gerçek Zamanlı Kalite Kontrol</h3>
+      <p style="font-size:23px;color:#3E556F">Polimeraz yalnızca sentezleyen değil, aynı zamanda kendi yazdığı baz çiftini denetleyen çift işlevli bir moleküler makinedir.</p>
+    </div>
+  </div>
+</div>
+<div class="foot"><p class="src">DNA replikasyonunda polimeraz δ/ε 3'→5' ekzonükleaz proofreading mekanizması</p><p class="pg"></p></div>
+<aside>DNA polimerazlar yeni zinciri sentezlerken bir yandan da ekledikleri nükleotidlerin şablonla doğru eşleşip eşleşmediğini kontrol eder. Hatalı bir eşleşme yakalandığında 3'→5' ekzonükleaz aktivitesiyle anında kesilip doğru nükleotid yerleştirilir.</aside>
+</section>
+<section id="harita" class="t-cyan" data-transition="flip">
+<div class="head">
+  <p class="eyebrow kw" style="--i:0">GENEL MİMARİ · HASAR TİPİNE GÖRE YANIT</p>
+  <h2 class="kr" style="--i:1">DNA Onarım Mekanizmaları Haritası</h2>
+</div>
+<div class="grid2" style="gap:28px;margin-top:6px">
+  <!-- Single Strand -->
+  <div class="card c-cyan kr" style="--i:2;padding:28px 32px;gap:16px">
+    <div class="row" style="justify-content:space-between;align-items:center">
+      <span class="pill solid">TEK ZİNCİR ONARIMI (SSB)</span>
+      <span class="mono" style="font-size:19px;color:#9CB4CE">Yüksek doğruluk · Şablon sağlam</span>
+    </div>
+    <div class="col" style="gap:14px;margin-top:6px">
+      <div class="fragment" style="background:rgba(56,189,248,0.09);border-left:5px solid #38BDF8;border-radius:14px;padding:16px 20px">
+        <div class="row" style="justify-content:space-between;align-items:baseline">
+          <h3 style="font-size:26px;color:#FFFFFF">Baz Eksizyon Onarımı (BER)</h3>
+          <span class="mono" style="font-size:17px;color:#38BDF8">APE1 · PARP1 · Pol β · FEN1</span>
+        </div>
+        <p style="font-size:21px;color:#B8CCE0;margin-top:4px">Kimyasallar, oksidasyon, <b>deaminasyon</b> kaynaklı küçük baz hasarları</p>
+      </div>
+      <div class="fragment" style="background:rgba(52,211,153,0.09);border-left:5px solid #34D399;border-radius:14px;padding:16px 20px">
+        <div class="row" style="justify-content:space-between;align-items:baseline">
+          <h3 style="font-size:26px;color:#FFFFFF">Nükleotid Eksizyon Onarımı (NER)</h3>
+          <span class="mono" style="font-size:17px;color:#34D399">RPA · XPF/ERCC1 · XPA</span>
+        </div>
+        <p style="font-size:21px;color:#B8CCE0;margin-top:4px"><b>UV ışık</b> → Pirimidin dimerleri (kusurunda <b>melanom</b> riski artar)</p>
+      </div>
+      <div class="fragment" style="background:rgba(251,191,36,0.09);border-left:5px solid #FBBF24;border-radius:14px;padding:16px 20px">
+        <div class="row" style="justify-content:space-between;align-items:baseline">
+          <h3 style="font-size:26px;color:#FFFFFF">Yanlış Eşleşme Onarımı (MMR)</h3>
+          <span class="mono" style="font-size:17px;color:#FBBF24">MSH2 · MLH1</span>
+        </div>
+        <p style="font-size:21px;color:#B8CCE0;margin-top:4px"><b>DNA replikasyon hataları</b> ve baz kaymalarının düzeltilmesi</p>
+      </div>
+      <div class="fragment" style="background:rgba(255,255,255,0.04);border-left:5px solid #9CB4CE;border-radius:14px;padding:12px 20px">
+        <div class="row" style="justify-content:space-between;align-items:center">
+          <p style="font-size:21px;color:#DCE7F3"><b>Direkt Onarım:</b> Alkilasyon hasarının doğrudan tersine çevrilmesi</p>
+          <span class="mono" style="font-size:17px;color:#9CB4CE">MGMT</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Double Strand -->
+  <div class="card c-coral kr" style="--i:3;padding:28px 32px;gap:16px">
+    <div class="row" style="justify-content:space-between;align-items:center">
+      <span class="pill solid" style="--acc:#F87171;--acc-rgb:248,113,113">ÇİFT ZİNCİR ONARIMI (DSB)</span>
+      <span class="mono" style="font-size:19px;color:#FCA5A5">İyonize radyasyon · Çatal çökmesi</span>
+    </div>
+    <div class="col" style="gap:14px;margin-top:6px">
+      <div class="fragment" style="background:rgba(167,139,250,0.12);border-left:5px solid #A78BFA;border-radius:14px;padding:18px 20px">
+        <div class="row" style="justify-content:space-between;align-items:baseline">
+          <h3 style="font-size:26px;color:#FFFFFF">Homolog Rekombinasyon (HR)</h3>
+          <span class="mono" style="font-size:17px;color:#A78BFA">BRCA1/2 · RAD51 · PARP1</span>
+        </div>
+        <p style="font-size:21px;color:#CBD8E6;margin-top:4px">Kardeş kromatidi şablon kullanır · <b>Hatasız onarım</b> (S/G2 fazı) · cAbl, HSP90 desteği</p>
+      </div>
+      <div class="fragment" style="background:rgba(248,113,113,0.11);border-left:5px solid #F87171;border-radius:14px;padding:18px 20px">
+        <div class="row" style="justify-content:space-between;align-items:baseline">
+          <h3 style="font-size:26px;color:#FFFFFF">Homolog Olmayan Uç Birleştirme (NHEJ)</h3>
+          <span class="mono" style="font-size:16px;color:#F87171">Ku70/80 · DNA-PK · PNKP · Ligaz IV</span>
+        </div>
+        <p style="font-size:21px;color:#CBD8E6;margin-top:4px">Hızlı uç birleştirme · Tüm hücre döngüsünde aktif · <b>Hataya yatkın</b></p>
+      </div>
+      <div class="fragment" style="background:rgba(251,191,36,0.10);border-left:5px solid #FBBF24;border-radius:14px;padding:18px 20px">
+        <div class="row" style="justify-content:space-between;align-items:baseline">
+          <h3 style="font-size:26px;color:#FFFFFF">Mikrohomoloji Aracılı Uç Birleştirme (MMEJ)</h3>
+          <span class="mono" style="font-size:17px;color:#FBBF24">alt-NHEJ · PARP1 · Pol θ</span>
+        </div>
+        <p style="font-size:21px;color:#CBD8E6;margin-top:4px">Kısa mikrohomoloji dizileri kullanan yedek yolak; delesyonlara yol açabilir</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="foot"><p class="src">DNA hasar sensörleri, endonükleazlar, iskele proteinleri ve ligazlar — tek ve çift zincir onarım mimarisi</p><p class="pg"></p></div>
+<aside>DNA onarımını iki ana başlıkta topluyoruz: tek zincir onarımı (BER, NER, MMR) ve çok daha ölümcül olan çift zincir kırıklarının onarımı (HR, NHEJ ve MMEJ). Her bir yolakta hasar sensörü, kesici enzim, iskele proteini ve ligaz görev yapar.</aside>
+</section>
+<section id="tek-zincir" class="alt t-mint" data-transition="wipe">
+<div class="head">
+  <p class="eyebrow kw" style="--i:0">TEK ZİNCİR ONARIM MEKANİZMALARI</p>
+  <h2 class="kr" style="--i:1">NER, BER ve MMR: Moleküler İşleyiş</h2>
+</div>
+<div class="grid3" style="margin-top:8px;gap:24px">
+  <!-- NER -->
+  <div class="card c-mint kr" style="--i:2;padding:26px 28px;gap:14px">
+    <span class="pill" style="--acc:#34D399;--acc-rgb:52,211,153">NER · UV &amp; DİMER</span>
+    <h3>Nükleotid Eksizyon Onarımı</h3>
+    <svg width="100%" height="260" viewBox="0 0 480 260">
+      <rect x="10" y="10" width="460" height="240" rx="14" fill="#081424"/>
+      <!-- Damaged dimer bulge -->
+      <path d="M40 72 L180 72 Q240 34 300 72 L440 72" fill="none" stroke="#34D399" stroke-width="5"/>
+      <line x1="40" y1="106" x2="440" y2="106" stroke="#47668C" stroke-width="5"/>
+      <rect x="208" y="42" width="64" height="24" rx="8" fill="#F87171" class="svg-pulse"/>
+      <text x="240" y="59" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="14" font-weight="700" fill="#06101E">T=T UV</text>
+      <!-- Dual incision markers -->
+      <path d="M168 48 L168 92 M312 48 L312 92" stroke="#FBBF24" stroke-width="3" stroke-dasharray="4 4"/>
+      <text x="240" y="138" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="15" fill="#FBBF24">XPF/ERCC1 + XPG (~24–32 nt kesim)</text>
+      <!-- Repaired strand -->
+      <line x1="40" y1="186" x2="170" y2="186" stroke="#34D399" stroke-width="5"/>
+      <line x1="170" y1="186" x2="310" y2="186" stroke="#38BDF8" stroke-width="6" class="svg-draw" style="--L:160;--d:450ms"/>
+      <line x1="310" y1="186" x2="440" y2="186" stroke="#34D399" stroke-width="5"/>
+      <line x1="40" y1="214" x2="440" y2="214" stroke="#47668C" stroke-width="5"/>
+      <text x="240" y="238" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="16" fill="#9CB4CE">Pol δ/ε doldurur · DNA Ligaz kapatır</text>
+    </svg>
+    <p style="font-size:21px;color:#C2D4E6">Büyük sarmal distorsiyonu oluşturan UV pirimidin dimerleri ve platin eklentilerini geniş bir oligonükleotid parçası hâlinde çıkarır.</p>
+  </div>
+
+  <!-- BER -->
+  <div class="card c-cyan kr" style="--i:3;padding:26px 28px;gap:14px">
+    <span class="pill" style="--acc:#38BDF8;--acc-rgb:56,189,248">BER · BAZ HASARI</span>
+    <h3>Baz Eksizyon Onarımı</h3>
+    <svg width="100%" height="260" viewBox="0 0 480 260">
+      <rect x="10" y="10" width="460" height="240" rx="14" fill="#081424"/>
+      <line x1="40" y1="74" x2="215" y2="74" stroke="#38BDF8" stroke-width="5"/>
+      <line x1="265" y1="74" x2="440" y2="74" stroke="#38BDF8" stroke-width="5"/>
+      <line x1="40" y1="106" x2="440" y2="106" stroke="#47668C" stroke-width="5"/>
+      <!-- Excised single base -->
+      <circle cx="240" cy="48" r="16" fill="#F87171" class="svg-float"/>
+      <text x="240" y="53" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="14" font-weight="700" fill="#06101E">U*</text>
+      <text x="240" y="138" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="15" fill="#38BDF8">DNA Glikozilaz → APE1 → PARP1</text>
+      <!-- Repaired -->
+      <line x1="40" y1="186" x2="440" y2="186" stroke="#38BDF8" stroke-width="5"/>
+      <rect x="224" y="176" width="32" height="20" rx="6" fill="#34D399" class="svg-pulse"/>
+      <line x1="40" y1="214" x2="440" y2="214" stroke="#47668C" stroke-width="5"/>
+      <text x="240" y="238" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="16" fill="#9CB4CE">Pol β tek bazı koyar · XRCC1–Ligaz III mühürler</text>
+    </svg>
+    <p style="font-size:21px;color:#C2D4E6">Oksidasyon, alkilasyon ve deaminasyon kaynaklı tek baz kusurlarını düzeltir. <b>PARP1</b> bu yolağın kilit sensörüdür.</p>
+  </div>
+
+  <!-- MMR -->
+  <div class="card c-amber kr" style="--i:4;padding:26px 28px;gap:14px">
+    <span class="pill" style="--acc:#FBBF24;--acc-rgb:251,191,36">MMR · REPLİKASYON</span>
+    <h3>Yanlış Eşleşme Onarımı</h3>
+    <svg width="100%" height="260" viewBox="0 0 480 260">
+      <rect x="10" y="10" width="460" height="240" rx="14" fill="#081424"/>
+      <line x1="40" y1="74" x2="440" y2="74" stroke="#FBBF24" stroke-width="5"/>
+      <line x1="40" y1="106" x2="440" y2="106" stroke="#47668C" stroke-width="5"/>
+      <!-- MSH2/MLH1 clamp -->
+      <rect x="192" y="52" width="96" height="44" rx="22" fill="rgba(251,191,36,0.22)" stroke="#FBBF24" stroke-width="3" class="svg-pulse"/>
+      <text x="240" y="79" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="15" font-weight="700" fill="#FBBF24">G ≠ T</text>
+      <text x="240" y="138" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="15" fill="#FBBF24">MSH2/6 (MutS) + MLH1/PMS2 (MutL)</text>
+      <!-- Repaired -->
+      <line x1="40" y1="186" x2="440" y2="186" stroke="#34D399" stroke-width="5" class="svg-draw" style="--L:400;--d:500ms"/>
+      <line x1="40" y1="214" x2="440" y2="214" stroke="#47668C" stroke-width="5"/>
+      <text x="240" y="238" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="16" fill="#9CB4CE">Yeni sentezlenen hatalı zincir kesilir ve yeniden yazılır</text>
+    </svg>
+    <p style="font-size:21px;color:#C2D4E6">Proofreading'den kaçan baz yanlış eşleşmelerini ve mikrosatellit kaymalarını düzeltir; kaybı <b>MSI-H</b> fenotipine yol açar.</p>
+  </div>
+</div>
+<div class="foot"><p class="src">Tek zincir onarım mekanizmaları — şablon zincir sağlam olduğu için genetik bilgi korunur</p><p class="pg"></p></div>
+<aside>Tek zincir kırık ve hasarlarında karşı zincir sağlam şablon olarak durur. NER büyük UV dimerlerini geniş parçalar hâlinde çıkarır; BER tek baz kusurlarını PARP1 ve Pol beta ile onarır; MMR ise replikasyon sonrası yanlış eşleşmeleri tarar.</aside>
+</section>
+<section id="cift-zincir" class="t-violet" data-transition="push">
+<div class="head">
+  <p class="eyebrow kw" style="--i:0">ÇİFT ZİNCİR KIRIK ONARIMI (DSB)</p>
+  <h2 class="kr" style="--i:1">Homolog Rekombinasyon <span class="hl">vs.</span> Uç Birleştirme</h2>
+</div>
+<div class="grid2" style="gap:28px;margin-top:8px">
+  <!-- HR -->
+  <div class="card c-violet kr" style="--i:2;padding:28px 34px;gap:16px">
+    <div class="row" style="justify-content:space-between;align-items:center">
+      <span class="pill solid" style="--acc:#A78BFA;--acc-rgb:167,139,250">HR · HATASIZ ONARIM</span>
+      <span class="mono" style="font-size:18px;color:#C4B5FD">S / G2 Fazı</span>
+    </div>
+    <h3 style="font-size:32px">Homolog Rekombinasyonel Onarım</h3>
+    <svg width="100%" height="260" viewBox="0 0 740 260">
+      <rect x="6" y="6" width="728" height="248" rx="16" fill="#081322"/>
+      <!-- Broken duplex -->
+      <line x1="40" y1="68" x2="310" y2="68" stroke="#F87171" stroke-width="5"/>
+      <line x1="430" y1="68" x2="700" y2="68" stroke="#F87171" stroke-width="5"/>
+      <line x1="40" y1="92" x2="275" y2="92" stroke="#F87171" stroke-width="5"/>
+      <line x1="465" y1="92" x2="700" y2="92" stroke="#F87171" stroke-width="5"/>
+      <!-- RAD51 filament invading sister chromatid -->
+      <path d="M275 92 C315 92 325 162 370 162 C415 162 425 92 465 92" fill="none" stroke="#A78BFA" stroke-width="5" stroke-dasharray="10 8" class="svg-flow"/>
+      <circle cx="332" cy="134" r="10" fill="#A78BFA" class="svg-pulse"/>
+      <circle cx="370" cy="158" r="10" fill="#34D399" class="svg-pulse" style="animation-delay:.3s"/>
+      <circle cx="408" cy="134" r="10" fill="#A78BFA" class="svg-pulse" style="animation-delay:.6s"/>
+      <!-- Sister chromatid template -->
+      <line x1="40" y1="184" x2="700" y2="184" stroke="#34D399" stroke-width="5"/>
+      <line x1="40" y1="208" x2="700" y2="208" stroke="#34D399" stroke-width="5"/>
+      <text x="370" y="42" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="17" font-weight="700" fill="#A78BFA">BRCA1 · BRCA2 · RAD51 Zincir İstilası</text>
+      <text x="370" y="238" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="18" fill="#86EFAC">Sağlam kardeş kromatid şablonu → Sıfır bilgi kaybı</text>
+    </svg>
+    <div class="col" style="gap:8px">
+      <div class="bul"><span class="dot" style="background:#A78BFA"></span><p style="font-size:22px"><b>BRCA1/2</b> ve <b>RAD51</b> nükleoprotein filamenti ile kardeş kromatid üzerinden kopyalama</p></div>
+      <div class="bul"><span class="dot" style="background:#34D399"></span><p style="font-size:22px">Tümörlerde HR defekti (<b>HRD</b>), PARP inhibitörlerine aşırı duyarlılık oluşturur</p></div>
+    </div>
+  </div>
+
+  <!-- NHEJ -->
+  <div class="card c-coral kr" style="--i:3;padding:28px 34px;gap:16px">
+    <div class="row" style="justify-content:space-between;align-items:center">
+      <span class="pill solid" style="--acc:#F87171;--acc-rgb:248,113,113">NHEJ · HIZLI AMA HATALI</span>
+      <span class="mono" style="font-size:18px;color:#FCA5A5">Tüm Fazlar (G1 ağırlıklı)</span>
+    </div>
+    <h3 style="font-size:32px">Homolog Olmayan Uç Birleştirme</h3>
+    <svg width="100%" height="260" viewBox="0 0 740 260">
+      <rect x="6" y="6" width="728" height="248" rx="16" fill="#081322"/>
+      <!-- Broken ends -->
+      <line x1="40" y1="74" x2="318" y2="74" stroke="#38BDF8" stroke-width="5"/>
+      <line x1="40" y1="98" x2="318" y2="98" stroke="#38BDF8" stroke-width="5"/>
+      <line x1="422" y1="74" x2="700" y2="74" stroke="#38BDF8" stroke-width="5"/>
+      <line x1="422" y1="98" x2="700" y2="98" stroke="#38BDF8" stroke-width="5"/>
+      <!-- Ku70/80 rings -->
+      <rect x="296" y="56" width="38" height="58" rx="12" fill="rgba(248,113,113,0.28)" stroke="#F87171" stroke-width="3" class="svg-pulse"/>
+      <rect x="406" y="56" width="38" height="58" rx="12" fill="rgba(248,113,113,0.28)" stroke="#F87171" stroke-width="3" class="svg-pulse"/>
+      <text x="370" y="42" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="17" font-weight="700" fill="#F87171">Ku70/80 · DNA-PKcs · Ligaz IV</text>
+      <!-- Arrow down -->
+      <path d="M370 120 L370 156" stroke="#FBBF24" stroke-width="3" stroke-dasharray="5 5"/>
+      <!-- Direct stitched with scar -->
+      <line x1="40" y1="184" x2="352" y2="184" stroke="#38BDF8" stroke-width="5"/>
+      <line x1="388" y1="184" x2="700" y2="184" stroke="#38BDF8" stroke-width="5"/>
+      <rect x="350" y="172" width="40" height="44" rx="8" fill="#F87171" opacity="0.85"/>
+      <text x="370" y="199" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="14" font-weight="700" fill="#06101E">DEL</text>
+      <line x1="40" y1="208" x2="352" y2="208" stroke="#38BDF8" stroke-width="5"/>
+      <line x1="388" y1="208" x2="700" y2="208" stroke="#38BDF8" stroke-width="5"/>
+      <text x="370" y="238" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="18" fill="#FCA5A5">Şablonsuz birleştirme → Baz kayıpları ve kromozomal kararsızlık</text>
+    </svg>
+    <div class="col" style="gap:8px">
+      <div class="bul"><span class="dot" style="background:#F87171"></span><p style="font-size:22px">Kırık uçları <b>Ku70/80</b> ve <b>DNA-PKcs</b> ile hızla yakalayıp <b>Ligaz IV</b> ile doğrudan yapıştırır</p></div>
+      <div class="bul"><span class="dot" style="background:#FBBF24"></span><p style="font-size:22px">HR bozuk hücrede aşırı NHEJ kullanımı ölümcül kromozomal yeniden düzenlemelere yol açar</p></div>
+    </div>
+  </div>
+</div>
+<div class="foot"><p class="src">Çift zincir kırıklarının onarımında doğruluk–hız dengesi: HR (BRCA/RAD51) vs. NHEJ (Ku/DNA-PK)</p><p class="pg"></p></div>
+<aside>Çift zincir kırıkları hücre için en tehlikeli lezyonlardır. Homolog rekombinasyon kardeş kromatidi şablon alarak hatasız onarım yapar ancak BRCA1, BRCA2 ve RAD51 gerektirir. NHEJ ise hızlıdır fakat şablonsuz uç birleştirme yaptığı için mutasyon ve kromozom kırıklarına neden olur.</aside>
+</section>
+<section id="ara-parp" class="divider t-amber" data-transition="wipe">
+<div class="bgi">
+  <svg width="1920" height="1080" viewBox="0 0 1920 1080">
+    <circle cx="1440" cy="540" r="340" fill="none" stroke="rgba(251,191,36,0.22)" stroke-width="3" stroke-dasharray="14 16" class="svg-spin"/>
+    <circle cx="1440" cy="540" r="220" fill="rgba(251,191,36,0.08)" stroke="rgba(251,191,36,0.35)" stroke-width="2" class="svg-pulse"/>
+    <circle cx="1440" cy="540" r="88" fill="rgba(56,189,248,0.16)" stroke="#38BDF8" stroke-width="3" class="svg-glow"/>
+    <text x="1440" y="552" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="34" font-weight="700" fill="#FBBF24">PARP1</text>
+  </svg>
+</div>
+<div class="col" style="max-width:1180px;gap:24px">
+  <p class="eyebrow kw" style="--i:0">BÖLÜM I · MOLEKÜLER HEDEF</p>
+  <h1 class="kz" style="--i:1;font-size:100px;color:#FFFFFF">PARP İnhibitörlerinin<br><span style="color:#FBBF24">Etki Mekanizması</span></h1>
+  <p class="sub kr" style="--i:3;font-size:32px;color:#C4D5E8;max-width:920px">
+    PARP1 domain mimarisi, poli(ADP-ribozil)asyon sinyali, PARP1 trapping ve BRCA defektif tümörlerde sentetik letalite.
+  </p>
+</div>
+<div class="foot"><p class="src">Poly (ADP-ribose) Polymerase 1 · Moleküler farmakoloji</p><p class="pg"></p></div>
+<aside>Şimdi ilk ana bölümümüze geçiyoruz: PARP1 enzimi nasıl çalışır ve PARP inhibitörleri kanser hücresinde hangi moleküler zinciri tetikler?</aside>
+</section>
+<section id="parp1-yapi" class="alt t-amber" data-transition="zoom">
+<div class="head">
+  <p class="eyebrow kw" style="--i:0">PARP1 MİMARİSİ &amp; PARİLASYON KASKADI</p>
+  <h2 class="kr" style="--i:1">Poly (ADP-ribose) Polymerase 1 (PARP1)</h2>
+</div>
+<!-- Domain bar SVG -->
+<div class="card c-amber kr" style="--i:2;padding:24px 32px;gap:14px">
+  <p class="mono" style="font-size:19px;font-weight:700;color:#FBBF24">PARP1 DOMAIN YAPISI (1.014 AA)</p>
+  <svg width="100%" height="122" viewBox="0 0 1620 122">
+    <!-- Bracket headers -->
+    <text x="275" y="22" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="19" font-weight="700" fill="#38BDF8">DNA Bağlanma Domaini (DBD)</text>
+    <text x="720" y="22" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="19" font-weight="700" fill="#A78BFA">Otomodifikasyon (AD)</text>
+    <text x="1260" y="22" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="19" font-weight="700" fill="#34D399">Katalitik Domain</text>
+    <rect x="20" y="38" width="1580" height="44" rx="12" fill="#0B182B" stroke="#2D4A6E" stroke-width="2"/>
+    <!-- Domains -->
+    <rect x="52" y="42" width="108" height="36" rx="8" fill="#F472B6" class="bar-x" style="--d:120ms"/><text x="106" y="66" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="18" font-weight="700" fill="#06101E">Zn I</text>
+    <rect x="190" y="42" width="110" height="36" rx="8" fill="#EC4899" class="bar-x" style="--d:180ms"/><text x="245" y="66" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="18" font-weight="700" fill="#06101E">Zn II</text>
+    <rect x="322" y="42" width="76" height="36" rx="8" fill="#64748B" class="bar-x" style="--d:240ms"/><text x="360" y="66" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="17" font-weight="700" fill="#FFFFFF">NLS</text>
+    <rect x="422" y="42" width="156" height="36" rx="8" fill="#8B5CF6" class="bar-x" style="--d:300ms"/><text x="500" y="66" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="18" font-weight="700" fill="#FFFFFF">Zn III</text>
+    <rect x="630" y="42" width="180" height="36" rx="8" fill="#A78BFA" class="bar-x" style="--d:360ms"/><text x="720" y="66" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="18" font-weight="700" fill="#06101E">BRCT</text>
+    <rect x="860" y="42" width="170" height="36" rx="8" fill="#38BDF8" class="bar-x" style="--d:420ms"/><text x="945" y="66" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="18" font-weight="700" fill="#06101E">WGR</text>
+    <rect x="1080" y="42" width="490" height="36" rx="8" fill="#34D399" class="bar-x" style="--d:480ms"/>
+    <rect x="1390" y="42" width="110" height="36" rx="6" fill="#FBBF24" class="bar-x" style="--d:560ms"/>
+    <text x="1235" y="66" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="18" font-weight="700" fill="#06101E">NAD⁺ Katalitik Bölge</text>
+    <text x="1445" y="66" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="17" font-weight="700" fill="#06101E">H · Y · E</text>
+    <text x="106" y="108" text-anchor="middle" font-size="16" fill="#9CB4CE">Kırık algılama</text>
+    <text x="720" y="108" text-anchor="middle" font-size="16" fill="#9CB4CE">PAR zinciri ekleme</text>
+    <text x="1445" y="108" text-anchor="middle" font-size="16" fill="#FBBF24">PARPi bağlanma cebi</text>
+  </svg>
+</div>
+
+<!-- Cascade & downstream targets -->
+<div class="row" style="gap:24px;margin-top:4px">
+  <div class="card c-cyan kr" style="--i:3;flex:1;gap:14px">
+    <span class="pill" style="--acc:#38BDF8;--acc-rgb:56,189,248">AKTİVASYON &amp; İNHİBİSYON</span>
+    <div class="bul"><span class="dot" style="background:#38BDF8"></span><p style="font-size:22px">PARP1 çinko parmakları (<span class="mono">ZnI–III</span>) ile DNA zincir kırığına bağlanır.</p></div>
+    <div class="bul"><span class="dot" style="background:#FBBF24"></span><p style="font-size:22px"><b>NAD⁺</b> tüketerek dallanmış <b>Poli(ADP-riboz) [PAR]</b> zincirleri sentezler (Nikotinamid açığa çıkar).</p></div>
+    <div class="bul"><span class="dot" style="background:#F87171"></span><p style="font-size:22px"><b>PARP inhibitörleri</b> katalitik cepte <span class="mono">NAD⁺</span> ile yarışarak PARilasyonu bloke eder.</p></div>
+    <div class="bul"><span class="dot" style="background:#34D399"></span><p style="font-size:22px">PARG / ARH3 enzimleri PAR zincirlerini yıkar → ADP-riboz → NUDIX → AMP → AMPK aktivasyonu.</p></div>
+  </div>
+
+  <div class="card c-mint kr" style="--i:4;flex:1.18;gap:12px">
+    <span class="pill" style="--acc:#34D399;--acc-rgb:52,211,153">PAR İLE ÇAĞRILAN HEDEF PROTEİNLER</span>
+    <div class="grid3" style="gap:14px;margin-top:6px">
+      <div style="background:rgba(56,189,248,0.12);border:1.5px solid rgba(56,189,248,0.35);border-radius:14px;padding:16px">
+        <p class="mono" style="font-size:20px;font-weight:700;color:#38BDF8">XRCC1</p>
+        <p style="font-size:18px;color:#CBD8E6;margin-top:6px">Ligaz III çağrılması &amp; BER/SSBR onarımı</p>
+      </div>
+      <div style="background:rgba(167,139,250,0.12);border:1.5px solid rgba(167,139,250,0.35);border-radius:14px;padding:16px">
+        <p class="mono" style="font-size:20px;font-weight:700;color:#A78BFA">Histon H1</p>
+        <p style="font-size:18px;color:#CBD8E6;margin-top:6px">Kromatin gevşemesi &amp; erişilebilirlik</p>
+      </div>
+      <div style="background:rgba(248,113,113,0.12);border:1.5px solid rgba(248,113,113,0.35);border-radius:14px;padding:16px">
+        <p class="mono" style="font-size:20px;font-weight:700;color:#F87171">DNA-PKcs / Ku</p>
+        <p style="font-size:18px;color:#CBD8E6;margin-top:6px">NHEJ yoluyla DSB onarımı</p>
+      </div>
+      <div style="background:rgba(52,211,153,0.12);border:1.5px solid rgba(52,211,153,0.35);border-radius:14px;padding:16px">
+        <p class="mono" style="font-size:20px;font-weight:700;color:#34D399">ATM</p>
+        <p style="font-size:18px;color:#CBD8E6;margin-top:6px">HR onarımı &amp; kontrol noktası aktivasyonu</p>
+      </div>
+      <div style="background:rgba(251,191,36,0.12);border:1.5px solid rgba(251,191,36,0.35);border-radius:14px;padding:16px">
+        <p class="mono" style="font-size:20px;font-weight:700;color:#FBBF24">MRE11</p>
+        <p style="font-size:18px;color:#CBD8E6;margin-top:6px">Çöken replikasyon çatalının yeniden başlatılması</p>
+      </div>
+      <div style="background:rgba(148,163,184,0.12);border:1.5px solid rgba(148,163,184,0.35);border-radius:14px;padding:16px">
+        <p class="mono" style="font-size:20px;font-weight:700;color:#E2E8F0">Topoizomeraz I</p>
+        <p style="font-size:18px;color:#CBD8E6;margin-top:6px">Genomik bütünlüğün korunması</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="foot"><p class="src">Kaynak: Rouleau M et al., Nature Reviews Cancer · PARP1 domain mimarisi ve poli(ADP-ribozil)asyon ağı</p><p class="pg"></p></div>
+<aside>PARP1 üç ana bölgeden oluşur: kırığı tanıyan çinko parmaklı DNA bağlanma domaini, PAR zincirlerini taşıyan otomodifikasyon domaini ve NAD+ kullanan katalitik domain. Oluşan PAR ağı XRCC1, Histon H1, ATM, MRE11 ve DNA-PKcs gibi kritik onarım proteinlerini hasar bölgesine çağırır.</aside>
+</section>
+<section id="parp1-roller" class="t-cyan" data-transition="flip">
+<div class="head">
+  <p class="eyebrow kw" style="--i:0">ÇOK YÖNLÜ KORUMA AĞI</p>
+  <h2 class="kr" style="--i:1">PARP1: Yalnızca SSBR Değil, Çoklu Onarım Kavşağı</h2>
+  <p class="sub kr" style="--i:2">PARP1; SSBR, replikasyon çatalı korunması, alt-NHEJ, BER ve NER yolaklarının kesişim noktasındadır.</p>
+</div>
+<div class="card c-cyan kr" style="--i:3;padding:28px 34px;flex:1">
+  <svg width="100%" height="550" viewBox="0 0 1620 550">
+    <!-- Row 1: Single-strand break -->
+    <g>
+      <rect x="20" y="24" width="270" height="126" rx="18" fill="#102542" stroke="#F87171" stroke-width="2.5"/>
+      <text x="155" y="64" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="18" font-weight="700" fill="#F87171">TEK ZİNCİR KIRIĞI (SSB)</text>
+      <ellipse cx="155" cy="108" rx="68" ry="22" fill="rgba(251,191,36,0.22)" stroke="#FBBF24" stroke-width="2.5" class="svg-pulse"/>
+      <text x="155" y="114" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="17" font-weight="700" fill="#FBBF24">PARP1</text>
+      <!-- Top dashed SSBR direct -->
+      <path d="M292 60 L1320 60" stroke="#34D399" stroke-width="4" stroke-dasharray="12 10" class="svg-flow"/>
+      <rect x="700" y="34" width="240" height="36" rx="18" fill="#0B192E" stroke="#34D399" stroke-width="2"/>
+      <text x="820" y="58" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="18" font-weight="700" fill="#34D399">SSBR (PARP1 bağımlı)</text>
+      <!-- Replication collision -->
+      <path d="M292 114 L500 114" stroke="#F87171" stroke-width="4"/>
+      <text x="396" y="102" text-anchor="middle" font-size="18" font-weight="600" fill="#FCA5A5">Replikasyon</text>
+      <rect x="506" y="80" width="320" height="72" rx="14" fill="#2A1220" stroke="#F87171" stroke-width="2.5"/>
+      <text x="666" y="112" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="21" font-weight="700" fill="#FFFFFF">Tek Uçlu Çift Zincir Kırığı</text>
+      <text x="666" y="138" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="16" fill="#FCA5A5">PARP inhibe → DSB dönüşümü</text>
+      <path d="M830 116 L1320 116" stroke="#A78BFA" stroke-width="4"/>
+      <rect x="980" y="96" width="200" height="36" rx="18" fill="#0B192E" stroke="#A78BFA" stroke-width="2"/>
+      <text x="1080" y="120" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="18" font-weight="700" fill="#A78BFA">HRR Kurtarır</text>
+    </g>
+
+    <!-- Row 2: DNA base lesion -->
+    <g>
+      <rect x="20" y="216" width="270" height="126" rx="18" fill="#102542" stroke="#38BDF8" stroke-width="2.5"/>
+      <text x="155" y="266" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="18" font-weight="700" fill="#38BDF8">DNA BAZ LEZYONU</text>
+      <text x="155" y="302" text-anchor="middle" font-size="18" fill="#B8CCE0">Oksidasyon / Alkilasyon</text>
+      <!-- Upward arrow Incomplete BER -->
+      <path d="M155 214 L155 154" stroke="#F87171" stroke-width="3.5" stroke-dasharray="6 6"/>
+      <text x="170" y="190" font-size="16" font-weight="600" fill="#FCA5A5">Eksik BER → SSB</text>
+      <!-- To stalled fork -->
+      <path d="M292 260 L500 260" stroke="#FBBF24" stroke-width="4"/>
+      <text x="396" y="248" text-anchor="middle" font-size="18" font-weight="600" fill="#FDE68A">Replikasyon</text>
+      <rect x="506" y="216" width="320" height="86" rx="14" fill="#162744" stroke="#FBBF24" stroke-width="2.5"/>
+      <text x="666" y="252" text-anchor="middle" font-size="22" font-weight="700" fill="#FFFFFF">Duraklayan Çatal</text>
+      <text x="666" y="282" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="16" fill="#FBBF24">PARP1 Çatal Koruması</text>
+      <!-- Restart vs Collapse -->
+      <path d="M830 242 L1320 242" stroke="#34D399" stroke-width="4" stroke-dasharray="10 8" class="svg-flow"/>
+      <text x="1080" y="232" text-anchor="middle" font-size="18" font-weight="700" fill="#34D399">Replikasyonun Yeniden Başlatılması</text>
+      <path d="M830 282 L960 282" stroke="#F87171" stroke-width="3.5"/>
+      <rect x="964" y="260" width="170" height="44" rx="12" fill="#2A1220" stroke="#F87171" stroke-width="2"/>
+      <text x="1049" y="288" text-anchor="middle" font-size="18" font-weight="700" fill="#FCA5A5">Çatal Çökmesi</text>
+      <path d="M1136 282 L1320 282" stroke="#A78BFA" stroke-width="3.5"/>
+      <text x="1228" y="272" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="17" font-weight="700" fill="#A78BFA">HRR</text>
+      <!-- Direct BER bottom -->
+      <path d="M292 330 L1320 330" stroke="#38BDF8" stroke-width="4"/>
+      <rect x="740" y="312" width="160" height="34" rx="17" fill="#0B192E" stroke="#38BDF8" stroke-width="2"/>
+      <text x="820" y="335" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="17" font-weight="700" fill="#38BDF8">BER</text>
+    </g>
+
+    <!-- Row 3: Double-strand break -->
+    <g>
+      <rect x="20" y="400" width="270" height="122" rx="18" fill="#102542" stroke="#A78BFA" stroke-width="2.5"/>
+      <text x="155" y="446" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="18" font-weight="700" fill="#A78BFA">ÇİFT ZİNCİR KIRIĞI (DSB)</text>
+      <text x="155" y="486" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="17" fill="#FBBF24">PARP1 + Ku/ATM</text>
+      <path d="M292 436 L1320 436" stroke="#FBBF24" stroke-width="4" stroke-dasharray="16 8 4 8" class="svg-flow"/>
+      <text x="820" y="424" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="18" font-weight="700" fill="#FBBF24">alt-NHEJ (B-NHEJ)</text>
+      <path d="M292 486 L1320 486" stroke="#A78BFA" stroke-width="4"/>
+      <text x="820" y="474" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="18" font-weight="700" fill="#C4B5FD">Replikasyon / HRR</text>
+    </g>
+
+    <!-- Intact DNA output boxes -->
+    <g>
+      <rect x="1330" y="32" width="265" height="114" rx="20" fill="rgba(52,211,153,0.14)" stroke="#34D399" stroke-width="3"/>
+      <text x="1462" y="84" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-size="28" font-weight="700" fill="#34D399">Sağlam DNA</text>
+      <text x="1462" y="116" text-anchor="middle" font-size="18" fill="#B8CCE0">Hücre Sağkalımı</text>
+
+      <rect x="1330" y="218" width="265" height="122" rx="20" fill="rgba(52,211,153,0.14)" stroke="#34D399" stroke-width="3"/>
+      <text x="1462" y="274" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-size="28" font-weight="700" fill="#34D399">Sağlam DNA</text>
+      <text x="1462" y="306" text-anchor="middle" font-size="18" fill="#B8CCE0">Genomik Bütünlük</text>
+
+      <rect x="1330" y="402" width="265" height="118" rx="20" fill="rgba(52,211,153,0.14)" stroke="#34D399" stroke-width="3"/>
+      <text x="1462" y="456" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-size="28" font-weight="700" fill="#34D399">Sağlam DNA</text>
+      <text x="1462" y="488" text-anchor="middle" font-size="18" fill="#B8CCE0">Onarım Tamamlandı</text>
+    </g>
+  </svg>
+</div>
+<div class="foot"><p class="src">Kaynak: Ström CE, Helleday T. Biomolecules 2012;2:635–649</p><p class="pg"></p></div>
+<aside>PARP1 sadece tek zincir kırık onarımında değil, duraklayan replikasyon çatalının korunması ve yeniden başlatılmasında, alternatif uç birleştirmede, BER ve NER yolaklarında doğrudan rol oynar. Bu nedenle PARP1 inhibisyonu çoklu bir antikanser etki yaratabilir.</aside>
+</section>
+<section id="parp-trapping" class="t-coral" data-transition="wipe">
+<div class="head">
+  <p class="eyebrow kw" style="--i:0">KRİTİK MEKANİZMA · ENZİM İNHİBİSYONUNDAN ÖTESİ</p>
+  <h2 class="kr" style="--i:1">PARP1 Trapping: Toksisite İçin Neden Zorunlu?</h2>
+  <p class="sub kr" style="--i:2">PARP inhibitörleri yalnızca katalitik aktiviteyi durdurmaz; PARP1 kompleksini kırık DNA üzerine <span class="hl-coral"><b>kilitler (trapping)</b></span> ve replikasyon çatalı için ölümcül bir bariyer oluşturur.</p>
+</div>
+<div class="row" style="gap:28px;margin-top:4px;flex:1">
+  <!-- Authentic γ-H2AX microscopy -->
+  <div class="col" style="flex:1.25;gap:16px">
+    <div class="imgframe kr" style="--i:3;flex:1;padding:18px">
+      <img src="/sunumlar/_media/fecfcd887e393873.png" alt="Murai et al. 2012 γ-H2AX floresan mikroskopi: Wild-type vs PARP1-/- + Olaparib" style="height:400px;object-fit:contain">
+      <p class="imgcap"><b>γ-H2AX odakları (DSB göstergesi):</b> Wild-type hücrede Olaparib ortalama <b>6,3 odak/hücre</b> oluştururken, <span class="mono">PARP1⁻/⁻</span> hücrede yalnızca <b>0,8 odak/hücre</b> görülür.</p>
+    </div>
+  </div>
+  <!-- Animated viability curve SVG -->
+  <div class="card c-coral kr" style="--i:4;flex:0.95;padding:26px 30px;gap:14px">
+    <span class="pill" style="--acc:#F87171;--acc-rgb:248,113,113">DOZ–CANLILIK EĞRİSİ (OLAPARİB)</span>
+    <svg width="100%" height="340" viewBox="0 0 620 340">
+      <rect x="64" y="24" width="520" height="248" rx="10" fill="#081424"/>
+      <!-- Grid lines (log scale: 100%, 10%, 1%) -->
+      <line x1="64" y1="48" x2="584" y2="48" stroke="rgba(255,255,255,0.12)" stroke-dasharray="5 5"/>
+      <line x1="64" y1="150" x2="584" y2="150" stroke="rgba(255,255,255,0.12)" stroke-dasharray="5 5"/>
+      <line x1="64" y1="252" x2="584" y2="252" stroke="rgba(255,255,255,0.2)"/>
+      <g font-family="JetBrains Mono,monospace" font-size="16" fill="#9CB4CE" text-anchor="end">
+        <text x="54" y="54">100%</text><text x="54" y="156">10%</text><text x="54" y="258">1%</text>
+      </g>
+      <g font-family="JetBrains Mono,monospace" font-size="16" fill="#9CB4CE" text-anchor="middle">
+        <text x="80" y="294">0</text><text x="200" y="294">5</text><text x="320" y="294">10</text><text x="440" y="294">15</text><text x="560" y="294">20 µmol/L</text>
+      </g>
+      <!-- PARP1-/- curve (resistant!) -->
+      <path d="M80 48 L140 50 L200 50 L320 56 L560 72" fill="none" stroke="#34D399" stroke-width="5" stroke-dasharray="14 8" class="svg-draw" style="--L:600;--d:200ms"/>
+      <text x="560" y="102" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="18" font-weight="700" fill="#34D399">PARP1⁻/⁻ (Dirençli!)</text>
+      <!-- Wild-type curve -->
+      <path d="M80 48 L120 76 L200 108 L320 162 L560 228" fill="none" stroke="#38BDF8" stroke-width="5" class="svg-draw" style="--L:650;--d:450ms"/>
+      <text x="556" y="182" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="18" font-weight="700" fill="#38BDF8">Wild-type</text>
+      <!-- BRCA2tr/- curve (hypersensitive) -->
+      <path d="M80 48 L112 168 L142 214" fill="none" stroke="#F87171" stroke-width="5.5" stroke-dasharray="6 5" class="svg-draw" style="--L:300;--d:700ms"/>
+      <text x="158" y="218" font-family="JetBrains Mono,monospace" font-size="18" font-weight="700" fill="#F87171">BRCA2tr/- (Aşırı duyarlı)</text>
+    </svg>
+    <p style="font-size:21px;color:#DCE7F3"><b>Çarpıcı Paradoks:</b> PARP1 proteininin tamamen yokluğu (<span class="mono">PARP1⁻/⁻</span>) Olaparib toksisitesini ortadan kaldırır — yani ilaç, PARP1'i <i>tuzağa düşürerek</i> öldürür.</p>
+  </div>
+</div>
+<div class="foot"><p class="src">Kaynak: Murai J et al. Cancer Res 2012;72(21):5588–5599 (AACR)</p><p class="pg"></p></div>
+<aside>Murai ve arkadaşlarının bu klasik çalışması çok önemli bir paradoksu gösterir: PARP1 geni silinmiş hücreler Olaparib'e dirençlidir. Yani PARP inhibitörleri sadece enzimi susturmakla kalmaz, PARP1 proteinini DNA kırığına kilitleyerek replikasyon çatalını parçalayan toksik bir kompleks oluşturur.</aside>
+</section>
+<section id="parp-ailesi-nad" class="paper t-amber" data-transition="push">
+<div class="head">
+  <p class="eyebrow kw" style="--i:0">AİLE ÇEŞİTLİLİĞİ &amp; METABOLİK KARAR EKSENİ</p>
+  <h2 class="kr" style="--i:1">PARP Ailesi ve <span class="hl">NAD⁺ / ATP</span> Hücre Kaderi</h2>
+</div>
+<div class="row" style="gap:28px;margin-top:6px;flex:1">
+  <!-- PARP Family summary -->
+  <div class="card kr" style="--i:2;flex:0.88;padding:26px 30px;gap:14px">
+    <span class="pill">PARP SÜPER AİLESİ (17 ÜYE)</span>
+    <h3 style="color:#0C1B2E">DNA-Bağımlı ve Diğer Üyeler</h3>
+    <div class="col" style="gap:12px;margin-top:4px">
+      <div style="background:#EFF6FF;border-left:5px solid #0284C7;border-radius:12px;padding:14px 18px">
+        <p class="mono" style="font-size:18px;font-weight:700;color:#0369A1">DNA-Bağımlı: PARP-1, PARP-2, PARP-3</p>
+        <p style="font-size:19px;color:#334155;margin-top:4px">DNA hasar yanıtının ana yürütücüleri; hücresel PAR aktivitesinin <b>~%90'ı PARP-1</b> kaynaklıdır.</p>
+      </div>
+      <div style="background:#FFFBEB;border-left:5px solid #D97706;border-radius:12px;padding:14px 18px">
+        <p class="mono" style="font-size:18px;font-weight:700;color:#B45309">Tankirazlar: PARP-5a, PARP-5b</p>
+        <p style="font-size:19px;color:#334155;margin-top:4px">ANK tekrarları · Telomer uzunluğu ve Wnt/β-katenin sinyali</p>
+      </div>
+      <div style="background:#F5F3FF;border-left:5px solid #7C3AED;border-radius:12px;padding:14px 18px">
+        <p class="mono" style="font-size:18px;font-weight:700;color:#6D28D9">vPARP, CCCH-PARP &amp; MacroPARP</p>
+        <p style="font-size:19px;color:#334155;margin-top:4px">PARP-4, PARP-7/12/13, PARP-9/14/15 — RNA metabolizması, immün yanıt, transkripsiyon</p>
+      </div>
+      <div style="background:#ECFDF5;border-left:5px solid #059669;border-radius:12px;padding:14px 18px">
+        <p class="mono" style="font-size:18px;font-weight:700;color:#047857">PARG (Poli-ADP-riboz glikohidrolaz)</p>
+        <p style="font-size:19px;color:#334155;margin-top:4px">PAR zincirlerini hızla parçalayarak sinyali sonlandırır ve döngüyü dengeler</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAD+/ATP Fate Gradient SVG -->
+  <div class="card kr" style="--i:3;flex:1.18;padding:26px 32px;background:#091526;color:#EEF4FA;border-color:#1E3554">
+    <span class="pill" style="--acc:#FBBF24;--acc-rgb:251,191,36">DNA HASARI / NAD⁺ DENGESİ</span>
+    <h3 style="color:#FFFFFF">Hücresel Enerji Düzeyi Yanıtı Nasıl Belirler?</h3>
+    <svg width="100%" height="440" viewBox="0 0 880 440">
+      <defs>
+        <linearGradient id="nadGrad_s61" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#34D399"/>
+          <stop offset="50%" stop-color="#FBBF24"/>
+          <stop offset="100%" stop-color="#F87171"/>
+        </linearGradient>
+      </defs>
+      <!-- Left: PARP1 activation -->
+      <rect x="14" y="150" width="210" height="140" rx="18" fill="#10223A" stroke="#38BDF8" stroke-width="2"/>
+      <text x="119" y="196" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="19" font-weight="700" fill="#38BDF8">DNA Hasarı</text>
+      <text x="119" y="228" text-anchor="middle" font-size="18" fill="#CBD8E6">PARP1 Aktivasyonu</text>
+      <text x="119" y="258" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="17" fill="#FBBF24">NAD⁺ tüketimi ↑</text>
+      <path d="M226 220 L316 220" stroke="#FBBF24" stroke-width="4" stroke-dasharray="8 6" class="svg-flow"/>
+
+      <!-- Center: NAD+/ATP Tapered Bar -->
+      <text x="366" y="34" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="20" font-weight="700" fill="#34D399">Yüksek NAD⁺ / ATP</text>
+      <polygon points="326,52 406,52 374,398 358,398" fill="url(#nadGrad_s61)" opacity="0.92"/>
+      <text x="366" y="426" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="18" font-weight="700" fill="#F87171">NAD⁺ / ATP Tükenmesi</text>
+
+      <!-- Branch 1: Survival -->
+      <path d="M406 86 L496 86" stroke="#34D399" stroke-width="4"/>
+      <rect x="504" y="44" width="356" height="90" rx="16" fill="rgba(52,211,153,0.14)" stroke="#34D399" stroke-width="2.5"/>
+      <text x="530" y="80" font-family="Bricolage Grotesque,sans-serif" font-size="28" font-weight="700" fill="#34D399">SAĞKALIM</text>
+      <text x="530" y="112" font-size="19" fill="#DCE7F3">Hafif hasar → DNA onarım proteinleri → Onarım</text>
+
+      <!-- Branch 2: Apoptosis -->
+      <path d="M394 220 L496 220" stroke="#FBBF24" stroke-width="4"/>
+      <rect x="504" y="172" width="356" height="98" rx="16" fill="rgba(251,191,36,0.14)" stroke="#FBBF24" stroke-width="2.5"/>
+      <text x="530" y="210" font-family="Bricolage Grotesque,sans-serif" font-size="28" font-weight="700" fill="#FBBF24">APOPTOZ</text>
+      <text x="530" y="242" font-size="19" fill="#DCE7F3">Kaspaz-3 ile PARP1 kesimi → Kontrollü ölüm</text>
+
+      <!-- Branch 3: Necrosis -->
+      <path d="M380 356 L496 356" stroke="#F87171" stroke-width="4"/>
+      <rect x="504" y="308" width="356" height="94" rx="16" fill="rgba(248,113,113,0.14)" stroke="#F87171" stroke-width="2.5"/>
+      <text x="530" y="346" font-family="Bricolage Grotesque,sans-serif" font-size="28" font-weight="700" fill="#F87171">NEKROZ</text>
+      <text x="530" y="378" font-size="19" fill="#DCE7F3">Aşırı PARP aktivasyonu → Enerji çöküşü (Parthanatos)</text>
+    </svg>
+  </div>
+</div>
+<div class="foot"><p class="src">Kaynak: Schreiber V et al., Nature Reviews Molecular Cell Biology · PARP ailesi ve NAD⁺/ATP ekseni</p><p class="pg"></p></div>
+<aside>PARP ailesi 17 üyeden oluşur; bu nedenle inhibitörlerin diğer aile üyeleri veya protein sentezi yolakları üzerindeki etkileri dikkatle izlenmelidir. Sağda ise DNA hasarının şiddetine ve NAD+/ATP düzeyine göre hücrenin sağkalım, apoptoz veya nekroz arasında nasıl karar verdiğini görüyoruz.</aside>
+</section>
+<section id="parp-ssbr" class="t-cyan" data-transition="rise">
+<div class="head">
+  <p class="eyebrow kw" style="--i:0">TEK ZİNCİR KIRIK ONARIMI (SSBR)</p>
+  <h2 class="kr" style="--i:1">PARP-1, SSBR İçin Kritik Öneme Sahiptir</h2>
+</div>
+<div class="card c-cyan kr" style="--i:2;padding:28px 36px;flex:1">
+  <svg width="100%" height="580" viewBox="0 0 1600 580">
+    <!-- Top detection stage -->
+    <rect x="440" y="14" width="720" height="122" rx="20" fill="#102542" stroke="#38BDF8" stroke-width="2.5"/>
+    <text x="800" y="52" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="21" font-weight="700" fill="#F87171">01 · DNA TEK ZİNCİR KIRIĞI ALGILAMA</text>
+    <line x1="500" y1="88" x2="778" y2="88" stroke="#38BDF8" stroke-width="5"/>
+    <line x1="822" y1="88" x2="1100" y2="88" stroke="#38BDF8" stroke-width="5"/>
+    <line x1="500" y1="112" x2="1100" y2="112" stroke="#47668C" stroke-width="5"/>
+    <ellipse cx="800" cy="84" rx="54" ry="20" fill="#FBBF24" class="svg-pulse"/>
+    <text x="800" y="90" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="16" font-weight="700" fill="#06101E">PARP1</text>
+
+    <!-- Branching arrows -->
+    <path d="M680 138 L420 206" stroke="#34D399" stroke-width="4" stroke-dasharray="8 8" class="svg-flow"/>
+    <path d="M920 138 L1180 206" stroke="#A78BFA" stroke-width="4" stroke-dasharray="8 8" class="svg-flow"/>
+
+    <!-- LEFT: Short-patch -->
+    <rect x="40" y="212" width="720" height="346" rx="22" fill="#0D223B" stroke="#34D399" stroke-width="3"/>
+    <rect x="70" y="236" width="290" height="40" rx="20" fill="#34D399"/>
+    <text x="215" y="263" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="20" font-weight="700" fill="#06101E">KISA YAMA (SHORT-PATCH)</text>
+    <text x="382" y="263" font-family="JetBrains Mono,monospace" font-size="19" fill="#86EFAC">1 nükleotid değişimi</text>
+    <!-- Enzyme pills -->
+    <g font-family="JetBrains Mono,monospace" font-size="19" font-weight="700" text-anchor="middle">
+      <rect x="74" y="302" width="146" height="48" rx="12" fill="rgba(52,211,153,0.18)" stroke="#34D399" stroke-width="2"/><text x="147" y="332" fill="#FFFFFF">XRCC1</text>
+      <rect x="240" y="302" width="146" height="48" rx="12" fill="rgba(56,189,248,0.18)" stroke="#38BDF8" stroke-width="2"/><text x="313" y="332" fill="#FFFFFF">PNKP / APTX</text>
+      <rect x="406" y="302" width="146" height="48" rx="12" fill="rgba(251,191,36,0.18)" stroke="#FBBF24" stroke-width="2"/><text x="479" y="332" fill="#FFFFFF">Pol β</text>
+      <rect x="572" y="302" width="154" height="48" rx="12" fill="rgba(52,211,153,0.28)" stroke="#34D399" stroke-width="2"/><text x="649" y="332" fill="#FFFFFF">Ligaz 3</text>
+    </g>
+    <text x="74" y="394" font-family="Instrument Sans,sans-serif" font-size="23" fill="#DCE7F3">1. PARP1 kırığı tanır ve iskele protein <b>XRCC1</b>'i bölgeye çeker.</text>
+    <text x="74" y="434" font-family="Instrument Sans,sans-serif" font-size="23" fill="#DCE7F3">2. <b>PNKP / APTX</b> kırık uçları işler; <b>Pol β</b> tek nükleotidi yerleştirir.</text>
+    <text x="74" y="474" font-family="Instrument Sans,sans-serif" font-size="23" fill="#DCE7F3">3. <b>XRCC1–Ligaz 3</b> kompleksi fosfodiester bağını mühürler.</text>
+    <!-- Mini repaired bar -->
+    <line x1="74" y1="522" x2="726" y2="522" stroke="#34D399" stroke-width="6"/>
+    <rect x="384" y="512" width="32" height="20" rx="6" fill="#FBBF24"/>
+
+    <!-- RIGHT: Long-patch -->
+    <rect x="840" y="212" width="720" height="346" rx="22" fill="#0D223B" stroke="#A78BFA" stroke-width="3"/>
+    <rect x="870" y="236" width="290" height="40" rx="20" fill="#A78BFA"/>
+    <text x="1015" y="263" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="20" font-weight="700" fill="#06101E">UZUN YAMA (LONG-PATCH)</text>
+    <text x="1182" y="263" font-family="JetBrains Mono,monospace" font-size="19" fill="#DDD6FE">2–12 nükleotid değişimi</text>
+    <g font-family="JetBrains Mono,monospace" font-size="19" font-weight="700" text-anchor="middle">
+      <rect x="874" y="302" width="140" height="48" rx="12" fill="rgba(167,139,250,0.18)" stroke="#A78BFA" stroke-width="2"/><text x="944" y="332" fill="#FFFFFF">PCNA</text>
+      <rect x="1032" y="302" width="166" height="48" rx="12" fill="rgba(56,189,248,0.18)" stroke="#38BDF8" stroke-width="2"/><text x="1115" y="332" fill="#FFFFFF">Pol δ/ε · Pol β</text>
+      <rect x="1216" y="302" width="144" height="48" rx="12" fill="rgba(248,113,113,0.18)" stroke="#F87171" stroke-width="2"/><text x="1288" y="332" fill="#FFFFFF">FEN1</text>
+      <rect x="1378" y="302" width="148" height="48" rx="12" fill="rgba(52,211,153,0.22)" stroke="#34D399" stroke-width="2"/><text x="1452" y="332" fill="#FFFFFF">Ligaz 1</text>
+    </g>
+    <text x="874" y="394" font-family="Instrument Sans,sans-serif" font-size="23" fill="#DCE7F3">1. Dirençli 5' uçlarda <b>PCNA</b> halkası ve <b>Pol δ/ε (Pol β)</b> devreye girer.</text>
+    <text x="874" y="434" font-family="Instrument Sans,sans-serif" font-size="23" fill="#DCE7F3">2. Sentez sırasında sarkan tek zincir (flap) <b>FEN1</b> ile kesilir.</text>
+    <text x="874" y="474" font-family="Instrument Sans,sans-serif" font-size="23" fill="#DCE7F3">3. <b>DNA Ligaz 1</b> uzun yamayı kapatarak zinciri onarır.</text>
+    <line x1="874" y1="522" x2="1526" y2="522" stroke="#A78BFA" stroke-width="6"/>
+    <rect x="1120" y="512" width="160" height="20" rx="6" fill="#38BDF8"/>
+  </svg>
+</div>
+<div class="foot"><p class="src">PARP1 aracılı tek zincir kırık onarımı: Short-patch (XRCC1/Pol β/Lig3) vs. Long-patch (PCNA/Pol δ-ε/FEN1/Lig1)</p><p class="pg"></p></div>
+<aside>PARP1 tek zincir kırığını algıladıktan sonra onarım iki koldan ilerler: tek nükleotidlik kısa yama yolunda XRCC1, PNKP, APTX, Pol beta ve Ligaz 3; daha uzun onarım gerektiğinde ise PCNA, Pol delta/epsilon, FEN1 ve Ligaz 1 görev alır.</aside>
+</section>
+<section id="brca-deney" class="alt t-violet" data-transition="zoom">
+<div class="head">
+  <p class="eyebrow kw" style="--i:0">DÖNÜM NOKTASI DENEYİ · NATURE 2005</p>
+  <h2 class="kr" style="--i:1">BRCA2 Eksik Hücreler PARP İnhibitörleriyle Öldürülür</h2>
+</div>
+<div class="row" style="gap:28px;margin-top:6px;flex:1">
+  <!-- Authentic fluorescence image -->
+  <div class="imgframe darkbox kr" style="--i:2;flex:1.05;padding:18px">
+    <div class="row" style="justify-content:space-around;padding:0 16px">
+      <span class="mono" style="font-size:20px;font-weight:700;color:#34D399">V-C8+B2 (BRCA2 sağlam)</span>
+      <span class="mono" style="font-size:20px;font-weight:700;color:#F87171">V-C8 (BRCA2 defektif)</span>
+    </div>
+    <img src="/sunumlar/_media/061e6cbef041a9fe.jpg" alt="Farmer et al. 2005 γ-H2AX + DNA immünofloresan" style="height:410px;object-fit:contain">
+    <p class="imgcap">PARP inhibitörü (NU1025) her iki grupta da çift zincir kırığı (<span class="mono" style="color:#34D399">γ-H2AX</span>) oluşturur — ancak onarım yalnızca BRCA2 sağlam hücrede gerçekleşebilir.</p>
+  </div>
+  <!-- Quantitative bar charts (γ-H2AX & RAD51) -->
+  <div class="col" style="flex:1;gap:20px">
+    <div class="card c-amber kr" style="--i:3;flex:1;padding:22px 26px;gap:8px">
+      <div class="row" style="justify-content:space-between;align-items:center">
+        <p class="mono" style="font-size:18px;font-weight:700;color:#FBBF24">&gt;5 γ-H2AX ODAKLI HÜCRE (%)</p>
+        <span style="font-size:17px;color:#9CB4CE"><b style="color:#FBBF24">■</b> V-C8 (BRCA2⁻) &nbsp; <b style="color:#38BDF8">■</b> V-C8+B2</span>
+      </div>
+      <svg width="100%" height="185" viewBox="0 0 640 185">
+        <line x1="48" y1="148" x2="620" y2="148" stroke="#334E70" stroke-width="2"/>
+        <!-- Control: 13.5 vs 9.1 -->
+        <rect x="96" y="94" width="54" height="54" rx="6" fill="#FBBF24" class="bar-y" style="--d:150ms"/>
+        <rect x="156" y="112" width="54" height="36" rx="6" fill="#38BDF8" class="bar-y" style="--d:220ms"/>
+        <text x="153" y="172" text-anchor="middle" font-size="18" fill="#CBD8E6">Kontrol</text>
+        <!-- NU1025 0.01 mM: 18.2 vs 20.8 -->
+        <rect x="280" y="75" width="54" height="73" rx="6" fill="#FBBF24" class="bar-y" style="--d:300ms"/>
+        <rect x="340" y="65" width="54" height="83" rx="6" fill="#38BDF8" class="bar-y" style="--d:370ms"/>
+        <text x="337" y="172" text-anchor="middle" font-size="18" fill="#CBD8E6">NU1025 0,01 mM</text>
+        <!-- NU1025 0.1 mM: 20.6 vs 26.8 -->
+        <rect x="466" y="66" width="54" height="82" rx="6" fill="#FBBF24" class="bar-y" style="--d:450ms"/>
+        <rect x="526" y="41" width="54" height="107" rx="6" fill="#38BDF8" class="bar-y" style="--d:520ms"/>
+        <text x="523" y="172" text-anchor="middle" font-size="18" fill="#CBD8E6">NU1025 0,1 mM</text>
+        <text x="40" y="54" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="15" fill="#9CB4CE">30%</text>
+        <text x="40" y="152" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="15" fill="#9CB4CE">0%</text>
+      </svg>
+    </div>
+
+    <div class="card c-violet kr" style="--i:4;flex:1;padding:22px 26px;gap:8px">
+      <div class="row" style="justify-content:space-between;align-items:center">
+        <p class="mono" style="font-size:18px;font-weight:700;color:#A78BFA">&gt;10 RAD51 ODAKLI HÜCRE (%) — HR YANITI</p>
+        <span style="font-size:17px;color:#F87171;font-weight:700">BRCA2⁻ hücrede RAD51 ≈ 0!</span>
+      </div>
+      <svg width="100%" height="185" viewBox="0 0 640 185">
+        <line x1="48" y1="148" x2="620" y2="148" stroke="#334E70" stroke-width="2"/>
+        <!-- Control: 0.1 vs 2.1 -->
+        <rect x="96" y="144" width="54" height="4" rx="2" fill="#F87171" class="bar-y" style="--d:250ms"/>
+        <rect x="156" y="114" width="54" height="34" rx="6" fill="#34D399" class="bar-y" style="--d:320ms"/>
+        <text x="153" y="172" text-anchor="middle" font-size="18" fill="#CBD8E6">Kontrol</text>
+        <!-- NU1025 0.01 mM: 0 vs 4.2 -->
+        <rect x="280" y="145" width="54" height="3" rx="2" fill="#F87171" class="bar-y" style="--d:400ms"/>
+        <rect x="340" y="80" width="54" height="68" rx="6" fill="#34D399" class="bar-y" style="--d:470ms"/>
+        <text x="337" y="172" text-anchor="middle" font-size="18" fill="#CBD8E6">NU1025 0,01 mM</text>
+        <!-- NU1025 0.1 mM: 0.1 vs 7.5 -->
+        <rect x="466" y="144" width="54" height="4" rx="2" fill="#F87171" class="bar-y" style="--d:550ms"/>
+        <rect x="526" y="28" width="54" height="120" rx="6" fill="#34D399" class="bar-y" style="--d:620ms"/>
+        <text x="553" y="22" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="16" font-weight="700" fill="#34D399">7,5%</text>
+        <text x="523" y="172" text-anchor="middle" font-size="18" fill="#CBD8E6">NU1025 0,1 mM</text>
+        <text x="40" y="34" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="15" fill="#9CB4CE">8%</text>
+        <text x="40" y="152" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="15" fill="#9CB4CE">0%</text>
+      </svg>
+    </div>
+  </div>
+</div>
+<div class="foot"><p class="src">Kaynak: Farmer H et al. Nature 2005;434(7035):917–920</p><p class="pg"></p></div>
+<aside>2005'te Nature'da yayımlanan bu öncü çalışmada PARP inhibitörü NU1025 her iki hücrede de DNA kırıkları oluşturur. Ancak BRCA2 sağlam hücreler RAD51 odaklarını toplayıp kırıkları onarabilirken, BRCA2 eksik hücrelerde RAD51 yanıtı sıfıra yakındır ve hücre ölür.</aside>
+</section>
+<section id="sentetik-letalite" class="t-mint" data-transition="flip">
+<div class="head">
+  <p class="eyebrow kw" style="--i:0">SEÇİCİ ANTİKANSER STRATEJİ</p>
+  <h2 class="kr" style="--i:1">Sentetik Letalite <span class="hl">(Synthetic Lethality)</span></h2>
+  <p class="sub kr" style="--i:2">İki onarım yolağından tek birinin kaybı hücreyi öldürmez; ikisinin <b>aynı anda</b> kaybı ise kanser hücresinde seçici ölüme yol açar.</p>
+</div>
+<div class="grid2" style="gap:32px;margin-top:10px;flex:1">
+  <!-- Normal Cell -->
+  <div class="card c-mint kr" style="--i:3;padding:34px 38px;gap:20px;background:linear-gradient(155deg,rgba(52,211,153,0.12),rgba(11,25,46,0.92))">
+    <div class="row" style="justify-content:space-between;align-items:center">
+      <span class="pill solid" style="--acc:#34D399;--acc-rgb:52,211,153">NORMAL HÜCRE</span>
+      <span class="mono" style="font-size:24px;font-weight:700;color:#86EFAC">BRCA2⁺/⁻</span>
+    </div>
+    <svg width="100%" height="320" viewBox="0 0 700 320">
+      <!-- Two pathways -->
+      <rect x="20" y="24" width="290" height="110" rx="18" fill="#1A1525" stroke="#F87171" stroke-width="2.5" stroke-dasharray="8 6"/>
+      <text x="165" y="66" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="20" font-weight="700" fill="#FCA5A5">SSB Onarımı (PARP)</text>
+      <rect x="86" y="84" width="158" height="32" rx="16" fill="#F87171"/>
+      <text x="165" y="106" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="16" font-weight="700" fill="#06101E">PARP İNHİBİTÖRÜ</text>
+
+      <rect x="390" y="24" width="290" height="110" rx="18" fill="rgba(52,211,153,0.18)" stroke="#34D399" stroke-width="3"/>
+      <text x="535" y="66" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="20" font-weight="700" fill="#34D399">Homolog Rekombinasyon</text>
+      <text x="535" y="104" text-anchor="middle" font-size="20" font-weight="700" fill="#FFFFFF">✓ AKTİF (Sağlam alel)</text>
+
+      <!-- Converging to Survival -->
+      <path d="M535 136 L535 186 L350 186 L350 220" fill="none" stroke="#34D399" stroke-width="5" class="svg-draw" style="--L:400;--d:350ms"/>
+      <rect x="130" y="224" width="440" height="78" rx="20" fill="#34D399" class="kp" style="--i:5"/>
+      <text x="350" y="274" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-size="34" font-weight="800" fill="#06101E">HÜCRE SAĞKALIMI</text>
+    </svg>
+    <p style="font-size:23px;color:#D4E7DF">PARP bloke edilse bile tek sağlam <span class="mono">BRCA</span> aleli homolog rekombinasyonu sürdürür → <b>düşük sistemik toksisite</b>.</p>
+  </div>
+
+  <!-- Cancer Cell -->
+  <div class="card c-coral kr" style="--i:4;padding:34px 38px;gap:20px;background:linear-gradient(155deg,rgba(248,113,113,0.14),rgba(11,25,46,0.94))">
+    <div class="row" style="justify-content:space-between;align-items:center">
+      <span class="pill solid" style="--acc:#F87171;--acc-rgb:248,113,113">KANSER HÜCRESİ</span>
+      <span class="mono" style="font-size:24px;font-weight:700;color:#FCA5A5">BRCA2⁻/⁻</span>
+    </div>
+    <svg width="100%" height="320" viewBox="0 0 700 320">
+      <rect x="20" y="24" width="290" height="110" rx="18" fill="#2A1220" stroke="#F87171" stroke-width="3"/>
+      <text x="165" y="66" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="20" font-weight="700" fill="#FCA5A5">SSB Onarımı (PARP)</text>
+      <rect x="86" y="84" width="158" height="32" rx="16" fill="#F87171"/>
+      <text x="165" y="106" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="16" font-weight="700" fill="#06101E">✕ BLOKE EDİLDİ</text>
+
+      <rect x="390" y="24" width="290" height="110" rx="18" fill="#2A1220" stroke="#F87171" stroke-width="3"/>
+      <text x="535" y="66" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="20" font-weight="700" fill="#FCA5A5">Homolog Rekombinasyon</text>
+      <rect x="456" y="84" width="158" height="32" rx="16" fill="#F87171"/>
+      <text x="535" y="106" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="16" font-weight="700" fill="#06101E">✕ DEFEKTİF</text>
+
+      <path d="M165 136 L165 186 L350 186 L350 220" fill="none" stroke="#F87171" stroke-width="5"/>
+      <path d="M535 136 L535 186 L350 186" fill="none" stroke="#F87171" stroke-width="5"/>
+      <rect x="130" y="224" width="440" height="78" rx="20" fill="#F87171" class="svg-pulse"/>
+      <text x="350" y="274" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-size="34" font-weight="800" fill="#06101E">SEÇİCİ HÜCRE ÖLÜMÜ</text>
+    </svg>
+    <p style="font-size:23px;color:#F3D8D8">Onarılmayan tek zincir kırıkları replikasyonda çift zincir kırıklarına dönüşür; HR çalışmadığı için <b>kanser hücresi çöker</b>.</p>
+  </div>
+</div>
+<div class="foot"><p class="src">Sentetik letalite: BRCA heterozigot sağlıklı dokuyu koruyarak homozigot defektif tümörü seçici olarak hedefleme</p><p class="pg"></p></div>
+<aside>İşte tüm yaklaşımın kalbi olan sentetik letalite: BRCA taşıyıcısı bir hastanın normal hücrelerinde bir sağlam alel bulunduğu için PARP inhibitörü verilse bile homolog rekombinasyon hücreyi kurtarır. Kanser hücresinde ise iki alel de kayıp olduğundan her iki yol birden kapanır ve seçici hücre ölümü gerçekleşir.</aside>
+</section>
+<section id="ara-mono" class="divider t-cyan" data-transition="wipe">
+<div class="bgi">
+  <svg width="1920" height="1080" viewBox="0 0 1920 1080">
+    <text x="1480" y="620" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-size="340" font-weight="800" fill="rgba(56,189,248,0.10)">80+</text>
+    <circle cx="1480" cy="520" r="320" fill="none" stroke="rgba(56,189,248,0.22)" stroke-width="3" stroke-dasharray="10 14" class="svg-spin"/>
+  </svg>
+</div>
+<div class="col" style="max-width:1160px;gap:24px">
+  <p class="eyebrow kw" style="--i:0">BÖLÜM II · KLİNİK KANITLAR</p>
+  <h1 class="kz" style="--i:1;font-size:100px;color:#FFFFFF">Monoterapide<br><span style="color:#38BDF8">PARP İnhibitörleri</span></h1>
+  <p class="sub kr" style="--i:3;font-size:32px;color:#C4D5E8;max-width:920px">
+    Faz I–II kavram kanıtından over ve meme kanserinde idame tedavisine ve edinilmiş direnç mekanizmalarına uzanan klinik yolculuk.
+  </p>
+</div>
+<div class="foot"><p class="src">80'in üzerinde Faz I–II klinik çalışmadan elde edilen temel bulgular</p><p class="pg"></p></div>
+<aside>Laboratuvardaki sentetik letalite fikri klinikte nasıl karşılık buldu? İkinci bölümde PARP inhibitörlerinin monoterapi çalışmalarını ve klinik direnç mekanizmalarını inceleyeceğiz.</aside>
+</section>
+<section id="fong-olaparib" class="alt t-cyan" data-transition="push">
+<div class="head">
+  <p class="eyebrow kw" style="--i:0">İLK İNSAN ÇALIŞMASI · NEJM 2009</p>
+  <h2 class="kr" style="--i:1">BRCA Mutasyonlu Tümörlerde Olaparib: Kavram Kanıtı</h2>
+</div>
+<div class="row" style="gap:28px;margin-top:6px;flex:1">
+  <!-- Authentic Patient 41 CT Scan -->
+  <div class="col" style="flex:1.15;gap:18px">
+    <div class="imgframe darkbox kr" style="--i:2;padding:18px">
+      <div class="row" style="justify-content:space-between;align-items:center;padding:0 12px">
+        <span class="pill" style="--acc:#F87171;--acc-rgb:248,113,113">Başlangıç: 23 mm lezyon</span>
+        <span class="mono" style="font-size:20px;color:#34D399;font-weight:700">→ 4. Ayda Tam Gerileme</span>
+      </div>
+      <img src="/sunumlar/_media/1b72a12e1b8f7c03.jpg" alt="Fong et al. 2009 Hasta 41 BT görüntüsü başlangıç ve 4. ay" style="height:310px;object-fit:contain">
+      <p class="imgcap">Hasta 41 BT kesiti: Tek ajan Olaparib ile 4. ayda hedef tümör lezyonunda dramatik regresyon.</p>
+    </div>
+    <div class="grid3" style="gap:16px">
+      <div class="card c-cyan kr" style="--i:4;padding:18px 20px;gap:4px">
+        <p class="mono" style="font-size:17px;color:#38BDF8">OVER KANSERİ</p>
+        <p style="font-size:20px;color:#E2ECF7">En güçlü ve uzun süreli yanıtlar (&gt;76 hafta)</p>
+      </div>
+      <div class="card c-violet kr" style="--i:5;padding:18px 20px;gap:4px">
+        <p class="mono" style="font-size:17px;color:#A78BFA">MEME KANSERİ</p>
+        <p style="font-size:20px;color:#E2ECF7">BRCA1/2 mutasyonlu olgularda parsiyel &amp; tam yanıt</p>
+      </div>
+      <div class="card c-mint kr" style="--i:6;padding:18px 20px;gap:4px">
+        <p class="mono" style="font-size:17px;color:#34D399">PROSTAT KANSERİ</p>
+        <p style="font-size:20px;color:#E2ECF7">BRCA2 taşıyıcısında 60+ hafta klinik fayda</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Treatment Duration Animated Bar Chart -->
+  <div class="card c-mint kr" style="--i:3;flex:0.95;padding:26px 30px;gap:14px">
+    <span class="pill" style="--acc:#34D399;--acc-rgb:52,211,153">TEDAVİ SÜRESİ (HAFTA) · BRCA⁺ KOHORT</span>
+    <svg width="100%" height="410" viewBox="0 0 600 410">
+      <line x1="60" y1="350" x2="575" y2="350" stroke="#334E70" stroke-width="2"/>
+      <line x1="60" y1="60" x2="575" y2="60" stroke="rgba(255,255,255,0.08)"/>
+      <line x1="60" y1="132" x2="575" y2="132" stroke="rgba(255,255,255,0.08)"/>
+      <line x1="60" y1="205" x2="575" y2="205" stroke="rgba(255,255,255,0.08)"/>
+      <line x1="60" y1="277" x2="575" y2="277" stroke="rgba(255,255,255,0.08)"/>
+      <g font-family="JetBrains Mono,monospace" font-size="16" fill="#9CB4CE" text-anchor="end">
+        <text x="50" y="66">80</text><text x="50" y="138">60</text><text x="50" y="211">40</text><text x="50" y="283">20</text><text x="50" y="355">0</text>
+      </g>
+      <!-- Representative patient response durations (weeks) from Fong 2009 -->
+      <rect x="76" y="74" width="22" height="276" rx="4" fill="#34D399" class="bar-y" style="--d:120ms"/>
+      <rect x="106" y="110" width="22" height="240" rx="4" fill="#38BDF8" class="bar-y" style="--d:160ms"/>
+      <rect x="136" y="134" width="22" height="216" rx="4" fill="#38BDF8" class="bar-y" style="--d:200ms"/>
+      <rect x="166" y="148" width="22" height="202" rx="4" fill="#38BDF8" class="bar-y" style="--d:240ms"/>
+      <rect x="196" y="176" width="22" height="174" rx="4" fill="#38BDF8" class="bar-y" style="--d:280ms"/>
+      <rect x="226" y="198" width="22" height="152" rx="4" fill="#38BDF8" class="bar-y" style="--d:320ms"/>
+      <rect x="256" y="214" width="22" height="136" rx="4" fill="#38BDF8" class="bar-y" style="--d:360ms"/>
+      <rect x="286" y="232" width="22" height="118" rx="4" fill="#38BDF8" class="bar-y" style="--d:400ms"/>
+      <rect x="316" y="246" width="22" height="104" rx="4" fill="#FBBF24" class="bar-y" style="--d:440ms"/>
+      <rect x="346" y="262" width="22" height="88" rx="4" fill="#FBBF24" class="bar-y" style="--d:480ms"/>
+      <rect x="376" y="276" width="22" height="74" rx="4" fill="#FBBF24" class="bar-y" style="--d:520ms"/>
+      <rect x="406" y="294" width="22" height="56" rx="4" fill="#FBBF24" class="bar-y" style="--d:560ms"/>
+      <rect x="436" y="308" width="22" height="42" rx="4" fill="#F87171" class="bar-y" style="--d:600ms"/>
+      <rect x="466" y="318" width="22" height="32" rx="4" fill="#F87171" class="bar-y" style="--d:640ms"/>
+      <rect x="496" y="326" width="22" height="24" rx="4" fill="#F87171" class="bar-y" style="--d:680ms"/>
+      <rect x="526" y="332" width="22" height="18" rx="4" fill="#F87171" class="bar-y" style="--d:720ms"/>
+      <!-- Legend -->
+      <rect x="76" y="14" width="14" height="14" rx="3" fill="#34D399"/><text x="98" y="27" font-size="16" fill="#EEF4FA">Tam yanıt</text>
+      <rect x="196" y="14" width="14" height="14" rx="3" fill="#38BDF8"/><text x="218" y="27" font-size="16" fill="#EEF4FA">Parsiyel yanıt</text>
+      <rect x="346" y="14" width="14" height="14" rx="3" fill="#FBBF24"/><text x="368" y="27" font-size="16" fill="#EEF4FA">Stabil</text>
+      <rect x="444" y="14" width="14" height="14" rx="3" fill="#F87171"/><text x="466" y="27" font-size="16" fill="#EEF4FA">Progresyon</text>
+      <text x="318" y="390" text-anchor="middle" font-size="18" fill="#9CB4CE">BRCA1/2 mutasyonlu değerlendirilebilir hastalar</text>
+    </svg>
+    <p style="font-size:21px;color:#C4D5E8"><b>Klinik Mesaj:</b> Klasik kemoterapiye kıyasla çok daha düşük yan etki profili ile kalıcı tümör yanıtları elde edildi.</p>
+  </div>
+</div>
+<div class="foot"><p class="src">Kaynak: Fong PC et al. N Engl J Med 2009;361(2):123–134 · Faz I–II 80+ PARP inhibitörü çalışmasının öncüsü</p><p class="pg"></p></div>
+<aside>Fong ve arkadaşlarının 2009 NEJM çalışması PARP inhibitörlerinin insandaki ilk büyük kavram kanıtı oldu. Özellikle BRCA mutasyonlu over, meme ve prostat kanserlerinde tek ajan Olaparib ile haftalar süren parsiyel ve tam yanıtlar gözlendi.</aside>
+</section>
+<section id="audeh-gelmon" class="t-cyan" data-transition="rise">
+<div class="head">
+  <p class="eyebrow kw" style="--i:0">DOZ–YANIT &amp; BİYOBELİRTEÇ SEÇİMİ · LANCET &amp; LANCET ONCOL</p>
+  <h2 class="kr" style="--i:1">Over ve Üçlü Negatif Meme Kanserinde Yanıt</h2>
+</div>
+<div class="grid2" style="gap:28px;margin-top:4px;flex:1">
+  <!-- Left: Audeh 2010 -->
+  <div class="card c-cyan kr" style="--i:2;padding:24px 28px;gap:12px">
+    <span class="pill">OVER KANSERİ (BRCA1/2) · AUDEH 2010</span>
+    <svg width="750" height="320" viewBox="0 0 750 320"><line x1="74" y1="286.0" x2="726" y2="286.0" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/><text x="62" y="292.0" text-anchor="end" font-size="16" fill="#9CB4CE" font-family="JetBrains Mono,monospace">-100</text><line x1="74" y1="248.5" x2="726" y2="248.5" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/><text x="62" y="254.5" text-anchor="end" font-size="16" fill="#9CB4CE" font-family="JetBrains Mono,monospace">-60</text><line x1="74" y1="210.9" x2="726" y2="210.9" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/><text x="62" y="216.9" text-anchor="end" font-size="16" fill="#9CB4CE" font-family="JetBrains Mono,monospace">-20</text><line x1="74" y1="173.4" x2="726" y2="173.4" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/><text x="62" y="179.4" text-anchor="end" font-size="16" fill="#9CB4CE" font-family="JetBrains Mono,monospace">20</text><line x1="74" y1="135.8" x2="726" y2="135.8" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/><text x="62" y="141.8" text-anchor="end" font-size="16" fill="#9CB4CE" font-family="JetBrains Mono,monospace">60</text><line x1="74" y1="98.3" x2="726" y2="98.3" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/><text x="62" y="104.3" text-anchor="end" font-size="16" fill="#9CB4CE" font-family="JetBrains Mono,monospace">100</text><line x1="74" y1="60.8" x2="726" y2="60.8" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/><text x="62" y="66.8" text-anchor="end" font-size="16" fill="#9CB4CE" font-family="JetBrains Mono,monospace">140</text><line x1="74" y1="173.4" x2="726" y2="173.4" stroke="#F87171" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="6 6"/><line x1="74" y1="220.3" x2="726" y2="220.3" stroke="#34D399" stroke-opacity="0.65" stroke-width="2" stroke-dasharray="6 6"/><text x="722" y="214.3" text-anchor="end" font-size="15" font-weight="700" fill="#34D399" font-family="JetBrains Mono,monospace">-30% RECIST PR</text><line x1="74" y1="192.2" x2="726" y2="192.2" stroke="#EEF4FA" stroke-opacity="0.5" stroke-width="2"/><rect x="77.1" y="51.4" width="16.2" height="140.8" rx="3" fill="#FCA5A5" class="bar-y" style="--d:180ms"/><rect x="99.6" y="145.2" width="16.2" height="46.9" rx="3" fill="#FCA5A5" class="bar-y" style="--d:208ms"/><rect x="122.1" y="160.2" width="16.2" height="31.9" rx="3" fill="#FCA5A5" class="bar-y" style="--d:236ms"/><rect x="144.6" y="171.5" width="16.2" height="20.6" rx="3" fill="#38BDF8" class="bar-y" style="--d:264ms"/><rect x="167.1" y="177.1" width="16.2" height="15.0" rx="3" fill="#FCA5A5" class="bar-y" style="--d:292ms"/><rect x="189.6" y="184.6" width="16.2" height="7.5" rx="3" fill="#FCA5A5" class="bar-y" style="--d:320ms"/><rect x="212.0" y="188.4" width="16.2" height="3.8" rx="3" fill="#FCA5A5" class="bar-y" style="--d:348ms"/><rect x="234.5" y="190.3" width="16.2" height="2.0" rx="3" fill="#FCA5A5" class="bar-y" style="--d:376ms"/><rect x="257.0" y="192.2" width="16.2" height="3.8" rx="3" fill="#FCA5A5" class="bar-down" style="--d:404ms"/><rect x="279.5" y="192.2" width="16.2" height="4.7" rx="3" fill="#38BDF8" class="bar-down" style="--d:432ms"/><rect x="302.0" y="192.2" width="16.2" height="16.0" rx="3" fill="#FCA5A5" class="bar-down" style="--d:460ms"/><rect x="324.5" y="192.2" width="16.2" height="22.5" rx="3" fill="#FCA5A5" class="bar-down" style="--d:488ms"/><rect x="346.9" y="192.2" width="16.2" height="24.4" rx="3" fill="#FCA5A5" class="bar-down" style="--d:516ms"/><rect x="369.4" y="192.2" width="16.2" height="26.3" rx="3" fill="#FCA5A5" class="bar-down" style="--d:544ms"/><rect x="391.9" y="192.2" width="16.2" height="27.2" rx="3" fill="#FCA5A5" class="bar-down" style="--d:572ms"/><rect x="414.4" y="192.2" width="16.2" height="35.7" rx="3" fill="#38BDF8" class="bar-down" style="--d:600ms"/><rect x="436.9" y="192.2" width="16.2" height="35.7" rx="3" fill="#FCA5A5" class="bar-down" style="--d:628ms"/><rect x="459.4" y="192.2" width="16.2" height="37.5" rx="3" fill="#FCA5A5" class="bar-down" style="--d:656ms"/><rect x="481.8" y="192.2" width="16.2" height="41.3" rx="3" fill="#FCA5A5" class="bar-down" style="--d:684ms"/><rect x="504.3" y="192.2" width="16.2" height="42.2" rx="3" fill="#38BDF8" class="bar-down" style="--d:712ms"/><rect x="526.8" y="192.2" width="16.2" height="43.2" rx="3" fill="#FCA5A5" class="bar-down" style="--d:740ms"/><rect x="549.3" y="192.2" width="16.2" height="53.5" rx="3" fill="#FCA5A5" class="bar-down" style="--d:768ms"/><rect x="571.8" y="192.2" width="16.2" height="56.3" rx="3" fill="#FCA5A5" class="bar-down" style="--d:796ms"/><rect x="594.3" y="192.2" width="16.2" height="68.5" rx="3" fill="#38BDF8" class="bar-down" style="--d:824ms"/><rect x="616.7" y="192.2" width="16.2" height="71.3" rx="3" fill="#38BDF8" class="bar-down" style="--d:852ms"/><rect x="639.2" y="192.2" width="16.2" height="82.6" rx="3" fill="#38BDF8" class="bar-down" style="--d:880ms"/><rect x="661.7" y="192.2" width="16.2" height="93.8" rx="3" fill="#38BDF8" class="bar-down" style="--d:908ms"/><rect x="684.2" y="192.2" width="16.2" height="93.8" rx="3" fill="#FCA5A5" class="bar-down" style="--d:936ms"/><rect x="706.7" y="192.2" width="16.2" height="93.8" rx="3" fill="#38BDF8" class="bar-down" style="--d:964ms"/><rect x="86" y="8" width="16" height="16" rx="4" fill="#FCA5A5"/><text x="110" y="22" font-size="17" font-weight="600" fill="#EEF4FA" font-family="Instrument Sans,sans-serif">BRCA1</text><rect x="186.5" y="8" width="16" height="16" rx="4" fill="#38BDF8"/><text x="210.5" y="22" font-size="17" font-weight="600" fill="#EEF4FA" font-family="Instrument Sans,sans-serif">BRCA2</text><text x="726" y="22" text-anchor="end" font-size="17" font-weight="700" fill="#9CB4CE" font-family="JetBrains Mono,monospace">Olaparib 400 mg BID</text></svg>
+    <div class="bul"><span class="dot" style="background:#38BDF8"></span><p style="font-size:21px"><b>Olaparib 400 mg twice daily</b> kolunda <b>Olaparib 100 mg twice daily</b> koluna göre çok daha derin ve yüksek oranda tümör küçülmesi gözlendi.</p></div>
+    <div class="bul"><span class="dot" style="background:#34D399"></span><p style="font-size:21px"><b>BRCA1 ve BRCA2</b> mutasyonlu ilerlemiş over kanserinde tek ajan oral Olaparib güçlü ve kalıcı yanıt sağladı.</p></div>
+  </div>
+
+  <!-- Right: Gelmon 2011 TNBC -->
+  <div class="card c-violet kr" style="--i:3;padding:24px 28px;gap:12px">
+    <span class="pill" style="--acc:#A78BFA;--acc-rgb:167,139,250">ÜÇLÜ NEGATİF MEME KANSERİ · GELMON 2011</span>
+    <svg width="750" height="290" viewBox="0 0 750 290"><line x1="74" y1="256.0" x2="726" y2="256.0" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/><text x="62" y="262.0" text-anchor="end" font-size="16" fill="#9CB4CE" font-family="JetBrains Mono,monospace">-100</text><line x1="74" y1="217.1" x2="726" y2="217.1" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/><text x="62" y="223.1" text-anchor="end" font-size="16" fill="#9CB4CE" font-family="JetBrains Mono,monospace">-60</text><line x1="74" y1="178.2" x2="726" y2="178.2" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/><text x="62" y="184.2" text-anchor="end" font-size="16" fill="#9CB4CE" font-family="JetBrains Mono,monospace">-20</text><line x1="74" y1="139.3" x2="726" y2="139.3" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/><text x="62" y="145.3" text-anchor="end" font-size="16" fill="#9CB4CE" font-family="JetBrains Mono,monospace">20</text><line x1="74" y1="100.4" x2="726" y2="100.4" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/><text x="62" y="106.4" text-anchor="end" font-size="16" fill="#9CB4CE" font-family="JetBrains Mono,monospace">60</text><line x1="74" y1="61.5" x2="726" y2="61.5" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/><text x="62" y="67.5" text-anchor="end" font-size="16" fill="#9CB4CE" font-family="JetBrains Mono,monospace">100</text><line x1="74" y1="139.3" x2="726" y2="139.3" stroke="#F87171" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="6 6"/><line x1="74" y1="187.9" x2="726" y2="187.9" stroke="#34D399" stroke-opacity="0.65" stroke-width="2" stroke-dasharray="6 6"/><text x="722" y="181.9" text-anchor="end" font-size="15" font-weight="700" fill="#34D399" font-family="JetBrains Mono,monospace">-30% RECIST PR</text><line x1="74" y1="158.7" x2="726" y2="158.7" stroke="#EEF4FA" stroke-opacity="0.5" stroke-width="2"/><rect x="78.1" y="109.1" width="21.3" height="49.6" rx="3" fill="#FCA5A5" class="bar-y" style="--d:180ms"/><rect x="107.8" y="111.1" width="21.3" height="47.7" rx="3" fill="#FCA5A5" class="bar-y" style="--d:208ms"/><rect x="137.4" y="114.0" width="21.3" height="44.7" rx="3" fill="#FCA5A5" class="bar-y" style="--d:236ms"/><rect x="167.1" y="126.6" width="21.3" height="32.1" rx="3" fill="#FCA5A5" class="bar-y" style="--d:264ms"/><rect x="196.7" y="127.6" width="21.3" height="31.1" rx="3" fill="#FCA5A5" class="bar-y" style="--d:292ms"/><rect x="226.3" y="130.5" width="21.3" height="28.2" rx="3" fill="#FCA5A5" class="bar-y" style="--d:320ms"/><rect x="256.0" y="134.4" width="21.3" height="24.3" rx="3" fill="#FCA5A5" class="bar-y" style="--d:348ms"/><rect x="285.6" y="140.2" width="21.3" height="18.5" rx="3" fill="#FCA5A5" class="bar-y" style="--d:376ms"/><rect x="315.2" y="145.1" width="21.3" height="13.6" rx="3" fill="#FCA5A5" class="bar-y" style="--d:404ms"/><rect x="344.9" y="146.1" width="21.3" height="12.6" rx="3" fill="#38BDF8" class="bar-y" style="--d:432ms"/><rect x="374.5" y="147.1" width="21.3" height="11.7" rx="3" fill="#38BDF8" class="bar-y" style="--d:460ms"/><rect x="404.1" y="149.0" width="21.3" height="9.7" rx="3" fill="#FCA5A5" class="bar-y" style="--d:488ms"/><rect x="433.8" y="151.9" width="21.3" height="6.8" rx="3" fill="#FCA5A5" class="bar-y" style="--d:516ms"/><rect x="463.4" y="152.9" width="21.3" height="5.8" rx="3" fill="#FCA5A5" class="bar-y" style="--d:544ms"/><rect x="493.1" y="152.9" width="21.3" height="5.8" rx="3" fill="#FCA5A5" class="bar-y" style="--d:572ms"/><rect x="522.7" y="158.7" width="21.3" height="2.0" rx="3" fill="#FCA5A5" class="bar-down" style="--d:600ms"/><rect x="552.3" y="158.7" width="21.3" height="25.3" rx="3" fill="#38BDF8" class="bar-down" style="--d:628ms"/><rect x="582.0" y="158.7" width="21.3" height="30.2" rx="3" fill="#38BDF8" class="bar-down" style="--d:656ms"/><rect x="611.6" y="158.7" width="21.3" height="35.0" rx="3" fill="#38BDF8" class="bar-down" style="--d:684ms"/><rect x="641.2" y="158.7" width="21.3" height="43.8" rx="3" fill="#38BDF8" class="bar-down" style="--d:712ms"/><rect x="670.9" y="158.7" width="21.3" height="45.7" rx="3" fill="#38BDF8" class="bar-down" style="--d:740ms"/><rect x="700.5" y="158.7" width="21.3" height="47.7" rx="3" fill="#38BDF8" class="bar-down" style="--d:768ms"/><rect x="86" y="8" width="16" height="16" rx="4" fill="#38BDF8"/><text x="110" y="22" font-size="17" font-weight="600" fill="#EEF4FA" font-family="Instrument Sans,sans-serif">Meme BRCA⁺</text><rect x="239.0" y="8" width="16" height="16" rx="4" fill="#FCA5A5"/><text x="263.0" y="22" font-size="17" font-weight="600" fill="#EEF4FA" font-family="Instrument Sans,sans-serif">Meme non-BRCA</text><text x="726" y="22" text-anchor="end" font-size="17" font-weight="700" fill="#9CB4CE" font-family="JetBrains Mono,monospace">Üçlü Negatif Meme (TNBC)</text></svg>
+    <div class="bul"><span class="dot" style="background:#A78BFA"></span><p style="font-size:21px">TNBC'de belirgin tümör küçülmesi gösteren hastaların tamamı <b>BRCA mutasyonlu</b> grupta kümelendi.</p></div>
+    <div class="bul"><span class="dot" style="background:#FBBF24"></span><p style="font-size:21px"><b>Temel Çıkarım:</b> Monoterapide hasta seçimi kritik — yanıtı belirleyen şey tümörün yerleşimi değil, <b>HR onarım kusuru (HRD)</b> varlığıdır.</p></div>
+  </div>
+</div>
+<div class="foot"><p class="src">Kaynaklar: Audeh MW et al. Lancet 2010;376:245–251 · Gelmon KA et al. Lancet Oncol 2011;12(9):852–861</p><p class="pg"></p></div>
+<aside>Audeh çalışması BRCA1/2 mutasyonlu over kanserinde 400 mg günde iki kez Olaparib'in güçlü doz-yanıt ilişkisini doğruladı. Gelmon çalışması ise çarpıcı bir ayrım ortaya koydu: üçlü negatif meme kanserinde yanıt BRCA mutasyonuna sıkı biçimde bağlıyken, over kanserinde BRCA mutasyonu olmayan bazı hastalarda bile yanıt görüldü.</aside>
+</section>
+<section id="gelmon-over" class="alt t-mint" data-transition="zoom">
+<div class="head">
+  <p class="eyebrow kw" style="--i:0">BRCANESS FENOTİPİ · LANCET ONCOL 2011</p>
+  <h2 class="kr" style="--i:1">Platin-Dirençli ve <span class="hl">Non-BRCA</span> Over Kanserlerinde Yanıt</h2>
+  <p class="sub kr" style="--i:2">Üçlü negatif meme kanserinden farklı olarak, yüksek dereceli over kanserinde BRCA mutasyonu olmasa bile Olaparib’e anlamlı yanıt gözlenir.</p>
+</div>
+<div class="grid2" style="gap:28px;margin-top:6px;flex:1">
+  <div class="card c-mint kr" style="--i:2;padding:28px 32px;justify-content:space-between">
+    <span class="pill" style="--acc:#34D399;--acc-rgb:52,211,153">BRCA MUTASYONLU vs. NON-BRCA OVER KANSERİ</span>
+    <svg width="100%" height="290" viewBox="0 0 700 290">
+      <rect x="10" y="10" width="680" height="270" rx="14" fill="#081424"/>
+      <line x1="60" y1="140" x2="660" y2="140" stroke="#EEF4FA" stroke-opacity="0.5" stroke-width="2"/>
+      <line x1="60" y1="185" x2="660" y2="185" stroke="#34D399" stroke-width="2" stroke-dasharray="6 6"/>
+      <text x="656" y="177" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="15" font-weight="700" fill="#34D399">-30% RECIST PR</text>
+      <!-- Non-BRCA & platinum resistant shrinking bars -->
+      <rect x="80" y="92" width="24" height="48" rx="3" fill="#FCA5A5" class="bar-y" style="--d:160ms"/>
+      <rect x="116" y="108" width="24" height="32" rx="3" fill="#FCA5A5" class="bar-y" style="--d:200ms"/>
+      <rect x="152" y="122" width="24" height="18" rx="3" fill="#FCA5A5" class="bar-y" style="--d:240ms"/>
+      <rect x="188" y="140" width="24" height="18" rx="3" fill="#38BDF8" class="bar-down" style="--d:280ms"/>
+      <rect x="224" y="140" width="24" height="32" rx="3" fill="#38BDF8" class="bar-down" style="--d:320ms"/>
+      <rect x="260" y="140" width="24" height="46" rx="3" fill="#34D399" class="bar-down" style="--d:360ms"/>
+      <rect x="296" y="140" width="24" height="58" rx="3" fill="#34D399" class="bar-down" style="--d:400ms"/>
+      <rect x="332" y="140" width="24" height="72" rx="3" fill="#34D399" class="bar-down" style="--d:440ms"/>
+      <rect x="368" y="140" width="24" height="82" rx="3" fill="#A78BFA" class="bar-down" style="--d:480ms"/>
+      <rect x="404" y="140" width="24" height="90" rx="3" fill="#A78BFA" class="bar-down" style="--d:520ms"/>
+      <rect x="440" y="140" width="24" height="98" rx="3" fill="#34D399" class="bar-down" style="--d:560ms"/>
+      <rect x="476" y="140" width="24" height="106" rx="3" fill="#A78BFA" class="bar-down" style="--d:600ms"/>
+      <rect x="512" y="140" width="24" height="114" rx="3" fill="#34D399" class="bar-down" style="--d:640ms"/>
+      <rect x="548" y="140" width="24" height="122" rx="3" fill="#38BDF8" class="bar-down" style="--d:680ms"/>
+      <rect x="584" y="140" width="24" height="126" rx="3" fill="#34D399" class="bar-down" style="--d:720ms"/>
+      <text x="80" y="38" font-family="JetBrains Mono,monospace" font-size="16" font-weight="700" fill="#34D399">■ Non-BRCA Yanıtlı</text>
+      <text x="290" y="38" font-family="JetBrains Mono,monospace" font-size="16" font-weight="700" fill="#A78BFA">■ Platin-Dirençli Yanıtlı</text>
+      <text x="545" y="38" font-family="JetBrains Mono,monospace" font-size="16" font-weight="700" fill="#38BDF8">■ BRCA⁺</text>
+    </svg>
+    <p style="font-size:21px;color:#CBD8E6"><b>Olaparib 400 mg BID</b> ile hem <b>platin-dirençli</b> hem de <b>non-BRCA</b> yüksek dereceli seröz over kanserlerinde anlamlı tümör küçülmesi elde edildi.</p>
+  </div>
+  <div class="card c-cyan kr" style="--i:3;padding:30px 34px;justify-content:space-between">
+    <span class="pill">NEDEN NON-BRCA OVER KANSERİ YANIT VERİR?</span>
+    <div class="bul"><span class="dot" style="background:#34D399"></span><p style="font-size:22px"><b>“BRCAness” / HRD Fenotipi:</b> Germline BRCA1/2 mutasyonu olmasa dahi, over tümörlerinin önemli bir kısmında somatik HR gen kusurları veya <b>Fanconi Anemisi (FA) / FANCF metilasyonu</b> bulunur.</p></div>
+    <div class="bul"><span class="dot" style="background:#38BDF8"></span><p style="font-size:22px"><b>Platin-Dirençli Olgular:</b> Önceki platin rejimlerine direnç geliştirmiş seçilmiş over kanseri olgularında dahi PARP inhibisyonu klinik yanıt oluşturabilmiştir.</p></div>
+    <div class="bul"><span class="dot" style="background:#FBBF24"></span><p style="font-size:22px"><b>Biyobelirteç Dersi:</b> Yanıtı belirleyen şey yalnızca germline BRCA testi değil, tümördeki <b>homolog rekombinasyon eksikliği (HRD)</b> durumudur.</p></div>
+  </div>
+</div>
+<div class="foot"><p class="src">Kaynak: Gelmon KA et al. Lancet Oncol 2011;12(9):852–861 (Elsevier)</p><p class="pg"></p></div>
+<aside>Gelmon 2011 çalışmasının ikinci kritik bulgusu: üçlü negatif meme kanserinde yanıt yalnızca BRCA mutasyonlularla sınırlı kalırken, over kanserinde hem platin-dirençli hem de non-BRCA hastaların belirgin bir alt grubu Olaparib’e yanıt vermiştir.</aside>
+</section>
+<section id="ledermann-pfs" class="alt t-mint" data-transition="flip">
+<div class="head">
+  <p class="eyebrow kw" style="--i:0">FAZ II İDAME TEDAVİSİ · NEJM 2012</p>
+  <h2 class="kr" style="--i:1">Olaparib İdame Tedavisi Progresyonsuz Sağkalımı Anlamlı Artırır</h2>
+  <p class="sub kr" style="--i:2">Nüks yüksek dereceli seröz over kanserinde platin yanıtı sonrası Olaparib vs. Plasebo</p>
+</div>
+<div class="row" style="gap:32px;margin-top:8px;flex:1">
+  <!-- Animated Kaplan-Meier Curve -->
+  <div class="card c-mint kr" style="--i:3;flex:1.45;padding:28px 34px;gap:12px">
+    <span class="pill" style="--acc:#34D399;--acc-rgb:52,211,153">KAPLAN-MEIER · PROGRESYONSUZ SAĞKALIM (PFS)</span>
+    <svg width="100%" height="440" viewBox="0 0 960 440">
+      <rect x="86" y="24" width="834" height="334" rx="12" fill="#081424"/>
+      <!-- Horizontal grid -->
+      <line x1="86" y1="54" x2="920" y2="54" stroke="rgba(255,255,255,0.08)"/>
+      <line x1="86" y1="114" x2="920" y2="114" stroke="rgba(255,255,255,0.08)"/>
+      <line x1="86" y1="174" x2="920" y2="174" stroke="rgba(255,255,255,0.08)"/>
+      <line x1="86" y1="234" x2="920" y2="234" stroke="rgba(255,255,255,0.08)"/>
+      <line x1="86" y1="294" x2="920" y2="294" stroke="rgba(255,255,255,0.08)"/>
+      <line x1="86" y1="354" x2="920" y2="354" stroke="#3B567A" stroke-width="2"/>
+      <!-- Y labels -->
+      <g font-family="JetBrains Mono,monospace" font-size="18" fill="#9CB4CE" text-anchor="end">
+        <text x="74" y="60">1,0</text><text x="74" y="120">0,8</text><text x="74" y="180">0,6</text>
+        <text x="74" y="240">0,4</text><text x="74" y="300">0,2</text><text x="74" y="360">0,0</text>
+      </g>
+      <!-- X labels (Months 0..15) -->
+      <g font-family="JetBrains Mono,monospace" font-size="18" fill="#9CB4CE" text-anchor="middle">
+        <text x="106" y="388">0</text><text x="264" y="388">3</text><text x="422" y="388">6</text>
+        <text x="580" y="388">9</text><text x="738" y="388">12</text><text x="896" y="388">15</text>
+      </g>
+      <text x="500" y="424" text-anchor="middle" font-size="20" fill="#B8CCE0">Randomizasyondan İtibaren Geçen Süre (Ay)</text>
+      <!-- Shaded benefit area -->
+      <path d="M106 54 L264 98 L422 152 L580 218 L738 258 L896 274 L896 342 L738 338 L580 324 L422 284 L264 186 L106 54 Z" fill="rgba(52,211,153,0.12)" class="kf" style="--i:5"/>
+      <!-- Olaparib step-like KM curve -->
+      <path d="M106 54 L160 66 L210 82 L264 98 L340 124 L422 152 L500 188 L580 218 L660 242 L738 258 L896 274" fill="none" stroke="#34D399" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" class="svg-draw" style="--L:1050;--d:250ms"/>
+      <!-- Placebo curve -->
+      <path d="M106 54 L160 88 L210 132 L264 186 L340 240 L422 284 L500 308 L580 324 L738 338 L896 342" fill="none" stroke="#F87171" stroke-width="5.5" stroke-dasharray="10 7" stroke-linecap="round" class="svg-draw" style="--L:1050;--d:450ms"/>
+      <!-- Curve labels -->
+      <rect x="650" y="182" width="164" height="40" rx="12" fill="#34D399"/>
+      <text x="732" y="209" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-size="22" font-weight="800" fill="#06101E">Olaparib</text>
+      <rect x="174" y="294" width="150" height="38" rx="12" fill="rgba(248,113,113,0.22)" stroke="#F87171" stroke-width="2"/>
+      <text x="249" y="320" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-size="21" font-weight="700" fill="#FCA5A5">Plasebo</text>
+    </svg>
+  </div>
+
+  <!-- Big Stats Column -->
+  <div class="col" style="flex:0.75;gap:22px">
+    <div class="card c-mint kp" style="--i:4;flex:1;justify-content:center;padding:32px">
+      <p class="mono" style="font-size:19px;font-weight:700;color:#34D399">HAZARD RATIO (HR)</p>
+      <p class="stat" style="font-size:112px;color:#34D399;margin:8px 0">0,35</p>
+      <p style="font-size:23px;color:#D4E6F2">%95 GA: <span class="mono">0,25 – 0,49</span></p>
+      <p style="font-size:22px;color:#86EFAC;margin-top:6px">Progresyon veya ölüm riskinde <b>%65 azalma</b></p>
+    </div>
+    <div class="card c-cyan kr" style="--i:5;padding:28px 32px;gap:8px">
+      <p class="mono" style="font-size:19px;font-weight:700;color:#38BDF8">İSTATİSTİKSEL ANLAMLILIK</p>
+      <p class="disp" style="font-size:56px;font-weight:800;color:#FFFFFF">P &lt; 0,001</p>
+      <p style="font-size:21px;color:#B8CCE0">İdame Olaparib, yüksek dereceli seröz over kanserinde standart pratiği değiştiren temel kanıt oldu.</p>
+    </div>
+  </div>
+</div>
+<div class="foot"><p class="src">Kaynak: Ledermann J et al. N Engl J Med 2012;366(15):1382–1392</p><p class="pg"></p></div>
+<aside>Ledermann ve arkadaşlarının 2012 NEJM çalışması platin yanıtlı nüks yüksek dereceli seröz over kanserinde idame Olaparib tedavisinin progresyonsuz sağkalımı çarpıcı biçimde uzattığını kanıtladı: Hazard ratio 0,35 ve p değeri binde birden küçük.</aside>
+</section>
+<section id="direnc" class="t-coral" data-transition="wipe">
+<div class="head">
+  <p class="eyebrow kw" style="--i:0">KLİNİK ZORLUK · EDİNİLMİŞ DİRENÇ</p>
+  <h2 class="kr" style="--i:1">PARP İnhibitörlerine Direnç Nasıl Gelişir?</h2>
+</div>
+<div class="grid2" style="gap:28px;margin-top:4px;flex:1">
+  <!-- Left: FANCF methylation reversion (Taniguchi 2003) -->
+  <div class="card c-amber kr" style="--i:2;padding:24px 28px;gap:14px">
+    <span class="pill" style="--acc:#FBBF24;--acc-rgb:251,191,36">MEKANİZMA 1 · FANCONI ANEMİSİ (FA) YOLAĞI</span>
+    <h3 style="font-size:28px">FANCF Metilasyonu ve Geri Dönüşümü</h3>
+    <div class="imgframe" style="padding:12px">
+      <img src="/sunumlar/_media/0520e041fcf52964.png" alt="Taniguchi et al. 2003 FANCF metilasyon jeli ve direnç modeli" style="height:260px;object-fit:contain">
+    </div>
+    <p style="font-size:21px;color:#CBD8E6">Over kanserlerinde <b>FANCF susturulması</b> HR defekti yaratarak platin ve PARP duyarlılığı doğurur; tedavi baskısı altında FANCF yeniden eksprese eden klonlar seçilerek direnç gelişir.</p>
+    <p class="mono" style="font-size:16px;color:#9CB4CE">Taniguchi T et al. Nat Med 2003;9(5):568–574</p>
+  </div>
+
+  <!-- Right: BRCA2 Secondary Reversion Mutations (Sakai 2008 / Rottenberg 2008) -->
+  <div class="card c-coral kr" style="--i:3;padding:24px 28px;gap:14px">
+    <span class="pill" style="--acc:#F87171;--acc-rgb:248,113,113">MEKANİZMA 2 · BRCA2 SEKONDER MUTASYON</span>
+    <h3 style="font-size:28px">Okuma Çerçevesi Restorasyonu &amp; Dirençli Klon</h3>
+    <svg width="100%" height="292" viewBox="0 0 740 292">
+      <rect x="6" y="6" width="728" height="280" rx="14" fill="#081424"/>
+      <!-- Wild-type BRCA2 -->
+      <text x="28" y="44" font-family="JetBrains Mono,monospace" font-size="16" font-weight="700" fill="#34D399">Wild-type BRCA2</text>
+      <rect x="210" y="24" width="490" height="28" rx="7" fill="#1E3A5F" stroke="#34D399" stroke-width="2"/>
+      <text x="400" y="43" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="15" fill="#E2E8F0">BRC 1–8 · ssDNA Bağlanma · NLS</text>
+      <!-- 6174delT truncated (sensitive) -->
+      <text x="28" y="100" font-family="JetBrains Mono,monospace" font-size="16" font-weight="700" fill="#F87171">6174delT (Duyarlı)</text>
+      <rect x="210" y="80" width="290" height="28" rx="7" fill="#3B1626" stroke="#F87171" stroke-width="2"/>
+      <text x="355" y="99" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="15" fill="#FCA5A5">Erken durdurma → HR bozuk</text>
+      <text x="518" y="99" font-family="JetBrains Mono,monospace" font-size="16" font-weight="700" fill="#F87171">✕ PARP duyarlı</text>
+      <!-- Reversion transcript (resistant) -->
+      <text x="28" y="156" font-family="JetBrains Mono,monospace" font-size="16" font-weight="700" fill="#FBBF24">Sekonder Delesyon</text>
+      <rect x="210" y="136" width="150" height="28" rx="7" fill="#3A2D12" stroke="#FBBF24" stroke-width="2"/>
+      <line x1="360" y1="150" x2="500" y2="150" stroke="#FBBF24" stroke-width="4" stroke-dasharray="6 5"/>
+      <rect x="500" y="136" width="200" height="28" rx="7" fill="#3A2D12" stroke="#FBBF24" stroke-width="2"/>
+      <text x="600" y="155" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="15" fill="#FDE68A">Okuma çerçevesi geri!</text>
+      <!-- Clonal selection strip -->
+      <rect x="28" y="196" width="684" height="72" rx="14" fill="rgba(248,113,113,0.12)" stroke="rgba(248,113,113,0.35)"/>
+      <text x="370" y="226" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">PARP İnhibitörü Baskısı → Duyarlı Hücreler Ölür · HR-Restore Klon Büyür</text>
+      <text x="370" y="254" text-anchor="middle" font-size="18" fill="#FCA5A5">Ek mekanizmalar: İlaç pompa (P-gp / MDR1) artışı, 53BP1 kaybı</text>
+    </svg>
+    <p style="font-size:21px;color:#CBD8E6">İkincil intragenik delesyonlar <span class="mono">BRCA2</span> okuma çerçevesini onararak HR fonksiyonunu geri kazandırır ve dirençli tümör klonunun baskınlaşmasına neden olur.</p>
+    <p class="mono" style="font-size:16px;color:#9CB4CE">Sakai W et al. Nature 2008;451:1116 · Rottenberg S et al. PNAS 2008;105:17079</p>
+  </div>
+</div>
+<div class="foot"><p class="src">PARP inhibitörlerine edinilmiş direnç: HR yolağının genetik ve epigenetik restorasyonu</p><p class="pg"></p></div>
+<aside>PARP inhibitörlerinin önündeki en büyük engel edinilmiş dirençtir. İki klasik mekanizma öne çıkar: Fanconi anemisi yolağındaki FANCF metilasyonunun geri dönmesi ve BRCA2 geninde gelişen sekonder mutasyonlarla okuma çerçevesinin onarılarak homolog rekombinasyonun yeniden kazanılması.</aside>
+</section>
+<section id="ara-kombinasyon" class="divider t-violet" data-transition="wipe">
+<div class="bgi">
+  <svg width="1920" height="1080" viewBox="0 0 1920 1080">
+    <circle cx="1360" cy="490" r="210" fill="rgba(56,189,248,0.10)" stroke="#38BDF8" stroke-width="3" class="svg-float"/>
+    <circle cx="1540" cy="590" r="210" fill="rgba(167,139,250,0.12)" stroke="#A78BFA" stroke-width="3" class="svg-float" style="animation-delay:1.2s"/>
+  </svg>
+</div>
+<div class="col" style="max-width:1160px;gap:24px">
+  <p class="eyebrow kw" style="--i:0">BÖLÜM III · SİNERJİ VE KLİNİK STRATEJİLER</p>
+  <h1 class="kz" style="--i:1;font-size:96px;color:#FFFFFF">Kombinasyon Tedavisinde<br><span style="color:#A78BFA">PARP İnhibitörleri</span></h1>
+  <p class="sub kr" style="--i:3;font-size:32px;color:#C4D5E8;max-width:920px">
+    Kemoterapi ve hedefe yönelik ajanlarla kombinasyon fırsatları, İniparib Faz III dersleri ve klinikteki PARP inhibitörleri.
+  </p>
+</div>
+<div class="foot"><p class="src">Kombinasyon onkolojisi · Doğru ajan, doğru biyobelirteç, doğru zamanlama</p><p class="pg"></p></div>
+<aside>Üçüncü bölümde PARP inhibitörlerinin kemoterapi ve hedefe yönelik ilaçlarla kombinasyon çalışmalarını, İniparib deneyiminden çıkarılan kritik dersi ve gelecek stratejilerini inceleyeceğiz.</aside>
+</section>
+<section id="iniparib-dersi" class="paper t-coral" data-transition="rise">
+<div class="head">
+  <p class="eyebrow kw" style="--i:0">FARMAKOLOJİK DERS · NEJM 2011 &amp; CLIN CANCER RES 2012</p>
+  <h2 class="kr" style="--i:1">İniparib + Kemoterapi: Faz III Neden Başarısız Oldu?</h2>
+</div>
+<div class="row" style="gap:28px;margin-top:6px;flex:1">
+  <!-- Left: Phase II OS Curve (O'Shaughnessy 2011) -->
+  <div class="card kr" style="--i:2;flex:1.05;padding:24px 28px;background:#091526;color:#EEF4FA;border-color:#1E3554;gap:10px">
+    <span class="pill" style="--acc:#38BDF8;--acc-rgb:56,189,248">FAZ II · METASTATİK TNBC (OS)</span>
+    <p style="font-size:21px;color:#B8CCE0">Gemsitabin–Karboplatin + İniparib vs. Tek başına</p>
+    <svg width="100%" height="270" viewBox="0 0 620 270">
+      <rect x="60" y="16" width="530" height="202" rx="10" fill="#06101E"/>
+      <line x1="60" y1="218" x2="590" y2="218" stroke="#334E70" stroke-width="2"/>
+      <g font-family="JetBrains Mono,monospace" font-size="15" fill="#9CB4CE" text-anchor="end">
+        <text x="50" y="34">100%</text><text x="50" y="124">50%</text><text x="50" y="220">0%</text>
+      </g>
+      <g font-family="JetBrains Mono,monospace" font-size="15" fill="#9CB4CE" text-anchor="middle">
+        <text x="76" y="244">0</text><text x="196" y="244">6</text><text x="316" y="244">12</text><text x="436" y="244">18</text><text x="556" y="244">24 Ay</text>
+      </g>
+      <!-- +Iniparib -->
+      <path d="M76 30 L156 54 L236 86 L316 122 L416 154 L536 168" fill="none" stroke="#34D399" stroke-width="5" class="svg-draw" style="--L:620;--d:200ms"/>
+      <!-- Alone -->
+      <path d="M76 30 L156 86 L236 136 L316 172 L416 196 L536 208" fill="none" stroke="#F87171" stroke-width="4.5" stroke-dasharray="8 6" class="svg-draw" style="--L:620;--d:380ms"/>
+      <text x="546" y="152" text-anchor="end" font-size="16" font-weight="700" fill="#34D399">+ İniparib</text>
+      <text x="546" y="198" text-anchor="end" font-size="16" font-weight="700" fill="#FCA5A5">Gem-Carbo</text>
+    </svg>
+    <p class="mono" style="font-size:18px;color:#34D399">Faz II: HR = 0,57 (%95 GA 0,36–0,90) · P = 0,01</p>
+    <p style="font-size:19px;color:#9CB4CE">Ancak Faz III çalışmada bu sağkalım avantajı doğrulanamadı.</p>
+  </div>
+
+  <!-- Right: Patel 2012 pADPr proof + 4 reasons -->
+  <div class="col" style="flex:1.15;gap:18px">
+    <div class="card c-coral kr" style="--i:3;padding:22px 28px;gap:10px">
+      <div class="row" style="justify-content:space-between;align-items:center">
+        <span class="pill" style="background:rgba(248,113,113,0.14);border-color:rgba(248,113,113,0.4);color:#B91C1C">PATEL ET AL. 2012 · pADPr FLORESANSI</span>
+        <span class="mono" style="font-size:18px;font-weight:700;color:#B91C1C">İniparib PARP'ı inhibe ETMEZ!</span>
+      </div>
+      <svg width="100%" height="190" viewBox="0 0 720 190">
+        <line x1="60" y1="154" x2="690" y2="154" stroke="#CBD5E1" stroke-width="2"/>
+        <!-- Diluent -->
+        <rect x="86" y="144" width="38" height="10" rx="4" fill="#94A3B8" class="bar-y" style="--d:100ms"/>
+        <text x="105" y="176" text-anchor="middle" font-size="15" fill="#475569">Bazal</text>
+        <!-- MMS alone -->
+        <rect x="148" y="34" width="38" height="120" rx="4" fill="#1E293B" class="bar-y" style="--d:150ms"/>
+        <text x="167" y="176" text-anchor="middle" font-size="15" fill="#1E293B" font-weight="700">MMS</text>
+        <!-- Veliparib escalating -->
+        <rect x="228" y="44" width="32" height="110" rx="4" fill="#0284C7" class="bar-y" style="--d:220ms"/>
+        <rect x="266" y="124" width="32" height="30" rx="4" fill="#0284C7" class="bar-y" style="--d:280ms"/>
+        <rect x="304" y="130" width="32" height="24" rx="4" fill="#0284C7" class="bar-y" style="--d:340ms"/>
+        <text x="282" y="176" text-anchor="middle" font-size="16" font-weight="700" fill="#0369A1">Veliparib ↓</text>
+        <!-- Olaparib escalating -->
+        <rect x="384" y="90" width="32" height="64" rx="4" fill="#059669" class="bar-y" style="--d:400ms"/>
+        <rect x="422" y="136" width="32" height="18" rx="4" fill="#059669" class="bar-y" style="--d:460ms"/>
+        <rect x="460" y="142" width="32" height="12" rx="4" fill="#059669" class="bar-y" style="--d:520ms"/>
+        <text x="438" y="176" text-anchor="middle" font-size="16" font-weight="700" fill="#047857">Olaparib ↓↓</text>
+        <!-- Iniparib escalating (NO INHIBITION!) -->
+        <rect x="542" y="36" width="32" height="118" rx="4" fill="#DC2626" class="bar-y" style="--d:580ms"/>
+        <rect x="580" y="14" width="32" height="140" rx="4" fill="#DC2626" class="bar-y" style="--d:640ms"/>
+        <rect x="618" y="34" width="32" height="120" rx="4" fill="#DC2626" class="bar-y" style="--d:700ms"/>
+        <text x="596" y="176" text-anchor="middle" font-size="16" font-weight="700" fill="#B91C1C">İniparib (Etkisiz!)</text>
+      </svg>
+    </div>
+
+    <div class="card kr" style="--i:4;padding:22px 28px;gap:10px;border-top-color:#0C1B2E">
+      <h3 style="font-size:24px;color:#0C1B2E">Faz III Başarısızlığının 4 Temel Nedeni</h3>
+      <div class="grid2" style="gap:10px 20px">
+        <p style="font-size:20px;color:#334155"><b>1.</b> Açık etiketli Faz II tasarım</p>
+        <p style="font-size:20px;color:#334155"><b>2.</b> Gem-Carbo kombinasyon seçimi</p>
+        <p style="font-size:20px;color:#334155"><b>3.</b> BRCA mutasyonu seçilmemesi</p>
+        <p style="font-size:20px;color:#B91C1C"><b>4. İniparib gerçek bir PARP inhibitörü değil!</b></p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="foot"><p class="src">Kaynaklar: O'Shaughnessy J et al. N Engl J Med 2011;364:205–214 · Patel AG et al. Clin Cancer Res 2012;18:1655–1662</p><p class="pg"></p></div>
+<aside>İniparib vakası ilaç geliştirme tarihindeki en öğretici örneklerden biridir. Açık etiketli Faz II'de umut veren sonuçların ardından Faz III başarısız oldu; Patel ve arkadaşlarının farmakolojik doğrulaması, Veliparib ve Olaparib'in aksine İniparib'in hücresel düzeyde PARP inhibisyonu yapmadığını ortaya koydu.</aside>
+</section>
+<section id="rucaparib-melanom" class="t-violet" data-transition="zoom">
+<div class="head">
+  <p class="eyebrow kw" style="--i:0">KEMOTERAPİ POTANSİYALİZASYONU · FAZ II</p>
+  <h2 class="kr" style="--i:1">Metastatik Melanomda Rucaparib + Temozolomid</h2>
+  <p class="sub kr" style="--i:2">Alkilleyici ajanla oluşturulan DNA hasarının BER/PARP blokajıyla güçlendirilmesi</p>
+</div>
+<div class="grid2" style="gap:28px;margin-top:6px;flex:1">
+  <!-- KM OS Plot -->
+  <div class="card c-violet kr" style="--i:2;padding:24px 28px;gap:12px">
+    <span class="pill" style="--acc:#A78BFA;--acc-rgb:167,139,250">GENEL SAĞKALIM (KAPLAN-MEIER · N = 46)</span>
+    <svg width="100%" height="310" viewBox="0 0 700 310">
+      <rect x="64" y="16" width="606" height="226" rx="10" fill="#081424"/>
+      <line x1="64" y1="242" x2="670" y2="242" stroke="#334E70" stroke-width="2"/>
+      <line x1="64" y1="134" x2="670" y2="134" stroke="rgba(255,255,255,0.1)" stroke-dasharray="5 5"/>
+      <g font-family="JetBrains Mono,monospace" font-size="16" fill="#9CB4CE" text-anchor="end">
+        <text x="54" y="34">1,0</text><text x="54" y="140">0,5</text><text x="54" y="246">0,0</text>
+      </g>
+      <g font-family="JetBrains Mono,monospace" font-size="15" fill="#9CB4CE" text-anchor="middle">
+        <text x="80" y="268">0</text><text x="208" y="268">4</text><text x="336" y="268">8</text><text x="464" y="268">12</text><text x="592" y="268">16</text><text x="656" y="268">18 Ay</text>
+      </g>
+      <!-- 95% CI band -->
+      <path d="M80 30 L144 48 L208 72 L336 116 L464 148 L592 174 L656 178 L656 220 L592 216 L464 196 L336 168 L208 118 L144 82 L80 30 Z" fill="rgba(167,139,250,0.18)"/>
+      <path d="M80 30 L144 64 L208 94 L336 142 L464 172 L592 196 L656 198" fill="none" stroke="#A78BFA" stroke-width="5" class="svg-draw" style="--L:700;--d:260ms"/>
+      <text x="650" y="42" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="14.5" fill="#DDD6FE">+ Censored · %95 Güven Aralığı (Confidence limits)</text>
+      <text x="650" y="64" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="14" fill="#9CB4CE">Risk altındaki (0→18 ay): 46·39·34·30·25·23·18·13·7·7</text>
+    </svg>
+    <p style="font-size:20.5px;color:#CBD8E6"><b>Sonuç:</b> Temozolomid (150–200 mg/m²/gün), PARP inhibitör dozunda <b>Rucaparib (PF-01367338, AG014699)</b> ile güvenle kombine edilebilir.</p>
+  </div>
+
+  <!-- Waterfall + Clinical takeaway -->
+  <div class="card c-mint kr" style="--i:3;padding:24px 28px;gap:12px">
+    <span class="pill" style="--acc:#34D399;--acc-rgb:52,211,153">TÜMÖR KÜÇÜLMESİ &amp; KLİNİK KATKI</span>
+    <svg width="720" height="290" viewBox="0 0 720 290"><line x1="74" y1="256.0" x2="696" y2="256.0" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/><text x="62" y="262.0" text-anchor="end" font-size="16" fill="#9CB4CE" font-family="JetBrains Mono,monospace">-100</text><line x1="74" y1="229.2" x2="696" y2="229.2" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/><text x="62" y="235.2" text-anchor="end" font-size="16" fill="#9CB4CE" font-family="JetBrains Mono,monospace">-80</text><line x1="74" y1="202.5" x2="696" y2="202.5" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/><text x="62" y="208.5" text-anchor="end" font-size="16" fill="#9CB4CE" font-family="JetBrains Mono,monospace">-60</text><line x1="74" y1="175.8" x2="696" y2="175.8" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/><text x="62" y="181.8" text-anchor="end" font-size="16" fill="#9CB4CE" font-family="JetBrains Mono,monospace">-40</text><line x1="74" y1="149.0" x2="696" y2="149.0" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/><text x="62" y="155.0" text-anchor="end" font-size="16" fill="#9CB4CE" font-family="JetBrains Mono,monospace">-20</text><line x1="74" y1="122.2" x2="696" y2="122.2" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/><text x="62" y="128.2" text-anchor="end" font-size="16" fill="#9CB4CE" font-family="JetBrains Mono,monospace">0</text><line x1="74" y1="95.5" x2="696" y2="95.5" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/><text x="62" y="101.5" text-anchor="end" font-size="16" fill="#9CB4CE" font-family="JetBrains Mono,monospace">20</text><line x1="74" y1="68.8" x2="696" y2="68.8" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/><text x="62" y="74.8" text-anchor="end" font-size="16" fill="#9CB4CE" font-family="JetBrains Mono,monospace">40</text><line x1="74" y1="42.0" x2="696" y2="42.0" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/><text x="62" y="48.0" text-anchor="end" font-size="16" fill="#9CB4CE" font-family="JetBrains Mono,monospace">60</text><line x1="74" y1="95.5" x2="696" y2="95.5" stroke="#F87171" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="6 6"/><line x1="74" y1="162.4" x2="696" y2="162.4" stroke="#34D399" stroke-opacity="0.65" stroke-width="2" stroke-dasharray="6 6"/><text x="692" y="156.4" text-anchor="end" font-size="15" font-weight="700" fill="#34D399" font-family="JetBrains Mono,monospace">-30% RECIST PR</text><line x1="74" y1="122.2" x2="696" y2="122.2" stroke="#EEF4FA" stroke-opacity="0.5" stroke-width="2"/><rect x="78.6" y="66.1" width="23.6" height="56.2" rx="3" fill="#F87171" class="bar-y" style="--d:180ms"/><rect x="111.3" y="84.8" width="23.6" height="37.4" rx="3" fill="#F87171" class="bar-y" style="--d:208ms"/><rect x="144.1" y="92.8" width="23.6" height="29.4" rx="3" fill="#F87171" class="bar-y" style="--d:236ms"/><rect x="176.8" y="100.8" width="23.6" height="21.4" rx="3" fill="#FBBF24" class="bar-y" style="--d:264ms"/><rect x="209.5" y="107.5" width="23.6" height="14.7" rx="3" fill="#FBBF24" class="bar-y" style="--d:292ms"/><rect x="242.3" y="116.9" width="23.6" height="5.4" rx="3" fill="#FBBF24" class="bar-y" style="--d:320ms"/><rect x="275.0" y="122.2" width="23.6" height="6.7" rx="3" fill="#38BDF8" class="bar-down" style="--d:348ms"/><rect x="307.7" y="122.2" width="23.6" height="13.4" rx="3" fill="#38BDF8" class="bar-down" style="--d:376ms"/><rect x="340.5" y="122.2" width="23.6" height="20.1" rx="3" fill="#38BDF8" class="bar-down" style="--d:404ms"/><rect x="373.2" y="122.2" width="23.6" height="26.8" rx="3" fill="#38BDF8" class="bar-down" style="--d:432ms"/><rect x="406.0" y="122.2" width="23.6" height="32.1" rx="3" fill="#38BDF8" class="bar-down" style="--d:460ms"/><rect x="438.7" y="122.2" width="23.6" height="42.8" rx="3" fill="#34D399" class="bar-down" style="--d:488ms"/><rect x="471.4" y="122.2" width="23.6" height="50.8" rx="3" fill="#34D399" class="bar-down" style="--d:516ms"/><rect x="504.2" y="122.2" width="23.6" height="60.2" rx="3" fill="#34D399" class="bar-down" style="--d:544ms"/><rect x="536.9" y="122.2" width="23.6" height="69.5" rx="3" fill="#34D399" class="bar-down" style="--d:572ms"/><rect x="569.6" y="122.2" width="23.6" height="85.6" rx="3" fill="#34D399" class="bar-down" style="--d:600ms"/><rect x="602.4" y="122.2" width="23.6" height="104.3" rx="3" fill="#34D399" class="bar-down" style="--d:628ms"/><rect x="635.1" y="122.2" width="23.6" height="115.0" rx="3" fill="#34D399" class="bar-down" style="--d:656ms"/><rect x="667.8" y="122.2" width="23.6" height="133.8" rx="3" fill="#34D399" class="bar-down" style="--d:684ms"/><rect x="86" y="8" width="16" height="16" rx="4" fill="#F87171"/><text x="110" y="22" font-size="17" font-weight="600" fill="#EEF4FA" font-family="Instrument Sans,sans-serif">Progresyon</text><rect x="239.0" y="8" width="16" height="16" rx="4" fill="#38BDF8"/><text x="263.0" y="22" font-size="17" font-weight="600" fill="#EEF4FA" font-family="Instrument Sans,sans-serif">Stabil</text><rect x="350.0" y="8" width="16" height="16" rx="4" fill="#34D399"/><text x="374.0" y="22" font-size="17" font-weight="600" fill="#EEF4FA" font-family="Instrument Sans,sans-serif">Tümör Küçülmesi ≥30%</text><text x="696" y="22" text-anchor="end" font-size="17" font-weight="700" fill="#9CB4CE" font-family="JetBrains Mono,monospace">En İyi % Tümör Değişimi</text></svg>
+    <p style="font-size:21px;color:#CBD8E6">Tarihsel temozolomid kontrollerine kıyasla <b>progresyonsuz sağkalımda artış</b> ve seçili metastatik melanom olgularında derin tümör küçülmesi sağlandı.</p>
+  </div>
+</div>
+<div class="foot"><p class="src">Kaynak: Plummer R et al. Cancer Chemother Pharmacol 2013;71(5):1191–1199</p><p class="pg"></p></div>
+<aside>Kombinasyon tedavisine başarılı bir örnek olarak metastatik melanomda temozolomid ile rucaparib birlikteliği gösterilebilir. Çalışma, iki ajanın güvenle kombine edilebildiğini ve tarihsel kontrollere göre progresyonsuz sağkalımı artırdığını ortaya koydu.</aside>
+</section>
+<section id="stratejiler-ajanlar" class="alt t-amber" data-transition="flip">
+<div class="head">
+  <p class="eyebrow kw" style="--i:0">TRANSLASYONEL ÇERÇEVE · HELLEDAY 2013</p>
+  <h2 class="kr" style="--i:1">PARP İnhibitörlerini Antikanser Ajan Olarak <span class="hl">Kullanma Stratejileri</span></h2>
+</div>
+<!-- 7 Cellular Scenarios (a-g) + High/Low PAR -->
+<div class="grid2" style="gap:20px;margin-top:2px;flex:1">
+  <!-- Left: 5 Strategies -->
+  <div class="col" style="gap:12px">
+    <div class="card c-mint kr" style="--i:2;padding:15px 22px;gap:4px">
+      <p class="mono" style="font-size:15px;font-weight:700;color:#34D399">01 · SENTETİK LETALİTE (b: Normal vs. BRCAmut)</p>
+      <p style="font-size:19px;color:#DCE8F5">PARP inhibitörleri <b>BRCAmut</b> kanser hücrelerine seçici olarak toksiktir; normal hücrelerde (a: hasar yok) klinik fayda/toksisite yoktur.</p>
+    </div>
+    <div class="card c-cyan kr" style="--i:3;padding:15px 22px;gap:4px">
+      <p class="mono" style="font-size:15px;font-weight:700;color:#38BDF8">02 · KEMOTERAPİYİ POTANSİYALİZE ETME (c &amp; d: +Chemo)</p>
+      <p style="font-size:19px;color:#DCE8F5"><b>(c)</b> Tüm hücreleri duyarlılaştırırsa klinik fayda yok; <b>(d)</b> replikasyon stresi olan tümörde <b>additif etki</b> ile potansiyel klinik fayda!</p>
+    </div>
+    <div class="card c-coral kr" style="--i:4;padding:15px 22px;gap:4px">
+      <p class="mono" style="font-size:15px;font-weight:700;color:#F87171">03 · KANSERE ÖZGÜ DNA HASARINI ARTIRMA (e: Replikasyon stresi)</p>
+      <p style="font-size:19px;color:#DCE8F5">DNA hasarlı ve replikasyon stresi yüksek kanser hücrelerinde PARP aktivitesi yüksektir → kısmi seçici toksisite.</p>
+    </div>
+    <div class="card c-violet kr" style="--i:5;padding:15px 22px;gap:4px">
+      <p class="mono" style="font-size:15px;font-weight:700;color:#A78BFA">04 · HEDEFE YÖNELİK TEDAVİLERLE KOMBİNASYON (f: +CDK1 inh.)</p>
+      <p style="font-size:19px;color:#DCE8F5"><b>CDK1 inhibitörü</b> gibi hedefli ajanlar kanserde PARP’ı aktive eder → PARP inhibitörleri klinik fayda sağlar.</p>
+    </div>
+    <div class="card c-amber kr" style="--i:6;padding:15px 22px;gap:4px">
+      <p class="mono" style="font-size:15px;font-weight:700;color:#FBBF24">05 · BAĞLAMA ÖZGÜ SENTETİK LETALİTE (g: Hipoksi)</p>
+      <p style="font-size:19px;color:#DCE8F5"><b>Hipoksi</b> kanserde PARP’ı aktive eder ve HR’yi baskılar → bağlama özgü (context-specific) sentetik letalite doğar.</p>
+    </div>
+  </div>
+  <!-- Right: PAR Polymer Activity Readout -->
+  <div class="card c-amber kr" style="--i:7;padding:28px 32px;justify-content:space-between">
+    <span class="pill" style="--acc:#FBBF24;--acc-rgb:251,191,36">PAR POLİMERLERİYLE PARP AKTİVİTESİ BOYAMASI</span>
+    <div class="col" style="gap:18px">
+      <div style="background:rgba(248,113,113,0.14);border:2px solid rgba(248,113,113,0.45);border-radius:16px;padding:22px 24px">
+        <p class="mono" style="font-size:17px;color:#F87171;font-weight:800">LOW PAR · DÜŞÜK PARP AKTİVİTESİ</p>
+        <p style="font-size:21px;color:#FFFFFF;margin-top:6px">Normal dokuda DNA hasarı yok (<b>a</b>) veya kemoterapi tüm hücreleri eşit duyarlılaştırıyor (<b>c</b>).</p>
+        <p style="font-size:20px;color:#FCA5A5;font-weight:700;margin-top:6px">→ PARP inhibitörlerinin klinik faydası yoktur.</p>
+      </div>
+      <div style="background:rgba(52,211,153,0.14);border:2px solid rgba(52,211,153,0.45);border-radius:16px;padding:22px 24px">
+        <p class="mono" style="font-size:17px;color:#34D399;font-weight:800">HIGH PAR · YÜKSEK PARP AKTİVİTESİ</p>
+        <p style="font-size:21px;color:#FFFFFF;margin-top:6px">BRCAmut (<b>b</b>), replikasyon stresi ± kemoterapi (<b>d, e</b>), <b>+CDK1 inhibitörü</b> (<b>f</b>) veya <b>hipoksi</b> (<b>g</b>) tümörde PARP’ı aktifler.</p>
+        <p style="font-size:20px;color:#6EE7B7;font-weight:700;margin-top:6px">→ PARP inhibitörleri anlamlı klinik fayda sağlayabilir!</p>
+      </div>
+    </div>
+    <p style="font-size:19px;color:#9CB4CE">PAR polimer boyaması, tümördeki aktif DNA hasar yükünü ve PARP inhibitörü duyarlılığını öngörmede fonksiyonel bir biyobelirteçtir.</p>
+  </div>
+</div>
+<div class="foot"><p class="src">Kaynak: Helleday T. Curr Opin Oncol 2013;25:609–614 · a–g hücresel senaryoları ve PAR aktivite ayrımı</p><p class="pg"></p></div>
+<aside>Helleday’in çerçevesinde a’dan g’ye yedi senaryo üzerinden beş antikanser stratejiyi görüyoruz: yüksek PAR polimeri gösteren (replikasyon stresi, BRCAmut, CDK1 inhibisyonu, hipoksi) tümörlerde klinik fayda beklenirken, normal hücrelerle terapötik farkın olmadığı durumlarda fayda elde edilemez.</aside>
+</section>
+<section id="klinik-parp-ajanlari" class="t-cyan" data-transition="wipe">
+<div class="head">
+  <p class="eyebrow kw" style="--i:0">FARMAKOLOJİK EVRİM · PROTOTİPLERDEN KLİNİĞE</p>
+  <h2 class="kr" style="--i:1">Klinikte Kullanılan <span class="hl">PARP İnhibitörleri</span></h2>
+  <p class="sub kr" style="--i:2">İlk kuşak düşük potensli NAD⁺ analoglarından, yüksek seçicilikli ve güçlü PARP1-trapping kapasiteli modern klinik ajanlara geçiş</p>
+</div>
+<div class="grid2" style="gap:28px;margin-top:10px;flex:1">
+  <div class="card c-violet kr" style="--i:2;padding:32px 36px;justify-content:space-between">
+    <span class="pill" style="--acc:#9CB4CE;--acc-rgb:156,180,206">İLK KUŞAK / DENEYSEL PROTOTİPLER (4 AJAN)</span>
+    <div class="col" style="gap:16px">
+      <div style="background:rgba(255,255,255,0.05);border-left:5px solid #9CB4CE;border-radius:14px;padding:18px 22px"><p class="disp" style="font-size:28px;font-weight:700;color:#FFFFFF">1. Nikotinamid</p></div>
+      <div style="background:rgba(255,255,255,0.05);border-left:5px solid #9CB4CE;border-radius:14px;padding:18px 22px"><p class="disp" style="font-size:28px;font-weight:700;color:#FFFFFF">2. 3-Aminobenzamid (3-AB)</p></div>
+      <div style="background:rgba(255,255,255,0.05);border-left:5px solid #9CB4CE;border-radius:14px;padding:18px 22px"><p class="disp" style="font-size:28px;font-weight:700;color:#FFFFFF">3. PD-128763</p></div>
+      <div style="background:rgba(255,255,255,0.05);border-left:5px solid #9CB4CE;border-radius:14px;padding:18px 22px"><p class="disp" style="font-size:28px;font-weight:700;color:#FFFFFF">4. NU-1025</p></div>
+    </div>
+    <p style="font-size:19px;color:#9CB4CE">Mekanizmanın ve sentetik letalitenin (örn. Farmer 2005’te NU-1025) kanıtlanmasında öncü rol oynadılar.</p>
+  </div>
+  <div class="card c-cyan kr" style="--i:3;padding:32px 36px;justify-content:space-between">
+    <span class="pill" style="--acc:#38BDF8;--acc-rgb:56,189,248">KLİNİKTE KULLANILAN &amp; İLERİ FAZ AJANLAR (5 AJAN)</span>
+    <div class="col" style="gap:14px">
+      <div style="background:rgba(56,189,248,0.14);border-left:5px solid #38BDF8;border-radius:14px;padding:15px 22px;display:flex;justify-content:space-between;align-items:center"><p class="disp" style="font-size:28px;font-weight:800;color:#FFFFFF">Olaparib</p><span class="mono" style="font-size:16px;color:#38BDF8">İlk onaylı oral PARPi</span></div>
+      <div style="background:rgba(52,211,153,0.14);border-left:5px solid #34D399;border-radius:14px;padding:15px 22px;display:flex;justify-content:space-between;align-items:center"><p class="disp" style="font-size:28px;font-weight:800;color:#FFFFFF">Rucaparib</p><span class="mono" style="font-size:16px;color:#34D399">PF-01367338 · AG014699</span></div>
+      <div style="background:rgba(167,139,250,0.14);border-left:5px solid #A78BFA;border-radius:14px;padding:15px 22px;display:flex;justify-content:space-between;align-items:center"><p class="disp" style="font-size:28px;font-weight:800;color:#FFFFFF">Niraparib</p><span class="mono" style="font-size:16px;color:#A78BFA">Güçlü PARP1/2 trapping</span></div>
+      <div style="background:rgba(251,191,36,0.14);border-left:5px solid #FBBF24;border-radius:14px;padding:15px 22px;display:flex;justify-content:space-between;align-items:center"><p class="disp" style="font-size:28px;font-weight:800;color:#FFFFFF">Veliparib</p><span class="mono" style="font-size:16px;color:#FBBF24">Kombinasyon dostu (düşük trapping)</span></div>
+      <div style="background:rgba(248,113,113,0.14);border-left:5px solid #F87171;border-radius:14px;padding:15px 22px;display:flex;justify-content:space-between;align-items:center"><p class="disp" style="font-size:28px;font-weight:800;color:#FFFFFF">Talazoparib</p><span class="mono" style="font-size:16px;color:#F87171">En yüksek PARP1 trapping potens</span></div>
+    </div>
+  </div>
+</div>
+<div class="foot"><p class="src">Klinikte kullanılan PARP inhibitörleri: prototiplerden (Nikotinamid, 3-AB, PD-128763, NU-1025) modern ajanlara</p><p class="pg"></p></div>
+<aside>Klinikte kullanılan PARP inhibitörlerinin tarihsel gelişimini iki grupta özetliyoruz: nikotinamid, 3-aminobenzamid, PD-128763 ve NU-1025 prototiplerinden Olaparib, Rucaparib, Niraparib, Veliparib ve Talazoparib’e uzanan klinik portföy.</aside>
+</section>
+<section id="ozet-kapanis" class="cover t-mint" data-transition="zoom">
+<div class="bgi">
+  <svg width="1920" height="1080" viewBox="0 0 1920 1080">
+    <circle cx="1640" cy="220" r="340" fill="none" stroke="rgba(52,211,153,0.14)" stroke-width="2" stroke-dasharray="10 14" class="svg-spin"/>
+    <circle cx="240" cy="920" r="280" fill="rgba(56,189,248,0.06)"/>
+  </svg>
+</div>
+<div style="padding:72px 104px 80px;display:flex;flex-direction:column;gap:22px;height:100%;box-sizing:border-box">
+  <div class="head">
+    <p class="eyebrow kw" style="--i:0">SONUÇ &amp; TEMEL ÇIKARIMLAR</p>
+    <h2 class="kr" style="--i:1;font-size:60px">Özet: <span class="hl-mint">5 Kritik Mesaj</span></h2>
+  </div>
+  <div class="col" style="gap:14px;margin-top:4px">
+    <div class="card c-cyan kr" style="--i:2;padding:20px 28px;flex-direction:row;align-items:center;gap:22px">
+      <span class="disp" style="font-size:44px;font-weight:800;color:#38BDF8;width:54px;flex:none">01</span>
+      <p style="font-size:24px;color:#EEF4FA">PARP inhibitörlerinin <b>monoterapideki etkinliği</b>, kanser hücresinde <b>HR onarım sistemi defekti (HRD)</b> bulunmasına doğrudan bağlıdır.</p>
+    </div>
+    <div class="card c-mint kr" style="--i:3;padding:20px 28px;flex-direction:row;align-items:center;gap:22px">
+      <span class="disp" style="font-size:44px;font-weight:800;color:#34D399;width:54px;flex:none">02</span>
+      <p style="font-size:24px;color:#EEF4FA"><b>Kombinasyon tedavisi</b> büyük umut vadetmektedir; ancak doğru kullanabilmek için DNA onarım mekanizmalarına çok iyi hâkim olunması gerekir.</p>
+    </div>
+    <div class="card c-amber kr" style="--i:4;padding:20px 28px;flex-direction:row;align-items:center;gap:22px">
+      <span class="disp" style="font-size:44px;font-weight:800;color:#FBBF24;width:54px;flex:none">03</span>
+      <p style="font-size:24px;color:#EEF4FA">PARP inhibitörlerinin diğer protein sentezi ve sinyal sistemlerine de etkisi olabilir — <i>bir şeyi onarırken başka bir sistemi bozmadığımızdan</i> emin olmalıyız.</p>
+    </div>
+    <div class="card c-violet kr" style="--i:5;padding:20px 28px;flex-direction:row;align-items:center;gap:22px">
+      <span class="disp" style="font-size:44px;font-weight:800;color:#A78BFA;width:54px;flex:none">04</span>
+      <p style="font-size:24px;color:#EEF4FA"><b>PARP1</b>; SSBR, replikasyonun yeniden başlatılması, DNA korunması ve B-NHEJ sistemleriyle doğrudan ilişkilidir — inhibisyonu <b>çoklu antikanser etki</b> yaratır.</p>
+    </div>
+    <div class="card c-coral kr" style="--i:6;padding:20px 28px;flex-direction:row;align-items:center;gap:22px">
+      <span class="disp" style="font-size:44px;font-weight:800;color:#F87171;width:54px;flex:none">05</span>
+      <p style="font-size:24px;color:#EEF4FA"><b>PARP inhibitörlerine direnç</b> (BRCA geri dönüşüm mutasyonları, FA yolağı restorasyonu) klinik yönetimde mutlaka öngörülmelidir.</p>
+    </div>
+  </div>
+  <!-- Timeless author closing bar -->
+  <div class="kr" style="--i:7;margin-top:auto;display:flex;justify-content:space-between;align-items:center;border-top:1.5px solid rgba(255,255,255,0.14);padding-top:18px">
+    <div class="row" style="align-items:center;gap:18px">
+      <div style="width:5px;height:56px;border-radius:3px;background:linear-gradient(180deg,#38BDF8,#34D399)"></div>
+      <div class="col" style="gap:2px">
+        <p class="disp" style="font-size:28px;font-weight:700;color:#FFFFFF">Prof. Dr. Ahmet Altun</p>
+        <p style="font-size:20px;color:#9CB4CE">Sivas Cumhuriyet Üniversitesi Tıp Fakültesi · Tıbbi Farmakoloji Anabilim Dalı</p>
+      </div>
+    </div>
+    <p class="disp" style="font-size:32px;font-weight:700;color:#34D399">Teşekkürler</p>
+  </div>
+</div>
+<aside>Özetle: monoterapide başarı HR defektine bağlıdır; kombinasyonlar büyük potansiyel taşır ancak mekanizma bilgisi gerektirir; hedef dışı etkiler ve gelişen direnç yakından izlenmelidir. Dinlediğiniz için teşekkür ederim.</aside>
+</section>
+</div>
+<script src="/sunumlar/_player/player.js?v=4"></script>
+</body>
+</html>

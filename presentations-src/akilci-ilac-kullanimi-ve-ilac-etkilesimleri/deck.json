@@ -1,0 +1,70 @@
+{
+ "v": 5,
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "Akılcı İlaç Kullanımı ve İlaç Etkileşimleri",
+ "order": [
+  "01-kapak",
+  "02-tanim-ilkeler",
+  "03-ideal-ajan",
+  "04-geriatri-toksisite",
+  "05-ekonomi-irrasyonel",
+  "06-tuketim-siniflar",
+  "06b-global-ilk-15",
+  "06c-turkiye-kutu-dolar",
+  "07-usye-antibiyotik",
+  "08-paracelsus",
+  "09-ara-etkilesim",
+  "09b-etkilesim-kaynaklari",
+  "10-h2-bzd",
+  "11-antiaritmik-amiodaron",
+  "12-qt-uzamasi",
+  "13-antifungal-omeprazol",
+  "14-teofilin",
+  "15-varfarin-heparin",
+  "16-aspirin",
+  "17-kalsiyum-beta",
+  "18-antiepileptik-vaka",
+  "19-sildenafil",
+  "20-statinler",
+  "21-ssri-etkilesim",
+  "22-serotonin-sendromu",
+  "23-lityum",
+  "24-ozet-kapanis"
+ ],
+ "cover": "01-kapak",
+ "sections": {
+  "s0": {
+   "description": "Akılcı ilaç kullanımı ilkeleri, geriatri ve epidemiyoloji",
+   "start": "01-kapak"
+  },
+  "s1": {
+   "description": "Kardiyovasküler, GİS, solunum ve antikoagülan etkileşimleri",
+   "start": "09-ara-etkilesim"
+  },
+  "s2": {
+   "description": "Nöropsikiyatrik, metabolik ilaç etkileşimleri ve klinik özet",
+   "start": "18-antiepileptik-vaka"
+  }
+ },
+ "faces": {
+  "bricolage-grotesque": {
+   "family": "Bricolage Grotesque",
+   "href": "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400..800&display=swap"
+  },
+  "instrument-sans": {
+   "family": "Instrument Sans",
+   "href": "https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+  },
+  "jetbrains-mono": {
+   "family": "JetBrains Mono",
+   "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap"
+  }
+ },
+ "designSystems": []
+}

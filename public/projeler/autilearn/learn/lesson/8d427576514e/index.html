@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <script src="/projeler/autilearn/static/standalone-runtime.js?v=20261209e"></script>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Resimle iletişim ve alternatif araçlar (AAC) — Spektra</title>
+    <meta name="description" content="Spektra: Otizm tarama desteği, aile eğitim yol haritası ve kimliksiz uzman araştırma prototipi. Tıbbi tanı aracı değildir.">
+    <meta name="theme-color" content="#1d5a55">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Spektra · Otizm Tarama &amp; Aile Eğitim Portalı">
+    <meta property="og:description" content="AQ-10 tarama desteği, kişiselleştirilmiş aile eğitim yol haritası ve kimliksiz uzman araştırma alanı.">
+    <link rel="manifest" href="/projeler/autilearn/static/manifest.webmanifest">
+    <link rel="icon" href="/projeler/autilearn/static/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/projeler/autilearn/static/logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/projeler/autilearn/static/style.css?v=20261209c">
+    <link rel="stylesheet" href="/projeler/autilearn/static/sitenav.css?v=20261209c">
+<script>
+      /* Sakin mod, ilk boyamadan önce uygulanır: kayıtlı tercih, yoksa işletim sistemi "hareketi azalt" ayarı */
+      (function () {
+        var v = null; try { v = localStorage.getItem('calm'); } catch (e) {}
+        var on = v === null ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : v === '1';
+        document.documentElement.dataset.calm = on ? '1' : '0';
+      })();
+    </script>
+    <link rel="stylesheet" href="/projeler/autilearn/static/portal.css?v=20261208d">
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+    
+<header class="site-nav" id="siteNav">
+    <a class="logo" href="/projeler/autilearn/"><img src="/projeler/autilearn/static/logo.svg" alt="" width="42" height="42">Spektra</a>
+    <nav class="nav-links" id="siteMenu" aria-label="Ana gezinme">
+        <a href="/projeler/autilearn/screen/">Tarama</a>
+        <a href="/projeler/autilearn/learn/">Eğitim</a>
+        <a href="/projeler/autilearn/moduller/">Modüller</a>
+        <a href="/projeler/autilearn/uzmanlar/">Uzmanlar</a>
+        <a href="/projeler/autilearn/research/">Araştırma</a>
+        <span class="nav-ink" aria-hidden="true"></span>
+    </nav>
+    
+    <details class="acct-chip" id="acctChip">
+        <summary aria-label="Hesap menüsü"><span class="av" aria-hidden="true">A</span><span class="who">Aile oturumu</span><span class="role role-family">Aile oturumu</span></summary>
+        <div class="acct-menu">
+            <a href="/projeler/autilearn/account/">Hesabım</a>
+            <a href="/projeler/autilearn/learn/path/">Yol haritam</a>
+            
+            
+            
+            <button type="button" data-signout>Çıkış yap</button>
+        </div>
+    </details>
+    
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="siteMenu" aria-label="Menüyü aç"><i></i><i></i></button>
+</header>
+    
+
+<main class="portal">
+<div class="scroll-bar" aria-hidden="true"></div>
+<div class="code-banner" id="newCodeBanner" hidden role="status">
+    <b>Hesabınız ve ilk çocuk kaydınız hazır.</b> Yedek kodunuz: <output id="newCodeValue"></output> <small>(Google hesabınıza bağlı; yine de bir yere not edin.)</small>
+    <button class="chip" id="newCodeClose" type="button">Tamam</button>
+</div>
+<div class="tools">
+    
+    <details class="kids" id="kidSwitcher">
+        <summary class="chip" aria-label="Çocuk seç">
+            <i data-lucide="users"></i>
+            <span>Çocuk 1 · 6-11 yaş</span>
+        </summary>
+        <div class="kids-menu" role="menu">
+            
+            <button type="button" role="menuitem" data-switch="c74d53eae4af" class="on">
+                <b>Çocuk 1</b><small>6-11 yaş</small>
+            </button>
+            
+            <button type="button" role="menuitem" data-add-child class="add"><i data-lucide="plus"></i><b>Çocuk ekle</b><small>Her çocuğun kendi kodu ve yol haritası olur</small></button>
+            <p class="fine kids-note">Ortak bir bilgisayarda işiniz bitince <a href="/projeler/autilearn/account/">Hesap</a> sayfasından çıkış yapın.</p>
+        </div>
+    </details>
+    
+    <a class="chip" href="/projeler/autilearn/learn/path/"><i data-lucide="route"></i>Yol haritam</a>
+    <button class="chip" id="calmToggle" type="button" aria-pressed="false" title="Animasyonları kapatır, ekranı sadeleştirir"><i data-lucide="leaf"></i><span>Sakin mod</span></button>
+</div>
+
+<dialog class="sheet" id="childDialog">
+    <h3 id="childTitle">Yeni çocuk eklendi</h3>
+    <p>Bu çocuğun kendi kodu var. <b>Kaybederseniz bu çocuğun ilerlemesine ulaşamazsınız</b>, o yüzden kaydedin. Google hesabınızı bağladıysanız çocuk otomatik olarak hesabınıza eklenir.</p>
+    <div class="code-box"><output id="childCode"></output>
+        <span style="display:flex;gap:8px"><button class="chip" id="childCopy" type="button"><i data-lucide="copy"></i><span>Kopyala</span></button><button class="chip" id="childPrint" type="button"><i data-lucide="printer"></i><span>Yazdır</span></button></span></div>
+    <div class="cta-row"><button class="btn btn-primary btn-sm" id="childGo" type="button"><span>Gelişim profiline geç</span></button></div>
+    <p class="msg" id="childMsg" role="alert"></p>
+</dialog>
+
+<div class="lesson-grid">
+    <aside class="l-side">
+        <div class="box"><span class="fine">Aşama 3</span><br><b>İletişimin ilk adımları</b>
+            <div class="mini-bar"><i id="sideBar" style="width:0%"></i></div><span class="fine" id="sideProgress">0 / 98 ders</span></div>
+        <a class="chip" href="/projeler/autilearn/learn/path/"><i data-lucide="arrow-left"></i>Yol haritam</a>
+    </aside>
+    <article class="l-main" data-tts-root>
+        
+<header class="lesson-hero dom-iletisim reveal">
+    <span class="lesson-dom"><i data-lucide="message-circle" aria-hidden="true"></i>İletişim</span>
+    <h1>Resimle iletişim ve alternatif araçlar (AAC)</h1>
+    <div class="meta"><span class="badge"><i data-lucide="clock"></i>8 dakika</span>
+        <span class="badge play"><i data-lucide="puzzle"></i>2 küçük oyun</span>
+        
+        <span class="badge draft"><i data-lucide="eye"></i>Önizleme yayını · uzman onayı yok</span>
+        </div>
+</header>
+<p class="preview-note"><b>Önizleme:</b> Bu ders henüz bir uzman tarafından onaylanmadı; genel bilgilendirme amaçlı bir taslak olarak gösteriliyor.</p>
+
+<section class="kisaca block"><h2><i data-lucide="sparkles" aria-hidden="true"></i>Kısaca</h2><ul><li>Konuşma sınırlıysa <strong>resim kartları, panolar ya da uygulamalar</strong> (AAC) çocuğun isteğini anlatmasına yardım eder.</li><li>AAC <strong>konuşmayı engellemez</strong>; destekleyebilir.</li><li>Hangi aracın uygun olduğuna <strong>dil ve konuşma terapistiyle</strong> birlikte karar verin.</li></ul></section>
+
+<div class="lesson-body lesson-intro reveal"><p>Konuşma sınırlıysa <strong>resim kartları, iletişim panoları ya da uygulamalar</strong> (AAC) çocuğun isteklerini anlatmasının bir yolu olabilir. Seçim, çocuğun beceri ve ihtiyaçlarına göre <strong>dil ve konuşma terapistiyle birlikte</strong> yapılmalıdır.</p>
+<p>Az sözcükle konuşan çocuklar için kanıt sınırlıdır: bir Cochrane derlemesi yalnızca iki rastgele kontrollü çalışma buldu (biri ebeveynle uygulanan odaklı oyun, biri resim değişim sistemi) ve bu alanda daha fazla yüksek kaliteli çalışmaya ihtiyaç olduğunu belirtti.</p>
+</div>
+<section class="evidence block"><h3>İletişim araçlarında kanıt</h3><ul><li><span class="ev limited">Sınırlı</span><div><b>Resim değişim sistemleri (PECS) ve AAC</b><p>Kullanılmaktadır, ancak az sözcükle konuşan çocuklarda yüksek kaliteli çalışma sayısı çok azdır.</p></div></li><li><span class="ev limited">Sınırlı</span><div><b>Ebeveyn destekli doğal iletişim oyunları</b><p>Umut verici; fakat az sayıda çalışmaya dayanıyor.</p></div></li><li><span class="ev unclear">Belirsiz</span><div><b>Kişiye özel plan</b><p>Aracı çocuğun güçlü yönleri ve ihtiyaçları belirlemelidir.</p></div></li></ul><p class="viz-note">Kanıt düzeyi, yaklaşımın çocuğunuza uygun olduğu anlamına gelmez; uzmanınızla birlikte seçin.</p></section><section class="steps-block block" data-viz><h3>Evde başlamak için</h3><ol><li class="reveal-step" style="--i:0"><span class="n">1</span><div><b>Basit bir istek kartı</b><p>Sevdiği bir nesnenin fotoğrafı.</p></div></li><li class="reveal-step" style="--i:1"><span class="n">2</span><div><b>Fiziksel verme</b><p>Kartı size verince nesneyi hemen verin.</p></div></li><li class="reveal-step" style="--i:2"><span class="n">3</span><div><b>Tutarlılık</b><p>Evde herkes aynı yöntemi kullansın.</p></div></li><li class="reveal-step" style="--i:3"><span class="n">4</span><div><b>Terapistinizle planlayın</b><p>Hedef sözcük/sembol listesini birlikte belirleyin.</p></div></li></ol></section><figure class="viz block fig-aac-board" data-viz><svg viewBox="0 0 420 256" class="illus" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="404" height="240" rx="22" fill="#fffaf0" stroke="#e0d4ba" stroke-width="2"/><text x="210.0" y="34" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1c2a29" >İletişim panosu örneği (görsel + söz)</text><g class="pop" style="--i:0"><rect x="40" y="50" width="112" height="52" rx="14" fill="#2f7d75"/><circle cx="64" cy="76" r="12" fill="#fffaf0" opacity=".85"/><text x="108" y="81" text-anchor="middle" font-size="13" font-weight="700" fill="#1c2a29" >İstiyorum</text></g><g class="pop" style="--i:1"><rect x="164" y="50" width="112" height="52" rx="14" fill="#6fb1c9"/><circle cx="188" cy="76" r="12" fill="#fffaf0" opacity=".85"/><text x="232" y="81" text-anchor="middle" font-size="13" font-weight="700" fill="#1c2a29" >Su</text></g><g class="pop" style="--i:2"><rect x="288" y="50" width="112" height="52" rx="14" fill="#e8894a"/><circle cx="312" cy="76" r="12" fill="#fffaf0" opacity=".85"/><text x="356" y="81" text-anchor="middle" font-size="13" font-weight="700" fill="#1c2a29" >Yemek</text></g><g class="pop" style="--i:3"><rect x="40" y="112" width="112" height="52" rx="14" fill="#e9c27a"/><circle cx="64" cy="138" r="12" fill="#fffaf0" opacity=".85"/><text x="108" y="143" text-anchor="middle" font-size="13" font-weight="700" fill="#1c2a29" >Oyun</text></g><g class="pop" style="--i:4"><rect x="164" y="112" width="112" height="52" rx="14" fill="#c2564b"/><circle cx="188" cy="138" r="12" fill="#fffaf0" opacity=".85"/><text x="232" y="143" text-anchor="middle" font-size="13" font-weight="700" fill="#1c2a29" >Bitti</text></g><g class="pop" style="--i:5"><rect x="288" y="112" width="112" height="52" rx="14" fill="#1d5a55"/><circle cx="312" cy="138" r="12" fill="#fffaf0" opacity=".85"/><text x="356" y="143" text-anchor="middle" font-size="13" font-weight="700" fill="#1c2a29" >Daha</text></g><g class="pop" style="--i:6"><rect x="40" y="174" width="112" height="52" rx="14" fill="#9cc8b4"/><circle cx="64" cy="200" r="12" fill="#fffaf0" opacity=".85"/><text x="108" y="205" text-anchor="middle" font-size="13" font-weight="700" fill="#1c2a29" >Yardım</text></g><g class="pop" style="--i:7"><rect x="164" y="174" width="112" height="52" rx="14" fill="#7bb86f"/><circle cx="188" cy="200" r="12" fill="#fffaf0" opacity=".85"/><text x="232" y="205" text-anchor="middle" font-size="13" font-weight="700" fill="#1c2a29" >Evet</text></g><g class="pop" style="--i:8"><rect x="288" y="174" width="112" height="52" rx="14" fill="#d98a8a"/><circle cx="312" cy="200" r="12" fill="#fffaf0" opacity=".85"/><text x="356" y="205" text-anchor="middle" font-size="13" font-weight="700" fill="#1c2a29" >Hayır</text></g><text x="210" y="242" text-anchor="middle" font-size="11" font-weight="500" fill="#6a736d" >Sık kullanılan kelimeler hep aynı yerde durur.</text></svg><figcaption>Çekirdek sözcükler hep aynı yerde.</figcaption></figure>
+<div class="lesson-body lesson-secs"><section class="sec sec-konu"><h3><i data-lucide="bookmark" aria-hidden="true"></i>AAC konuşmayı engeller mi?</h3>
+<p>Hayır. Araştırmalar AAC'nin konuşmayı engellediğini göstermemiştir; AAC birçok çocukta iletişimi kolaylaştırarak konuşmayı <strong>destekleyebilir</strong>. Bir iletişim uzmanıyla araç seçimi yapılmalıdır.</p>
+</section><section class="sec sec-evde"><h3><i data-lucide="house" aria-hidden="true"></i>Evde nasıl uygularsınız</h3>
+<ul>
+<li>Çocuğun <strong>en motive olduğu</strong> şeylerle başlayın.</li>
+<li><strong>Modelleyin:</strong> konuşurken sembolleri siz de gösterin.</li>
+<li>Panoyu <strong>hep yanında</strong> tutun.</li>
+<li>Bir uzmanla bireyselleştirin.</li>
+</ul>
+</section><section class="sec sec-hata"><h3><i data-lucide="circle-alert" aria-hidden="true"></i>Sık yapılan hatalar</h3>
+<p>Panoyu ödül/ceza aracı yapmak; çok sembolle başlamak.</p></section></div>
+
+
+<section class="anladim" id="anladim" data-games="2" data-lesson="8d427576514e" aria-labelledby="anladimTitle">
+    <div class="anladim-head">
+        <h2 id="anladimTitle">Anladım mı?</h2>
+        <p>Kısa oyunlar; puan ya da süre yok. Yanlış seçim de öğretir, istediğiniz kadar deneyin.</p>
+        <p class="anladim-progress" aria-live="polite" data-tts-skip><span class="anladim-dots" aria-hidden="true"><i></i><i></i></span><span class="anladim-txt">Tamamlanan: 0 / 2</span></p>
+    </div>
+    <section class="game game-choice block" data-game="choice"><p class="game-label"><i data-lucide="circle-help" aria-hidden="true"></i>Küçük bir soru</p><h3 class="game-q">AAC kullanmak çocuğun konuşmasını engeller mi?</h3><div class="game-opts"><button type="button" class="opt" data-grade="best"><span class="opt-t">Hayır; araştırmalar engellediğini göstermemiştir, konuşmayı destekleyebilir.</span><span class="why" hidden>Ders bunu açıkça söylüyor.</span></button><button type="button" class="opt" data-grade="no"><span class="opt-t">Evet; kart kullanan çocuk konuşmayı bırakır.</span><span class="why" hidden>Bu yaygın bir endişe, ama derste desteklenmiyor.</span></button></div><div class="game-fb" aria-live="polite" data-tts-skip></div><details class="game-nojs"><summary>Cevabı gör</summary><p><b>Hayır; araştırmalar engellediğini göstermemiştir, konuşmayı destekleyebilir.</b> Ders bunu açıkça söylüyor.</p></details></section><section class="game game-sort block" data-game="sort"><p class="game-label"><i data-lucide="split" aria-hidden="true"></i>Ayır bakalım</p><h3 class="game-q">Evde AAC kullanırken bunlar işe yarar mı?</h3><ul class="sort-items"><li class="sort-item" data-bin="0"><p class="sort-t">Çocuğun en sevdiği şeyle başlamak</p><div class="sort-btns"><button type="button" class="sort-pick" data-pick="0">İşe yarar</button><button type="button" class="sort-pick" data-pick="1">Zorlaştırır</button></div><p class="sort-fb" aria-live="polite" data-tts-skip></p><span class="why" hidden>Motivasyon, iletişimi başlatır.</span></li><li class="sort-item" data-bin="1"><p class="sort-t">Panoyu ceza olarak elinden almak</p><div class="sort-btns"><button type="button" class="sort-pick" data-pick="0">İşe yarar</button><button type="button" class="sort-pick" data-pick="1">Zorlaştırır</button></div><p class="sort-fb" aria-live="polite" data-tts-skip></p><span class="why" hidden>Panoyu ödül/ceza aracı yapmak derste hata olarak geçiyor.</span></li><li class="sort-item" data-bin="0"><p class="sort-t">Konuşurken sembolleri siz de göstermek</p><div class="sort-btns"><button type="button" class="sort-pick" data-pick="0">İşe yarar</button><button type="button" class="sort-pick" data-pick="1">Zorlaştırır</button></div><p class="sort-fb" aria-live="polite" data-tts-skip></p><span class="why" hidden>Modelleme, çocuğun nasıl kullanacağını görmesini sağlar.</span></li><li class="sort-item" data-bin="1"><p class="sort-t">İlk gün 40 sembolle başlamak</p><div class="sort-btns"><button type="button" class="sort-pick" data-pick="0">İşe yarar</button><button type="button" class="sort-pick" data-pick="1">Zorlaştırır</button></div><p class="sort-fb" aria-live="polite" data-tts-skip></p><span class="why" hidden>Çok sembolle başlamak zorlar.</span></li></ul><details class="game-nojs"><summary>Cevapları gör</summary><ul><li><b>İşe yarar:</b> Çocuğun en sevdiği şeyle başlamak</li><li><b>Zorlaştırır:</b> Panoyu ceza olarak elinden almak</li><li><b>İşe yarar:</b> Konuşurken sembolleri siz de göstermek</li><li><b>Zorlaştırır:</b> İlk gün 40 sembolle başlamak</li></ul></details></section>
+    <div class="anladim-done" hidden>
+        <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#e8894a"/><path d="M20 33l8 8 16-18" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><b>Hepsini tamamladınız.</b><p>Bu dersin ana fikirleri sizde. Şimdi küçük bir adımı evde denemeye hazırsınız.</p></div>
+    </div>
+</section>
+
+<div class="checklist reveal"><h3>Denediklerim</h3><p class="fine">Evde denediklerinizi işaretleyin.</p><label><input type="checkbox"><span>İlk AAC panomu hazırladım</span></label></div>
+<details class="refs-wrap"><summary><i data-lucide="library" aria-hidden="true"></i>Bilimsel kaynaklar</summary><section class="refs block"><h3>Kaynaklar</h3><ol><li>Brignell A, Chenausky KV, Song H, et al. Communication interventions for autism spectrum disorder in minimally verbal children. Cochrane Database Syst Rev 2018. doi:10.1002/14651858.CD012324.pub2</li></ol></section></details>
+        <div class="lesson-actions reveal">
+            <button id="doneBtn" class="btn btn-primary" type="button" data-lesson="8d427576514e" data-done="0"><i data-lucide="check-circle-2"></i><span>Dersi tamamladım</span></button>
+            <a class="chip" href="/projeler/autilearn/learn/lesson/f0479e811053/"><i data-lucide="arrow-left"></i>Önceki</a>
+            <a class="chip" href="/projeler/autilearn/learn/lesson/7f04660e8342/">Sonraki<i data-lucide="arrow-right"></i></a>
+        </div>
+        <p class="fine" style="margin-top:30px;max-width:640px">Bu içerik genel bilgilendirme amaçlıdır ve tanı ya da tedavi değildir. Çocuğunuzun uzman ekibiyle birlikte uyarlayın.</p>
+    </article>
+</div>
+</main>
+
+    <footer class="foot">
+        <span>Araştırma prototipi. Sonuçlar tanı değildir; yalnızca uzman değerlendirmesine yönlendirme amaçlıdır.</span>
+        <span style="display:flex;gap:14px;flex-wrap:wrap">
+            <a href="/projeler/autilearn/kvkk/">KVKK &amp; Gizlilik</a>
+            <a href="/projeler/autilearn/cerezler/">Çerezler</a>
+            <a href="/projeler/autilearn/about/">Araştırma protokolü</a>
+        </span>
+    </footer>
+</div>
+<script type="module" src="/projeler/autilearn/static/portal.js?v=20261207d"></script>
+<script src="/projeler/autilearn/static/games.js" defer></script><script src="/projeler/autilearn/static/tts.js?v=20261207d" defer></script>
+<script src="/projeler/autilearn/static/ui.js" defer></script>
+
+</body>
+</html>

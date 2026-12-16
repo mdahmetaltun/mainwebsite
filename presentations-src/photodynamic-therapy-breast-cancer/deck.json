@@ -1,0 +1,82 @@
+{
+ "v": 5,
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "Photodynamic Therapy on Doxorubicin Resistant Breast Cancer",
+ "order": [
+  "01-cover",
+  "02-presentation-plan",
+  "03-cancer-biology",
+  "04-globocan-burden",
+  "04b-most-common-cancers",
+  "05-breast-cancer-treatment",
+  "06-doxorubicin-moa",
+  "07-doxorubicin-resistance",
+  "08-pdt-timeline",
+  "09-nanoparticles-targeting",
+  "10-activatable-pdt",
+  "11-pdt-vs-ptt-combinations",
+  "12-reverse-thinking-paradigm",
+  "13-research-aim-and-steps",
+  "14-step1-synthesis",
+  "15-nmr-spectra-1",
+  "16-nmr-spectra-2",
+  "17-nmr-spectra-3",
+  "18-pc-bsa-fluorescence",
+  "19-stern-volmer-constants",
+  "19b-double-log-binding",
+  "20-step2-dds-overview",
+  "21-binding-stability",
+  "22-calibration-dialysis",
+  "23-drug-release-trials",
+  "24-step3-cell-model",
+  "25-dox-resistance-mechanism",
+  "26-xtt-protocol-template",
+  "27-xtt-results-pc",
+  "28-xtt-results-conjugates",
+  "29-xtt-conclusions",
+  "30-fluorescent-imaging-protocol",
+  "31-microscopy-monotherapy",
+  "32-microscopy-conjugates",
+  "33-closing"
+ ],
+ "cover": "01-cover",
+ "sections": {
+  "s0": {
+   "description": "Breast cancer burden, doxorubicin mechanism & chemoresistance",
+   "start": "01-cover"
+  },
+  "s1": {
+   "description": "Photodynamic therapy principles, nanoparticles & reverse thinking",
+   "start": "08-pdt-timeline"
+  },
+  "s2": {
+   "description": "Step-1 & Step-2: Pc synthesis, NMR, BSA quenching & AS1411 DDS",
+   "start": "13-research-aim-and-steps"
+  },
+  "s3": {
+   "description": "Step-3: MCF-7/DOX-R XTT cytotoxicity, IC50 & fluorescent microscopy",
+   "start": "24-step3-cell-model"
+  }
+ },
+ "faces": {
+  "bricolage-grotesque": {
+   "family": "Bricolage Grotesque",
+   "href": "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400..800&display=swap"
+  },
+  "instrument-sans": {
+   "family": "Instrument Sans",
+   "href": "https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+  },
+  "jetbrains-mono": {
+   "family": "JetBrains Mono",
+   "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap"
+  }
+ },
+ "designSystems": []
+}

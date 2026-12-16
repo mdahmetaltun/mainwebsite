@@ -1,0 +1,79 @@
+{
+ "v": 5,
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "Etkili Sunum Teknikleri",
+ "order": [
+  "01-kapak",
+  "02-etkili-sunum",
+  "03-hatirlama",
+  "04-uc-evre",
+  "05-amac-dinleyici",
+  "06-dinleyici-ic-ses",
+  "07-taslak-plan",
+  "08-kaynak-duzen",
+  "09-pratik-yapin",
+  "10-ara-slayt",
+  "11-tipografi-kurallari",
+  "12-punto-hiyerarsi",
+  "13-satir-paragraf",
+  "14-tasarim-disiplin",
+  "15-hareket-gorsel",
+  "16-klavye-kisayollari",
+  "17-ara-kotu",
+  "18-kotu-madde",
+  "19-kotu-renk-grafik",
+  "20-kotu-animasyon-font",
+  "21-kotu-kaos",
+  "22-ara-renk",
+  "23-renk-sicak",
+  "24-renk-soguk",
+  "25-renk-ozel-kontrast",
+  "26-kapanis"
+ ],
+ "cover": "01-kapak",
+ "sections": {
+  "s0": {
+   "description": "Etkili sunumun temelleri ve 6 aşamalı planlama",
+   "start": "01-kapak"
+  },
+  "s1": {
+   "description": "Slayt hazırlama, tipografi, düzen ve klavye kısayolları",
+   "start": "10-ara-slayt"
+  },
+  "s2": {
+   "description": "Kötü görseller galerisi — nelerden kaçınmalıyız?",
+   "start": "17-ara-kotu"
+  },
+  "s3": {
+   "description": "Renk psikolojisi, kontrast matrisi ve altın özet",
+   "start": "22-ara-renk"
+  }
+ },
+ "faces": {
+  "bricolage-grotesque": {
+   "family": "Bricolage Grotesque",
+   "href": "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400..800&display=swap"
+  },
+  "instrument-sans": {
+   "family": "Instrument Sans",
+   "href": "https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap"
+  },
+  "jetbrains-mono": {
+   "family": "JetBrains Mono",
+   "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap"
+  },
+  "playfair-display": {
+   "family": "Playfair Display",
+   "href": "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&display=swap"
+  }
+ },
+ "designSystems": [],
+ "layout": "prezi",
+ "preziAccent": "#F59E0B"
+}

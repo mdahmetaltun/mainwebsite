@@ -1,0 +1,48 @@
+<section id="eliminasyon-kinetigi" class="alt t-sky" data-transition="wipe">
+<div class="head">
+  <p class="eyebrow kw" style="--i:0">İLAÇLARIN KİNETİK DAVRANIŞI</p>
+  <h2 class="kr" style="--i:1">Birinci Derece <span class="hl">vs.</span> Sıfırıncı Derece Kinetik</h2>
+</div>
+<div class="grid2" style="gap:26px;margin-top:6px;flex:1">
+  <div class="card c-sky kr" style="--i:2;justify-content:space-between">
+    <div class="row" style="justify-content:space-between;align-items:center">
+      <span class="pill" style="--acc:#38BDF8;--acc-rgb:56,189,248">BİRİNCİ DERECE KİNETİK</span>
+      <span class="mono" style="font-size:22px;font-weight:800;color:#38BDF8">İlaçların ~%99’u</span>
+    </div>
+    <div class="fbox" style="--acc-rgb:56,189,248;font-size:32px;color:#38BDF8">Hız = K · C<sup>1</sup></div>
+    <div class="col" style="gap:10px">
+      <p style="font-size:21px;color:#DCE4FA">• Mekanizma: <b>Pasif Diffüzyon</b> (enzimler doymamıştır).</p>
+      <p style="font-size:21px;color:#DCE4FA">• Birim zamanda ilacın <b>sabit bir yüzdesi</b> (oranı) elimine edilir.</p>
+      <p style="font-size:22px;color:#34D399;font-weight:700">• Eliminasyon yarı ömrü (t₁/₂): SABİTTİR (değişmez!)</p>
+    </div>
+    <svg width="100%" height="145" viewBox="0 0 600 145">
+      <rect x="8" y="6" width="584" height="133" rx="12" fill="#060A18"/>
+      <line x1="44" y1="122" x2="564" y2="122" stroke="#334173" stroke-width="2"/>
+      <line x1="44" y1="18" x2="44" y2="122" stroke="#334173" stroke-width="2"/>
+      <path d="M44 26 Q190 96 550 116" fill="none" stroke="#38BDF8" stroke-width="5" class="svg-draw" style="--L:600;--d:200ms"/>
+      <text x="550" y="44" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="16" font-weight="700" fill="#38BDF8">Üstel düşüş · Sabit t₁/₂</text>
+    </svg>
+  </div>
+  <div class="card c-rose kr" style="--i:3;justify-content:space-between">
+    <div class="row" style="justify-content:space-between;align-items:center">
+      <span class="pill" style="--acc:#FB7185;--acc-rgb:251,113,133">SIFIRINCI DERECE KİNETİK</span>
+      <span class="mono" style="font-size:22px;font-weight:800;color:#FB7185">İlaçların ~%1’i</span>
+    </div>
+    <div class="fbox" style="--acc-rgb:251,113,133;font-size:32px;color:#FB7185">Hız = K · C<sup>0</sup> = K (Sabit)</div>
+    <div class="col" style="gap:10px">
+      <p style="font-size:21px;color:#DCE4FA">• Mekanizma: <b>Aktif Transport / Doymuş Enzimler</b>.</p>
+      <p style="font-size:21px;color:#DCE4FA">• Birim zamanda <b>sabit miktarda</b> ilaç atılır → <b>doz arttıkça t₁/₂ ARTAR!</b></p>
+      <p style="font-size:22px;color:#FBBF24;font-weight:700">• 3 Klasik Örnek: Alkol · Fenitoin · Salisilatlar (yüksek doz)</p>
+    </div>
+    <svg width="100%" height="145" viewBox="0 0 600 145">
+      <rect x="8" y="6" width="584" height="133" rx="12" fill="#060A18"/>
+      <line x1="44" y1="122" x2="564" y2="122" stroke="#334173" stroke-width="2"/>
+      <line x1="44" y1="18" x2="44" y2="122" stroke="#334173" stroke-width="2"/>
+      <line x1="44" y1="26" x2="530" y2="120" stroke="#FB7185" stroke-width="5" class="svg-draw" style="--L:600;--d:340ms"/>
+      <text x="550" y="44" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="16" font-weight="700" fill="#FB7185">Doğrusal düşüş · Doz ↑ → t₁/₂ ↑</text>
+    </svg>
+  </div>
+</div>
+<div class="foot"><p class="src">Yarı ömür: 1. derece kinetikte değişmez · 0. derece kinetikte artar (Alkol, Fenitoin, Yüksek doz Salisilat)</p><p class="pg"></p></div>
+<aside>İlaçların %99’u birinci derece kinetikle (Hız = K·C¹, pasif diffüzyon, sabit yarı ömür) atılır. Yalnızca %1’i (alkol, fenitoin, yüksek doz salisilat) sıfırıncı derece kinetikle (Hız = K·C⁰ = K, doygunluk) elimine edilir ve doz arttıkça yarı ömür uzar.</aside>
+</section>

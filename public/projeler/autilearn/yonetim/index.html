@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <script src="/projeler/autilearn/static/standalone-runtime.js?v=20261209e"></script>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Yönetim merkezi — Spektra</title>
+    <meta name="description" content="Spektra: Otizm tarama desteği, aile eğitim yol haritası ve kimliksiz uzman araştırma prototipi. Tıbbi tanı aracı değildir.">
+    <meta name="theme-color" content="#1d5a55">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Spektra · Otizm Tarama &amp; Aile Eğitim Portalı">
+    <meta property="og:description" content="AQ-10 tarama desteği, kişiselleştirilmiş aile eğitim yol haritası ve kimliksiz uzman araştırma alanı.">
+    <link rel="manifest" href="/projeler/autilearn/static/manifest.webmanifest">
+    <link rel="icon" href="/projeler/autilearn/static/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/projeler/autilearn/static/logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/projeler/autilearn/static/style.css?v=20261209c">
+    <link rel="stylesheet" href="/projeler/autilearn/static/sitenav.css?v=20261209c">
+<script>
+      /* Sakin mod, ilk boyamadan önce uygulanır: kayıtlı tercih, yoksa işletim sistemi "hareketi azalt" ayarı */
+      (function () {
+        var v = null; try { v = localStorage.getItem('calm'); } catch (e) {}
+        var on = v === null ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : v === '1';
+        document.documentElement.dataset.calm = on ? '1' : '0';
+      })();
+    </script>
+    <link rel="stylesheet" href="/projeler/autilearn/static/portal.css?v=20261208d">
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+<style>
+  .adm { padding-bottom: 64px; }
+  .adm-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin: 10px 0 22px; }
+  .adm-phase { margin: 28px 0 12px; font-size: 24px; }
+  .adm-mod { background: var(--glass); border: 1px solid var(--line); border-radius: 24px; padding: 20px 22px; margin-bottom: 14px; }
+  .adm-mod > header { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
+  .adm-mod h3 { font-size: 20px; }
+  .adm-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); flex-wrap: wrap; }
+  .adm-row select { width: auto; max-width: 175px; padding: 6px 10px; border-radius: 12px; border: 1.5px solid var(--line); font: 600 13px var(--body); background: #fff; }
+  .adm-row .t { flex: 1; min-width: 210px; font-weight: 600; }
+  .pill { font-size: 12.5px; font-weight: 700; padding: 4px 10px; border-radius: 99px; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .pill.draft, .pill.expired { background: #efe5d0; color: #6b5a2e; }
+  .pill.in_review, .pill.warn, .pill.open { background: var(--apricot-soft); color: #8a4313; }
+  .pill.published, .pill.ok, .pill.claimed { background: var(--sage); color: var(--teal); }
+  .pill.off, .pill.revoked { background: #eee; color: #666; }
+  .pill.admin { background: #1d5a55; color: #fff; }
+  .pill.expert { background: var(--sage); color: var(--teal); }
+  .pill.parent { background: #f3efe6; color: #544e43; }
+  dialog.sheet.wide { max-width: 980px; max-height: 92vh; overflow: auto; }
+  .f { display: grid; gap: 6px; margin-bottom: 14px; }
+  .f label, .f legend { font-weight: 700; font-size: 14px; }
+  .f input[type=text], .f input[type=email], .f input[type=number], .f select, .f textarea {
+    font: 500 15px var(--body); padding: 11px 14px; border-radius: 14px; border: 1.5px solid var(--line); background: #fff; width: 100%;
+  }
+  .f textarea { min-height: 220px; resize: vertical; font-family: ui-monospace, Menlo, monospace; font-size: 14px; }
+  .f-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .checks { display: flex; gap: 14px; flex-wrap: wrap; }
+  .checks label { font-weight: 600; display: flex; gap: 6px; align-items: center; }
+  .preview { border: 1.5px dashed var(--line); border-radius: 16px; padding: 14px 18px; min-height: 220px; background: #fff; }
+  .row-btns { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .adm-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0 18px; align-items: center; }
+  .adm-tabs button { font: 700 14.5px var(--body); padding: 9px 16px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--glass); cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
+  .adm-tabs button.on { background: var(--teal); color: #fff; border-color: var(--teal); }
+  .adm-tabs .badge-ct { font-size: 11.5px; padding: 1px 7px; border-radius: 99px; background: var(--apricot); color: #fff; font-weight: 800; }
+  .sw { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; cursor: pointer; }
+  .sw input { width: 20px; height: 20px; }
+
+  /* Overview KPIs & charts */
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 14px; margin: 12px 0 20px; }
+  .kpi { background: var(--glass); border: 1px solid var(--line); border-radius: 22px; padding: 18px 20px; display: grid; gap: 6px; }
+  .kpi .lbl { font-size: 13px; font-weight: 700; color: var(--muted, #5c635f); text-transform: uppercase; letter-spacing: .04em; }
+  .kpi .val { font: 700 34px/1.05 var(--display, Fraunces, Georgia, serif); color: var(--ink, #172320); font-variant-numeric: tabular-nums; }
+  .kpi .sub { font-size: 13.5px; color: var(--muted, #5c635f); }
+  .kpi.accent { border-color: var(--teal); }
+  .ov-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; margin-top: 10px; }
+  .bar-list { display: grid; gap: 10px; margin-top: 10px; }
+  .bar-item { display: grid; gap: 5px; }
+  .bar-head { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; font-weight: 600; }
+  .bar-track { height: 9px; background: rgba(23,35,32,.08); border-radius: 99px; overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--teal); border-radius: 99px; transition: width .35s ease; }
+  .bar-fill.warm { background: var(--apricot, #e8894a); }
+
+  /* Filter toolbars & responsive tables */
+  .sub-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0 16px; }
+  .sub-tabs button { font: 700 14px var(--body); padding: 8px 15px; border-radius: 14px; border: 1.5px solid var(--line); background: #fff; cursor: pointer; }
+  .sub-tabs button.on { background: var(--ink, #172320); color: #fff; border-color: var(--ink, #172320); }
+  .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+  .toolbar input, .toolbar select {
+    font: 500 14px var(--body); padding: 9px 12px; border-radius: 12px; border: 1.5px solid var(--line); background: #fff; min-width: 150px;
+  }
+  .toolbar input[type=search] { flex: 1; min-width: 210px; }
+  .tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 20px; background: #fff; }
+  table.adm-tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
+  table.adm-tbl th, table.adm-tbl td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  table.adm-tbl th { font-size: 12.5px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted, #5c635f); background: rgba(244,240,232,.65); white-space: nowrap; }
+  table.adm-tbl tr:last-child td { border-bottom: 0; }
+  table.adm-tbl tr:hover td { background: rgba(29,90,85,.03); }
+  .mono { font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; }
+  .meta-line { display: flex; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--muted, #5c635f); margin-top: 3px; }
+  .invite-form { display: grid; grid-template-columns: 1.4fr .8fr 1.2fr auto; gap: 10px; align-items: end; margin-top: 10px; }
+  .detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 12px 0; }
+  .detail-box { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; background: #faf8f4; }
+  .findings-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin-top: 8px; }
+  .finding-chip { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 7px 11px; border-radius: 10px; border: 1px solid var(--line); background: #fff; font-size: 13.5px; }
+  .btn-danger { border-color: #c2564b !important; color: #9c3329 !important; }
+  @media (max-width: 820px) {
+    .f-grid, .invite-form { grid-template-columns: 1fr; }
+  }
+  html[data-theme="dark"] .adm-row select,
+  html[data-theme="dark"] .f input[type=text],
+  html[data-theme="dark"] .f input[type=email],
+  html[data-theme="dark"] .f input[type=number],
+  html[data-theme="dark"] .f select,
+  html[data-theme="dark"] .f textarea,
+  html[data-theme="dark"] .preview,
+  html[data-theme="dark"] .sub-tabs button,
+  html[data-theme="dark"] .toolbar input,
+  html[data-theme="dark"] .toolbar select,
+  html[data-theme="dark"] .tbl-wrap,
+  html[data-theme="dark"] .finding-chip {
+    background: #14211f; color: var(--ink); border-color: var(--line);
+  }
+  html[data-theme="dark"] .adm-tabs button { color: var(--ink); }
+  html[data-theme="dark"] .adm-tabs button.on { background: #1d665e; border-color: #298178; color: #fff; }
+  html[data-theme="dark"] .sub-tabs button.on { background: #eef2eb; color: #0f1716; border-color: #eef2eb; }
+  html[data-theme="dark"] table.adm-tbl th { background: #111b19; color: var(--muted); }
+  html[data-theme="dark"] table.adm-tbl tr:hover td { background: rgba(88, 196, 181, .07); }
+  html[data-theme="dark"] .detail-box { background: #121d1b; border-color: var(--line); color: var(--ink); }
+  html[data-theme="dark"] .bar-track { background: rgba(255, 255, 255, .1); }
+  html[data-theme="dark"] .btn-danger { border-color: #e57a6f !important; color: #f4a49c !important; }
+  html[data-theme="dark"] .pill.draft, html[data-theme="dark"] .pill.expired { background: #332917; color: #f2cf88; }
+  html[data-theme="dark"] .pill.in_review, html[data-theme="dark"] .pill.warn, html[data-theme="dark"] .pill.open { background: #352315; color: #f6bc86; }
+  html[data-theme="dark"] .pill.published, html[data-theme="dark"] .pill.ok, html[data-theme="dark"] .pill.claimed, html[data-theme="dark"] .pill.expert { background: #1b3530; color: #8ad8cb; }
+  html[data-theme="dark"] .pill.off, html[data-theme="dark"] .pill.revoked, html[data-theme="dark"] .pill.parent { background: #22302d; color: #b2c2ba; }
+  html[data-theme="dark"] .pill.admin { background: #1d665e; color: #fff; }
+</style>
+</head>
+<body>
+<div class="wrap">
+    
+<header class="site-nav" id="siteNav">
+    <a class="logo" href="/projeler/autilearn/"><img src="/projeler/autilearn/static/logo.svg" alt="" width="42" height="42">Spektra</a>
+    <nav class="nav-links" id="siteMenu" aria-label="Ana gezinme">
+        <a href="/projeler/autilearn/screen/">Tarama</a>
+        <a href="/projeler/autilearn/learn/">Eğitim</a>
+        <a href="/projeler/autilearn/moduller/">Modüller</a>
+        <a href="/projeler/autilearn/uzmanlar/">Uzmanlar</a>
+        <a href="/projeler/autilearn/research/">Araştırma</a>
+        <span class="nav-ink" aria-hidden="true"></span>
+    </nav>
+    
+    <a class="login-pill" href="/projeler/autilearn/giris/">Giriş</a>
+    
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="siteMenu" aria-label="Menüyü aç"><i></i><i></i></button>
+</header>
+    
+<main class="portal adm">
+<div class="scroll-bar" aria-hidden="true" style="display:none"></div>
+
+<section id="login" class="panel-card" style="margin-top:30px">
+    <h3>Yönetim girişi</h3>
+    <p id="loginHint">Yönetici olarak Google ile giriş yapın. İlk yöneticiler sunucuda <code>FIREBASE_ADMIN_EMAILS</code> ile tanımlanır.</p>
+    <div class="cta-row" style="margin-bottom:14px"><button class="btn btn-primary" id="googleAdmin" type="button"><i data-lucide="log-in"></i><span>Google ile giriş</span></button></div>
+    <form id="loginForm" hidden><input class="field-in" type="password" id="code" autocomplete="off" placeholder="Erişim kodu (geliştirme modu)" style="text-transform:none" aria-label="Erişim kodu"><p class="msg" id="loginMsg" role="alert"></p><button class="btn btn-primary" type="submit"><span>Giriş</span></button></form>
+    <p class="msg" id="googleMsg" role="alert"></p>
+</section>
+
+<section id="app" hidden>
+    <div class="adm-bar">
+        <div><span class="eyebrow">Yönetim</span><h1 style="font-size:clamp(30px,4vw,46px)">Yönetim merkezi</h1></div>
+        <div class="row-btns">
+            <button class="chip" id="refreshAll" type="button"><i data-lucide="refresh-cw"></i>Yenile</button>
+            <button class="btn btn-primary btn-sm" id="newModule" type="button"><i data-lucide="folder-plus"></i><span>Yeni modül</span></button>
+            <button class="chip" id="exit" type="button" data-signout><i data-lucide="log-out"></i>Çıkış</button>
+        </div>
+    </div>
+
+    <nav class="adm-tabs" role="tablist" aria-label="Yönetim bölümleri">
+        <button role="tab" data-tab-btn="overview" class="on" type="button">Genel bakış</button>
+        <button role="tab" data-tab-btn="data" type="button">Girilen veriler</button>
+        <button role="tab" data-tab-btn="users" type="button">Kullanıcılar <span class="badge-ct" id="pendingBadge" hidden>0</span></button>
+        <button role="tab" data-tab-btn="reviews" type="button">Uzman incelemeleri <span class="badge-ct" id="reviewsBadge" hidden>0</span></button>
+        <button role="tab" data-tab-btn="forum" type="button">Forum moderasyonu</button>
+        <button role="tab" data-tab-btn="content" type="button">İçerik</button>
+        <button role="tab" data-tab-btn="audit" type="button">İşlem günlüğü</button>
+        <button role="tab" data-tab-btn="backup" type="button">Yedek</button>
+        <button role="tab" data-tab-btn="research" type="button">Araştırma verisi</button>
+        <a class="chip" href="/projeler/autilearn/expert/">Uzman alanı</a>
+        <a class="chip" href="/projeler/autilearn/forum/">Forum</a>
+        <a class="chip" href="/projeler/autilearn/learn/">Aile görünümü</a>
+        <a class="chip" href="/projeler/autilearn/research/">Araştırma panosu</a>
+    </nav>
+
+    <!-- 1. GENEL BAKIŞ -->
+    <div data-tab="overview">
+        <div class="kpi-grid" id="kpiGrid"></div>
+        <div class="ov-grid">
+            <article class="adm-mod">
+                <header><h3>Uzman vaka dağılımı</h3><button class="chip" type="button" data-jump="data">Kayıtları gör</button></header>
+                <div id="ovExpertBars" class="bar-list"></div>
+            </article>
+            <article class="adm-mod">
+                <header><h3>Aile destek düzeyi ve yaş</h3><button class="chip" type="button" data-jump="data:families">Profilleri gör</button></header>
+                <div id="ovFamilyBars" class="bar-list"></div>
+            </article>
+            <article class="adm-mod">
+                <header><h3>En çok tamamlanan dersler</h3><button class="chip" type="button" data-jump="content">İçeriğe git</button></header>
+                <div id="ovTopLessons" class="bar-list"></div>
+            </article>
+            <article class="adm-mod">
+                <header><h3>Son yönetici işlemleri</h3><button class="chip" type="button" data-jump="audit">Tüm günlük</button></header>
+                <div id="ovAudit"></div>
+            </article>
+        </div>
+    </div>
+
+    <!-- 2. GİRİLEN VERİLER -->
+    <div data-tab="data" hidden>
+        <div class="sub-tabs" role="tablist" aria-label="Veri kategorileri">
+            <button type="button" class="on" data-sub-btn="contributions">Uzman vaka kayıtları</button>
+            <button type="button" data-sub-btn="families">Aile profilleri ve ilerleme</button>
+            <button type="button" data-sub-btn="shares">Uzman paylaşım kodları</button>
+        </div>
+
+        <section data-sub="contributions">
+            <div class="toolbar">
+                <input type="search" id="cSearch" placeholder="Kayıt ID, uzman kodu veya öykü ara…">
+                <select id="cDiag" aria-label="Tanı filtresi"><option value="">Tüm tanılar</option></select>
+                <select id="cInst" aria-label="Ölçek filtresi"><option value="">Tüm araçlar</option></select>
+                <button class="btn btn-ghost btn-sm" id="cExport" type="button"><i data-lucide="download"></i><span>Uzman CSV indir</span></button>
+            </div>
+            <p class="fine" id="cSummary" style="margin-bottom:10px"></p>
+            <div class="tbl-wrap">
+                <table class="adm-tbl">
+                    <thead><tr><th>Tarih</th><th>Kayıt</th><th>Uzman</th><th>Yaş / Cinsiyet</th><th>Tanı</th><th>Araç / Şiddet</th><th>AQ-10 / Bulgu</th><th>Yüz verisi</th><th>İşlem</th></tr></thead>
+                    <tbody id="cRows"></tbody>
+                </table>
+            </div>
+            <div class="row-btns" style="margin-top:10px;justify-content:flex-end">
+                <button class="chip" id="cPrev" type="button" disabled>← Önceki</button>
+                <span class="fine" id="cPage">Sayfa 1</span>
+                <button class="chip" id="cNext" type="button" disabled>Sonraki →</button>
+            </div>
+        </section>
+
+        <section data-sub="families" hidden>
+            <div class="toolbar">
+                <select id="fAge" aria-label="Yaş aralığı"><option value="">Tüm yaş aralıkları</option></select>
+                <select id="fLevel" aria-label="Destek düzeyi"><option value="">Tüm destek düzeyleri</option></select>
+                <select id="fLinked" aria-label="Hesap türü">
+                    <option value="">Tüm hesaplar</option>
+                    <option value="google">Google bağlı</option>
+                    <option value="anonymous">Anonim (yalnızca kod)</option>
+                </select>
+                <select id="fConsent" aria-label="Araştırma izni">
+                    <option value="">Araştırma izni (tümü)</option>
+                    <option value="yes">İzinli</option>
+                    <option value="no">İzinsiz</option>
+                </select>
+            </div>
+            <p class="fine" id="fSummary" style="margin-bottom:10px"></p>
+            <div class="tbl-wrap">
+                <table class="adm-tbl">
+                    <thead><tr><th>Kayıt ID</th><th>Hesap</th><th>Yaş</th><th>Düzey &amp; Kaynak</th><th>Tarama (AQ-10)</th><th>İlerleme</th><th>Araştırma</th><th>Oluşturulma</th><th>İşlem</th></tr></thead>
+                    <tbody id="fRows"></tbody>
+                </table>
+            </div>
+            <div class="row-btns" style="margin-top:10px;justify-content:flex-end">
+                <button class="chip" id="fPrev" type="button" disabled>← Önceki</button>
+                <span class="fine" id="fPage">Sayfa 1</span>
+                <button class="chip" id="fNext" type="button" disabled>Sonraki →</button>
+            </div>
+        </section>
+
+        <section data-sub="shares" hidden>
+            <div class="toolbar">
+                <select id="sStatus" aria-label="Kod durumu">
+                    <option value="">Tüm durumlar</option>
+                    <option value="open">Açık</option>
+                    <option value="claimed">Kullanıldı</option>
+                    <option value="expired">Süresi doldu</option>
+                </select>
+            </div>
+            <p class="fine" id="sSummary" style="margin-bottom:10px"></p>
+            <div class="tbl-wrap">
+                <table class="adm-tbl">
+                    <thead><tr><th>Kod öneki</th><th>Durum</th><th>Oluşturan uzman</th><th>Düzey</th><th>Yaş aralığı</th><th>Değerlendirme</th><th>Oluşturulma</th><th>Kullanım / Son tarih</th></tr></thead>
+                    <tbody id="sRows"></tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <!-- 3. KULLANICILAR -->
+    <div data-tab="users" hidden>
+        <div class="adm-mod">
+            <header><h3>Ön-yetkilendirme / Rol daveti</h3><span class="fine">Henüz giriş yapmamış bir e-postaya uzman veya yönetici rolü tanımlayın; ilk Google girişinde otomatik uygulanır.</span></header>
+            <form id="inviteForm" class="invite-form">
+                <div class="f" style="margin:0"><label for="invEmail">Google e-posta</label><input type="email" id="invEmail" required placeholder="uzman@kurum.edu.tr"></div>
+                <div class="f" style="margin:0"><label for="invRole">Rol</label><select id="invRole"><option value="expert">Uzman</option><option value="admin">Yönetici</option></select></div>
+                <div class="f" style="margin:0"><label for="invNote">Not (isteğe bağlı)</label><input type="text" id="invNote" maxlength="200" placeholder="Klinik / birim adı"></div>
+                <button class="btn btn-primary btn-sm" type="submit"><i data-lucide="user-plus"></i><span>Davet ekle</span></button>
+            </form>
+            <p class="msg" id="invMsg" role="alert" style="margin-top:8px"></p>
+            <div id="invitesList" style="margin-top:10px"></div>
+        </div>
+
+        <h2 class="adm-phase">Kullanıcılar ve roller</h2>
+        <div class="toolbar">
+            <input type="search" id="uSearch" placeholder="İsim, e-posta veya UID ara…">
+            <select id="uRole" aria-label="Rol filtresi">
+                <option value="">Tüm roller</option>
+                <option value="pending_expert">Bekleyen uzman başvuruları</option>
+                <option value="admin">Yönetici</option>
+                <option value="expert">Uzman</option>
+                <option value="parent">Ebeveyn</option>
+                <option value="revoked">Erişim kapalı</option>
+            </select>
+            <button class="btn btn-ghost btn-sm" id="uExport" type="button"><i data-lucide="download"></i><span>Kullanıcı CSV</span></button>
+        </div>
+        <div id="users" class="adm-mod"></div>
+    </div>
+
+    <!-- 3B. UZMAN İNCELEMELERİ VE YENİ MODÜL ÖNERİLERİ (YALNIZCA YÖNETİCİ) -->
+    <div data-tab="reviews" hidden>
+        <div class="sub-tabs" role="tablist">
+            <button type="button" class="on" data-rsub-btn="feedback">Mevcut modül / ders değerlendirmeleri <span class="pill warn" id="revCountPill">0</span></button>
+            <button type="button" data-rsub-btn="proposals">Yeni modül önerileri <span class="pill warn" id="propCountPill">0</span></button>
+        </div>
+
+        <section data-rsub="feedback">
+            <p class="fine" style="margin-bottom:12px">Bu değerlendirmeleri yalnızca yöneticiler görür. Onayladığınız öneriler ilgili dersi <b>İncelemede / Düzenleme</b> durumuna taşır; tek tıkla içerik düzenleyicisini açıp uygulayabilirsiniz.</p>
+            <div class="toolbar">
+                <input type="search" id="rvSearch" placeholder="Modül, ders, uzman veya yorum ara…">
+                <select id="rvStatus" aria-label="Değerlendirme durumu">
+                    <option value="">Tüm durumlar</option>
+                    <option value="pending">Onay bekliyor</option>
+                    <option value="approved_for_edit">Düzenlemeye alındı</option>
+                    <option value="applied">Uygulandı</option>
+                    <option value="rejected">Reddedildi</option>
+                </select>
+            </div>
+            <div id="rvList"></div>
+        </section>
+
+        <section data-rsub="proposals" hidden>
+            <p class="fine" style="margin-bottom:12px">Uzmanların oluşturduğu yeni eğitim modülleri doğrudan yayınlanmaz. İnceleyip <b>Onayla ve Yayınla</b> dediğinizde modül ve dersleri canlı müfredata eklenir; <b>Taslak Olarak Onayla</b> dediğinizde düzenlemek üzere <b>İçerik</b> sekmesine aktarılır.</p>
+            <div class="toolbar">
+                <input type="search" id="prSearch" placeholder="Modül başlığı, uzman veya özet ara…">
+                <select id="prStatus" aria-label="Öneri durumu">
+                    <option value="">Tüm durumlar</option>
+                    <option value="pending">Onay bekliyor</option>
+                    <option value="approved_draft">Onaylandı (Taslak)</option>
+                    <option value="published">Onaylandı (Yayında)</option>
+                    <option value="needs_revision">Düzenleme istendi</option>
+                    <option value="rejected">Reddedildi</option>
+                </select>
+            </div>
+            <div id="prList"></div>
+        </section>
+    </div>
+
+    <!-- 3C. UZMAN FORUMU MODERASYONU -->
+    <div data-tab="forum" hidden>
+        <h2 class="adm-phase">Uzman Teknik Forumu moderasyonu</h2>
+        <p class="fine" style="margin-bottom:12px">Yalnızca onaylı uzmanların erişebildiği <b>Kapalı Uzman Teknik Forumu</b> başlıklarını buradan takip edebilir; sabitleme, kilitleme veya silme işlemlerini uygulayabilirsiniz.</p>
+        <div class="toolbar">
+            <input type="search" id="fmModSearch" placeholder="Başlık, kategori veya uzman ara…">
+            <a class="btn btn-primary btn-sm" href="/projeler/autilearn/forum/" target="_blank" rel="noopener"><span>Uzman forumunu aç ↗</span></a>
+        </div>
+        <p class="fine" id="fmModSummary" style="margin-bottom:10px"></p>
+        <div class="tbl-wrap">
+            <table class="adm-tbl">
+                <thead><tr><th>Tarih</th><th>Başlık &amp; Kategori</th><th>Uzman</th><th>Yanıt</th><th>Durum</th><th>İşlem</th></tr></thead>
+                <tbody id="fmModRows"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 4. İÇERİK -->
+    <div data-tab="content" hidden>
+        <p class="fine">Her modülün <b>Aktif/Pasif</b> anahtarı kalıcıdır: Aktif yaptığınızda modülün dersleri sizin adınızla yayınlanır ve yeniden açıp kapatmanız gerekmez. Pasif yaparsanız ailelerden gizlenir, dersler silinmez. Yönetici olarak yaptığınız düzenlemeler yayın durumunu bozmaz; uzman düzenlemeleri yeniden gözden geçirmeye gider.</p>
+        <div class="row-btns" style="margin:10px 0"><button class="chip" id="allOn" type="button">Tüm modülleri aktif yap</button><button class="chip" id="allOff" type="button">Tümünü pasif yap</button><span class="fine" id="allMsg"></span></div>
+        <div class="adm-mod" style="margin-top:6px">
+            <b>Hızlı önizleme:</b> <span class="fine">Tüm taslak dersleri şimdilik ailelere gösterin. Dersler “Önizleme yayını · uzman onayı yok” etiketiyle görünür; gerçek bir uzman onayı yerine geçmez. İstediğiniz an geri alabilirsiniz.</span>
+            <div class="row-btns" style="margin-top:10px"><button class="btn btn-warm btn-sm" id="previewPublish" type="button"><i data-lucide="eye"></i><span>Hepsini önizleme olarak yayınla</span></button>
+            <button class="chip" id="previewRevert" type="button"><i data-lucide="undo-2"></i>Önizleme yayınını geri al</button><span class="fine" id="previewMsg"></span></div>
+        </div>
+        <div id="list"></div>
+    </div>
+
+    <!-- 5. İŞLEM GÜNLÜĞÜ -->
+    <div data-tab="audit" hidden>
+        <h2 class="adm-phase">Yönetici işlem günlüğü</h2>
+        <div class="toolbar">
+            <input type="search" id="aSearch" placeholder="Yönetici, işlem, hedef veya detay ara…">
+            <select id="aAction" aria-label="İşlem türü">
+                <option value="">Tüm işlemler</option>
+                <option value="user.role">Rol değişikliği</option>
+                <option value="invite.create">Davet oluşturma</option>
+                <option value="invite.delete">Davet iptali</option>
+                <option value="contribution.delete">Uzman kaydı silme</option>
+                <option value="contribution.export_csv">Uzman CSV dışa aktarım</option>
+                <option value="family.delete">Aile kaydı silme</option>
+                <option value="research.export_csv">Araştırma CSV dışa aktarım</option>
+                <option value="module.active">Modül aktif/pasif</option>
+                <option value="lesson.status">Ders yayın durumu</option>
+                <option value="review.decision">Uzman inceleme kararı</option>
+                <option value="proposal.decision">Modül önerisi kararı</option>
+                <option value="backup.push">Bulut yedek</option>
+            </select>
+            <button class="btn btn-ghost btn-sm" id="aExport" type="button"><i data-lucide="download"></i><span>Günlük CSV</span></button>
+        </div>
+        <div class="tbl-wrap">
+            <table class="adm-tbl">
+                <thead><tr><th>Zaman</th><th>Yönetici</th><th>İşlem</th><th>Hedef</th><th>Detay</th></tr></thead>
+                <tbody id="aRows"></tbody>
+            </table>
+        </div>
+        <div class="row-btns" style="margin-top:10px;justify-content:flex-end">
+            <button class="chip" id="aPrev" type="button" disabled>← Önceki</button>
+            <span class="fine" id="aPage">Sayfa 1</span>
+            <button class="chip" id="aNext" type="button" disabled>Sonraki →</button>
+        </div>
+    </div>
+
+    <!-- 6. YEDEK -->
+    <div data-tab="backup" hidden>
+        <h2 class="adm-phase">Yedek (Firestore)</h2>
+        <p class="fine">Aileler, ilerleme, ders durumları, roller ve yüklenen dosyalar her değişiklikten birkaç saniye sonra otomatik yedeklenir. Proje klasörü silinse bile sunucu açılırken buluttan geri yüklenir.</p>
+        <div id="backup" class="adm-mod"><p class="fine" id="backupInfo">Yükleniyor…</p>
+            <div class="row-btns"><button class="btn btn-primary btn-sm" id="backupNow" type="button"><i data-lucide="cloud-upload"></i><span>Şimdi yedekle</span></button>
+            <button class="chip" id="backupRestore" type="button"><i data-lucide="cloud-download"></i>Buluttan geri yükle</button></div></div>
+    </div>
+
+    <!-- 7. ARAŞTIRMA VERİSİ -->
+    <div data-tab="research" hidden>
+        <h2 class="adm-phase">Araştırma verisi</h2>
+        <p class="fine">Yalnızca “verilerim araştırmada kullanılabilir” diyen ailelerin isimsizleştirilmiş özeti (kod, Google kimliği ve e-posta yok). Kullanım için etik kurul onayı gerekir.</p>
+        <div class="row-btns">
+            <a class="btn btn-primary btn-sm" id="researchExport" href="#"><i data-lucide="download"></i><span>Aile araştırma CSV indir</span></a>
+            <a class="btn btn-ghost btn-sm" id="researchExpertExport" href="#"><i data-lucide="download"></i><span>Uzman vaka CSV indir</span></a>
+            <span class="fine" id="researchMsg"></span>
+        </div>
+    </div>
+</section>
+
+<!-- Modül dialog -->
+<dialog class="sheet" id="modDlg"><h3 id="modTitle">Modül</h3>
+    <div class="f"><label for="mTitle">Başlık</label><input type="text" id="mTitle" maxlength="120"></div>
+    <div class="f-grid"><div class="f"><label for="mPhase">Aşama</label><select id="mPhase"></select></div><div class="f"><label for="mDomain">Alan</label><select id="mDomain"></select></div></div>
+    <div class="f"><label for="mSummary">Kısa açıklama</label><input type="text" id="mSummary" maxlength="400"></div>
+    <p class="msg err" id="mMsg" role="alert"></p>
+    <div class="row-btns"><button class="btn btn-ghost btn-sm" id="mCancel" type="button"><span>Vazgeç</span></button><button class="btn btn-primary btn-sm" id="mSave" type="button"><span>Kaydet</span></button></div></dialog>
+
+<!-- Ders dialog -->
+<dialog class="sheet wide" id="lesDlg"><h3 id="lesHead">Ders</h3>
+    <div id="lReviewBanner" class="detail-box" hidden style="margin-bottom:14px;border-color:var(--teal)"></div>
+    <div class="f-grid"><div class="f"><label for="lTitle">Başlık</label><input type="text" id="lTitle" maxlength="140"></div>
+        <div class="f"><label for="lType">Tür</label><select id="lType"><option value="text">Metin</option><option value="video">Video</option><option value="document">Döküman</option><option value="activity">Ev etkinliği</option></select></div></div>
+    <div class="f-grid"><div class="f"><fieldset style="border:0;padding:0;margin:0"><legend>Destek düzeyi</legend><div class="checks" id="lLevels"></div></fieldset></div>
+        <div class="f"><fieldset style="border:0;padding:0;margin:0"><legend>Yaş aralığı</legend><div class="checks" id="lAges"></div></fieldset></div></div>
+    <div class="f-grid"><div class="f"><label for="lMin">Süre (dk)</label><input type="number" id="lMin" min="1" max="120" value="6"></div>
+        <div class="f"><label for="lVideo">Video bağlantısı (YouTube / Vimeo)</label><input type="text" id="lVideo" placeholder="https://www.youtube.com/watch?v=..."></div></div>
+    <div class="f-grid"><div class="f"><label for="lBody">İçerik (Markdown)</label><textarea id="lBody" placeholder="**kalın**, *italik*, - liste, 1. sıralı liste"></textarea></div>
+        <div class="f"><label>Önizleme</label><div class="preview lesson-body" id="lPrev" style="font-size:16px"></div><div id="lPrevVideo"></div></div></div>
+    <div class="f"><label for="lBlocks">Görsel bloklar (JSON liste: grafik, tablo, illüstrasyon, hareketli grafik, adımlar, kanıt, kaynaklar)</label>
+        <textarea id="lBlocks" spellcheck="false" style="min-height:150px" placeholder='[{"type":"figure","name":"visual-schedule","caption":"..."}]'></textarea>
+        <span class="fine">Türler: callout, table, chart (bar/line/donut/radar), figure, motion, steps, evidence, stats, refs.<br>figure: spectrum, visual-schedule, calm-corner, emotions, first-then, comm-ladder, sensory-dials, abc, support-levels, home-zones · motion: breathing, turn-taking, timer, wash-steps, sound-wave</span></div>
+    <div class="f"><label>Blokların önizlemesi</label><div class="preview" id="lBlocksPrev" style="min-height:60px"></div></div>
+    <div class="f-grid"><div class="f"><label for="lAsset">Döküman / görsel</label><select id="lAsset"><option value="">— yok —</option></select>
+            <input type="file" id="lFile" accept=".pdf,.png,.jpg,.jpeg,.docx" style="margin-top:6px"><span class="fine">PDF, PNG, JPG, DOCX · en fazla 10 MB</span></div>
+        <div class="f"><label for="lCheck">Kontrol listesi (her satıra bir madde)</label><textarea id="lCheck" style="min-height:110px;font-family:inherit"></textarea></div></div>
+    <p class="msg" id="lMsg" role="alert"></p>
+    <div class="row-btns" style="justify-content:space-between"><span class="row-btns" id="lStatus"></span>
+        <span class="row-btns"><button class="btn btn-ghost btn-sm" id="lCancel" type="button"><span>Kapat</span></button><button class="btn btn-primary btn-sm" id="lSave" type="button"><span>Kaydet</span></button></span></div></dialog>
+
+<!-- Uzman kayıt detayı dialog -->
+<dialog class="sheet wide" id="contribDlg">
+    <h3 id="cdTitle">Vaka kaydı detayı</h3>
+    <div id="cdBody"></div>
+    <div class="row-btns" style="margin-top:16px;justify-content:space-between">
+        <button class="chip btn-danger" id="cdDelete" type="button">Kaydı sil</button>
+        <button class="btn btn-primary btn-sm" id="cdClose" type="button"><span>Kapat</span></button>
+    </div>
+</dialog>
+</main>
+
+    <footer class="foot">
+        <span>Araştırma prototipi. Sonuçlar tanı değildir; yalnızca uzman değerlendirmesine yönlendirme amaçlıdır.</span>
+        <span style="display:flex;gap:14px;flex-wrap:wrap">
+            <a href="/projeler/autilearn/kvkk/">KVKK &amp; Gizlilik</a>
+            <a href="/projeler/autilearn/cerezler/">Çerezler</a>
+            <a href="/projeler/autilearn/about/">Araştırma protokolü</a>
+        </span>
+    </footer>
+</div>
+
+<script src="/projeler/autilearn/static/admin.js?v=20261208d" defer></script>
+
+<script src="/projeler/autilearn/static/ui.js?v=20261208d" defer></script>
+
+</body>
+</html>

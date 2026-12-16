@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="triaj-bg" x1="12" y1="8" x2="108" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E1338"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="triaj-ring" x1="20" y1="20" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EF4444"/>
+      <stop offset="35%" stop-color="#F97316"/>
+      <stop offset="68%" stop-color="#FACC15"/>
+      <stop offset="100%" stop-color="#22C55E"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="28" fill="url(#triaj-bg)"/>
+  <rect x="6" y="6" width="108" height="108" rx="23" stroke="rgba(255,255,255,0.12)" stroke-width="2"/>
+  <!-- Triage priority bars / shield -->
+  <circle cx="60" cy="60" r="38" stroke="url(#triaj-ring)" stroke-width="7" stroke-linecap="round" opacity="0.95"/>
+  <!-- Medical cross + ECG pulse -->
+  <path d="M35 62H46L52 46L60 74L68 53L73 62H85" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- 5-level MTS/STS priority dots -->
+  <circle cx="38" cy="96" r="4.2" fill="#EF4444"/>
+  <circle cx="49" cy="96" r="4.2" fill="#F97316"/>
+  <circle cx="60" cy="96" r="4.2" fill="#FACC15"/>
+  <circle cx="71" cy="96" r="4.2" fill="#22C55E"/>
+  <circle cx="82" cy="96" r="4.2" fill="#3B82F6"/>
+</svg>

@@ -1,0 +1,84 @@
+{
+ "v": 5,
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "Tıp Eğitiminde Program Tasarımı",
+ "order": [
+  "01-kapak",
+  "02-sunum-plani",
+  "03-uc-temel-bilesen",
+  "04-pedagoji-andragoji",
+  "05-yetiskin-ogrenme-ilkeleri",
+  "06-knowles-5-varsayim",
+  "07-egitmenin-plani-10-soru",
+  "08-egitim-yontemleri",
+  "09-egitim-yontemler-piramidi",
+  "10-egitimin-amaci-4-yaklasim",
+  "11-egitim-paradigmasi",
+  "12-amac-hedef-tanim",
+  "13-amac-hedef-farki-smart",
+  "14-iletisim-ornegi",
+  "15-hedeflerin-9-avantaji",
+  "16-hedefin-anatomisi",
+  "17-kotu-vs-iyi-ornek",
+  "18-clark-ve-bloom-1956-2001",
+  "19-miller-piramidi",
+  "20-bloom-taksonomisi",
+  "21-diyabet-alt-duzey-ornekler",
+  "22-fiiller-bilgi-anlama",
+  "23-fiiller-uygulama",
+  "24-diyabet-ust-duzey-ornekler",
+  "25-fiiller-analiz",
+  "26-fiiller-degerlendirme",
+  "27-fiiller-yaraticilik",
+  "28-kullanilmamasi-vs-tercih",
+  "29-mezun-yetkinlik-3-alan",
+  "30-scutf-hedefler-1-10",
+  "31-scutf-hedefler-11-20",
+  "32-scutf-hedefler-21-29",
+  "33-scutf-hedefler-30-38",
+  "34-atolye-norosirurji-noroloji",
+  "35-atolye-kbb-pediatri",
+  "36-atolye-gogus-hastaliklari",
+  "37-kapanis"
+ ],
+ "cover": "01-kapak",
+ "sections": {
+  "s0": {
+   "description": "Andragoji, Knowles ve eğitim programının planlanması",
+   "start": "01-kapak"
+  },
+  "s1": {
+   "description": "Amaç, hedef, SMART ve öğrenim hedefinin anatomisi",
+   "start": "12-amac-hedef-tanim"
+  },
+  "s2": {
+   "description": "Clark, Miller ve Bloom teorileri ile aksiyon fiilleri",
+   "start": "18-clark-ve-bloom-1956-2001"
+  },
+  "s3": {
+   "description": "SCÜTF 38 eğitim hedefi, gerçek ders atölyesi ve kapanış",
+   "start": "29-mezun-yetkinlik-3-alan"
+  }
+ },
+ "faces": {
+  "bricolage-grotesque": {
+   "family": "Bricolage Grotesque",
+   "href": "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400..800&display=swap"
+  },
+  "instrument-sans": {
+   "family": "Instrument Sans",
+   "href": "https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+  },
+  "jetbrains-mono": {
+   "family": "JetBrains Mono",
+   "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap"
+  }
+ },
+ "designSystems": []
+}

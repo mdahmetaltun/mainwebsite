@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <script src="/projeler/autilearn/static/standalone-runtime.js?v=20261209e"></script>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Diş fırçalama ve ağız bakımı — Spektra</title>
+    <meta name="description" content="Spektra: Otizm tarama desteği, aile eğitim yol haritası ve kimliksiz uzman araştırma prototipi. Tıbbi tanı aracı değildir.">
+    <meta name="theme-color" content="#1d5a55">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Spektra · Otizm Tarama &amp; Aile Eğitim Portalı">
+    <meta property="og:description" content="AQ-10 tarama desteği, kişiselleştirilmiş aile eğitim yol haritası ve kimliksiz uzman araştırma alanı.">
+    <link rel="manifest" href="/projeler/autilearn/static/manifest.webmanifest">
+    <link rel="icon" href="/projeler/autilearn/static/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/projeler/autilearn/static/logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/projeler/autilearn/static/style.css?v=20261209c">
+    <link rel="stylesheet" href="/projeler/autilearn/static/sitenav.css?v=20261209c">
+<script>
+      /* Sakin mod, ilk boyamadan önce uygulanır: kayıtlı tercih, yoksa işletim sistemi "hareketi azalt" ayarı */
+      (function () {
+        var v = null; try { v = localStorage.getItem('calm'); } catch (e) {}
+        var on = v === null ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : v === '1';
+        document.documentElement.dataset.calm = on ? '1' : '0';
+      })();
+    </script>
+    <link rel="stylesheet" href="/projeler/autilearn/static/portal.css?v=20261208d">
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+    
+<header class="site-nav" id="siteNav">
+    <a class="logo" href="/projeler/autilearn/"><img src="/projeler/autilearn/static/logo.svg" alt="" width="42" height="42">Spektra</a>
+    <nav class="nav-links" id="siteMenu" aria-label="Ana gezinme">
+        <a href="/projeler/autilearn/screen/">Tarama</a>
+        <a href="/projeler/autilearn/learn/">Eğitim</a>
+        <a href="/projeler/autilearn/moduller/">Modüller</a>
+        <a href="/projeler/autilearn/uzmanlar/">Uzmanlar</a>
+        <a href="/projeler/autilearn/research/">Araştırma</a>
+        <span class="nav-ink" aria-hidden="true"></span>
+    </nav>
+    
+    <details class="acct-chip" id="acctChip">
+        <summary aria-label="Hesap menüsü"><span class="av" aria-hidden="true">A</span><span class="who">Aile oturumu</span><span class="role role-family">Aile oturumu</span></summary>
+        <div class="acct-menu">
+            <a href="/projeler/autilearn/account/">Hesabım</a>
+            <a href="/projeler/autilearn/learn/path/">Yol haritam</a>
+            
+            
+            
+            <button type="button" data-signout>Çıkış yap</button>
+        </div>
+    </details>
+    
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="siteMenu" aria-label="Menüyü aç"><i></i><i></i></button>
+</header>
+    
+
+<main class="portal">
+<div class="scroll-bar" aria-hidden="true"></div>
+<div class="code-banner" id="newCodeBanner" hidden role="status">
+    <b>Hesabınız ve ilk çocuk kaydınız hazır.</b> Yedek kodunuz: <output id="newCodeValue"></output> <small>(Google hesabınıza bağlı; yine de bir yere not edin.)</small>
+    <button class="chip" id="newCodeClose" type="button">Tamam</button>
+</div>
+<div class="tools">
+    
+    <details class="kids" id="kidSwitcher">
+        <summary class="chip" aria-label="Çocuk seç">
+            <i data-lucide="users"></i>
+            <span>Çocuk 1 · 6-11 yaş</span>
+        </summary>
+        <div class="kids-menu" role="menu">
+            
+            <button type="button" role="menuitem" data-switch="c74d53eae4af" class="on">
+                <b>Çocuk 1</b><small>6-11 yaş</small>
+            </button>
+            
+            <button type="button" role="menuitem" data-add-child class="add"><i data-lucide="plus"></i><b>Çocuk ekle</b><small>Her çocuğun kendi kodu ve yol haritası olur</small></button>
+            <p class="fine kids-note">Ortak bir bilgisayarda işiniz bitince <a href="/projeler/autilearn/account/">Hesap</a> sayfasından çıkış yapın.</p>
+        </div>
+    </details>
+    
+    <a class="chip" href="/projeler/autilearn/learn/path/"><i data-lucide="route"></i>Yol haritam</a>
+    <button class="chip" id="calmToggle" type="button" aria-pressed="false" title="Animasyonları kapatır, ekranı sadeleştirir"><i data-lucide="leaf"></i><span>Sakin mod</span></button>
+</div>
+
+<dialog class="sheet" id="childDialog">
+    <h3 id="childTitle">Yeni çocuk eklendi</h3>
+    <p>Bu çocuğun kendi kodu var. <b>Kaybederseniz bu çocuğun ilerlemesine ulaşamazsınız</b>, o yüzden kaydedin. Google hesabınızı bağladıysanız çocuk otomatik olarak hesabınıza eklenir.</p>
+    <div class="code-box"><output id="childCode"></output>
+        <span style="display:flex;gap:8px"><button class="chip" id="childCopy" type="button"><i data-lucide="copy"></i><span>Kopyala</span></button><button class="chip" id="childPrint" type="button"><i data-lucide="printer"></i><span>Yazdır</span></button></span></div>
+    <div class="cta-row"><button class="btn btn-primary btn-sm" id="childGo" type="button"><span>Gelişim profiline geç</span></button></div>
+    <p class="msg" id="childMsg" role="alert"></p>
+</dialog>
+
+<div class="lesson-grid">
+    <aside class="l-side">
+        <div class="box"><span class="fine">Aşama 3</span><br><b>Günlük yaşam becerileri</b>
+            <div class="mini-bar"><i id="sideBar" style="width:0%"></i></div><span class="fine" id="sideProgress">0 / 98 ders</span></div>
+        <a class="chip" href="/projeler/autilearn/learn/path/"><i data-lucide="arrow-left"></i>Yol haritam</a>
+    </aside>
+    <article class="l-main" data-tts-root>
+        
+<header class="lesson-hero dom-gunluk reveal">
+    <span class="lesson-dom"><i data-lucide="sun" aria-hidden="true"></i>Günlük yaşam becerileri</span>
+    <h1>Diş fırçalama ve ağız bakımı</h1>
+    <div class="meta"><span class="badge"><i data-lucide="clock"></i>6 dakika</span>
+        <span class="badge play"><i data-lucide="puzzle"></i>2 küçük oyun</span>
+        
+        <span class="badge draft"><i data-lucide="eye"></i>Önizleme yayını · uzman onayı yok</span>
+        </div>
+</header>
+<p class="preview-note"><b>Önizleme:</b> Bu ders henüz bir uzman tarafından onaylanmadı; genel bilgilendirme amaçlı bir taslak olarak gösteriliyor.</p>
+
+<section class="kisaca block"><h2><i data-lucide="sparkles" aria-hidden="true"></i>Kısaca</h2><ul><li>Yumuşak fırça, <strong>sevdiği macun tadı</strong>, gerekirse önce macunsuz başlayın.</li><li>Resimli adımlar: <strong>macun sür, fırçala, tükür, çalkala</strong>.</li><li>2 dakika için <strong>kum saati ya da şarkı</strong>; ayna önünde birlikte yapın.</li></ul></section>
+
+<div class="lesson-body lesson-intro reveal"><p>Ağız bakımı, duyusal hassasiyet ve motor beceri güçlükleri nedeniyle birçok çocuk için zordur; ama düzenli diş fırçalama sağlık için önemlidir. Küçük adımlar ve görsel destek işe yarar.</p>
+</div>
+<figure class="motion-fig block fig-tooth-steps" data-viz><svg viewBox="0 0 420 190" class="illus" xmlns="http://www.w3.org/2000/svg"><path d="M40 70 H380" stroke="#e0d4ba" stroke-width="6" stroke-linecap="round"/><g class="m-step" style="--d:0"><circle cx="40" cy="70" r="22" fill="#d3e3cf" stroke="#1d5a55" stroke-width="3"/><text x="40" y="77" text-anchor="middle" font-size="19" font-weight="700" fill="#1d5a55" font-family=Fraunces,serif>1</text><text x="40" y="116" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1c2a29" >Macun sür</text></g><g class="m-step" style="--d:1"><circle cx="153" cy="70" r="22" fill="#d3e3cf" stroke="#1d5a55" stroke-width="3"/><text x="153" y="77" text-anchor="middle" font-size="19" font-weight="700" fill="#1d5a55" font-family=Fraunces,serif>2</text><text x="153" y="116" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1c2a29" >Fırçala (2 dk)</text></g><g class="m-step" style="--d:2"><circle cx="267" cy="70" r="22" fill="#d3e3cf" stroke="#1d5a55" stroke-width="3"/><text x="267" y="77" text-anchor="middle" font-size="19" font-weight="700" fill="#1d5a55" font-family=Fraunces,serif>3</text><text x="267" y="116" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1c2a29" >Tükür</text></g><g class="m-step" style="--d:3"><circle cx="380" cy="70" r="22" fill="#d3e3cf" stroke="#1d5a55" stroke-width="3"/><text x="380" y="77" text-anchor="middle" font-size="19" font-weight="700" fill="#1d5a55" font-family=Fraunces,serif>4</text><text x="380" y="116" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1c2a29" >Çalkala</text></g><text x="210" y="168" text-anchor="middle" font-size="12" font-weight="500" fill="#6a736d" >Her adım görsel kartla: çocuk bir sonrakini önceden görür.</text></svg><figcaption>Adımlar sırayla yanar.</figcaption></figure><section class="steps-block block" data-viz><h3>Küçük adımlarla fırçalama</h3><ol><li class="reveal-step" style="--i:0"><span class="n">1</span><div><b>Fırçayı tanıtın</b><p>Önce tutmak, koklamak.</p></div></li><li class="reveal-step" style="--i:1"><span class="n">2</span><div><b>Ağza yaklaştırın</b><p>Kısa dokunmalar.</p></div></li><li class="reveal-step" style="--i:2"><span class="n">3</span><div><b>Bir bölgeyi fırçalayın</b><p>Sayarak 10&#x27;a kadar.</p></div></li><li class="reveal-step" style="--i:3"><span class="n">4</span><div><b>Tüm dişleri</b><p>Zamanlayıcı ile 2 dk.</p></div></li><li class="reveal-step" style="--i:4"><span class="n">5</span><div><b>Bağımsızlık</b><p>Çocuk yapar, siz tamamlarsınız.</p></div></li></ol></section><section class="evidence block"><h3>Kanıt özeti</h3><ul><li><span class="ev limited">Sınırlı</span><div><b>Video ve resimli yöntemler</b><p>Meta-analizde yöntemler arasında belirgin fark yok.</p></div></li></ul><p class="viz-note">Kanıt düzeyi, yaklaşımın çocuğunuza uygun olduğu anlamına gelmez; uzmanınızla birlikte seçin.</p></section>
+<div class="lesson-body lesson-secs"><section class="sec sec-evde"><h3><i data-lucide="house" aria-hidden="true"></i>Evde nasıl uygularsınız</h3>
+<ul>
+<li><strong>Duyusal uyarlama:</strong> yumuşak, küçük başlıklı veya elektrikli fırça; çocuğun sevdiği macun tadı (veya macunsuz başlangıç).</li>
+<li><strong>Görsel adım kartları:</strong> macun sür, fırçala, tükür, çalkala.</li>
+<li><strong>Geriye zincirleme:</strong> son adımı çocuk yapar, önceki adımlar zamanla devredilir.</li>
+<li><strong>Zamanlayıcı:</strong> 2 dakika için kum saati veya şarkı.</li>
+<li><strong>Ayna önünde birlikte:</strong> model olun.</li>
+<li><strong>Pekiştirme:</strong> başarıyı küçük bir ödülle kutlayın.</li>
+</ul>
+</section><section class="sec sec-bilim"><h3><i data-lucide="flask-conical" aria-hidden="true"></i>Bilim ne diyor</h3>
+<p>Video tabanlı diş fırçalama eğitimi için meta-analiz, birleştirilmiş veride resimli ve sosyal hikâye yöntemlerine üstünlük göstermedi; yani çocuğa uyan yöntemi seçmek yeterlidir.</p>
+</section><section class="sec sec-uzman"><h3><i data-lucide="stethoscope" aria-hidden="true"></i>Ne zaman uzmana danışın</h3>
+<p>Ağrı, diş eti kanaması ya da fırçalamanın tamamen reddi için pedodontist/diş hekimine başvurun.</p></section></div>
+
+
+<section class="anladim" id="anladim" data-games="2" data-lesson="c27444b30436" aria-labelledby="anladimTitle">
+    <div class="anladim-head">
+        <h2 id="anladimTitle">Anladım mı?</h2>
+        <p>Kısa oyunlar; puan ya da süre yok. Yanlış seçim de öğretir, istediğiniz kadar deneyin.</p>
+        <p class="anladim-progress" aria-live="polite" data-tts-skip><span class="anladim-dots" aria-hidden="true"><i></i><i></i></span><span class="anladim-txt">Tamamlanan: 0 / 2</span></p>
+    </div>
+    <section class="game game-order block" data-game="order" data-n="4"><p class="game-label"><i data-lucide="list-ordered" aria-hidden="true"></i>Sıraya koy</p><h3 class="game-q">Diş fırçalamanın adımları</h3><ol class="order-slots" aria-label="Sizin sıranız"></ol><div class="order-pool"><button type="button" class="order-pick" data-pos="3">Çalkala</button><button type="button" class="order-pick" data-pos="0">Macun sür</button><button type="button" class="order-pick" data-pos="1">Fırçala (2 dakika)</button><button type="button" class="order-pick" data-pos="2">Tükür</button></div><p class="game-fb" aria-live="polite" data-tts-skip></p><details class="game-nojs"><summary>Doğru sırayı gör</summary><ol><li>Macun sür</li><li>Fırçala (2 dakika)</li><li>Tükür</li><li>Çalkala</li></ol></details></section><section class="game game-order block" data-game="order" data-n="5"><p class="game-label"><i data-lucide="list-ordered" aria-hidden="true"></i>Sıraya koy</p><h3 class="game-q">Fırçalamaya küçük adımlarla alışmak</h3><ol class="order-slots" aria-label="Sizin sıranız"></ol><div class="order-pool"><button type="button" class="order-pick" data-pos="4">Çocuk yapar, siz tamamlarsınız</button><button type="button" class="order-pick" data-pos="3">Zamanlayıcıyla tüm dişler</button><button type="button" class="order-pick" data-pos="2">Bir bölgeyi 10&#x27;a kadar fırçalayın</button><button type="button" class="order-pick" data-pos="1">Ağza kısa dokunuşlar</button><button type="button" class="order-pick" data-pos="0">Fırçayı tutup koklasın</button></div><p class="game-fb" aria-live="polite" data-tts-skip></p><details class="game-nojs"><summary>Doğru sırayı gör</summary><ol><li>Fırçayı tutup koklasın</li><li>Ağza kısa dokunuşlar</li><li>Bir bölgeyi 10&#x27;a kadar fırçalayın</li><li>Zamanlayıcıyla tüm dişler</li><li>Çocuk yapar, siz tamamlarsınız</li></ol></details></section>
+    <div class="anladim-done" hidden>
+        <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#e8894a"/><path d="M20 33l8 8 16-18" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><b>Hepsini tamamladınız.</b><p>Bu dersin ana fikirleri sizde. Şimdi küçük bir adımı evde denemeye hazırsınız.</p></div>
+    </div>
+</section>
+
+<div class="checklist reveal"><h3>Denediklerim</h3><p class="fine">Evde denediklerinizi işaretleyin.</p><label><input type="checkbox"><span>Fırçalama için görsel kart hazırladım</span></label></div>
+<details class="refs-wrap"><summary><i data-lucide="library" aria-hidden="true"></i>Bilimsel kaynaklar</summary><section class="refs block"><h3>Kaynaklar</h3><ol><li>Tirupathi S, et al. Effectiveness of &#x27;video-based interventions&#x27; of toothbrushing over other interventions on improvement of oral hygiene in children with autism spectrum disorders: a systematic review and meta-analysis. Evid Based Dent 2025. doi:10.1038/s41432-024-01099-z</li></ol></section></details>
+        <div class="lesson-actions reveal">
+            <button id="doneBtn" class="btn btn-primary" type="button" data-lesson="c27444b30436" data-done="0"><i data-lucide="check-circle-2"></i><span>Dersi tamamladım</span></button>
+            <a class="chip" href="/projeler/autilearn/learn/lesson/99ab3245c796/"><i data-lucide="arrow-left"></i>Önceki</a>
+            <a class="chip" href="/projeler/autilearn/learn/lesson/bd182dc772f5/">Sonraki<i data-lucide="arrow-right"></i></a>
+        </div>
+        <p class="fine" style="margin-top:30px;max-width:640px">Bu içerik genel bilgilendirme amaçlıdır ve tanı ya da tedavi değildir. Çocuğunuzun uzman ekibiyle birlikte uyarlayın.</p>
+    </article>
+</div>
+</main>
+
+    <footer class="foot">
+        <span>Araştırma prototipi. Sonuçlar tanı değildir; yalnızca uzman değerlendirmesine yönlendirme amaçlıdır.</span>
+        <span style="display:flex;gap:14px;flex-wrap:wrap">
+            <a href="/projeler/autilearn/kvkk/">KVKK &amp; Gizlilik</a>
+            <a href="/projeler/autilearn/cerezler/">Çerezler</a>
+            <a href="/projeler/autilearn/about/">Araştırma protokolü</a>
+        </span>
+    </footer>
+</div>
+<script type="module" src="/projeler/autilearn/static/portal.js?v=20261207d"></script>
+<script src="/projeler/autilearn/static/games.js" defer></script><script src="/projeler/autilearn/static/tts.js?v=20261207d" defer></script>
+<script src="/projeler/autilearn/static/ui.js" defer></script>
+
+</body>
+</html>

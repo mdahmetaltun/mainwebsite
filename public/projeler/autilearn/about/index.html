@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <script src="/projeler/autilearn/static/standalone-runtime.js?v=20261209e"></script>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Araştırma protokolü — Spektra</title>
+    <meta name="description" content="Spektra: Otizm tarama desteği, aile eğitim yol haritası ve kimliksiz uzman araştırma prototipi. Tıbbi tanı aracı değildir.">
+    <meta name="theme-color" content="#1d5a55">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Spektra · Otizm Tarama &amp; Aile Eğitim Portalı">
+    <meta property="og:description" content="AQ-10 tarama desteği, kişiselleştirilmiş aile eğitim yol haritası ve kimliksiz uzman araştırma alanı.">
+    <link rel="manifest" href="/projeler/autilearn/static/manifest.webmanifest">
+    <link rel="icon" href="/projeler/autilearn/static/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/projeler/autilearn/static/logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/projeler/autilearn/static/style.css?v=20261209c">
+    <link rel="stylesheet" href="/projeler/autilearn/static/sitenav.css?v=20261209c">
+<script>
+      /* Sakin mod, ilk boyamadan önce uygulanır: kayıtlı tercih, yoksa işletim sistemi "hareketi azalt" ayarı */
+      (function () {
+        var v = null; try { v = localStorage.getItem('calm'); } catch (e) {}
+        var on = v === null ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : v === '1';
+        document.documentElement.dataset.calm = on ? '1' : '0';
+      })();
+    </script>
+    
+</head>
+<body>
+<div class="wrap">
+    
+<header class="site-nav" id="siteNav">
+    <a class="logo" href="/projeler/autilearn/"><img src="/projeler/autilearn/static/logo.svg" alt="" width="42" height="42">Spektra</a>
+    <nav class="nav-links" id="siteMenu" aria-label="Ana gezinme">
+        <a href="/projeler/autilearn/screen/">Tarama</a>
+        <a href="/projeler/autilearn/learn/">Eğitim</a>
+        <a href="/projeler/autilearn/moduller/">Modüller</a>
+        <a href="/projeler/autilearn/uzmanlar/">Uzmanlar</a>
+        <a href="/projeler/autilearn/research/">Araştırma</a>
+        <span class="nav-ink" aria-hidden="true"></span>
+    </nav>
+    
+    <a class="login-pill" href="/projeler/autilearn/giris/">Giriş</a>
+    
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="siteMenu" aria-label="Menüyü aç"><i></i><i></i></button>
+</header>
+    
+<article class="prose">
+<span class="eyebrow">Araştırma protokolü</span>
+    <h1>Önce izin.<br>Sonra yöntem.</h1>
+    <p class="lead">Bu prototip yüz görüntülerinden kişisel otizm tahmini üretmez. Çevrimdışı model akışı yalnızca yetkilendirilmiş veriyle, toplu araştırma değerlendirmesi için tasarlanmıştır; tanı, tarama, triyaj veya bireysel karar aracı değildir.</p>
+    <div class="notice"><strong>Mevcut durum:</strong> Veri kümesi, performans sonucu ve uzman onay kaydı henüz bu çalışma alanında bulunmuyor.</div>
+
+    <h2>Veri ve katılımcı koruması</h2>
+    <ul>
+        <li>Veri kaynağını, lisans/ kullanım koşullarını ve bu çalışma için açık izni doğrulayın. Herkese açık olmak tek başına izin sayılmaz.</li>
+        <li>Gerekli etik kurul onayını ve geçerli bilgilendirilmiş onamı alın. Çocuklarda veli izni, katılımcı oluru ve ek korumaları değerlendirin.</li>
+        <li>Kimliksizleştirilmiş katılımcı kodları kullanın; ad, doğum tarihi ve doğrudan tanımlayıcıları manifestoya eklemeyin.</li>
+        <li>Etiket kaynağını belgeleyin. Klinik etiketler uygun nitelikteki uzman değerlendirmesine dayanmalıdır.</li>
+    </ul>
+    <h2>Model ve değerlendirme</h2>
+    <ul>
+        <li>Her katılımcıyı yalnızca tek bir eğitim, doğrulama veya test bölümüne atayın; aynı kişiye ait görseller bölümler arasında dağılmamalıdır.</li>
+        <li>Görüntü kalite kontrollerini uygulayın ve kısıtlarını raporlayın. Bunlar yüz tespiti veya klinik uygunluk doğrulaması değildir.</li>
+        <li>Bağımsız test kümesinde katılımcı düzeyinde duyarlılık, özgüllük ve örneklem sayılarını raporlayın. Bu değerler kişinin otizm olasılığı değildir.</li>
+        <li>Bağımsız dış doğrulama olmadan klinik geçerlilik veya fayda iddiasında bulunmayın.</li>
+    </ul>
+    <h2>Gerekli bağımsız inceleme</h2>
+    <p>Sonuçları yorumlamadan veya yayımlamadan önce otizm değerlendirmesinde deneyimli klinisyenler, yöntem/istatistik uzmanı ve sorumlu etik kurul ya da veri koruma biriminden inceleme alın. İnceleyen kişilerin rolünü, tarihi, protokol sürümünü, çıkar çatışmalarını ve yapılan değişiklikleri kaydedin. Henüz gerçekleşmemiş bir incelemeyi tamamlanmış gibi göstermeyin.</p>
+    <p>Uygulama dosyaları: <code>research_pipeline.py</code>, <code>requirements-research.txt</code> ve <code>test_research_pipeline.py</code>.</p>
+</article>
+
+    <footer class="foot">
+        <span>Araştırma prototipi. Sonuçlar tanı değildir; yalnızca uzman değerlendirmesine yönlendirme amaçlıdır.</span>
+        <span style="display:flex;gap:14px;flex-wrap:wrap">
+            <a href="/projeler/autilearn/kvkk/">KVKK &amp; Gizlilik</a>
+            <a href="/projeler/autilearn/cerezler/">Çerezler</a>
+            <a href="/projeler/autilearn/about/">Araştırma protokolü</a>
+        </span>
+    </footer>
+</div>
+
+<script src="/projeler/autilearn/static/ui.js" defer></script>
+
+</body>
+</html>

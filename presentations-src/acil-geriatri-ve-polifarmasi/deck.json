@@ -1,0 +1,130 @@
+{
+ "v": 5,
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "Acil Geriatri ve Polifarmasi: İlaç Etkileşimleri",
+ "order": [
+  "01-kapak",
+  "02-ilac-tanimi",
+  "03-ilac-7-kriter",
+  "04-polimedikasyon-polifarmasi",
+  "05-gerekli-polifarmasi",
+  "06-yasli-birey-ozellikleri",
+  "07-yaslilarda-farmakokinetik",
+  "08-polifarmasi-epidemiyoloji",
+  "09-vaka1-kaskad-1",
+  "10-vaka1-kaskad-2",
+  "11-vaka2-kaskad-1",
+  "12-vaka2-kaskad-2",
+  "13-polifarmasi-yonetimi",
+  "14-start-kriterleri-1",
+  "15-start-kriterleri-2",
+  "16-yas-degerlendirme-araci",
+  "17-beers-stopp-giris",
+  "18-beers-tablo",
+  "19-stopp-yaklasimi",
+  "20-beers-guncelleme",
+  "21-stopp-tablo",
+  "22-steroid-yan-etkileri",
+  "23-steroid-etkilesim-haritasi",
+  "24-steroid-10-kacinilacak",
+  "25-steroid-nsaii",
+  "26-steroid-antidiyabetik",
+  "27-steroid-antikoagulan",
+  "28-steroid-diuretik",
+  "29-steroid-rifampisin",
+  "30-steroid-asilar",
+  "31-inhalasyon-steroidleri",
+  "32-inhaler-cyp3a4",
+  "33-inhaler-beta-immunsupresif",
+  "34-ara-bitkisel",
+  "35-bitkisel-ters-etkiler",
+  "36-bitkisel-cyp",
+  "37-bitkisel-pgp",
+  "38-antiepileptik-yan-etkiler",
+  "39-antikoagulan-yan-etkiler",
+  "40-antibiyotik-yan-etkiler",
+  "41-ara-etkilesimler",
+  "42-antihistaminikler-qt",
+  "43-triazol-antifungaller",
+  "44-qt-uzatan-ilaclar",
+  "45-teofilin-induksiyon",
+  "46-teofilin-inhibisyon",
+  "47-omeprazol",
+  "48-varfarin-antibiyotikler",
+  "49-heparin",
+  "50-varfarin-nsaii",
+  "51-aspirin-1",
+  "52-aspirin-2",
+  "53-kkb-betabloker-giris",
+  "54-kkb-verapamil-nifedipin",
+  "55-antiepileptik-etkilesim",
+  "56-sildenafil",
+  "57-statin-1",
+  "58-statin-2",
+  "59-ssri-1",
+  "60-serotonin-sendromu",
+  "61-ssri-fluvoksamin",
+  "62-ssri-2",
+  "63-tad-etkilesimleri",
+  "64-tad-maoi",
+  "65-ara-uygunsuz-ilaclar",
+  "66-pui-antiepileptikler",
+  "67-pui-dopaminerjik",
+  "68-pui-antipsikotik-anksiyolitik",
+  "69-pui-hipnosedatif-ssri",
+  "70-pui-antidepresanlar",
+  "71-pui-psikostimulan-nsaii",
+  "72-pui-opioidler",
+  "73-pui-kemik-betabloker",
+  "74-pui-kkb-ppi-antidemans",
+  "75-kapanis"
+ ],
+ "cover": "01-kapak",
+ "sections": {
+  "s0": {
+   "description": "Temel tanımlar, yaşlılarda farmakokinetik, polifarmasi ve reçete kaskadları",
+   "start": "01-kapak"
+  },
+  "s1": {
+   "description": "START, Yaş Değerlendirme Aracı, Beers ve STOPP kriterleri",
+   "start": "14-start-kriterleri-1"
+  },
+  "s2": {
+   "description": "Sistemik ve inhalasyon steroid yan etkileri ve etkileşimleri",
+   "start": "22-steroid-yan-etkileri"
+  },
+  "s3": {
+   "description": "Bitkisel ürünler, CYP450, P-gp ve yüksek riskli grup yan etkileri",
+   "start": "34-ara-bitkisel"
+  },
+  "s4": {
+   "description": "Majör ilaç etkileşimleri: QT, teofilin, antikoagülan, KKB, statin, SSRI, TAD",
+   "start": "41-ara-etkilesimler"
+  },
+  "s5": {
+   "description": "Yaşlı bireyler için potansiyel uygunsuz ilaçlar rehberi ve kapanış",
+   "start": "65-ara-uygunsuz-ilaclar"
+  }
+ },
+ "faces": {
+  "bricolage-grotesque": {
+   "family": "Bricolage Grotesque",
+   "href": "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400..800&display=swap"
+  },
+  "instrument-sans": {
+   "family": "Instrument Sans",
+   "href": "https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+  },
+  "jetbrains-mono": {
+   "family": "JetBrains Mono",
+   "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap"
+  }
+ },
+ "designSystems": []
+}

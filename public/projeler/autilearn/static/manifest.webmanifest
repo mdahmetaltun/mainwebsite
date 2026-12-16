@@ -1,0 +1,19 @@
+{
+  "name": "Spektra · Erken Fark Etmek, Birlikte Öğrenmek",
+  "short_name": "Spektra",
+  "description": "Otizm tarama desteği, aile eğitim yol haritası ve kimliksiz uzman araştırma platformu. Tıbbi tanı aracı değildir.",
+  "start_url": "/projeler/autilearn/",
+  "scope": "/projeler/autilearn/",
+  "display": "standalone",
+  "background_color": "#fbf6ed",
+  "theme_color": "#1d5a55",
+  "lang": "tr",
+  "icons": [
+    {
+      "src": "/projeler/autilearn/static/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

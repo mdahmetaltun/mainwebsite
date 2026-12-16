@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Triyaj (MTS &amp; STS) · Canlı Mobil Uygulama Simülatörü</title>
+  <meta name="description" content="Manchester Triage System (MTS) ve Türkiye Sağlık Bakanlığı (STS/TSB) triyaj karar destek mobil uygulamasını doğrudan tarayıcıda test edin." />
+  <link rel="icon" type="image/svg+xml" href="/projeler/triaj/logo.svg" />
+  <link rel="stylesheet" href="/projeler/mobil-sim.css" />
+  <style>:root { --accent: #a855f7; --accent-2: #ef4444; }</style>
+</head>
+<body>
+  <header class="sim-bar">
+    <div class="sim-brand">
+      <a class="sim-back" href="/#projeler">← Siteye Dön</a>
+      <img class="sim-logo" src="/projeler/triaj/logo.svg" alt="" />
+      <div class="sim-title-wrap">
+        <h1 class="sim-title">Triyaj · MTS &amp; STS Mobil</h1>
+        <span class="sim-live-pill"><span class="sim-live-dot"></span>Canlı Simülatör</span>
+      </div>
+    </div>
+    <div class="sim-actions">
+      <button type="button" class="sim-btn" id="btn-reload" title="Simülatörü sıfırla">↻ Sıfırla</button>
+      <button type="button" class="sim-btn sim-btn-expand" id="btn-expand">⛶ Genişlet</button>
+      <a class="sim-btn sim-btn-primary" href="/projeler/triaj/">Web Karar Ağacı ↗</a>
+    </div>
+  </header>
+
+  <main class="sim-stage">
+    <div class="phone-wrap">
+      <div class="phone-frame">
+        <div class="phone-screen">
+          <div class="phone-island" aria-hidden="true"></div>
+          <div class="phone-loader" id="loader">
+            <div class="sim-spinner"></div>
+            <strong>Triyaj MTS / STS başlatılıyor…</strong>
+            <p>Gerçek Flutter mobil uygulaması tarayıcıda yükleniyor.</p>
+          </div>
+          <iframe id="sim-frame" src="./app/index.html" title="Triyaj MTS ve STS Mobil Uygulama Simülatörü" allow="clipboard-write"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <aside class="sim-guide">
+      <p class="sim-guide-eyebrow">Etkileşimli Mobil Önizleme</p>
+      <h2>Triyaj · MTS &amp; STS Karşılaştırmalı Triyaj</h2>
+      <p class="sim-guide-desc">
+        Manchester Triage System (MTS) ile Türkiye Sağlık Bakanlığı Triyaj Akışını (STS/TSB) aynı klinik bulgu seti üzerinde çalıştırıp karşılaştıran Flutter mobil uygulamasını doğrudan deneyin.
+      </p>
+      <ol class="sim-tips">
+        <li><span class="sim-tip-num">1</span><span><strong>Hasta &amp; Şema Seçimi:</strong> Başvuru şikayetine uygun MTS şema kartını seçin; giriş yapmadan doğrudan başlayabilirsiniz.</span></li>
+        <li><span class="sim-tip-num">2</span><span><strong>Çift Algoritma Akışı:</strong> 5 adımlı STS (Kırmızı K1/K2, Sarı K1/K2, Yeşil) ve MTS discriminator sorularını yanıtlayın.</span></li>
+        <li><span class="sim-tip-num">3</span><span><strong>Karşılaştırmalı Rapor:</strong> İki sistem arasındaki kademe farkını ve daha güvenli (acil) öncelik önerisini canlı analiz kartında görün.</span></li>
+      </ol>
+      <p class="sim-guide-note">
+        Eğitim ve klinik karar destek amaçlıdır; tüm hesaplamalar tarayıcıda çevrimdışı çalışır.
+      </p>
+      <div class="sim-guide-links">
+        <a class="sim-btn sim-btn-primary" href="/projeler/triaj/">Web Karar Ağacını Aç ↗</a>
+        <a class="sim-btn" href="https://github.com/mdahmetaltun/triaj" target="_blank" rel="noopener">GitHub Repo</a>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    const frame = document.getElementById('sim-frame');
+    const loader = document.getElementById('loader');
+    const hideLoader = () => loader.classList.add('is-ready');
+    frame.addEventListener('load', () => setTimeout(hideLoader, 900));
+    setTimeout(hideLoader, 5000);
+    document.getElementById('btn-reload').addEventListener('click', () => {
+      loader.classList.remove('is-ready');
+      frame.src = './app/index.html?r=' + Date.now();
+    });
+    document.getElementById('btn-expand').addEventListener('click', (e) => {
+      const expanded = document.body.classList.toggle('is-expanded');
+      e.currentTarget.textContent = expanded ? '⊟ Normal' : '⛶ Genişlet';
+    });
+  </script>
+</body>
+</html>

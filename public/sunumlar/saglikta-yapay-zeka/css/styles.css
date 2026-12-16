@@ -406,8 +406,13 @@ body.idle{cursor:none}
 #section small{display:block;font-family:var(--font-accent);font-size:12px;font-weight:600;letter-spacing:.2em;color:var(--cyan)}
 #section b{font-size:16px;font-weight:600}
 .tools{display:flex;gap:10px;pointer-events:auto}
-.tools button,.nav button{width:46px;height:46px;border-radius:50%;background:rgba(4,9,22,.65);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12);display:grid;place-items:center;transition:.2s;pointer-events:auto}
-.tools button:hover,.nav button:hover{background:var(--cyan);color:var(--ink);box-shadow:0 0 16px rgba(61,232,245,.4)}
+.tools button,.tools a,.nav button{width:46px;height:46px;border-radius:50%;background:rgba(4,9,22,.65);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12);display:grid;place-items:center;transition:.2s;pointer-events:auto;color:inherit;text-decoration:none}
+.tools button:hover,.tools a:hover,.nav button:hover{background:var(--cyan);color:var(--ink);box-shadow:0 0 16px rgba(61,232,245,.4)}
+.tools a#btn-close:hover{background:var(--red);color:#fff;border-color:transparent;box-shadow:0 0 16px rgba(255,77,109,.5)}
+body.idle #hud-top{opacity:1;pointer-events:none}
+body.idle #hud-top #section,body.idle #hud-top .tools button{opacity:0;pointer-events:none;transition:opacity .6s}
+body.idle #hud-top .tools a#btn-close{opacity:.48;pointer-events:auto}
+body.idle #hud-top .tools a#btn-close:hover{opacity:1}
 .tools button.muted{opacity:.75;color:var(--red);border-color:rgba(255,77,109,.5)}
 .tools button.muted:hover{background:var(--red);color:#fff;box-shadow:0 0 16px rgba(255,77,109,.4)}
 .tools svg,.nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}

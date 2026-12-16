@@ -1,0 +1,1452 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Akılcı İlaç Kullanımı ve İlaç Etkileşimleri · Ahmet Altun</title>
+<meta name="description" content="Klinik Farmakoloji Semineri">
+<meta property="og:title" content="Akılcı İlaç Kullanımı ve İlaç Etkileşimleri">
+<meta property="og:description" content="Klinik Farmakoloji Semineri">
+<meta property="og:image" content="/sunumlar/akilci-ilac-kullanimi-ve-ilac-etkilesimleri/cover.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="/sunumlar/_player/player.css?v=4">
+<style>
+:root {
+  --bg0: #071416;
+  --bg1: #0B1D21;
+  --panel: #10272C;
+  --line: #1F444C;
+  --paper: #F7F5EE;
+  --ink: #0B1B1E;
+  --ink-soft: #435B60;
+  --text: #EFF7F6;
+  --muted: #98B6BA;
+  --emerald: #10B981;
+  --teal: #14B8A6;
+  --cyan: #38BDF8;
+  --amber: #F59E0B;
+  --crimson: #F43F5E;
+  --violet: #A78BFA;
+  --acc: #10B981;
+  --acc-rgb: 16, 185, 129;
+}
+
+body {
+  font-family: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+  color: var(--text);
+}
+
+section {
+  counter-increment: page;
+  padding: 74px 104px 100px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  position: relative;
+  background: radial-gradient(1200px 740px at 88% 8%, rgba(var(--acc-rgb), 0.17), transparent 60%),
+              radial-gradient(900px 620px at 6% 96%, rgba(var(--acc-rgb), 0.10), transparent 60%),
+              var(--bg0);
+  color: var(--text);
+}
+
+section.alt {
+  background: radial-gradient(1100px 720px at 90% 10%, rgba(var(--acc-rgb), 0.20), transparent 60%),
+              var(--bg1);
+}
+
+section.paper {
+  background: linear-gradient(135deg, #F9F7F0 0%, #F4F1E7 62%, rgba(var(--acc-rgb), 0.11) 100%);
+  color: var(--ink);
+}
+
+section.cover {
+  padding: 0;
+  background: radial-gradient(1150px 780px at 78% 44%, rgba(16, 185, 129, 0.22), transparent 62%),
+              radial-gradient(900px 640px at 14% 92%, rgba(56, 189, 248, 0.14), transparent 60%),
+              linear-gradient(126deg, #040E10 0%, #091B1F 54%, #0E292E 100%);
+}
+
+section.divider {
+  justify-content: center;
+  padding: 96px 128px;
+  background: radial-gradient(1100px 740px at 80% 45%, rgba(var(--acc-rgb), 0.26), transparent 62%),
+              linear-gradient(135deg, #040E10 0%, #0A2024 100%);
+}
+
+/* Accents */
+section.t-emerald { --acc: #10B981; --acc-rgb: 16, 185, 129; }
+section.t-cyan    { --acc: #38BDF8; --acc-rgb: 56, 189, 248; }
+section.t-amber   { --acc: #F59E0B; --acc-rgb: 245, 158, 11; }
+section.t-crimson { --acc: #F43F5E; --acc-rgb: 244, 63, 94; }
+section.t-violet  { --acc: #A78BFA; --acc-rgb: 167, 139, 250; }
+
+/* Typography */
+h1, h2, h3, .disp { font-family: 'Bricolage Grotesque', system-ui, sans-serif; margin: 0; }
+h1 { font-size: 94px; font-weight: 800; line-height: 1.00; letter-spacing: -2.6px; }
+h2 { font-size: 54px; font-weight: 800; line-height: 1.06; letter-spacing: -1.3px; }
+h3 { font-size: 29px; font-weight: 700; line-height: 1.18; }
+p  { margin: 0; font-size: 24px; line-height: 1.38; }
+.mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+.eyebrow {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 2.6px;
+  text-transform: uppercase;
+  color: var(--acc);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.eyebrow::before { content: ''; width: 28px; height: 3.5px; border-radius: 3px; background: var(--acc); }
+.paper .eyebrow { color: #047857; }
+.paper .eyebrow::before { background: #047857; }
+.paper.t-crimson .eyebrow { color: #BE123C; }
+.paper.t-crimson .eyebrow::before { background: #BE123C; }
+.paper.t-amber .eyebrow { color: #B45309; }
+.paper.t-amber .eyebrow::before { background: #B45309; }
+.paper.t-cyan .eyebrow { color: #0369A1; }
+.paper.t-cyan .eyebrow::before { background: #0369A1; }
+
+.head { display: flex; flex-direction: column; gap: 10px; max-width: 1580px; }
+.sub  { font-size: 25px; line-height: 1.38; color: var(--muted); }
+.paper .sub { color: var(--ink-soft); }
+.hl   { color: var(--acc); }
+.paper .hl { color: #047857; }
+.paper.t-crimson .hl { color: #BE123C; }
+.paper.t-amber .hl { color: #B45309; }
+.paper.t-cyan .hl { color: #0369A1; }
+
+/* Layouts */
+.row   { display: flex; gap: 26px; align-items: stretch; }
+.col   { display: flex; flex-direction: column; gap: 18px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+
+/* Cards */
+.card {
+  background: linear-gradient(160deg, rgba(255,255,255,0.06), rgba(255,255,255,0.015)), var(--panel);
+  border: 1.5px solid rgba(255,255,255,0.10);
+  border-top: 4px solid var(--acc);
+  border-radius: 22px;
+  padding: 26px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-sizing: border-box;
+}
+.paper .card {
+  background: #FFFFFF;
+  border: 1.5px solid #DFDCD1;
+  border-top: 5px solid var(--acc);
+  box-shadow: 0 12px 34px -15px rgba(7, 20, 22, 0.14);
+}
+.card.c-emerald { border-top-color: var(--emerald); }
+.card.c-cyan    { border-top-color: var(--cyan); }
+.card.c-amber   { border-top-color: var(--amber); }
+.card.c-crimson { border-top-color: var(--crimson); }
+.card.c-violet  { border-top-color: var(--violet); }
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  padding: 6px 15px;
+  border-radius: 999px;
+  background: rgba(var(--acc-rgb), 0.16);
+  border: 1.5px solid rgba(var(--acc-rgb), 0.42);
+  color: var(--acc);
+}
+.paper .pill { background: rgba(var(--acc-rgb), 0.10); border-color: rgba(var(--acc-rgb), 0.32); color: #0B1B1E; }
+.pill.solid { background: var(--acc); border-color: var(--acc); color: #041011; }
+.pill.danger { background: #F43F5E; border-color: #F43F5E; color: #FFFFFF; }
+.pill.warn   { background: #F59E0B; border-color: #F59E0B; color: #071416; }
+.pill.safe   { background: #10B981; border-color: #10B981; color: #041011; }
+
+.stat {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 92px;
+  font-weight: 800;
+  line-height: 0.94;
+  letter-spacing: -3px;
+  color: var(--acc);
+}
+
+.bul { display: flex; gap: 14px; align-items: flex-start; }
+.bul .dot {
+  width: 11px; height: 11px; border-radius: 50%;
+  background: var(--acc); margin-top: 10px; flex: none;
+  box-shadow: 0 0 0 5px rgba(var(--acc-rgb), 0.20);
+}
+
+/* Clinical interaction table rows */
+.ix-table { display: flex; flex-direction: column; gap: 12px; }
+.ix-row {
+  display: grid;
+  grid-template-columns: 340px 1fr 390px;
+  gap: 18px;
+  align-items: center;
+  background: rgba(255,255,255,0.045);
+  border: 1.5px solid rgba(255,255,255,0.09);
+  border-left: 6px solid var(--acc);
+  border-radius: 16px;
+  padding: 16px 24px;
+}
+.ix-row.sev-red   { border-left-color: #F43F5E; background: rgba(244,63,94,0.10); }
+.ix-row.sev-amber { border-left-color: #F59E0B; background: rgba(245,158,11,0.08); }
+.ix-row.sev-green { border-left-color: #10B981; background: rgba(16,185,129,0.08); }
+.paper .ix-row { background: #FFFFFF; border-color: #E2DFD5; }
+
+/* Footer */
+.foot {
+  position: absolute;
+  left: 104px; right: 104px; bottom: 32px;
+  display: flex; justify-content: space-between; align-items: center;
+  border-top: 1px solid rgba(255,255,255,0.10);
+  padding-top: 14px;
+}
+.paper .foot { border-top-color: rgba(11, 27, 30, 0.12); }
+.foot .src { font-size: 19px; color: var(--muted); }
+.paper .foot .src { color: var(--ink-soft); }
+.foot .pg { font-family: 'JetBrains Mono', monospace; font-size: 19px; font-weight: 700; color: var(--acc); }
+.paper .foot .pg { color: #0B1B1E; }
+.pg::before { content: counter(page); }
+
+.bgi { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+section > *:not(.bgi):not(.foot) { position: relative; z-index: 1; }
+
+/* ===== UPGRADED KINETIC TYPOGRAPHY & MOTION ENGINE (.ds-cur) ===== */
+@keyframes kt-rise   { from { opacity: 0; transform: translateY(44px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes kt-blur   { from { opacity: 0; transform: scale(1.12) translateY(10px); filter: blur(12px); letter-spacing: 0.04em; } to { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); letter-spacing: normal; } }
+@keyframes kt-wipe   { from { opacity: 0; clip-path: inset(0 100% 0 0); transform: translateX(-28px); } to { opacity: 1; clip-path: inset(0 0 0 0); transform: translateX(0); } }
+@keyframes kt-pop    { 0% { opacity: 0; transform: scale(0.76) translateY(18px); } 68% { opacity: 1; transform: scale(1.035) translateY(-2px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
+@keyframes kt-row    { from { opacity: 0; transform: translateX(-34px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes kt-bar    { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes kt-growy  { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes kt-draw   { from { stroke-dashoffset: var(--L, 1200); } to { stroke-dashoffset: 0; } }
+@keyframes kt-pulse  { 0%, 100% { transform: scale(0.96); opacity: 0.72; } 50% { transform: scale(1.06); opacity: 1; } }
+@keyframes kt-spin   { to { transform: rotate(360deg); } }
+@keyframes kt-float  { 0%, 100% { transform: translateY(-9px); } 50% { transform: translateY(9px); } }
+@keyframes kt-glow   { 0%, 100% { text-shadow: 0 0 0 transparent; } 50% { text-shadow: 0 0 28px rgba(var(--acc-rgb, 56, 189, 248), 0.55); } }
+@keyframes kt-dash   { to { stroke-dashoffset: -48; } }
+@keyframes kt-card   { from { opacity: 0; transform: translateY(36px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+/* Active-slide kinetic triggers (replay every time slide enters!) */
+section.ds-cur .kr { animation: kt-rise 760ms cubic-bezier(.16, 1, .3, 1) calc(var(--i, 0) * 105ms + 120ms) both; }
+section.ds-cur .kz { animation: kt-blur 880ms cubic-bezier(.16, 1, .3, 1) calc(var(--i, 0) * 105ms + 110ms) both; }
+section.ds-cur .kw { animation: kt-wipe 720ms cubic-bezier(.16, 1, .3, 1) calc(var(--i, 0) * 95ms + 90ms) both; }
+section.ds-cur .kp { animation: kt-pop  680ms cubic-bezier(.22, 1.24, .36, 1) calc(var(--i, 0) * 100ms + 140ms) both; }
+section.ds-cur .kf { animation: kt-rise 700ms ease calc(var(--i, 0) * 100ms + 120ms) both; }
+
+/* Kinetic headline & eyebrow micro-motion */
+section.ds-cur .eyebrow::before { transform-origin: left; animation: kt-bar 620ms cubic-bezier(.16, 1, .3, 1) 140ms both; }
+section.ds-cur h1 .hl, section.ds-cur h2 .hl { display: inline-block; animation: kt-pop 760ms cubic-bezier(.22, 1.2, .36, 1) 240ms both, kt-glow 3.8s ease-in-out 1.1s infinite; }
+section.ds-cur .pill { animation: kt-pop 560ms cubic-bezier(.22, 1.2, .36, 1) calc(var(--i, 1) * 90ms + 180ms) both; }
+section.ds-cur .stat { animation: kt-pop 740ms cubic-bezier(.22, 1.25, .36, 1) 280ms both; }
+section.ds-cur .verb-chip { animation: kt-pop 560ms cubic-bezier(.22, 1.22, .36, 1) calc(var(--i, 1) * 75ms + 140ms) both; }
+section.ds-cur .img-frame { animation: kt-card 780ms cubic-bezier(.16, 1, .3, 1) calc(var(--i, 1) * 95ms + 160ms) both; }
+section.ds-cur .note { animation: kt-rise 720ms cubic-bezier(.16, 1, .3, 1) 380ms both; }
+
+/* Cascading table rows */
+section.ds-cur .tbl tbody tr { animation: kt-row 540ms cubic-bezier(.16, 1, .3, 1) both; }
+section.ds-cur .tbl tbody tr:nth-child(1)  { animation-delay: 200ms; }
+section.ds-cur .tbl tbody tr:nth-child(2)  { animation-delay: 270ms; }
+section.ds-cur .tbl tbody tr:nth-child(3)  { animation-delay: 340ms; }
+section.ds-cur .tbl tbody tr:nth-child(4)  { animation-delay: 410ms; }
+section.ds-cur .tbl tbody tr:nth-child(5)  { animation-delay: 480ms; }
+section.ds-cur .tbl tbody tr:nth-child(6)  { animation-delay: 550ms; }
+section.ds-cur .tbl tbody tr:nth-child(7)  { animation-delay: 620ms; }
+section.ds-cur .tbl tbody tr:nth-child(8)  { animation-delay: 690ms; }
+section.ds-cur .tbl tbody tr:nth-child(9)  { animation-delay: 760ms; }
+section.ds-cur .tbl tbody tr:nth-child(10) { animation-delay: 830ms; }
+
+/* SVG & chart motion */
+section.ds-cur .svg-draw  { stroke-dasharray: var(--L, 1200); animation: kt-draw 1.25s cubic-bezier(.22, 1, .36, 1) var(--d, 220ms) both; }
+section.ds-cur .svg-pulse { transform-box: fill-box; transform-origin: center; animation: kt-pulse 3.6s ease-in-out infinite; }
+section.ds-cur .svg-spin  { transform-box: fill-box; transform-origin: center; animation: kt-spin 40s linear infinite; }
+section.ds-cur .svg-float { transform-box: fill-box; transform-origin: center; animation: kt-float 4.2s ease-in-out infinite; }
+section.ds-cur .svg-flow  { stroke-dasharray: 10 14; animation: kt-dash 2.2s linear infinite; }
+section.ds-cur .bar-x     { transform-box: fill-box; transform-origin: left; animation: kt-bar 950ms cubic-bezier(.2, .85, .2, 1) var(--d, 220ms) both; }
+section.ds-cur .bar-y     { transform-box: fill-box; transform-origin: bottom; animation: kt-growy 950ms cubic-bezier(.2, .85, .2, 1) var(--d, 220ms) both; }
+section.ds-cur .bar-down  { transform-box: fill-box; transform-origin: top; animation: kt-growy 950ms cubic-bezier(.2, .85, .2, 1) var(--d, 220ms) both; }
+</style>
+</head>
+<body class="ds-body" data-back="/#sunumlar">
+<div id="ds-stage">
+<section id="kapak" class="cover t-emerald" data-transition="zoom">
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;inset:0;width:1920px;height:1080px" aria-label="Sitokrom P450 ve ilaç etkileşim ağı">
+<defs>
+  <radialGradient id="gRx_s43" cx="1470" cy="520" r="420" gradientUnits="userSpaceOnUse">
+    <stop offset="0%" stop-color="#10B981" stop-opacity="0.24"/>
+    <stop offset="58%" stop-color="#38BDF8" stop-opacity="0.08"/>
+    <stop offset="100%" stop-color="#040E10" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<circle cx="1470" cy="520" r="420" fill="url(#gRx_s43)" class="svg-pulse"/>
+<circle cx="1470" cy="520" r="280" fill="none" stroke="rgba(16,185,129,0.22)" stroke-width="2" stroke-dasharray="8 14" class="svg-spin"/>
+<circle cx="1470" cy="520" r="380" fill="none" stroke="rgba(56,189,248,0.14)" stroke-width="1.5" stroke-dasharray="4 16"/>
+<line x1="1470" y1="520" x2="1270" y2="340" stroke="#38BDF8" stroke-opacity="0.48" stroke-width="3" stroke-dasharray="10 10" class="svg-flow"/><line x1="1470" y1="520" x2="1680" y2="340" stroke="#F59E0B" stroke-opacity="0.48" stroke-width="3" stroke-dasharray="10 10" class="svg-flow"/><line x1="1470" y1="520" x2="1710" y2="580" stroke="#A78BFA" stroke-opacity="0.48" stroke-width="3" stroke-dasharray="10 10" class="svg-flow"/><line x1="1470" y1="520" x2="1580" y2="760" stroke="#F43F5E" stroke-opacity="0.48" stroke-width="3" stroke-dasharray="10 10" class="svg-flow"/><line x1="1470" y1="520" x2="1290" y2="720" stroke="#14B8A6" stroke-opacity="0.48" stroke-width="3" stroke-dasharray="10 10" class="svg-flow"/><line x1="1470" y1="520" x2="1220" y2="520" stroke="#38BDF8" stroke-opacity="0.48" stroke-width="3" stroke-dasharray="10 10" class="svg-flow"/>
+<g class="svg-pulse"><circle cx="1470" cy="520" r="72" fill="#10B981" fill-opacity="0.12"/><circle cx="1470" cy="520" r="62" fill="#0A1F22" stroke="#10B981" stroke-width="3"/><text x="1470" y="527" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="22" font-weight="700" fill="#10B981">CYP450</text></g><g class="svg-float" style="animation-delay:0.45s"><circle cx="1270" cy="340" r="48" fill="#38BDF8" fill-opacity="0.12"/><circle cx="1270" cy="340" r="38" fill="#0A1F22" stroke="#38BDF8" stroke-width="3"/><text x="1270" y="347" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="18" font-weight="700" fill="#38BDF8">3A4</text></g><g class="svg-float" style="animation-delay:0.90s"><circle cx="1680" cy="340" r="48" fill="#F59E0B" fill-opacity="0.12"/><circle cx="1680" cy="340" r="38" fill="#0A1F22" stroke="#F59E0B" stroke-width="3"/><text x="1680" y="347" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="18" font-weight="700" fill="#F59E0B">2D6</text></g><g class="svg-float" style="animation-delay:1.35s"><circle cx="1710" cy="580" r="46" fill="#A78BFA" fill-opacity="0.12"/><circle cx="1710" cy="580" r="36" fill="#0A1F22" stroke="#A78BFA" stroke-width="3"/><text x="1710" y="587" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="18" font-weight="700" fill="#A78BFA">1A2</text></g><g class="svg-float" style="animation-delay:1.80s"><circle cx="1580" cy="760" r="48" fill="#F43F5E" fill-opacity="0.12"/><circle cx="1580" cy="760" r="38" fill="#0A1F22" stroke="#F43F5E" stroke-width="3"/><text x="1580" y="767" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="18" font-weight="700" fill="#F43F5E">2C9</text></g><g class="svg-float" style="animation-delay:2.25s"><circle cx="1290" cy="720" r="46" fill="#14B8A6" fill-opacity="0.12"/><circle cx="1290" cy="720" r="36" fill="#0A1F22" stroke="#14B8A6" stroke-width="3"/><text x="1290" y="727" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="18" font-weight="700" fill="#14B8A6">2C19</text></g><g class="svg-float" style="animation-delay:2.70s"><circle cx="1220" cy="520" r="44" fill="#38BDF8" fill-opacity="0.12"/><circle cx="1220" cy="520" r="34" fill="#0A1F22" stroke="#38BDF8" stroke-width="3"/><text x="1220" y="527" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="18" font-weight="700" fill="#38BDF8">PK</text></g>
+</svg>
+<div style="position:absolute;left:112px;top:118px;width:1080px;display:flex;flex-direction:column;gap:26px">
+  <p class="eyebrow kw" style="--i:0">KLİNİK FARMAKOLOJİ &amp; HASTA GÜVENLİĞİ</p>
+  <h1 class="kz" style="--i:1;font-size:94px;line-height:1.00;color:#FFFFFF">
+    Akılcı İlaç Kullanımı<br>
+    ve <span style="color:#10B981">İlaç</span> <span style="color:#38BDF8">Etkileşimleri</span>
+  </h1>
+  <p class="sub kr" style="--i:3;font-size:31px;max-width:920px;color:#B2CFD2">
+    Doğru tanıdan bireysel doza, geriatrik polifarmasiden CYP450 etkileşimlerine — güvenli ve kanıta dayalı reçetelemenin klinik rehberi
+  </p>
+  <div class="row kr" style="--i:4;gap:14px;margin-top:6px">
+    <span class="pill">DSÖ İlkeleri</span>
+    <span class="pill" style="--acc:#F59E0B;--acc-rgb:245,158,11">Geriatri &amp; Epidemiyoloji</span>
+    <span class="pill" style="--acc:#38BDF8;--acc-rgb:56,189,248">CYP450 Ağı</span>
+    <span class="pill" style="--acc:#F43F5E;--acc-rgb:244,63,94">Kritik Etkileşimler</span>
+  </div>
+</div>
+<div class="kr" style="--i:5;position:absolute;left:112px;bottom:92px;display:flex;align-items:center;gap:24px">
+  <div style="width:6px;height:118px;border-radius:4px;background:linear-gradient(180deg,#10B981,#38BDF8)"></div>
+  <div class="col" style="gap:5px">
+    <p class="disp" style="font-size:38px;font-weight:700;color:#FFFFFF">Prof. Dr. Ahmet Altun</p>
+    <p style="font-size:25px;color:#D0E6E8">Sivas Cumhuriyet Üniversitesi Tıp Fakültesi</p>
+    <p style="font-size:23px;color:#88B0B5">Tıbbi Farmakoloji Anabilim Dalı</p>
+  </div>
+</div>
+<aside>Hoş geldiniz. Bu sunumda akılcı ilaç kullanımının temel ilkelerini, geriatrik hastalardaki toksisite risklerini, Türkiye ve dünyadaki tüketim gerçeklerini ve klinikte sık karşılaşılan kritik ilaç etkileşimlerini ele alacağız.</aside>
+</section>
+<section id="tanim-ilkeler" class="paper t-emerald" data-transition="rise">
+<div class="head">
+  <p class="eyebrow kw" style="--i:0">TEMEL ÇERÇEVE · DÜNYA SAĞLIK ÖRGÜTÜ</p>
+  <h2 class="kr" style="--i:1">Akılcı İlaç Kullanımı: <span class="hl">Tanım ve İlkeler</span></h2>
+</div>
+<!-- WHO Quote Banner -->
+<div class="card kr" style="--i:2;background:#071416;color:#EFF7F6;border-top-color:#10B981;padding:30px 38px;gap:10px">
+  <span class="pill solid">DSÖ TANIMI</span>
+  <p class="disp" style="font-size:34px;font-weight:700;line-height:1.28;color:#FFFFFF;margin-top:4px">
+    “Kişilerin klinik bulgularına ve bireysel özelliklerine göre <span style="color:#10B981">uygun ilacı</span>, <span style="color:#38BDF8">uygun süre ve dozajda</span>, <span style="color:#F59E0B">en düşük fiyata</span> ve kolayca sağlayabilmeleridir.”
+  </p>
+</div>
+<!-- 5 Principles -->
+<div class="grid5" style="display:grid;grid-template-columns:repeat(5,1fr);gap:18px;flex:1;margin-top:4px">
+  <div class="card c-emerald fragment" style="padding:24px 22px;justify-content:space-between">
+    <p class="disp" style="font-size:48px;font-weight:800;color:#059669;line-height:1">01</p>
+    <h3 style="font-size:24px;color:#0B1B1E">Doğru Tanı</h3>
+    <p style="font-size:20px;color:#435B60">Tedaviyi her zaman doğrulanmış bir klinik tanıya dayandırmak.</p>
+  </div>
+  <div class="card c-cyan fragment" style="padding:24px 22px;justify-content:space-between">
+    <p class="disp" style="font-size:48px;font-weight:800;color:#0284C7;line-height:1">02</p>
+    <h3 style="font-size:24px;color:#0B1B1E">Uygun İlaç &amp; Doz</h3>
+    <p style="font-size:20px;color:#435B60">Gereken dozu, uygun yoldan, tedavi sanatı ile ve yeterli süre sunmak.</p>
+  </div>
+  <div class="card c-amber fragment" style="padding:24px 22px;justify-content:space-between">
+    <p class="disp" style="font-size:48px;font-weight:800;color:#D97706;line-height:1">03</p>
+    <h3 style="font-size:24px;color:#0B1B1E">İzlem &amp; Uyum</h3>
+    <p style="font-size:20px;color:#435B60">Tedavi başarısını, yan etkileri ve hastanın tedaviye uyumunu izlemek.</p>
+  </div>
+  <div class="card c-crimson fragment" style="padding:24px 22px;justify-content:space-between">
+    <p class="disp" style="font-size:48px;font-weight:800;color:#E11D48;line-height:1">04</p>
+    <h3 style="font-size:24px;color:#0B1B1E">Etkileşim Analizi</h3>
+    <p style="font-size:20px;color:#435B60">Birden çok ilaç kullanılacaksa etkileşimlerini önceden değerlendirmek.</p>
+  </div>
+  <div class="card c-violet fragment" style="padding:24px 22px;justify-content:space-between">
+    <p class="disp" style="font-size:48px;font-weight:800;color:#7C3AED;line-height:1">05</p>
+    <h3 style="font-size:24px;color:#0B1B1E">Gerçekleşebilirlik</h3>
+    <p style="font-size:20px;color:#435B60">Tasarlanan tedavinin uygulanabilirliğini ve maliyetini dikkate almak.</p>
+  </div>
+</div>
+<div class="foot"><p class="src">Dünya Sağlık Örgütü (DSÖ) Akılcı İlaç Kullanımı Tanımı ve 5 Temel İlke</p><p class="pg"></p></div>
+<aside>Dünya Sağlık Örgütü akılcı ilaç kullanımını klinik bulgulara ve bireysel özelliklere göre uygun ilacı uygun süre, doz ve maliyetle sağlamak olarak tanımlar. Bu beş ilke her reçetenin kontrol listesidir.</aside>
+</section>
+<section id="ideal-ajan" class="t-cyan" data-transition="zoom">
+<div class="head">
+  <p class="eyebrow kw" style="--i:0">FARMAKOKİNETİK GERÇEKLİK · BİREYSELLEŞTİRME</p>
+  <h2 class="kr" style="--i:1">İdeal Tedavi Ajanı ve <span class="hl">Bireysel Doz</span></h2>
+</div>
+<div class="grid2" style="gap:28px;margin-top:8px;flex:1">
+  <!-- Left: 5 Ideal Drug Features -->
+  <div class="card c-emerald kr" style="--i:2;padding:30px 34px;gap:14px">
+    <span class="pill" style="--acc:#10B981;--acc-rgb:16,185,129">TEDAVİ AJANINDA İSTENEN 5 ÖZELLİK</span>
+    <div class="bul"><span class="dot" style="background:#10B981"></span><p style="font-size:24px"><b>Etkin olması</b> (kanıtlanmış klinik fayda)</p></div>
+    <div class="bul"><span class="dot" style="background:#10B981"></span><p style="font-size:24px">Problem yaratacak <b>ilaç etkileşimlerinin olmaması</b></p></div>
+    <div class="bul"><span class="dot" style="background:#10B981"></span><p style="font-size:24px">Zamanla <b>tolerans ve bağımlılık</b> oluşturmaması</p></div>
+    <div class="bul"><span class="dot" style="background:#10B981"></span><p style="font-size:24px"><b>Uygulama kolaylığı</b> sağlaması (hasta uyumu)</p></div>
+    <div class="bul"><span class="dot" style="background:#10B981"></span><p style="font-size:24px"><b>Bulunabilir ve ekonomik</b> olması</p></div>
+  </div>
+
+  <!-- Right: Individual Dose vs Standard Dose -->
+  <div class="card c-cyan kr" style="--i:3;padding:30px 34px;justify-content:space-between">
+    <span class="pill">STANDART DOZ ≠ BİREYSEL DOZ</span>
+    <p style="font-size:23px;color:#CBE2E5">Standart dozlar genellikle farmakokinetik parametreleri normal olan <b>sağlıklı erişkin gönüllülerde</b> hesaplanır.</p>
+    <div class="grid2" style="gap:16px">
+      <div style="background:rgba(56,189,248,0.12);border:1.5px solid rgba(56,189,248,0.38);border-radius:16px;padding:20px">
+        <p class="mono" style="font-size:17px;color:#38BDF8;font-weight:700">FİZYOLOJİK SÜREÇLER</p>
+        <p style="font-size:22px;color:#FFFFFF;margin-top:8px">Çocuklar · Yaşlılar · Gebelik · Genetik polimorfizm</p>
+      </div>
+      <div style="background:rgba(244,63,94,0.12);border:1.5px solid rgba(244,63,94,0.38);border-radius:16px;padding:20px">
+        <p class="mono" style="font-size:17px;color:#FB7185;font-weight:700">PATOFİZYOLOJİK SÜREÇLER</p>
+        <p style="font-size:22px;color:#FFFFFF;margin-top:8px">Kalp · Böbrek · Karaciğer yetmezliği</p>
+      </div>
+    </div>
+    <div style="background:rgba(245,158,11,0.14);border-left:5px solid #F59E0B;border-radius:12px;padding:16px 20px">
+      <p style="font-size:21px;color:#FEF3C7"><b>Sonuç:</b> Değişen farmakokinetik parametreler, tedavinin <b>başarısını ya da toksisitesini</b> doğrudan belirler.</p>
+    </div>
+  </div>
+</div>
+<div class="foot"><p class="src">Doz bireyseldir: fizyolojik ve patofizyolojik değişkenler her reçetede yeniden hesaplanmalıdır</p><p class="pg"></p></div>
+<aside>İdeal tedavi ajanında aradığımız beş özellik bellidir. Ancak hiçbir standart doz herkese uymaz: çocuklar, yaşlılar ve organ yetmezliği bulunan hastalarda farmakokinetik kökten değiştiği için doz mutlaka bireyselleştirilmelidir.</aside>
+</section>
+<section id="geriatri-toksisite" class="alt t-crimson" data-transition="flip">
+<div class="head">
+  <p class="eyebrow kw" style="--i:0">GERİATRİK FARMAKOLOJİ · YAŞLANAN NÜFUS</p>
+  <h2 class="kr" style="--i:1">Yaşlanma ile İlaç Toksisitesi <span class="hl">7 Kata Kadar</span> Artar</h2>
+</div>
+<div class="row" style="gap:28px;margin-top:8px;flex:1">
+  <!-- Left: 7x Toxicity Card + Visual Bars -->
+  <div class="card c-crimson kp" style="--i:2;flex:1.1;padding:32px 36px;justify-content:space-between">
+    <div class="row" style="justify-content:space-between;align-items:center">
+      <span class="pill danger">KLİNİK ARAŞTIRMA PARADOKSU</span>
+      <span class="mono" style="font-size:18px;color:#FDA4AF">Çoğu araştırma &lt;55 yaşta!</span>
+    </div>
+    <div class="row" style="align-items:baseline;gap:24px;margin:8px 0">
+      <p class="stat" style="font-size:128px;color:#F43F5E">7×</p>
+      <p style="font-size:27px;color:#FFFFFF;font-weight:600;line-height:1.3">İlaçları en çok yaşlılar tüketir; ancak dozlar genç erişkinlerde test edilir.</p>
+    </div>
+    <!-- Animated %3 vs %21 comparison -->
+    <div class="col" style="gap:14px">
+      <div class="row" style="align-items:center;gap:18px">
+        <span class="mono" style="width:165px;font-size:19px;color:#98B6BA">20–29 Yaş</span>
+        <div style="flex:1;height:36px;background:rgba(255,255,255,0.06);border-radius:10px;overflow:hidden">
+          <div class="bar-x" style="--d:250ms;width:14%;height:100%;background:#10B981;border-radius:10px"></div>
+        </div>
+        <span class="disp" style="font-size:36px;font-weight:800;color:#10B981;width:96px;text-align:right">%3</span>
+      </div>
+      <div class="row" style="align-items:center;gap:18px">
+        <span class="mono" style="width:165px;font-size:19px;color:#FDA4AF;font-weight:700">İleri Yaş</span>
+        <div style="flex:1;height:42px;background:rgba(255,255,255,0.06);border-radius:10px;overflow:hidden">
+          <div class="bar-x" style="--d:450ms;width:96%;height:100%;background:linear-gradient(90deg,#F59E0B,#F43F5E);border-radius:10px"></div>
+        </div>
+        <span class="disp" style="font-size:44px;font-weight:800;color:#F43F5E;width:96px;text-align:right">%21</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right: Geriatric Population vs Drug Spending (North America example) -->
+  <div class="card c-amber kr" style="--i:3;flex:0.95;padding:32px 36px;justify-content:space-between">
+    <span class="pill" style="--acc:#F59E0B;--acc-rgb:245,158,11">KUZEY AMERİKA ÖRNEĞİ · HARCAMA YÜKÜ</span>
+    <div class="grid2" style="gap:18px">
+      <div style="background:rgba(56,189,248,0.10);border:1.5px solid rgba(56,189,248,0.35);border-radius:18px;padding:24px;text-align:center">
+        <p class="mono" style="font-size:17px;color:#38BDF8">GERİATRİK NÜFUS</p>
+        <p class="disp" style="font-size:74px;font-weight:800;color:#38BDF8;line-height:1;margin:8px 0">%11</p>
+        <p style="font-size:18px;color:#98B6BA">30 yıllık projeksiyon: <b>%16–18</b></p>
+      </div>
+      <div style="background:rgba(245,158,11,0.12);border:1.5px solid rgba(245,158,11,0.40);border-radius:18px;padding:24px;text-align:center">
+        <p class="mono" style="font-size:17px;color:#F59E0B">İLAÇ HARCAMA PAYI</p>
+        <p class="disp" style="font-size:74px;font-weight:800;color:#F59E0B;line-height:1;margin:8px 0">%30</p>
+        <p style="font-size:18px;color:#FDE68A">30 yıllık projeksiyon: <b>%40</b></p>
+      </div>
+    </div>
+    <p style="font-size:22px;color:#D0E5E8">Ortalama yaşam süresinin uzamasıyla geriatrik popülasyon hem en fazla ilaç tüketen hem de polifarmasiye bağlı etkileşim riski en yüksek gruptur.</p>
+  </div>
+</div>
+<div class="foot"><p class="src">Geriatrik hastalarda farmakokinetik değişiklikler ve polifarmasi toksisiteyi katlar</p><p class="pg"></p></div>
+<aside>İlaç araştırmalarının büyük bölümü 55 yaş altındaki gönüllülerde yapılırken, ilaçların üçte birini nüfusun yüzde on birini oluşturan yaşlı hastalar tüketir. Yaşlanma ile ilaç toksisitesi yüzde üçten yüzde yirmi bire, yani yedi kata kadar yükselir.</aside>
+</section>
+<section id="ekonomi-irrasyonel" class="paper t-crimson" data-transition="wipe">
+<div class="head">
+  <p class="eyebrow kw" style="--i:0">SAYILARLA ÇİRKİN GERÇEKLER · EPİDEMİYOLOJİ</p>
+  <h2 class="kr" style="--i:1">İlaç Harcaması ve <span class="hl">%50 İrrasyonel Reçete</span></h2>
+</div>
+<div class="row" style="gap:28px;margin-top:6px;flex:1">
+  <!-- Left metrics -->
+  <div class="col" style="flex:1;gap:20px">
+    <div class="card c-crimson kp" style="--i:2;background:#071416;color:#FFFFFF;padding:30px 34px;gap:10px">
+      <span class="pill danger">BİRİNCİ BASAMAK ARAŞTIRMASI</span>
+      <div class="row" style="align-items:baseline;gap:20px;margin-top:4px">
+        <p class="stat" style="font-size:108px;color:#F43F5E">%50</p>
+        <p style="font-size:24px;color:#EFF7F6;font-weight:600">Reçetelenen ilaçların yarısının <b>irrasyonel</b> olduğu saptandı.</p>
+      </div>
+      <p style="font-size:19px;color:#98B6BA">Sağlık Bakanlığı birinci basamak çalışması (Erzurum, Bolu, Adıyaman) — akılcı ilaç kullanımında kabul edilemez düzey.</p>
+    </div>
+
+    <div class="grid2" style="gap:18px;flex:1">
+      <div class="card c-amber kr" style="--i:3;padding:22px 24px;justify-content:center">
+        <p class="mono" style="font-size:15px;font-weight:700;color:#B45309">ULUSAL SAĞLIK HESAPLARI (1999–2000)</p>
+        <p class="disp" style="font-size:58px;font-weight:800;color:#B45309;line-height:1;margin:4px 0">%33,5</p>
+        <p style="font-size:17.5px;color:#435B60">Toplam sağlık harcamasının üçte biri ilaç ve dayanıksız tıbbi sarfa gitmiştir: <b>2 katrilyon 763 trilyon TL (4,4 milyar $)</b>.</p>
+      </div>
+      <div class="card c-cyan kr" style="--i:4;padding:22px 24px;justify-content:center">
+        <p class="mono" style="font-size:15px;font-weight:700;color:#0369A1">TOPLAM İLAÇ HARCAMASI (IMS HEALTH)</p>
+        <p style="font-size:19px;color:#0B1B1E;margin-top:6px"><b>2005:</b> 13 milyar 248 milyon YTL (<b style="color:#0369A1">9,8 milyar $</b>)</p>
+        <p style="font-size:19px;color:#0B1B1E;margin-top:6px"><b>2006:</b> 13 milyar 800 milyon YTL (<b style="color:#0369A1">9,5 milyar $</b>)</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right: Per capita drug spending SVG -->
+  <div class="card kr" style="--i:3;flex:1.02;background:#071416;color:#FFFFFF;border-top-color:#10B981;padding:26px 30px;gap:12px">
+    <span class="pill" style="background:rgba(16,185,129,0.16);border-color:rgba(16,185,129,0.45);color:#10B981">KİŞİ BAŞINA İLAÇ TÜKETİMİ – 2009 (DOLAR BAZINDA · 13 ÜLKE)</span>
+    <svg width="100%" height="440" viewBox="0 0 640 440">
+      <text x="128" y="26" text-anchor="end" font-size="16" font-weight="600" fill="#DCEEEF" font-family="Instrument Sans,sans-serif">ABD</text><rect x="142" y="10" width="420.0" height="20" rx="5" fill="#F43F5E" class="bar-x" style="--d:100ms"/><text x="570.0" y="26" font-size="15" font-weight="700" fill="#DCEEEF" font-family="JetBrains Mono,monospace">$956</text>
+      <text x="128" y="59" text-anchor="end" font-size="16" font-weight="600" fill="#DCEEEF" font-family="Instrument Sans,sans-serif">Fransa</text><rect x="142" y="43" width="286.0" height="20" rx="5" fill="#F59E0B" class="bar-x" style="--d:140ms"/><text x="436.0" y="59" font-size="15" font-weight="700" fill="#DCEEEF" font-family="JetBrains Mono,monospace">$651</text>
+      <text x="128" y="92" text-anchor="end" font-size="16" font-weight="600" fill="#DCEEEF" font-family="Instrument Sans,sans-serif">Japonya</text><rect x="142" y="76" width="276.3" height="20" rx="5" fill="#F59E0B" class="bar-x" style="--d:180ms"/><text x="426.3" y="92" font-size="15" font-weight="700" fill="#DCEEEF" font-family="JetBrains Mono,monospace">$629</text>
+      <text x="128" y="125" text-anchor="end" font-size="16" font-weight="600" fill="#DCEEEF" font-family="Instrument Sans,sans-serif">Belçika</text><rect x="142" y="109" width="248.7" height="20" rx="5" fill="#38BDF8" class="bar-x" style="--d:220ms"/><text x="398.7" y="125" font-size="15" font-weight="700" fill="#DCEEEF" font-family="JetBrains Mono,monospace">$566</text>
+      <text x="128" y="158" text-anchor="end" font-size="16" font-weight="600" fill="#DCEEEF" font-family="Instrument Sans,sans-serif">Yunanistan</text><rect x="142" y="142" width="246.0" height="20" rx="5" fill="#38BDF8" class="bar-x" style="--d:260ms"/><text x="396.0" y="158" font-size="15" font-weight="700" fill="#DCEEEF" font-family="JetBrains Mono,monospace">$560</text>
+      <text x="128" y="191" text-anchor="end" font-size="16" font-weight="600" fill="#DCEEEF" font-family="Instrument Sans,sans-serif">Kanada</text><rect x="142" y="175" width="244.7" height="20" rx="5" fill="#38BDF8" class="bar-x" style="--d:300ms"/><text x="394.7" y="191" font-size="15" font-weight="700" fill="#DCEEEF" font-family="JetBrains Mono,monospace">$557</text>
+      <text x="128" y="224" text-anchor="end" font-size="16" font-weight="600" fill="#DCEEEF" font-family="Instrument Sans,sans-serif">İspanya</text><rect x="142" y="208" width="221.0" height="20" rx="5" fill="#38BDF8" class="bar-x" style="--d:340ms"/><text x="371.0" y="224" font-size="15" font-weight="700" fill="#DCEEEF" font-family="JetBrains Mono,monospace">$503</text>
+      <text x="128" y="257" text-anchor="end" font-size="16" font-weight="600" fill="#DCEEEF" font-family="Instrument Sans,sans-serif">Almanya</text><rect x="142" y="241" width="217.5" height="20" rx="5" fill="#38BDF8" class="bar-x" style="--d:380ms"/><text x="367.5" y="257" font-size="15" font-weight="700" fill="#DCEEEF" font-family="JetBrains Mono,monospace">$495</text>
+      <text x="128" y="290" text-anchor="end" font-size="16" font-weight="600" fill="#DCEEEF" font-family="Instrument Sans,sans-serif">İtalya</text><rect x="142" y="274" width="188.5" height="20" rx="5" fill="#38BDF8" class="bar-x" style="--d:420ms"/><text x="338.5" y="290" font-size="15" font-weight="700" fill="#DCEEEF" font-family="JetBrains Mono,monospace">$429</text>
+      <text x="128" y="323" text-anchor="end" font-size="16" font-weight="600" fill="#DCEEEF" font-family="Instrument Sans,sans-serif">Avustralya</text><rect x="142" y="307" width="188.5" height="20" rx="5" fill="#38BDF8" class="bar-x" style="--d:460ms"/><text x="338.5" y="323" font-size="15" font-weight="700" fill="#DCEEEF" font-family="JetBrains Mono,monospace">$429</text>
+      <text x="128" y="356" text-anchor="end" font-size="16" font-weight="600" fill="#DCEEEF" font-family="Instrument Sans,sans-serif">İngiltere</text><rect x="142" y="340" width="141.5" height="20" rx="5" fill="#94A3B8" class="bar-x" style="--d:500ms"/><text x="291.5" y="356" font-size="15" font-weight="700" fill="#DCEEEF" font-family="JetBrains Mono,monospace">$322</text>
+      <text x="128" y="389" text-anchor="end" font-size="16" font-weight="600" fill="#DCEEEF" font-family="Instrument Sans,sans-serif">Polonya</text><rect x="142" y="373" width="72.5" height="20" rx="5" fill="#94A3B8" class="bar-x" style="--d:540ms"/><text x="222.5" y="389" font-size="15" font-weight="700" fill="#DCEEEF" font-family="JetBrains Mono,monospace">$165</text>
+      <text x="128" y="422" text-anchor="end" font-size="16" font-weight="800" fill="#10B981" font-family="Instrument Sans,sans-serif">TÜRKİYE*</text><rect x="142" y="406" width="58.4" height="20" rx="5" fill="#10B981" class="bar-x" style="--d:580ms"/><text x="208.4" y="422" font-size="15" font-weight="700" fill="#10B981" font-family="JetBrains Mono,monospace">$133</text>
+    </svg>
+    <p style="font-size:20px;color:#98B6BA">Kişi başı dolar harcaması düşük görünse de, <b>kutu hacmi</b> ve <b>uygunsuz antibiyotik/ağrı kesici oranı</b> son derece yüksektir.</p>
+  </div>
+</div>
+<div class="foot"><p class="src">Kaynaklar: T.C. Sağlık Bakanlığı Ulusal Sağlık Hesapları · IMS Health · Birinci Basamak Reçete Analizi</p><p class="pg"></p></div>
+<aside>Veriler çarpıcıdır: birinci basamak reçete incelemelerinde reçetelenen ilaçların yarısının irrasyonel olduğu görülmüş, ilaç giderlerinin toplam sağlık harcamasındaki payı üçte bire ulaşmıştır.</aside>
+</section>
+<section id="tuketim-siniflar" class="t-amber" data-transition="push">
+<div class="head">
+  <p class="eyebrow kw" style="--i:0">TÜKETİM PROFİLİ · DÜNYA VS. TÜRKİYE</p>
+  <h2 class="kr" style="--i:1">En Çok Satılan İlaç Gruplarında <span class="hl">Çarpıcı Fark</span></h2>
+</div>
+<div class="grid2" style="gap:28px;margin-top:6px;flex:1">
+  <!-- World -->
+  <div class="card c-cyan kr" style="--i:2;padding:28px 32px;gap:14px">
+    <span class="pill" style="--acc:#38BDF8;--acc-rgb:56,189,248">DÜNYA SIRALAMASI</span>
+    <div class="col" style="gap:14px;margin-top:6px">
+      <div class="row" style="align-items:center;gap:16px">
+        <span style="width:270px;font-size:22px;font-weight:700">1. Kalp Damar</span>
+        <div style="flex:1;height:28px;background:rgba(255,255,255,0.06);border-radius:8px;overflow:hidden"><div class="bar-x" style="--d:180ms;width:96%;height:100%;background:#38BDF8"></div></div>
+        <span class="mono" style="width:76px;text-align:right;font-size:21px;font-weight:700;color:#38BDF8">%19,3</span>
+      </div>
+      <div class="row" style="align-items:center;gap:16px">
+        <span style="width:270px;font-size:22px">2. Santral Sinir Sis.</span>
+        <div style="flex:1;height:28px;background:rgba(255,255,255,0.06);border-radius:8px;overflow:hidden"><div class="bar-x" style="--d:260ms;width:79%;height:100%;background:#A78BFA"></div></div>
+        <span class="mono" style="width:76px;text-align:right;font-size:21px;font-weight:700;color:#A78BFA">%15,8</span>
+      </div>
+      <div class="row" style="align-items:center;gap:16px">
+        <span style="width:270px;font-size:22px">3. Metabolik</span>
+        <div style="flex:1;height:28px;background:rgba(255,255,255,0.06);border-radius:8px;overflow:hidden"><div class="bar-x" style="--d:340ms;width:76%;height:100%;background:#10B981"></div></div>
+        <span class="mono" style="width:76px;text-align:right;font-size:21px;font-weight:700;color:#10B981">%15,3</span>
+      </div>
+      <div class="row" style="align-items:center;gap:16px">
+        <span style="width:270px;font-size:22px">4. Antibiyotik</span>
+        <div style="flex:1;height:28px;background:rgba(255,255,255,0.06);border-radius:8px;overflow:hidden"><div class="bar-x" style="--d:420ms;width:49%;height:100%;background:#F59E0B"></div></div>
+        <span class="mono" style="width:76px;text-align:right;font-size:21px;font-weight:700;color:#F59E0B">%9,9</span>
+      </div>
+      <div class="row" style="align-items:center;gap:16px">
+        <span style="width:270px;font-size:22px">5. Solunum Sistemi</span>
+        <div style="flex:1;height:28px;background:rgba(255,255,255,0.06);border-radius:8px;overflow:hidden"><div class="bar-x" style="--d:500ms;width:46%;height:100%;background:#64748B"></div></div>
+        <span class="mono" style="width:76px;text-align:right;font-size:21px;font-weight:700;color:#94A3B8">%9,3</span>
+      </div>
+    </div>
+    <p style="font-size:20px;color:#98B6BA;margin-top:auto">Küresel tüketimde kronik hastalık ilaçları (KV, SSS, metabolik) açık ara öndedir.</p>
+  </div>
+
+  <!-- Turkey -->
+  <div class="card c-crimson kr" style="--i:3;padding:28px 32px;gap:14px">
+    <span class="pill danger">TÜRKİYE SIRALAMASI</span>
+    <div class="col" style="gap:14px;margin-top:6px">
+      <div class="row" style="align-items:center;gap:16px">
+        <span style="width:270px;font-size:22px;font-weight:800;color:#FDA4AF">1. ANTİBİYOTİK</span>
+        <div style="flex:1;height:30px;background:rgba(255,255,255,0.06);border-radius:8px;overflow:hidden"><div class="bar-x" style="--d:200ms;width:95%;height:100%;background:linear-gradient(90deg,#F59E0B,#F43F5E)"></div></div>
+        <span class="mono" style="width:76px;text-align:right;font-size:22px;font-weight:800;color:#F43F5E">%19,0</span>
+      </div>
+      <div class="row" style="align-items:center;gap:16px">
+        <span style="width:270px;font-size:22px">2. Ağrı Kesici</span>
+        <div style="flex:1;height:28px;background:rgba(255,255,255,0.06);border-radius:8px;overflow:hidden"><div class="bar-x" style="--d:280ms;width:60%;height:100%;background:#F59E0B"></div></div>
+        <span class="mono" style="width:76px;text-align:right;font-size:21px;font-weight:700;color:#F59E0B">%12,0</span>
+      </div>
+      <div class="row" style="align-items:center;gap:16px">
+        <span style="width:270px;font-size:22px">3. Romatizma</span>
+        <div style="flex:1;height:28px;background:rgba(255,255,255,0.06);border-radius:8px;overflow:hidden"><div class="bar-x" style="--d:360ms;width:55%;height:100%;background:#FB923C"></div></div>
+        <span class="mono" style="width:76px;text-align:right;font-size:21px;font-weight:700;color:#FB923C">%11,0</span>
+      </div>
+      <div class="row" style="align-items:center;gap:16px">
+        <span style="width:270px;font-size:22px">4. Soğuk Algınlığı</span>
+        <div style="flex:1;height:28px;background:rgba(255,255,255,0.06);border-radius:8px;overflow:hidden"><div class="bar-x" style="--d:440ms;width:43%;height:100%;background:#38BDF8"></div></div>
+        <span class="mono" style="width:76px;text-align:right;font-size:21px;font-weight:700;color:#38BDF8">%8,6</span>
+      </div>
+      <div class="row" style="align-items:center;gap:16px">
+        <span style="width:270px;font-size:22px">5. Vitaminler</span>
+        <div style="flex:1;height:28px;background:rgba(255,255,255,0.06);border-radius:8px;overflow:hidden"><div class="bar-x" style="--d:520ms;width:36%;height:100%;background:#10B981"></div></div>
+        <span class="mono" style="width:76px;text-align:right;font-size:21px;font-weight:700;color:#10B981">%7,3</span>
+      </div>
+    </div>
+    <div style="background:rgba(244,63,94,0.14);border-radius:14px;padding:14px 18px;margin-top:auto">
+      <p style="font-size:20px;color:#FFE4E6"><b>Toplam kutu artışı:</b> 1,21 milyar → <b>1,57 milyar kutu</b> (+%29,5 · Sistemik antienfektifler <b>1,46 milyar $</b> ile 1. sırada)</p>
+    </div>
+  </div>
+</div>
+<div class="foot"><p class="src">Küresel vs. ulusal tüketim dağılımı — antibiyotik ve semptomatik ilaç ağırlığı</p><p class="pg"></p></div>
+<aside>Dünyada en çok kalp-damar ve sinir sistemi ilaçları tüketilirken, Türkiye'de ilk sırada antibiyotikler, hemen ardından ağrı kesiciler, romatizma ve soğuk algınlığı ilaçları geliyor. Bu tablo akılcı reçetelemenin aciliyetini açıkça gösteriyor.</aside>
+</section>
+<section id="global-ilk-15" class="alt t-cyan" data-transition="rise">
+<div class="head">
+  <p class="eyebrow kw" style="--i:0">KÜRESEL İLAÇ PAZARI · 2005 – 2009 (MİLYON $)</p>
+  <h2 class="kr" style="--i:1">Global İlk 15 <span class="hl">Terapötik Sınıf</span></h2>
+</div>
+<div class="card c-cyan kr" style="--i:2;padding:18px 26px;flex:1;justify-content:space-between">
+  <div class="row" style="justify-content:space-between;align-items:center">
+    <span class="pill" style="--acc:#38BDF8;--acc-rgb:56,189,248">GLOBAL PAZAR BÜYÜMESİ: $568.047M → $752.022M (+%32,4)</span>
+    <span class="mono" style="font-size:16px;color:#10B981;font-weight:700">2005 · 2007 · 2009 (MİLYON ABD $)</span>
+  </div>
+  <div class="grid3" style="gap:10px 18px;margin-top:4px">
+    <div style="background:rgba(244,63,94,0.14);border-left:4px solid #F43F5E;border-radius:10px;padding:9px 14px"><p style="font-size:17.5px;color:#FFFFFF"><b>1. Onkoloji</b></p><p class="mono" style="font-size:15.5px;color:#FDA4AF">28.555 → 41.949 → <b>52.372</b></p></div>
+    <div style="background:rgba(56,189,248,0.10);border-left:4px solid #38BDF8;border-radius:10px;padding:9px 14px"><p style="font-size:17.5px;color:#FFFFFF"><b>2. Lipit Düzenleyiciler</b></p><p class="mono" style="font-size:15.5px;color:#93C5FD">32.601 → 34.141 → <b>35.281</b></p></div>
+    <div style="background:rgba(56,189,248,0.10);border-left:4px solid #38BDF8;border-radius:10px;padding:9px 14px"><p style="font-size:17.5px;color:#FFFFFF"><b>3. Solunum Sistemi Ajanları</b></p><p class="mono" style="font-size:15.5px;color:#93C5FD">22.106 → 28.775 → <b>33.596</b></p></div>
+    <div style="background:rgba(16,185,129,0.10);border-left:4px solid #10B981;border-radius:10px;padding:9px 14px"><p style="font-size:17.5px;color:#FFFFFF"><b>4. Antidiyabetikler</b></p><p class="mono" style="font-size:15.5px;color:#6EE7B7">18.790 → 24.401 → <b>30.406</b></p></div>
+    <div style="background:rgba(255,255,255,0.05);border-left:4px solid #98B6BA;border-radius:10px;padding:9px 14px"><p style="font-size:17.5px;color:#FFFFFF"><b>5. Antiülserler</b></p><p class="mono" style="font-size:15.5px;color:#CBD5E1">26.792 → 29.174 → <b>29.610</b></p></div>
+    <div style="background:rgba(16,185,129,0.10);border-left:4px solid #10B981;border-radius:10px;padding:9px 14px"><p style="font-size:17.5px;color:#FFFFFF"><b>6. Anjiyotensin II Antagonistleri</b></p><p class="mono" style="font-size:15.5px;color:#6EE7B7">14.255 → 19.418 → <b>25.209</b></p></div>
+    <div style="background:rgba(255,255,255,0.05);border-left:4px solid #98B6BA;border-radius:10px;padding:9px 14px"><p style="font-size:17.5px;color:#FFFFFF"><b>7. Antipsikotikler</b></p><p class="mono" style="font-size:15.5px;color:#CBD5E1">16.115 → 20.693 → <b>23.248</b></p></div>
+    <div style="background:rgba(255,255,255,0.05);border-left:4px solid #98B6BA;border-radius:10px;padding:9px 14px"><p style="font-size:17.5px;color:#FFFFFF"><b>8. Antidepresanlar</b></p><p class="mono" style="font-size:15.5px;color:#CBD5E1">19.586 → 19.581 → <b>19.416</b></p></div>
+    <div style="background:rgba(245,158,11,0.12);border-left:4px solid #F59E0B;border-radius:10px;padding:9px 14px"><p style="font-size:17.5px;color:#FFFFFF"><b>9. Otoimmün Ajanlar</b></p><p class="mono" style="font-size:15.5px;color:#FDE68A">8.755 → 12.815 → <b>17.961</b></p></div>
+    <div style="background:rgba(255,255,255,0.05);border-left:4px solid #98B6BA;border-radius:10px;padding:9px 14px"><p style="font-size:17.5px;color:#FFFFFF"><b>10. Trombosit Agregasyon İnh.</b></p><p class="mono" style="font-size:15.5px;color:#CBD5E1">9.810 → 11.952 → <b>14.604</b></p></div>
+    <div style="background:rgba(255,255,255,0.05);border-left:4px solid #98B6BA;border-radius:10px;padding:9px 14px"><p style="font-size:17.5px;color:#FFFFFF"><b>11. HIV Antiviraller</b></p><p class="mono" style="font-size:15.5px;color:#CBD5E1">8.236 → 10.699 → <b>13.758</b></p></div>
+    <div style="background:rgba(255,255,255,0.05);border-left:4px solid #98B6BA;border-radius:10px;padding:9px 14px"><p style="font-size:17.5px;color:#FFFFFF"><b>12. Antiepileptikler</b></p><p class="mono" style="font-size:15.5px;color:#CBD5E1">11.569 → 15.136 → <b>12.995</b></p></div>
+    <div style="background:rgba(255,255,255,0.05);border-left:4px solid #98B6BA;border-radius:10px;padding:9px 14px"><p style="font-size:17.5px;color:#FFFFFF"><b>13. Narkotik Analjezikler</b></p><p class="mono" style="font-size:15.5px;color:#CBD5E1">8.301 → 9.530 → <b>11.235</b></p></div>
+    <div style="background:rgba(255,255,255,0.05);border-left:4px solid #98B6BA;border-radius:10px;padding:9px 14px"><p style="font-size:17.5px;color:#FFFFFF"><b>14. Narkotik Olmayan Analjezikler</b></p><p class="mono" style="font-size:15.5px;color:#CBD5E1">8.726 → 10.451 → <b>11.174</b></p></div>
+    <div style="background:rgba(255,255,255,0.05);border-left:4px solid #98B6BA;border-radius:10px;padding:9px 14px"><p style="font-size:17.5px;color:#FFFFFF"><b>15. Eritropoetinler</b></p><p class="mono" style="font-size:15.5px;color:#CBD5E1">12.254 → 12.883 → <b>10.806</b></p></div>
+  </div>
+  <p style="font-size:18.5px;color:#98B6BA">Küresel pazarda en hızlı büyüyen gruplar <b>Onkoloji</b> (28,6B → 52,4B $) ve <b>Otoimmün ajanlar</b> (8,8B → 18,0B $) olmuştur.</p>
+</div>
+<div class="foot"><p class="src">Global İlk 15 Terapötik Sınıf (2005–2009, Milyon $) · Global Pazar: 568.047 → 609.614 → 671.164 → 727.067 → 752.022 milyon $</p><p class="pg"></p></div>
+<aside>Küresel ilaç pazarında ilk 15 terapötik sınıfın 2005–2009 arasındaki gelişimini milyon dolar bazında izliyoruz; global pazar 568 milyar dolardan 752 milyar dolara çıkmış, onkoloji açık ara ilk sıraya yükselmiştir.</aside>
+</section>
+<section id="turkiye-kutu-dolar" class="t-amber" data-transition="zoom">
+<div class="head">
+  <p class="eyebrow kw" style="--i:0">ULUSAL İLAÇ TÜKETİMİ · HARCAMA ($) &amp; KUTU HACMİ</p>
+  <h2 class="kr" style="--i:1">Türkiye İlaç Kullanımı: <span class="hl">Dolar ve Milyon Kutu</span> Dağılımı</h2>
+</div>
+<div class="row" style="gap:24px;margin-top:4px;flex:1">
+  <!-- Left: Dollar table (Slide 16) -->
+  <div class="card c-crimson kr" style="--i:2;flex:0.88;padding:22px 26px;justify-content:space-between">
+    <span class="pill danger">İLAÇ KULLANIMI · İLK 6 GRUP (ABD $)</span>
+    <div class="col" style="gap:12px">
+      <div style="display:flex;justify-content:space-between;background:rgba(244,63,94,0.16);border-radius:12px;padding:12px 16px"><span style="font-size:20px;font-weight:700;color:#FFFFFF">1. Sistemik Antiinfektifler</span><span class="mono" style="font-size:19px;font-weight:800;color:#FDA4AF">$1.460.769.433</span></div>
+      <div style="display:flex;justify-content:space-between;background:rgba(255,255,255,0.05);border-radius:12px;padding:12px 16px"><span style="font-size:20px;font-weight:700;color:#EFF7F6">2. Alimenter Tedavi, Metabolizma</span><span class="mono" style="font-size:19px;font-weight:700;color:#38BDF8">$1.246.194.453</span></div>
+      <div style="display:flex;justify-content:space-between;background:rgba(255,255,255,0.05);border-radius:12px;padding:12px 16px"><span style="font-size:20px;font-weight:700;color:#EFF7F6">3. Kardiyovasküler Sistem</span><span class="mono" style="font-size:19px;font-weight:700;color:#38BDF8">$1.236.451.105</span></div>
+      <div style="display:flex;justify-content:space-between;background:rgba(255,255,255,0.05);border-radius:12px;padding:12px 16px"><span style="font-size:20px;font-weight:700;color:#EFF7F6">4. Solunum Sistemi</span><span class="mono" style="font-size:19px;font-weight:700;color:#10B981">$899.677.774</span></div>
+      <div style="display:flex;justify-content:space-between;background:rgba(255,255,255,0.05);border-radius:12px;padding:12px 16px"><span style="font-size:20px;font-weight:700;color:#EFF7F6">5. İskelet Kas Sistemi</span><span class="mono" style="font-size:19px;font-weight:700;color:#10B981">$755.104.003</span></div>
+      <div style="display:flex;justify-content:space-between;background:rgba(255,255,255,0.05);border-radius:12px;padding:12px 16px"><span style="font-size:20px;font-weight:700;color:#EFF7F6">6. Antineoplastik</span><span class="mono" style="font-size:19px;font-weight:700;color:#F59E0B">$695.768.791</span></div>
+    </div>
+    <p style="font-size:18px;color:#FDA4AF">Sistemik antiinfektifler tek başına <b>1,46 milyar ABD Doları</b> ile harcamada ilk sıradadır.</p>
+  </div>
+  <!-- Right: Box table 2005-2010 (Slide 17) -->
+  <div class="card c-amber kr" style="--i:3;flex:1.12;padding:20px 26px;justify-content:space-between">
+    <div class="row" style="justify-content:space-between;align-items:center">
+      <span class="pill warn">İLAÇ TÜKETİMİ (MİLYON KUTU · 2005 → 2010)</span>
+      <span class="mono" style="font-size:17px;color:#F59E0B;font-weight:800">TOPLAM: 1.212,1 → 1.570,0 M</span>
+    </div>
+    <div class="grid2" style="gap:8px 20px">
+      <div style="display:flex;justify-content:space-between;background:rgba(255,255,255,0.04);padding:7px 12px;border-radius:8px;font-size:16.5px"><b>GİS ve Metabolizma</b><span class="mono" style="color:#FDE68A">182,2 → 226,5</span></div>
+      <div style="display:flex;justify-content:space-between;background:rgba(255,255,255,0.04);padding:7px 12px;border-radius:8px;font-size:16.5px"><b>Ürogenital &amp; Seks Hormon.</b><span class="mono">39,8 → 54,3</span></div>
+      <div style="display:flex;justify-content:space-between;background:rgba(255,255,255,0.04);padding:7px 12px;border-radius:8px;font-size:16.5px"><b>Solunum Sistemi</b><span class="mono" style="color:#FDE68A">162,3 → 225,6</span></div>
+      <div style="display:flex;justify-content:space-between;background:rgba(255,255,255,0.04);padding:7px 12px;border-radius:8px;font-size:16.5px"><b>Duyu Organları</b><span class="mono">29,1 → 45,5</span></div>
+      <div style="display:flex;justify-content:space-between;background:rgba(244,63,94,0.12);padding:7px 12px;border-radius:8px;font-size:16.5px"><b>Sistemik Antienfektifler</b><span class="mono" style="color:#FDA4AF">221,2 → 223,8</span></div>
+      <div style="display:flex;justify-content:space-between;background:rgba(255,255,255,0.04);padding:7px 12px;border-radius:8px;font-size:16.5px"><b>Muhtelif</b><span class="mono">15,7 → 38,4</span></div>
+      <div style="display:flex;justify-content:space-between;background:rgba(255,255,255,0.04);padding:7px 12px;border-radius:8px;font-size:16.5px"><b>Kas ve İskelet Sistemi</b><span class="mono" style="color:#FDE68A">150,6 → 215,1</span></div>
+      <div style="display:flex;justify-content:space-between;background:rgba(255,255,255,0.04);padding:7px 12px;border-radius:8px;font-size:16.5px"><b>Sistemik Hormon Prep.</b><span class="mono">18,2 → 23,3</span></div>
+      <div style="display:flex;justify-content:space-between;background:rgba(255,255,255,0.04);padding:7px 12px;border-radius:8px;font-size:16.5px"><b>Sinir Sistemi</b><span class="mono">168,6 → 190,3</span></div>
+      <div style="display:flex;justify-content:space-between;background:rgba(255,255,255,0.04);padding:7px 12px;border-radius:8px;font-size:16.5px"><b>Teşhis Amaçlı Ajanlar</b><span class="mono">1,9 → 8,2</span></div>
+      <div style="display:flex;justify-content:space-between;background:rgba(255,255,255,0.04);padding:7px 12px;border-radius:8px;font-size:16.5px"><b>Kardiyovasküler Sistem</b><span class="mono">107,0 → 153,5</span></div>
+      <div style="display:flex;justify-content:space-between;background:rgba(255,255,255,0.04);padding:7px 12px;border-radius:8px;font-size:16.5px"><b>Hastane Solüsyonları</b><span class="mono">10,3 → 7,8</span></div>
+      <div style="display:flex;justify-content:space-between;background:rgba(255,255,255,0.04);padding:7px 12px;border-radius:8px;font-size:16.5px"><b>Dermatoloji İlaçları</b><span class="mono">59,9 → 85,4</span></div>
+      <div style="display:flex;justify-content:space-between;background:rgba(255,255,255,0.04);padding:7px 12px;border-radius:8px;font-size:16.5px"><b>Antineoplastik / İmmün.</b><span class="mono">3,1 → 5,2</span></div>
+      <div style="display:flex;justify-content:space-between;background:rgba(255,255,255,0.04);padding:7px 12px;border-radius:8px;font-size:16.5px"><b>Kan ve Kan Yapıcı Org.</b><span class="mono">35,9 → 62,1</span></div>
+      <div style="display:flex;justify-content:space-between;background:rgba(255,255,255,0.04);padding:7px 12px;border-radius:8px;font-size:16.5px"><b>Parazitoloji</b><span class="mono">6,0 → 5,0</span></div>
+    </div>
+    <p style="font-size:18px;color:#98B6BA">Toplam tüketim 2005’te <b>1.212,1</b> → 2006: 1.292,1 → 2007: 1.399 → 2008: 1.476,6 → 2009: 1.531,5 → 2010’da <b>1.570,0 milyon kutuya</b> ulaşmıştır.</p>
+  </div>
+</div>
+<div class="foot"><p class="src">Ulusal ilaç kullanımında hem dolar bazında hem kutu bazında antiinfektif, GİS, solunum ve kas-iskelet grupları başı çekmektedir</p><p class="pg"></p></div>
+<aside>Türkiye’de ilaç harcamasında sistemik antiinfektifler 1,46 milyar dolarla ilk sırada; kutu tüketimi ise 2005’ten 2010’a 1,21 milyar kutudan 1,57 milyar kutuya çıkmıştır.</aside>
+</section>
+<section id="usye-antibiyotik" class="alt t-crimson" data-transition="flip">
+<div class="head">
+  <p class="eyebrow kw" style="--i:0">ANTİBİYOTİK DİRENCİ · GEREKSİZ REÇETELEME</p>
+  <h2 class="kr" style="--i:1">ÜSYE’de Reçetelenme <span class="hl">vs.</span> Gerçek Bakteriyel Etyoloji</h2>
+</div>
+<div class="row" style="gap:28px;margin-top:6px;flex:1">
+  <!-- Paired Chart -->
+  <div class="card c-crimson kr" style="--i:2;flex:1.5;padding:28px 34px;gap:14px">
+    <div class="row" style="justify-content:space-between;align-items:center">
+      <span class="pill danger">REÇETE – ETYOLOJİ MAKASI</span>
+      <div class="row" style="gap:20px;font-size:20px">
+        <span><b style="color:#F43F5E">■</b> Antibiyotik Reçetelenme</span>
+        <span><b style="color:#10B981">■</b> Gerçek Bakteriyel Etyoloji</span>
+      </div>
+    </div>
+    <svg width="100%" height="380" viewBox="0 0 1100 380">
+      <line x1="48" y1="320" x2="1068" y2="320" stroke="#2D4D54" stroke-width="2.5"/>
+      <line x1="48" y1="180" x2="1068" y2="180" stroke="rgba(255,255,255,0.07)" stroke-dasharray="5 5"/>
+      <line x1="48" y1="40" x2="1068" y2="40" stroke="rgba(255,255,255,0.07)" stroke-dasharray="5 5"/>
+      <rect x="76" y="215.0" width="62" height="105.0" rx="8" fill="#F43F5E" class="bar-y" style="--d:160ms"/><text x="107" y="205.0" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="20" font-weight="700" fill="#FDA4AF">%30</text><rect x="146" y="302.5" width="62" height="17.5" rx="8" fill="#10B981" class="bar-y" style="--d:240ms"/><text x="177" y="292.5" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="20" font-weight="700" fill="#6EE7B7">%5</text><text x="142" y="356" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="22" font-weight="700" fill="#EFF7F6">ÜSYE</text><rect x="282" y="113.5" width="62" height="206.5" rx="8" fill="#F43F5E" class="bar-y" style="--d:250ms"/><text x="313" y="103.5" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="20" font-weight="700" fill="#FDA4AF">%59</text><rect x="352" y="285.0" width="62" height="35.0" rx="8" fill="#10B981" class="bar-y" style="--d:330ms"/><text x="383" y="275.0" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="20" font-weight="700" fill="#6EE7B7">%10</text><text x="348" y="356" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="22" font-weight="700" fill="#EFF7F6">Bronşit</text><rect x="488" y="103.0" width="62" height="217.0" rx="8" fill="#F43F5E" class="bar-y" style="--d:340ms"/><text x="519" y="93.0" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="20" font-weight="700" fill="#FDA4AF">%62</text><rect x="558" y="232.5" width="62" height="87.5" rx="8" fill="#10B981" class="bar-y" style="--d:420ms"/><text x="589" y="222.5" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="20" font-weight="700" fill="#6EE7B7">%25</text><text x="554" y="356" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="22" font-weight="700" fill="#EFF7F6">Farenjit</text><rect x="694" y="75.0" width="62" height="245.0" rx="8" fill="#F43F5E" class="bar-y" style="--d:430ms"/><text x="725" y="65.0" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="20" font-weight="700" fill="#FDA4AF">%70</text><rect x="764" y="180.0" width="62" height="140.0" rx="8" fill="#10B981" class="bar-y" style="--d:510ms"/><text x="795" y="170.0" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="20" font-weight="700" fill="#6EE7B7">%40</text><text x="760" y="356" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="22" font-weight="700" fill="#EFF7F6">Sinüzit</text><rect x="900" y="54.0" width="62" height="266.0" rx="8" fill="#F43F5E" class="bar-y" style="--d:520ms"/><text x="931" y="44.0" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="20" font-weight="700" fill="#FDA4AF">%76</text><rect x="970" y="92.5" width="62" height="227.5" rx="8" fill="#10B981" class="bar-y" style="--d:600ms"/><text x="1001" y="82.5" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="20" font-weight="700" fill="#6EE7B7">%65</text><text x="966" y="356" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="22" font-weight="700" fill="#EFF7F6">Otitis Media</text>
+    </svg>
+    <p style="font-size:21px;color:#CFE2E5"><b>Dikkat:</b> Basit ÜSYE’lerin yalnızca <b>%5’i</b>, bronşitin yalnızca <b>%10’u</b> bakteriyel iken sırasıyla <b>%30</b> ve <b>%59</b> oranında antibiyotik yazılmaktadır.</p>
+  </div>
+
+  <!-- Right stats -->
+  <div class="col" style="flex:0.75;gap:18px">
+    <div class="card c-amber kp" style="--i:3;flex:1;justify-content:center;padding:22px 24px">
+      <p class="mono" style="font-size:15px;color:#F59E0B;font-weight:700">YILLIK ANTİBİYOTİK HACMİ (2007)</p>
+      <p class="disp" style="font-size:56px;font-weight:800;color:#F59E0B;line-height:1;margin:4px 0">223 M kutu</p>
+      <p style="font-size:18.5px;color:#D0E5E8">Toplam <b>1,3 milyar kutunun %17’si</b>; harcanan <b>11 milyar YTL’nin 2 milyar YTL’si (%18)</b> antibiyotiklerdir.</p>
+    </div>
+    <div class="card c-crimson kp" style="--i:4;flex:1;justify-content:center;padding:22px 24px">
+      <p class="mono" style="font-size:15px;color:#F43F5E;font-weight:700">KİŞİ BAŞI YILLIK ORTALAMA</p>
+      <p class="disp" style="font-size:56px;font-weight:800;color:#F43F5E;line-height:1;margin:4px 0">3,5 kutu</p>
+      <p style="font-size:18.5px;color:#D0E5E8">Yıllık <b>20 kutunun 3,5 kutusu</b>; kişi başı ortalama <b>170 YTL harcamanın 30 YTL’si</b> antibiyotikler içindir.</p>
+    </div>
+  </div>
+</div>
+<div class="foot"><p class="src">Üst solunum yolu enfeksiyonlarında viral–bakteriyel ayrımı antibiyotik direncini önlemenin anahtarıdır</p><p class="pg"></p></div>
+<aside>Bu grafik çok öğreticidir: ÜSYE'de bakteriyel etyoloji yalnızca yüzde beş, bronşitte yüzde ondur; buna karşın reçetelenme oranları yüzde otuz ve yüzde elli dokuzdur. Aradaki bu devasa fark doğrudan antibiyotik direncine dönüşmektedir.</aside>
+</section>
+<section id="paracelsus" class="divider t-amber" data-transition="wipe">
+<div class="bgi">
+  <svg width="1920" height="1080" viewBox="0 0 1920 1080">
+    <text x="190" y="340" font-family="Bricolage Grotesque,sans-serif" font-size="380" font-weight="800" fill="rgba(245,158,11,0.10)">“</text>
+    <circle cx="1520" cy="540" r="320" fill="none" stroke="rgba(245,158,11,0.18)" stroke-width="2.5" stroke-dasharray="10 14" class="svg-spin"/>
+  </svg>
+</div>
+<div class="col" style="max-width:1420px;gap:28px;align-self:center">
+  <p class="eyebrow kw" style="--i:0">FARMAKOLOJİNİN DEĞİŞMEZ YASASI</p>
+  <h1 class="kz" style="--i:1;font-size:84px;line-height:1.1;color:#FFFFFF">
+    “Tüm maddeler zehirdir;<br>
+    ilacı zehirden ayıran <span class="u-sweep" style="color:#F59E0B">dozudur.</span>”
+  </h1>
+  <div class="row kr" style="--i:3;align-items:center;gap:20px;margin-top:8px">
+    <div style="width:64px;height:4px;background:#F59E0B;border-radius:2px"></div>
+    <p class="disp" style="font-size:32px;font-weight:700;color:#FDE68A">Paracelsus (1493 – 1541)</p>
+  </div>
+  <p class="sub kr" style="--i:4;font-size:28px;max-width:1060px;color:#B2CFD2">
+    İlaç etkileşimleri, doğru seçilmiş bir ilacın bile kan düzeyini sessizce <b>terapötik aralıktan toksik doza</b> — ya da etkisiz bölgeye — sürükleyebilir.
+  </p>
+</div>
+<div class="foot"><p class="src">Sola dosis facit venenum · Terapötik pencereyi korumak</p><p class="pg"></p></div>
+<aside>Paracelsus'un beş yüzyıllık ilkesi bugün her zamankinden daha geçerli: ilacı zehirden ayıran dozdur. İlaç etkileşimleri ise hastaya normal doz verdiğinizi sandığınız anda plazma düzeyini toksik sınıra taşıyan görünmez çarpanlardır.</aside>
+</section>
+<section id="ara-etkilesim" class="divider t-cyan" data-transition="wipe">
+<div class="col" style="max-width:1620px;gap:24px">
+  <p class="eyebrow kw" style="--i:0">BÖLÜM II · KLİNİK İLAÇ ETKİLEŞİMLERİ</p>
+  <h1 class="kz" style="--i:1;font-size:88px;color:#FFFFFF">İlaç Etkileşimleri Yönünden<br><span style="color:#38BDF8">Akılcı İlaç Kullanımı</span></h1>
+  <p class="sub kr" style="--i:2;font-size:27px;color:#B2CFD2">Elektronik medikal kayıtlar ve etkileşim yazılımları yardımcıdır; ancak klinisyenin yüksek riskli <b>16 temel grubu</b> tanıması hayat kurtarır:</p>
+  <div class="kr" style="--i:3;display:flex;flex-wrap:wrap;gap:12px;margin-top:6px">
+    <span class="pill" style="font-size:18px;padding:9px 18px;--acc:#38BDF8;--acc-rgb:56,189,248">H2 Antagonistleri</span><span class="pill" style="font-size:18px;padding:9px 18px;--acc:#38BDF8;--acc-rgb:56,189,248">Benzodiazepinler</span><span class="pill" style="font-size:18px;padding:9px 18px;--acc:#38BDF8;--acc-rgb:56,189,248">Antiaritmikler</span><span class="pill" style="font-size:18px;padding:9px 18px;--acc:#38BDF8;--acc-rgb:56,189,248">Antihistaminikler</span><span class="pill" style="font-size:18px;padding:9px 18px;--acc:#38BDF8;--acc-rgb:56,189,248">Triazol Antifungaller</span><span class="pill" style="font-size:18px;padding:9px 18px;--acc:#38BDF8;--acc-rgb:56,189,248">Teofilin</span><span class="pill" style="font-size:18px;padding:9px 18px;--acc:#38BDF8;--acc-rgb:56,189,248">Omeprazol</span><span class="pill" style="font-size:18px;padding:9px 18px;--acc:#38BDF8;--acc-rgb:56,189,248">Amiodaron</span><span class="pill" style="font-size:18px;padding:9px 18px;--acc:#38BDF8;--acc-rgb:56,189,248">Varfarin</span><span class="pill" style="font-size:18px;padding:9px 18px;--acc:#38BDF8;--acc-rgb:56,189,248">Heparin</span><span class="pill" style="font-size:18px;padding:9px 18px;--acc:#38BDF8;--acc-rgb:56,189,248">Aspirin</span><span class="pill" style="font-size:18px;padding:9px 18px;--acc:#38BDF8;--acc-rgb:56,189,248">Ca Kanal Blokörleri</span><span class="pill" style="font-size:18px;padding:9px 18px;--acc:#38BDF8;--acc-rgb:56,189,248">Antiepileptikler</span><span class="pill" style="font-size:18px;padding:9px 18px;--acc:#38BDF8;--acc-rgb:56,189,248">Statinler</span><span class="pill" style="font-size:18px;padding:9px 18px;--acc:#38BDF8;--acc-rgb:56,189,248">SSRI & TAD</span><span class="pill" style="font-size:18px;padding:9px 18px;--acc:#38BDF8;--acc-rgb:56,189,248">Lityum</span>
+  </div>
+</div>
+<div class="foot"><p class="src">Klinik karar destek araçları + farmakolojik mekanizma bilgisi = güvenli polifarmasi</p><p class="pg"></p></div>
+<aside>İkinci bölümde klinikte en sık hayati sorun çıkaran 16 yüksek riskli ilaç grubunun etkileşim mekanizmalarını ve pratik çözüm stratejilerini tek tek inceleyeceğiz.</aside>
+</section>
+<section id="etkilesim-kaynaklari" class="paper t-emerald" data-transition="rise">
+<div class="head">
+  <p class="eyebrow kw" style="--i:0">KLİNİK KARAR DESTEK · DİJİTAL ARAÇLAR</p>
+  <h2 class="kr" style="--i:1">İlaç Etkileşimlerinde <span class="hl">Bilgi ve Takip Kaynakları</span></h2>
+  <p class="sub kr" style="--i:2">Polifarmasi ortamında insan hafızasına tek başına güvenmek yerine sistematik karar destek araçlarından yararlanılmalıdır.</p>
+</div>
+<div class="grid2" style="gap:28px;margin-top:10px;flex:1">
+  <div class="card c-emerald kr" style="--i:3;justify-content:space-between;padding:34px 36px">
+    <span class="pill" style="--acc:#047857;--acc-rgb:4,120,87">KLİNİK ALTYAPI ARAÇLARI</span>
+    <div class="col" style="gap:22px">
+      <div style="background:#ECFDF5;border-left:6px solid #10B981;border-radius:16px;padding:24px 26px">
+        <p class="disp" style="font-size:32px;font-weight:800;color:#064E3B">■ Elektronik Medikal Kayıtlar</p>
+        <p style="font-size:21px;color:#334155;margin-top:6px">Hastanın tüm hekimlerden aldığı mevcut reçetelerin, alerjilerin ve organ fonksiyonlarının tek ekranda izlenmesi.</p>
+      </div>
+      <div style="background:#EFF6FF;border-left:6px solid #0284C7;border-radius:16px;padding:24px 26px">
+        <p class="disp" style="font-size:32px;font-weight:800;color:#0C4A6E">■ Sofistike Bilgisayar Programları</p>
+        <p style="font-size:21px;color:#334155;margin-top:6px">Otomatik CYP450, QT uzaması ve majör etkileşim uyarı sistemleriyle reçete anında güvenlik denetimi.</p>
+      </div>
+    </div>
+  </div>
+  <div class="card c-cyan kr" style="--i:4;justify-content:space-between;padding:34px 36px">
+    <span class="pill" style="--acc:#0369A1;--acc-rgb:3,105,161">BAŞVURU VERİ TABANLARI &amp; WEB KAYNAKLARI</span>
+    <div class="col" style="gap:14px">
+      <div style="background:#F8FAFC;border:1.5px solid #CBD5E1;border-radius:14px;padding:16px 22px"><p class="mono" style="font-size:22px;font-weight:700;color:#0369A1">www.mhc.com/Cytochromes</p></div>
+      <div style="background:#F8FAFC;border:1.5px solid #CBD5E1;border-radius:14px;padding:16px 22px"><p class="mono" style="font-size:22px;font-weight:700;color:#0369A1">www.aafp.org</p></div>
+      <div style="background:#F8FAFC;border:1.5px solid #CBD5E1;border-radius:14px;padding:16px 22px"><p class="mono" style="font-size:22px;font-weight:700;color:#047857">www.herbmed.org</p></div>
+      <div style="background:#F8FAFC;border:1.5px solid #CBD5E1;border-radius:14px;padding:16px 22px"><p class="mono" style="font-size:22px;font-weight:700;color:#047857">www.lifebalm.com</p></div>
+      <div style="background:#F8FAFC;border:1.5px solid #CBD5E1;border-radius:14px;padding:16px 22px"><p class="mono" style="font-size:22px;font-weight:700;color:#0369A1">www.meds.queensu.ca</p></div>
+    </div>
+  </div>
+</div>
+<div class="foot"><p class="src">Elektronik medikal kayıtlar ve güncel sitokrom/bitkisel etkileşim veri tabanları güvenli reçetelemenin yardımcısıdır</p><p class="pg"></p></div>
+<aside>İlaç etkileşimlerini yakalamada elektronik medikal kayıtlar, sofistike bilgisayar programları ve sitokrom/bitkisel etkileşim kaynakları (mhc.com/Cytochromes, aafp.org, herbmed.org, lifebalm.com, meds.queensu.ca) büyük destek sağlar.</aside>
+</section>
+<section id="h2-bzd" class="t-cyan" data-transition="zoom">
+<div class="head">
+  <p class="eyebrow kw" style="--i:0">GİS &amp; SANTRAL SİNİR SİSTEMİ ETKİLEŞİMLERİ</p>
+  <h2 class="kr" style="--i:1">H2 Reseptör Antagonistleri ve Benzodiazepinler</h2>
+</div>
+<div class="grid2" style="gap:28px;margin-top:8px;flex:1">
+  <!-- Simetidin -->
+  <div class="card c-amber kr" style="--i:2;padding:30px 34px;gap:16px">
+    <span class="pill warn">H2 ANTAGONİSTİ · SİMETİDİN</span>
+    <h3 style="font-size:30px">Çift Mekanizmalı Metabolizma Yavaşlaması</h3>
+    <div class="grid2" style="gap:14px">
+      <div style="background:rgba(245,158,11,0.12);border-radius:14px;padding:16px 18px;border-left:4px solid #F59E0B">
+        <p style="font-size:20px;font-weight:700;color:#FDE68A">1. Hepatik kan akımı ↓</p>
+      </div>
+      <div style="background:rgba(244,63,94,0.12);border-radius:14px;padding:16px 18px;border-left:4px solid #F43F5E">
+        <p style="font-size:20px;font-weight:700;color:#FDA4AF">2. Hepatik CYP inhibisyonu</p>
+      </div>
+    </div>
+    <p style="font-size:21px;color:#98B6BA">Metabolizması yavaşlayan ve düzeyi yükselen başlıca ilaçlar:</p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px">
+      <span class="pill" style="--acc:#F59E0B;--acc-rgb:245,158,11">Benzodiazepinler</span>
+      <span class="pill" style="--acc:#F59E0B;--acc-rgb:245,158,11">Lidokain</span>
+      <span class="pill" style="--acc:#F59E0B;--acc-rgb:245,158,11">β-Antagonistler</span>
+      <span class="pill" style="--acc:#F43F5E;--acc-rgb:244,63,94">Antikoagülanlar</span>
+      <span class="pill" style="--acc:#F43F5E;--acc-rgb:244,63,94">Opioidler</span>
+    </div>
+  </div>
+
+  <!-- Benzodiazepines -->
+  <div class="card c-violet kr" style="--i:3;padding:30px 34px;gap:16px">
+    <span class="pill" style="--acc:#A78BFA;--acc-rgb:167,139,250">BENZODİAZEPİNLER · SİNERJİ &amp; ANESTEZİ</span>
+    <div class="bul"><span class="dot" style="background:#F43F5E"></span><p style="font-size:22px"><b>BZD + Barbitürat:</b> Aynı GABA<sub>A</sub> reseptör kompleksinde birbirinin etkisini potansiyalize eder → <b>birlikte kullanımda doz azaltılmalıdır</b>.</p></div>
+    <div class="bul"><span class="dot" style="background:#F59E0B"></span><p style="font-size:22px"><b>BZD + Bupivakain:</b> Eliminasyon yarı ömrünü uzatır; SSS toksisitesini (nöbet) maskeler ancak <b>kardiyovasküler toksisite eşiğini değiştirmez!</b></p></div>
+    <div class="bul"><span class="dot" style="background:#38BDF8"></span><p style="font-size:22px"><b>Fentanil (50–100 µg/kg) + Diazepam / Midazolam:</b> Fentanil tek başına hemodinamik stabilken, BZD eklendiğinde <b>kan basıncı ve sistemik vasküler rezistans düşer</b>.</p></div>
+  </div>
+</div>
+<div class="foot"><p class="src">Simetidin (güçlü enzim inhibitörü) ve benzodiazepinlerin anestezik/sedatif etkileşimleri</p><p class="pg"></p></div>
+<aside>Simetidin hem hepatik kan akımını azaltarak hem de karaciğer enzimlerini inhibe ederek benzodiazepin, lidokain, beta bloker, antikoagülan ve opioidlerin düzeyini yükseltir. Benzodiazepinler ise barbitüratlarla derin sedasyon, fentanil ile hipotansiyon ve bupivakainle gizli kardiyotoksisite riski taşır.</aside>
+</section>
+<section id="antiaritmik-amiodaron" class="alt t-crimson" data-transition="flip">
+<div class="head">
+  <p class="eyebrow kw" style="--i:0">KARDİYOVASKÜLER ETKİLEŞİMLER · RİTİM &amp; ANESTEZİ</p>
+  <h2 class="kr" style="--i:1">Antiaritmik İlaçlar ve <span class="hl">Amiodaron</span></h2>
+</div>
+<div class="grid2" style="gap:28px;margin-top:6px;flex:1">
+  <!-- Class I antiarrhythmics -->
+  <div class="card c-cyan kr" style="--i:2;padding:28px 32px;gap:16px">
+    <span class="pill" style="--acc:#38BDF8;--acc-rgb:56,189,248">KİNİDİN · LİDOKAİN · PROKAİN</span>
+    <div class="bul"><span class="dot" style="background:#38BDF8"></span><p style="font-size:22px"><b>Kas gevşeticiler:</b> Kinidin, lidokain ve prokain nöromüsküler blokerlerin etkisini artırır.</p></div>
+    <div class="bul"><span class="dot" style="background:#F43F5E"></span><p style="font-size:22px"><b>Kinidin + Digoksin:</b> Digoksinin plazma konsantrasyonunu belirgin artırır (protein/doku bağlanmasından ayırma + klirens azalması).</p></div>
+    <div class="bul"><span class="dot" style="background:#10B981"></span><p style="font-size:22px"><b>Lidokain + İnhalasyon anesteziği:</b> Düşük dozlarda SSS depresanıdır; inhalasyon anestetiği gereksinimini azaltır.</p></div>
+  </div>
+
+  <!-- Amiodarone -->
+  <div class="card c-crimson kr" style="--i:3;padding:28px 32px;gap:14px">
+    <span class="pill danger">AMİODARON · ÇOKLU ETKİLEŞİM MERKEZİ</span>
+    <div class="bul"><span class="dot" style="background:#F59E0B"></span><p style="font-size:22px"><b>CYP3A4 substratıdır:</b> Simetidin gibi inhibitörler düzeyini artırır; <b>Rifampin</b> gibi indükleyiciler düşürür.</p></div>
+    <div class="bul"><span class="dot" style="background:#F43F5E"></span><p style="font-size:22px"><b>Sitokrom inhibisyonu:</b> <b>Digoksin</b> ve <b>Varfarin</b> kan düzeylerini yükseltir — doz ayarı ve yakın izlem şarttır.</p></div>
+    <div class="bul"><span class="dot" style="background:#F43F5E"></span><p style="font-size:22px"><b>Anestezi &amp; QT riski:</b> Anestezi sırasında ciddi <b>III. derece AV blok ve bradikardi</b> görülebilir (preoperatif pacemaker hazırlığı!); diğer QT uzatan ajanlarla verilmemelidir.</p></div>
+  </div>
+</div>
+<div class="foot"><p class="src">Amiodaronla birlikte herhangi bir ilaca başlanırken tüm reçete yeniden gözden geçirilmelidir</p><p class="pg"></p></div>
+<aside>Antiaritmikler dar terapötik pencerelidir. Özellikle amiodaron hem CYP3A4 substratı hem de güçlü bir enzim inhibitörüdür; digoksin ve varfarin düzeyini yükseltir, anestezi altında ciddi bradikardi ve tam kalp bloğuna yol açabilir.</aside>
+</section>
+<section id="qt-uzamasi" class="t-crimson" data-transition="wipe">
+<div class="head">
+  <p class="eyebrow kw" style="--i:0">HAYATİ RİSK · ELEKTROFİZYOLOJİ</p>
+  <h2 class="kr" style="--i:1">QT Uzaması ve <span class="hl">Torsades de Pointes</span></h2>
+</div>
+<!-- Animated ECG Wave SVG -->
+<div class="card c-crimson kr" style="--i:2;padding:20px 30px;gap:10px">
+  <div class="row" style="justify-content:space-between;align-items:center">
+    <span class="pill danger">TERFENADİN / ASTEMİZOL + CYP3A4 İNHİBİTÖRLERİ → FATAL ARİTMİ</span>
+    <span class="mono" style="font-size:15.5px;color:#FDA4AF">Ketokonazol · İtrakonazol · Simetidin · Eritromisin · Klaritromisin · Nefazodon · Fluvoksamin · Fluoksetin · Omeprazol · Kinin (&gt;430 mg/gün) · Greyfurt</span>
+  </div>
+  <svg width="100%" height="130" viewBox="0 0 1600 130" aria-label="Normal QT ve Torsades de Pointes EKG dalgası">
+    <rect x="0" y="0" width="1600" height="130" rx="12" fill="#061012"/>
+    <path d="M20 82 L120 82 Q135 66 150 82 L180 82 L192 94 L208 20 L224 108 L238 82 L290 82 Q325 46 360 82 L470 82" fill="none" stroke="#10B981" stroke-width="4" class="svg-draw" style="--L:700;--d:150ms"/>
+    <text x="235" y="122" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="16" fill="#10B981">Normal QT</text>
+    <!-- Prolonged QT transitioning to Torsades -->
+    <path d="M510 82 L580 82 L592 96 L608 22 L624 108 L638 82 L750 82 Q795 40 840 82 L890 82 Q920 18 950 82 Q980 124 1010 56 Q1040 16 1070 96 Q1100 122 1130 46 Q1160 12 1190 92 Q1220 120 1250 62 Q1280 28 1310 92 Q1340 116 1370 50 Q1400 16 1430 98 Q1460 120 1500 44 Q1535 16 1575 82" fill="none" stroke="#F43F5E" stroke-width="4.2" class="svg-draw" style="--L:1600;--d:450ms"/>
+    <text x="1190" y="122" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="17" font-weight="700" fill="#F43F5E">Uzamış QT → Torsades de Pointes (Fatal Polimorfik VT)</text>
+  </svg>
+</div>
+
+<!-- Cardiac vs Non-cardiac QT prolonging drugs -->
+<div class="grid2" style="gap:24px;flex:1">
+  <div class="card c-amber kr" style="--i:3;padding:24px 28px;gap:12px">
+    <span class="pill warn">KARDİYAK · ANTİARİTMİKLER (&lt;%1)</span>
+    <div class="bul"><span class="dot" style="background:#F59E0B"></span><p style="font-size:21px"><b>Sınıf Ia:</b> Kinidin ve türevleri</p></div>
+    <div class="bul"><span class="dot" style="background:#F59E0B"></span><p style="font-size:21px"><b>Sınıf Ib:</b> Lidokain ve diğerleri</p></div>
+    <div class="bul"><span class="dot" style="background:#F43F5E"></span><p style="font-size:21px"><b>Sınıf III:</b> Amiodaron, Sotalol, Bretilyum</p></div>
+    <p style="font-size:19px;color:#FDE68A;margin-top:auto">Yüksek doz kinin (&gt;430 mg/gün) ve <b>greyfurt suyu</b> da CYP3A4 üzerinden QT riskini tetikler.</p>
+  </div>
+
+  <div class="card c-violet kr" style="--i:4;padding:20px 26px;gap:8px">
+    <span class="pill" style="--acc:#A78BFA;--acc-rgb:167,139,250">KALP İLACI DIŞINDAKİ QT UZATANLAR (TAM LİSTE)</span>
+    <p style="font-size:18px;color:#DCEEEF"><b>Antihistaminikler:</b> Terfenadin, misolastin, astemizol, ebastin, hidroksizin, feksofenadin, difenhidramin</p>
+    <p style="font-size:18px;color:#DCEEEF"><b>Antipsikotikler:</b> Amisülpirid, atipik antipsikotikler, haloperidol, ketiapin, pimozid, tioridazin, klorpromazin, sertindol</p>
+    <p style="font-size:18px;color:#DCEEEF"><b>Antidepresanlar:</b> Amitriptilin, klomipramin, sitalopram</p>
+    <p style="font-size:18px;color:#DCEEEF"><b>Antiinfektifler:</b> Makrolidler (eritromisin, klaritromisin), telitromisin, spiramisin, grepafloksasin, moksifloksasin, sparfloksasin, kinin, meflokin (hafif), klorokin, amantadin, ko-trimoksazol, nelfinavir, pentamidin</p>
+    <p style="font-size:18px;color:#DCEEEF"><b>Diğerleri:</b> Sisaprid, ketanserin, probukol, bepridil, lidoflazin, perilamin, papaverin (intrakoroner)</p>
+  </div>
+</div>
+<div class="foot"><p class="src">QT uzatan iki ilacın veya bir substrat + CYP3A4 inhibitörünün birlikteliği ölümcül aritmi doğurur</p><p class="pg"></p></div>
+<aside>Terfenadin ve astemizol gibi antihistaminikler CYP3A4 inhibitörleriyle (ketokonazol, makrolid, greyfurt suyu, omeprazol) birleştiğinde kinidin benzeri etkiyle QT uzaması ve fatal Torsades de Pointes oluşturur. Kalp ilacı dışındaki pek çok antipsikotik, makrolid ve kinolon da aynı riski taşır.</aside>
+</section>
+<section id="antifungal-omeprazol" class="paper t-amber" data-transition="push">
+<div class="head">
+  <p class="eyebrow kw" style="--i:0">GÜÇLÜ CYP3A4 İNHİBİTÖRLERİ</p>
+  <h2 class="kr" style="--i:1">Triazol Antifungaller ve <span class="hl">Omeprazol</span></h2>
+</div>
+<div class="grid2" style="gap:28px;margin-top:8px;flex:1">
+  <!-- Triazoles -->
+  <div class="card c-crimson kr" style="--i:2;padding:30px 34px;gap:16px">
+    <span class="pill danger">TRİAZOL ANTİFUNGALLER (CYP3A4)</span>
+    <h3 style="color:#0B1B1E">Ketokonazol · İtrakonazol · Flukonazol</h3>
+    <div class="bul"><span class="dot" style="background:#E11D48"></span><p style="font-size:22px;color:#1E293B"><b>Siklosporin + Antifungal:</b> Siklosporin plazma düzeyi ve nefrotoksisitesi keskin biçimde yükselir.</p></div>
+    <div class="bul"><span class="dot" style="background:#E11D48"></span><p style="font-size:21px;color:#1E293B"><b>Flukonazol + Teofilin:</b> Önemli <b>teofilin toksisitesi</b> gelişir; buna karşın <b>Ketokonazol + Teofilin</b> birlikteliğinde teofilin düzeyi <b>değişmez</b>!</p></div>
+    <div class="bul"><span class="dot" style="background:#D97706"></span><p style="font-size:22px;color:#1E293B"><b>QT Uzaması:</b> CYP3A4 substratı antiaritmik veya antihistaminiklerle kombine edildiğinde aritmi riski.</p></div>
+  </div>
+
+  <!-- Omeprazole -->
+  <div class="card c-amber kr" style="--i:3;padding:30px 34px;justify-content:space-between">
+    <div class="col" style="gap:14px">
+      <span class="pill warn">PPİ · OMEPRAZOL (CYP3A4 &amp; CYP2C19)</span>
+      <div class="bul"><span class="dot" style="background:#D97706"></span><p style="font-size:22px;color:#1E293B">Astemizol ve terfenadin ile <b>fatal Torsades de Pointes</b> riski.</p></div>
+      <div class="bul"><span class="dot" style="background:#D97706"></span><p style="font-size:22px;color:#1E293B"><b>Varfarin</b> etkisini, <b>Siklosporin</b> düzeyini ve <b>Teofilin</b> toksisitesini artırır.</p></div>
+    </div>
+    <div style="background:#ECFDF5;border:2px solid #10B981;border-radius:16px;padding:20px 24px">
+      <p class="mono" style="font-size:17px;color:#047857;font-weight:700">✓ KLİNİK ÇÖZÜM</p>
+      <p style="font-size:24px;font-weight:700;color:#064E3B;margin-top:4px">Çoklu ilaç kullanan hastalarda <b>Lansoprazol</b> (veya pantoprazol) daha güvenli bir alternatiftir.</p>
+    </div>
+  </div>
+</div>
+<div class="foot"><p class="src">Sık reçetelenen PPİ ve antifungaller en çok gözden kaçan CYP inhibitörleridir</p><p class="pg"></p></div>
+<aside>Triazol antifungaller ve omeprazol klinikte çok sık yazıldığı için etkileşim açısından sıklıkla gözden kaçar. Omeprazol varfarin, siklosporin ve teofilin düzeyini artırırken, aynı grupta lansoprazol daha güvenli bir alternatif sunar.</aside>
+</section>
+<section id="teofilin" class="t-amber" data-transition="rise">
+<div class="head">
+  <p class="eyebrow kw" style="--i:0">DAR TERAPÖTİK PENCERE · SOLUNUM</p>
+  <h2 class="kr" style="--i:1">Teofilin: <span class="hl">İki Yönlü</span> Enzim Etkileşimi</h2>
+  <p class="sub kr" style="--i:2">Metabolizması <span class="mono" style="color:#38BDF8">CYP1A2</span>, <span class="mono" style="color:#38BDF8">CYP2E1</span> ve <span class="mono" style="color:#38BDF8">CYP3A4</span> üzerinden yürür — hem indüksiyona hem inhibisyona aşırı duyarlıdır.</p>
+</div>
+<div class="grid2" style="gap:28px;margin-top:8px;flex:1">
+  <!-- Inducers (Decrease level) -->
+  <div class="card c-cyan kr" style="--i:2;padding:30px 34px;justify-content:space-between">
+    <div class="col" style="gap:16px">
+      <span class="pill" style="--acc:#38BDF8;--acc-rgb:56,189,248">ETKİ AZALMASI · ENZİM İNDÜKSİYONU ↓</span>
+      <h3 style="font-size:30px;color:#38BDF8">Metabolizma Hızlanır → Tedavi Yetersizliği</h3>
+      <div class="bul"><span class="dot" style="background:#38BDF8"></span><p style="font-size:23px"><b>CYP1A2 İndükleyicileri:</b> <b>Sigara</b>, Omeprazol — teofilinin yıkımını hızlandırarak etkisini düşürür.</p></div>
+      <div class="bul"><span class="dot" style="background:#38BDF8"></span><p style="font-size:23px"><b>Diğer güçlü indükleyiciler:</b> Barbitüratlar, Karbamazepin, Rifampisin.</p></div>
+    </div>
+    <p style="font-size:20px;color:#98B6BA">Sigarayı bırakan hastada teofilin klirensi yavaşlar → <b>doz azaltılmazsa toksisite gelişebilir!</b></p>
+  </div>
+
+  <!-- Inhibitors (Toxicity!) -->
+  <div class="card c-crimson kr" style="--i:3;padding:30px 34px;gap:14px">
+    <span class="pill danger">TEOFİLİN DÜZEYİ ↑ · TOKSİSİTE ALARMI</span>
+    <div class="ix-table" style="gap:14px;margin-top:4px">
+      <div style="background:rgba(244,63,94,0.16);border-left:5px solid #F43F5E;border-radius:14px;padding:18px 22px">
+        <p class="mono" style="font-size:19px;font-weight:700;color:#FDA4AF">Eritromisin + Teofilin</p>
+        <p style="font-size:21px;color:#FFFFFF;margin-top:4px"><b>Fatal toksisite!</b> Düşük dozlarda bile <b>5–7 gün içinde</b> gelişebilir.</p>
+      </div>
+      <div style="background:rgba(245,158,11,0.12);border-left:5px solid #F59E0B;border-radius:14px;padding:18px 22px">
+        <p class="mono" style="font-size:19px;font-weight:700;color:#FDE68A">Kinolon + Teofilin</p>
+        <p style="font-size:21px;color:#FFFFFF;margin-top:4px"><b>Konfüzyon</b> ve santral sinir sistemi toksisitesi (nöbet eşiği ↓).</p>
+      </div>
+      <div style="background:rgba(167,139,250,0.12);border-left:5px solid #A78BFA;border-radius:14px;padding:18px 22px">
+        <p class="mono" style="font-size:19px;font-weight:700;color:#DDD6FE">Halotan + Teofilin</p>
+        <p style="font-size:21px;color:#FFFFFF;margin-top:4px">Ciddi <b>ventriküler aritmi</b> riski.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="foot"><p class="src">Teofilin kullanan KOAH/astım hastasında makrolid veya kinolon reçetelerken mutlaka alternatif düşünün</p><p class="pg"></p></div>
+<aside>Teofilinin terapötik aralığı çok dardır. Sigara, rifampisin ve karbamazepin etkisini düşürürken; eritromisin 5-7 gün içinde fatal toksisiteye, kinolonlar konfüzyona, halotan ise aritmiye yol açabilir.</aside>
+</section>
+<section id="varfarin-heparin" class="alt t-crimson" data-transition="zoom">
+<div class="head">
+  <p class="eyebrow kw" style="--i:0">ANTİKOAGÜLANLAR · KANAMA RİSKİ</p>
+  <h2 class="kr" style="--i:1">Varfarin ve Heparin Etkileşimleri</h2>
+</div>
+<div class="row" style="gap:24px;margin-top:6px;flex:1">
+  <!-- Warfarin + Antibiotics -->
+  <div class="card c-crimson kr" style="--i:2;flex:1;padding:26px 28px;gap:14px">
+    <span class="pill danger">VARFARİN + ANTİBİYOTİKLER</span>
+    <p style="font-size:21px;color:#CFE2E5">İki mekanizmayla <b>kanama riskini</b> artırır:</p>
+    <div class="bul"><span class="dot" style="background:#F43F5E"></span><p style="font-size:20px"><b>CYP3A4 / CYP2C9 inhibisyonu</b> ile varfarin metabolizmasını baskılar.</p></div>
+    <div class="bul"><span class="dot" style="background:#F59E0B"></span><p style="font-size:20px"><b>Bağırsak florasını inhibe ederek</b> K vitamini sentezini azaltır.</p></div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px">
+      <span class="pill" style="--acc:#F43F5E;--acc-rgb:244,63,94;font-size:16px">Siprofloksasin</span>
+      <span class="pill" style="--acc:#F43F5E;--acc-rgb:244,63,94;font-size:16px">Klaritromisin</span>
+      <span class="pill" style="--acc:#F43F5E;--acc-rgb:244,63,94;font-size:16px">Eritromisin</span>
+      <span class="pill" style="--acc:#F43F5E;--acc-rgb:244,63,94;font-size:16px">Metronidazol</span>
+      <span class="pill" style="--acc:#F43F5E;--acc-rgb:244,63,94;font-size:16px">Ko-trimoksazol</span>
+    </div>
+  </div>
+
+  <!-- Warfarin + NSAIDs -->
+  <div class="card c-amber kr" style="--i:3;flex:1;padding:26px 28px;gap:12px">
+    <span class="pill warn">VARFARİN + NSAİİ</span>
+    <p style="font-size:20px;color:#FDE68A;font-weight:700">Mekanizma:</p>
+    <p style="font-size:20px;color:#EFF7F6">• Antitrombositik etki<br>• Gastrik mukozal hasar<br>• Antikoagülan kontrolde bozulma</p>
+    <p style="font-size:20px;color:#FDA4AF;font-weight:700;margin-top:6px">Yüksek Risk Faktörleri:</p>
+    <p style="font-size:20px;color:#CFE2E5">• 65 yaş üzeri · Peptik ülser öyküsü<br>• Sistemik steroid tedavisi<br>• Ağır sigara içiciliği · Yüksek NSAİİ dozu</p>
+  </div>
+
+  <!-- Heparin -->
+  <div class="card c-cyan kr" style="--i:4;flex:0.95;padding:26px 28px;justify-content:space-between">
+    <div class="col" style="gap:12px">
+      <span class="pill" style="--acc:#38BDF8;--acc-rgb:56,189,248">HEPARİN ETKİLEŞİMLERİ</span>
+      <p style="font-size:20px;color:#FDA4AF;font-weight:700">Kanama Riskini Artıranlar:</p>
+      <p style="font-size:20px;color:#DCEEEF">Oral antikoagülanlar, trombolitikler, dekstran, antiagreganlar, NSAİİ, parenteral sefalosporin ve penisilinler, antihistaminikler, tetrasiklinler, kinin, nikotin, digoksin.</p>
+    </div>
+    <div style="background:rgba(56,189,248,0.14);border-left:5px solid #38BDF8;border-radius:12px;padding:16px 18px">
+      <p class="mono" style="font-size:16px;color:#38BDF8;font-weight:700">ANTAGONİZMA</p>
+      <p style="font-size:21px;color:#FFFFFF;margin-top:4px"><b>Nitrogliserin</b> heparinin antikoagülan etkisini <b>azaltır</b>!</p>
+    </div>
+  </div>
+</div>
+<div class="foot"><p class="src">Antikoagülan kullanan hastaya antibiyotik veya ağrı kesici eklenirken mutlaka INR izlemi planlanmalıdır</p><p class="pg"></p></div>
+<aside>Varfarinle en sık kanama komplikasyonları siprofloksasin, makrolidler, metronidazol, ko-trimoksazol gibi antibiyotikler ve NSAİİ'lerle görülür. Heparinde ise antiagregan ve parenteral beta-laktamlar kanamayı artırırken, nitrogliserin heparinin etkisini azaltır.</aside>
+</section>
+<section id="aspirin" class="paper t-cyan" data-transition="flip">
+<div class="head">
+  <p class="eyebrow kw" style="--i:0">SALİSİLATLAR · ÇOKLU FARMAKOKİNETİK ETKİLEŞİM</p>
+  <h2 class="kr" style="--i:1">Aspirin İlaç Etkileşimleri</h2>
+</div>
+<div class="grid3" style="gap:22px;margin-top:8px;flex:1">
+  <div class="card c-crimson kr" style="--i:2;padding:24px 26px">
+    <span class="pill danger">KANAMA RİSKİ</span>
+    <h3 style="font-size:25px;color:#0B1B1E">Heparin &amp; Oral Antikoagülanlar</h3>
+    <p style="font-size:20px;color:#435B60">Birlikte kullanımda ciddi <b>hemoraji</b> riski doğar; oral antikoagülan dozu mutlaka azaltılmalıdır.</p>
+  </div>
+  <div class="card c-amber kr" style="--i:3;padding:24px 26px">
+    <span class="pill warn">TOKSİSİTE ARTIŞI</span>
+    <h3 style="font-size:25px;color:#0B1B1E">Tiyopental · Fenitoin · Tiroksin</h3>
+    <p style="font-size:20px;color:#435B60">Tiyopental, sülfinpirazon, fenitoin, naproksen, bilirubin, T4/T3 ile plazma aspirin düzeyi ve yarı ömrü artarak <b>toksisite</b> oluşur.</p>
+  </div>
+  <div class="card c-cyan kr" style="--i:4;padding:24px 26px">
+    <span class="pill">PROTEİN BAĞLANMASI</span>
+    <h3 style="font-size:25px;color:#0B1B1E">Diğer NSAİİ’ler</h3>
+    <p style="font-size:20px;color:#435B60">Eşzamanlı aspirin; indometasin, naproksen, ketoprofen ve fenoprofen düzeylerini proteinlerden ayırarak <b>azaltır</b>.</p>
+  </div>
+  <div class="card c-emerald kr" style="--i:5;padding:24px 26px">
+    <span class="pill">EMİLİM AZALMASI</span>
+    <h3 style="font-size:25px;color:#0B1B1E">Antasitler</h3>
+    <p style="font-size:20px;color:#435B60">Antasitlerle birlikte alındığında aspirinin emilimi azalır ve renal atılımı hızlanır.</p>
+  </div>
+  <div class="card c-violet kr" style="--i:6;padding:24px 26px">
+    <span class="pill" style="--acc:#A78BFA;--acc-rgb:167,139,250">RENAL ANTAGONİZMA</span>
+    <h3 style="font-size:25px;color:#0B1B1E">Probenesid &amp; Spironolakton</h3>
+    <p style="font-size:20px;color:#435B60">Probenesid ve sülfinpirazonun <b>ürikozürik etkisini</b> azaltır; spironolaktonun <b>natriüretik</b> etkisini antagonize eder.</p>
+  </div>
+  <div class="card c-cyan kr" style="--i:7;padding:24px 26px">
+    <span class="pill">SSS TRANSPORTU</span>
+    <h3 style="font-size:25px;color:#0B1B1E">Penisilin BOS Geçişi</h3>
+    <p style="font-size:20px;color:#435B60">Penisilinin beyin-omurilik sıvısından (BOS) kana aktif transportunu bloke ederek BOS düzeyini değiştirir.</p>
+  </div>
+</div>
+<div class="foot"><p class="src">Aspirin en sık reçetesiz kullanılan ilaçlardan biridir — hasta öyküsünde mutlaka sorgulanmalıdır</p><p class="pg"></p></div>
+<aside>Aspirin masum görünse de altı ayrı mekanizmayla kritik etkileşimlere girer: antikoagülanlarla kanama, antasitlerle emilim azalması, probenesid ve spironolaktonla renal antagonizma ve fenitoin-tiroksin gibi ilaçlarla salisilat toksisitesi.</aside>
+</section>
+<section id="kalsiyum-beta" class="t-emerald" data-transition="wipe">
+<div class="head">
+  <p class="eyebrow kw" style="--i:0">KARDİYOLOJİ · YARARLI VS. TEHLİKELİ KOMBİNASYON</p>
+  <h2 class="kr" style="--i:1">Kalsiyum Kanal Blokörleri ve <span class="hl">β-Bloker</span> Dengesi</h2>
+  <p class="sub kr" style="--i:2">Kalp hastalığında mortalite yararı kanıtlı β-blokerler ilk seçenektir; β-bloker ve nitratlarla anjina kontrol edilemediğinde — özellikle <b>koroner vazospazm</b> bileşeni varsa — KKB ilavesinde <b>kimyasal alt sınıf</b> kaderi belirler.</p>
+</div>
+<div class="grid2" style="gap:28px;margin-top:8px;flex:1">
+  <!-- Danger: Non-DHP -->
+  <div class="card c-crimson kr" style="--i:3;padding:34px 36px;justify-content:space-between;background:linear-gradient(155deg,rgba(244,63,94,0.16),rgba(7,20,22,0.92))">
+    <div class="col" style="gap:16px">
+      <span class="pill danger">✕ KAÇINILMALI · NON-DİHİDROPİRİDİN</span>
+      <h3 style="font-size:38px;color:#FFFFFF">Verapamil / Diltiazem + β-Bloker</h3>
+      <p style="font-size:23px;color:#FFE4E6">Maksimal doz verapamil veya diltiazem alan hastada β-bloker eklenmesinin ilave yararı beklenmez.</p>
+    </div>
+    <div style="background:rgba(244,63,94,0.20);border:2px solid rgba(244,63,94,0.5);border-radius:16px;padding:22px 26px">
+      <p class="mono" style="font-size:17px;color:#FDA4AF;font-weight:700">KRİTİK RİSKLER</p>
+      <p style="font-size:25px;font-weight:700;color:#FFFFFF;margin-top:6px">Aşırı Bradikardi · AV Kalp Bloğu · Kalp Yetmezliği</p>
+    </div>
+  </div>
+
+  <!-- Safe Synergy: DHP -->
+  <div class="card c-emerald kr" style="--i:4;padding:34px 36px;justify-content:space-between;background:linear-gradient(155deg,rgba(16,185,129,0.16),rgba(7,20,22,0.92))">
+    <div class="col" style="gap:16px">
+      <span class="pill safe">✓ YARARLI SİNERJİ · DİHİDROPİRİDİN</span>
+      <h3 style="font-size:38px;color:#FFFFFF">Nifedipin / Amlodipin + β-Bloker</h3>
+      <p style="font-size:23px;color:#D1FAE5">Nifedipin veya nitratlarla oluşan <b>refleks taşikardi</b> sıklıkla etkinliği sınırlar; β-bloker bu taşikardiyi baskılar.</p>
+    </div>
+    <div style="background:rgba(16,185,129,0.18);border:2px solid rgba(16,185,129,0.5);border-radius:16px;padding:22px 26px">
+      <p class="mono" style="font-size:17px;color:#6EE7B7;font-weight:700">KLİNİK KAZANIM</p>
+      <p style="font-size:25px;font-weight:700;color:#FFFFFF;margin-top:6px">Egzersizde Daha Düşük KB &amp; Nabız · Gelişmiş Anjina Kontrolü</p>
+    </div>
+  </div>
+</div>
+<div class="foot"><p class="src">Aynı terapötik sınıfta bile kimyasal alt grup (DHP vs. non-DHP) etkileşimi zıt yöne çevirir</p><p class="pg"></p></div>
+<aside>Kalsiyum kanal blokerlerinin kimyasal sınıfları beta blokerlerle tamamen zıt sonuçlar verir: verapamil ve diltiazemle birleştiğinde ağır bradikardi ve kalp bloğu gelişirken, nifedipin ve amlodipinle birleştiğinde refleks taşikardiyi önleyen çok yararlı bir sinerji oluşur.</aside>
+</section>
+<section id="antiepileptik-vaka" class="alt t-violet" data-transition="push">
+<div class="head">
+  <p class="eyebrow kw" style="--i:0">NÖROLOJİ · GERÇEK KLİNİK VAKA</p>
+  <h2 class="kr" style="--i:1">Antiepileptik Etkileşimleri ve <span class="hl">Karbamazepin Vakası</span></h2>
+</div>
+<div class="row" style="gap:28px;margin-top:6px;flex:1">
+  <!-- Left: Antiepileptic Interactions -->
+  <div class="col" style="flex:0.95;gap:16px">
+    <div class="card c-crimson kr" style="--i:2;flex:1;padding:24px 28px">
+      <span class="pill danger">MAKROLİDLER + KARBAMAZEPİN</span>
+      <p style="font-size:22px;color:#FFFFFF"><b>KBZ düzeyi artar</b> → Karbamazepin toksisitesi. Alternatif antibiyotik seç veya dozu azalt.</p>
+    </div>
+    <div class="card c-amber kr" style="--i:3;flex:1;padding:24px 28px">
+      <span class="pill warn">OMEPRAZOL + FENİTOİN / KBZ</span>
+      <p style="font-size:22px;color:#FFFFFF">Fenitoin metabolizması inhibe olur, <b>KBZ absorbsiyonu artar</b> → Toksisite bulgusu varsa doz azaltılır.</p>
+    </div>
+    <div class="card c-violet kr" style="--i:4;flex:1;padding:24px 28px">
+      <span class="pill" style="--acc:#A78BFA;--acc-rgb:167,139,250">ANTİEPİLEPTİK + VARFARİN</span>
+      <p style="font-size:22px;color:#FFFFFF">Enzim indüksiyonu ile <b>antikoagülan etki azalır</b> → Tromboemboli ve yaşam tehdidi!</p>
+    </div>
+  </div>
+
+  <!-- Right: Dramatic Clinical Case Card (Slide 47) -->
+  <div class="card c-crimson kp" style="--i:3;flex:1.15;padding:30px 34px;gap:20px;background:linear-gradient(155deg,rgba(244,63,94,0.14),rgba(10,28,32,0.96))">
+    <div class="row" style="justify-content:space-between;align-items:center">
+      <span class="pill danger">KLİNİK VAKA · 57 YAŞ · TRİGEMİNAL NEVRALJİ</span>
+      <span class="mono" style="font-size:19px;font-weight:700;color:#FDA4AF">+82% KAN DÜZEYİ!</span>
+    </div>
+    <div class="col" style="gap:18px;flex:1">
+      <div style="flex:1;display:flex;flex-direction:column;justify-content:center;background:rgba(255,255,255,0.05);border-left:5px solid #38BDF8;border-radius:16px;padding:22px 26px">
+        <p class="mono" style="font-size:17px;color:#38BDF8;font-weight:700">01 · BAŞLANGIÇ (STABİL)</p>
+        <p style="font-size:23px;color:#EFF7F6;margin-top:8px">Karbamazepin (800 mg/gün) altında kan düzeyi: <b class="mono" style="color:#10B981">10,7 mcg/mL</b>. Reflü (GÖR) nedeniyle <b>Omeprazol 20 mg/gün</b> ekleniyor.</p>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;justify-content:center;background:rgba(245,158,11,0.12);border-left:5px solid #F59E0B;border-radius:16px;padding:22px 26px">
+        <p class="mono" style="font-size:17px;color:#F59E0B;font-weight:700">02 · 1 HAFTA SONRA</p>
+        <p style="font-size:23px;color:#EFF7F6;margin-top:8px">Yorgunluk, baş dönmesi, <b>diplopi</b> ve gözlerde zaman zaman titreme (nistagmus) başlıyor.</p>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;justify-content:center;background:rgba(244,63,94,0.18);border:1.5px solid rgba(244,63,94,0.5);border-left:6px solid #F43F5E;border-radius:16px;padding:22px 26px">
+        <p class="mono" style="font-size:17px;color:#FDA4AF;font-weight:700">03 · 4 GÜN SONRA · ACİL SERVİS</p>
+        <p style="font-size:24px;color:#FFFFFF;margin-top:8px"><b>Konfüzyon ve stupor</b> tablosu! Ölçülen karbamazepin düzeyi: <b class="mono" style="font-size:28px;color:#F43F5E">19,5 mcg/mL</b></p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="foot"><p class="src">Masum görünen bir mide ilacının (omeprazol) dar terapötik indeksli bir antiepileptikte yarattığı acil tablo</p><p class="pg"></p></div>
+<aside>Bu gerçek vaka etkileşimlerin klinik önemini özetliyor: stabil karbamazepin kullanan 57 yaşındaki hastaya reflü için omeprazol başlanıyor. Bir hafta sonra diplopi ve nistagmus, dört gün sonra ise stupor gelişiyor; karbamazepin düzeyi 10,7'den 19,5'e fırlıyor.</aside>
+</section>
+<section id="sildenafil" class="t-crimson" data-transition="rise">
+<div class="head">
+  <p class="eyebrow kw" style="--i:0">PDE-5 İNHİBİTÖRÜ · METABOLİZMA: CYP3A4 &amp; CYP2C9</p>
+  <h2 class="kr" style="--i:1">Sildenafil İlaç Etkileşimleri</h2>
+</div>
+<div class="ix-table" style="margin-top:12px;flex:1;justify-content:center;gap:18px">
+  <div class="ix-row sev-red kr" style="--i:2">
+    <div>
+      <span class="pill danger" style="margin-bottom:8px">KONTRENDİKE</span>
+      <h3 style="font-size:30px;color:#FFFFFF">Nitratlar</h3>
+    </div>
+    <p style="font-size:24px;color:#FFE4E6"><b>Dramatik hipotansiyon → Miyokard Enfarktüsü (MI)</b><br><span style="font-size:20px;color:#FDA4AF">cGMP birikimiyle kontrolsüz vazodilatasyon</span></p>
+    <div style="text-align:right"><p class="disp" style="font-size:26px;font-weight:800;color:#F43F5E">KESİNLİKLE KONTRENDİKE</p></div>
+  </div>
+
+  <div class="ix-row sev-red kr" style="--i:3">
+    <div>
+      <span class="pill danger" style="margin-bottom:8px">YÜKSEK RİSK</span>
+      <h3 style="font-size:30px;color:#FFFFFF">Nikorandil</h3>
+    </div>
+    <p style="font-size:24px;color:#FFE4E6">Ciddi <b>hipotansiyon</b> riski</p>
+    <div style="text-align:right"><p class="disp" style="font-size:25px;font-weight:700;color:#FDA4AF">Kullanmaktan Kaçın</p></div>
+  </div>
+
+  <div class="ix-row sev-amber kr" style="--i:4">
+    <div>
+      <span class="pill warn" style="margin-bottom:8px">ZAMANLAMA</span>
+      <h3 style="font-size:30px;color:#FFFFFF">Alfa-Blokerler</h3>
+    </div>
+    <p style="font-size:24px;color:#FEF3C7">Ortostatik ve sistemik <b>hipotansif etkide artma</b></p>
+    <div style="text-align:right"><p class="disp" style="font-size:25px;font-weight:700;color:#F59E0B">4 Saat Boyunca Birlikte Kullanma</p></div>
+  </div>
+
+  <div class="ix-row sev-amber kr" style="--i:5">
+    <div>
+      <span class="pill" style="--acc:#38BDF8;--acc-rgb:56,189,248;margin-bottom:8px">CYP3A4 İNHİBİTÖRLERİ</span>
+      <h3 style="font-size:21px;color:#FFFFFF">Simetidin, Eritromisin, Ketokonazol, İtrakonazol, Greyfurt suyu, Ritonavir, İndinavir, Nelfinavir</h3>
+    </div>
+    <p style="font-size:23px;color:#E0F2FE"><b>Sildenafil plazma düzeyi ↑↑</b> (metabolizma baskılanır)</p>
+    <div style="text-align:right"><p class="disp" style="font-size:25px;font-weight:700;color:#38BDF8">25 mg Dozla Başlatılmalı</p></div>
+  </div>
+</div>
+<div class="foot"><p class="src">Acil serviste göğüs ağrısıyla başvuran hastada nitrat öncesi PDE-5 inhibitörü kullanımı mutlaka sorgulanmalıdır</p><p class="pg"></p></div>
+<aside>Sildenafil esas olarak CYP3A4 ve CYP2C9 ile metabolize olur. Nitratlarla kullanımı dramatik hipotansiyon ve miyokard enfarktüsü riski nedeniyle kesinlikle kontrendikedir. Alfa blokerlerle araya en az dört saat konmalı, güçlü CYP3A4 inhibitörleriyle ise 25 mg başlangıç dozu seçilmelidir.</aside>
+</section>
+<section id="statinler" class="paper t-amber" data-transition="zoom">
+<div class="head">
+  <p class="eyebrow kw" style="--i:0">HİPERLİPİDEMİ · MİYOPATİ VE RABDOMİYOLİZ</p>
+  <h2 class="kr" style="--i:1">Statin Etkileşimleri ve <span class="hl">CYP Seçiciliği</span></h2>
+</div>
+<!-- 3 Metabolic Pathways -->
+<div class="grid3" style="gap:22px;margin-top:4px">
+  <div class="card c-crimson kr" style="--i:2;padding:24px 26px">
+    <span class="pill danger">CYP3A4 · YÜKSEK ETKİLEŞİM</span>
+    <h3 style="font-size:27px;color:#0B1B1E">Lovastatin · Simvastatin · Atorvastatin · Serivastatin</h3>
+    <p style="font-size:20px;color:#435B60">CYP3A4 inhibitörleriyle plazma düzeyleri hızla yükselir.</p>
+  </div>
+  <div class="card c-amber kr" style="--i:3;padding:24px 26px">
+    <span class="pill warn">CYP2C9 YOLAĞI</span>
+    <h3 style="font-size:27px;color:#0B1B1E">Fluvastatin</h3>
+    <p style="font-size:20px;color:#435B60">CYP3A4 inhibitörlerinden etkilenmez; CYP2C9 üzerinden metabolize olur.</p>
+  </div>
+  <div class="card c-emerald kr" style="--i:4;padding:24px 26px;background:#ECFDF5;border-color:#6EE7B7">
+    <span class="pill safe">✓ CYP YOLUNU KULLANMAZ</span>
+    <h3 style="font-size:27px;color:#064E3B">Pravastatin</h3>
+    <p style="font-size:20px;color:#065F46">Polifarmasi ve CYP3A4 inhibitörü kullanan hastalarda en düşük etkileşim riski.</p>
+  </div>
+</div>
+
+<!-- Bottom: Toxicity + Myopathy triggers + Warfarin -->
+<div class="grid2" style="gap:24px;flex:1;margin-top:4px">
+  <div class="card c-crimson kr" style="--i:5;background:#071416;color:#FFFFFF;padding:26px 30px;gap:12px">
+    <span class="pill danger">MİYOPATİ &amp; RABDOMİYOLİZ ARTIRANLAR</span>
+    <div class="bul"><span class="dot" style="background:#F43F5E"></span><p style="font-size:21px"><b>CYP3A4 inhibitörleri:</b> Eritromisin, İtrakonazol</p></div>
+    <div class="bul"><span class="dot" style="background:#F43F5E"></span><p style="font-size:21px"><b>Fibratlar:</b> Serivastatin + Gemfibrozil (fatal rabdomiyoliz!)</p></div>
+    <div class="bul"><span class="dot" style="background:#F59E0B"></span><p style="font-size:21px"><b>Niasin</b> ve <b>Nefazodon</b></p></div>
+    <p style="font-size:19px;color:#FDA4AF;margin-top:auto"><b>Toksisite spektrumu:</b> Transaminaz artışı → Miyopati → Rabdomiyoliz → Akut böbrek yetmezliği</p>
+  </div>
+
+  <div class="card c-amber kr" style="--i:6;padding:26px 30px;justify-content:space-between">
+    <div class="col" style="gap:10px">
+      <span class="pill warn">DOZ GÜVENLİĞİ &amp; VARFARİN</span>
+      <div class="bul"><span class="dot" style="background:#D97706"></span><p style="font-size:21px;color:#1E293B">Etkileşime girecek bir ilaçla statin dozu <b>20 mg Lovastatin eşdeğeri</b> ile sınırlandırılmalıdır.</p></div>
+      <div class="bul"><span class="dot" style="background:#E11D48"></span><p style="font-size:21px;color:#1E293B"><b>Lovastatin + Varfarin:</b> Plazma proteinlerinden ayırır ve metabolizmasını inhibe eder → <b>Varfarin etkinliği ↑</b>.</p></div>
+    </div>
+    <p style="font-size:20px;font-weight:700;color:#991B1B;background:#FEF2F2;padding:14px 18px;border-radius:12px">Hastalar kas ağrısı, hassasiyeti ve güçsüzlüğü açısından mutlaka uyarılmalıdır!</p>
+  </div>
+</div>
+<div class="foot"><p class="src">Statin seçiminde CYP yolağı (Pravastatin / Fluvastatin vs. Simvastatin / Lovastatin) toksisiteyi önler</p><p class="pg"></p></div>
+<aside>Statinlerin metabolik yolları farklıdır: lovastatin, simvastatin ve atorvastatin CYP3A4 kullanırken fluvastatin CYP2C9 kullanır, pravastatin ise CYP yolundan bağımsızdır. Eritromisin, itrakonazol, gemfibrozil ve niasin miyopati ve rabdomiyoliz riskini ciddi biçimde artırır.</aside>
+</section>
+<section id="ssri-etkilesim" class="t-violet" data-transition="flip">
+<div class="head">
+  <p class="eyebrow kw" style="--i:0">PSİKOFARMAKOLOJİ · SİTOKROM İNHİBİSYONU</p>
+  <h2 class="kr" style="--i:1">SSRI İlaç Etkileşimleri</h2>
+</div>
+<div class="grid3" style="gap:22px;margin-top:6px;flex:1">
+  <div class="card c-crimson kr" style="--i:2;padding:24px 26px;justify-content:space-between">
+    <div class="col" style="gap:10px">
+      <span class="pill danger">FLUVOKSAMİN · CYP1A2 &amp; 3A4</span>
+      <p style="font-size:20px;color:#FFE4E6"><b>+ Teofilin / Kafein:</b> Güçlü CYP1A2 inhibisyonu → Teofilin düzeyi ↑ (kaçın / izle).</p>
+      <p style="font-size:20px;color:#FFE4E6"><b>+ Terfenadin / Astemizol / Sisaprid:</b> Fatal aritmiler!</p>
+    </div>
+  </div>
+
+  <div class="card c-amber kr" style="--i:3;padding:24px 26px;justify-content:space-between">
+    <div class="col" style="gap:10px">
+      <span class="pill warn">β-BLOKERLER (CYP2D6)</span>
+      <p style="font-size:20px;color:#EFF7F6"><b>Propranolol / Metoprolol:</b> Düzey artar → <b>Ağır bradikardi ve EKG bozuklukları</b>.</p>
+    </div>
+    <p style="font-size:19px;color:#6EE7B7;background:rgba(16,185,129,0.14);padding:12px 14px;border-radius:10px">✓ <b>Alternatif: Atenolol</b> (CYP2D6’dan bağımsız)</p>
+  </div>
+
+  <div class="card c-crimson kr" style="--i:4;padding:24px 26px;justify-content:space-between">
+    <div class="col" style="gap:10px">
+      <span class="pill danger">VARFARİN (FLU/PAR/FLUV)</span>
+      <p style="font-size:20px;color:#FFE4E6"><b>Kanama riski artar</b> (SSRI’lar trombosit serotonini üzerinden tek başına da kanamayı artırır).</p>
+    </div>
+    <p style="font-size:19px;color:#FDE68A">→ Yakın INR ve kanama izlemi</p>
+  </div>
+
+  <div class="card c-violet kr" style="--i:5;padding:24px 26px">
+    <span class="pill" style="--acc:#A78BFA;--acc-rgb:167,139,250">TAD (TRİSİKLİKLER)</span>
+    <p style="font-size:20px;color:#EFF7F6">TAD plazma düzeyinde artış → <b>Aritmi ve antikolinerjik yan etkiler</b>. Düzey izle, dozu azalt.</p>
+  </div>
+
+  <div class="card c-cyan kr" style="--i:6;padding:24px 26px">
+    <span class="pill" style="--acc:#38BDF8;--acc-rgb:56,189,248">LİTYUM</span>
+    <p style="font-size:20px;color:#EFF7F6">Normal Li düzeyinde bile <b>açıklanmamış nörotoksisite</b>, serotonin sendromu ve Li artışı → yakın izlem.</p>
+  </div>
+
+  <div class="card c-amber kr" style="--i:7;padding:24px 26px">
+    <span class="pill warn">ANTİARİTMİK &amp; DİGOKSİN</span>
+    <p style="font-size:20px;color:#EFF7F6">Antiaritmiklerle <b>aritmi riski ↑</b>; <b>Paroksetin</b> digoksin düzeyini artırır → toksisite izlemi.</p>
+  </div>
+</div>
+<div class="foot"><p class="src">SSRI grubundaki ajanların CYP izoenzim profilleri birbirinden farklıdır — ajan seçimi etkileşimi belirler</p><p class="pg"></p></div>
+<aside>SSRI'lar masum antidepresanlar gibi görülse de güçlü CYP inhibitörleridir. Fluvoksamin teofilin düzeyini yükseltir; CYP2D6 inhibitörleri propranolol ve metoprolol ile ağır bradikardi yapar (atenolol tercih edilmelidir); varfarin ve paroksetin-digoksin birlikteliği yakın izlem gerektirir.</aside>
+</section>
+<section id="serotonin-sendromu" class="alt t-crimson" data-transition="wipe">
+<div class="head">
+  <p class="eyebrow kw" style="--i:0">HAYATİ PSİKİYATRİK ACİL · ARINMA (WASHOUT) PENCERELERİ</p>
+  <h2 class="kr" style="--i:1">Serotonin Sendromu ve <span class="hl">MAOI / SSRI / TAD</span> Geçişleri</h2>
+</div>
+<!-- Washout timeline bars -->
+<div class="card c-crimson kr" style="--i:2;padding:26px 32px;gap:16px">
+  <div class="row" style="justify-content:space-between;align-items:center">
+    <span class="pill danger">ZORUNLU İLAÇ DEĞİŞİM (WASHOUT) SÜRELERİ</span>
+    <span class="mono" style="font-size:18px;color:#FDA4AF">Fatal tablo: Deliryum · Tremor · Nöbet · Hiperpireksi</span>
+  </div>
+  <div class="col" style="gap:14px">
+    <div class="row" style="align-items:center;gap:18px">
+      <span style="width:410px;font-size:21px;font-weight:700">Fluoksetin → MAOI (Moklobemid)</span>
+      <div style="flex:1;height:36px;background:rgba(255,255,255,0.06);border-radius:10px;overflow:hidden">
+        <div class="bar-x" style="--d:180ms;width:96%;height:100%;background:linear-gradient(90deg,#F59E0B,#F43F5E);border-radius:10px"></div>
+      </div>
+      <span class="disp" style="width:180px;text-align:right;font-size:32px;font-weight:800;color:#F43F5E">5 HAFTA</span>
+    </div>
+    <div class="row" style="align-items:center;gap:18px">
+      <span style="width:410px;font-size:21px;font-weight:700">Klomipramin / İmipramin ↔ MAOI</span>
+      <div style="flex:1;height:34px;background:rgba(255,255,255,0.06);border-radius:10px;overflow:hidden">
+        <div class="bar-x" style="--d:320ms;width:58%;height:100%;background:#F59E0B;border-radius:10px"></div>
+      </div>
+      <span class="disp" style="width:180px;text-align:right;font-size:32px;font-weight:800;color:#F59E0B">3 HAFTA</span>
+    </div>
+    <div class="row" style="align-items:center;gap:18px">
+      <span style="width:450px;font-size:20px;font-weight:700">MAOI sonrası → SSRI / TAD (TAD → MAOI: 1–2 hf)</span>
+      <div style="flex:1;height:32px;background:rgba(255,255,255,0.06);border-radius:10px;overflow:hidden">
+        <div class="bar-x" style="--d:460ms;width:39%;height:100%;background:#38BDF8;border-radius:10px"></div>
+      </div>
+      <span class="disp" style="width:180px;text-align:right;font-size:30px;font-weight:800;color:#38BDF8">1–2 HAFTA</span>
+    </div>
+    <div class="row" style="align-items:center;gap:18px">
+      <span style="width:410px;font-size:21px;font-weight:700">TAD sonlandıktan sonra → Moklobemid</span>
+      <div style="flex:1;height:34px;background:rgba(255,255,255,0.06);border-radius:10px;overflow:hidden">
+        <div class="bar-x" style="--d:600ms;width:22%;height:100%;background:#10B981;border-radius:10px"></div>
+      </div>
+      <span class="disp" style="width:180px;text-align:right;font-size:32px;font-weight:800;color:#10B981">≥1 HAFTA</span>
+    </div>
+  </div>
+</div>
+
+<!-- Bottom 2 critical alerts -->
+<div class="grid2" style="gap:24px;flex:1">
+  <div class="card c-amber kr" style="--i:4;padding:24px 28px;justify-content:center">
+    <span class="pill warn">FLUOKSETİN ÖZEL UYARILARI</span>
+    <p style="font-size:21px;color:#EFF7F6">• En sık serotonin sendromu: <b>MAOI + Fluoksetin</b> (aktif metabolit <i>norfluoksetin</i> çok uzun yarı ömürlüdür!)</p>
+    <p style="font-size:21px;color:#EFF7F6">• <b>Fluoksetin + Selejilin:</b> Mani ve hipertansiyon krizi.</p>
+    <p style="font-size:21px;color:#98B6BA">• Tek başına Moklobemid (MAOA inh.) ile bildirilmemiştir.</p>
+  </div>
+  <div class="card c-violet kr" style="--i:5;padding:24px 28px;justify-content:center">
+    <span class="pill" style="--acc:#A78BFA;--acc-rgb:167,139,250">TAD + CYP2D6 / CYP2C19 / CYP1A2 / CYP3A4</span>
+    <p style="font-size:20px;color:#EFF7F6">Amitriptilin, İmipramin, Klomipramin, Nortriptilin, Desipramin + <b>CYP2D6 inhibitörleri</b> (Kinidin, Paroksetin, Fluoksetin, <b>Norfluoksetin</b>):</p>
+    <p style="font-size:23px;font-weight:800;color:#FDA4AF;margin-top:4px">!! Fluoksetin + TAD birlikte KULLANILMAZ</p>
+  </div>
+</div>
+<div class="foot"><p class="src">Antidepresan değişimlerinde yarı ömür ve arınma (washout) kurallarına uymak ölümcül toksisiteyi önler</p><p class="pg"></p></div>
+<aside>Serotonin sendromu ve TAD-MAOI etkileşimi deliryum, nöbet ve hiperpireksi ile ölümcül olabilir. En kritik kural arınma süreleridir: MAOI sonrası en az 2 hafta, fluoksetinin uzun yarı ömürlü metaboliti nedeniyle fluoksetin sonrası ise tam 5 hafta beklenmelidir.</aside>
+</section>
+<section id="lityum" class="t-cyan" data-transition="push">
+<div class="head">
+  <p class="eyebrow kw" style="--i:0">RENAL KLİRENS · DAR TERAPÖTİK ARALIK</p>
+  <h2 class="kr" style="--i:1">Lityum Etkileşimleri ve <span class="hl">Negatif Sodyum Dengesi</span></h2>
+</div>
+<div class="row" style="gap:28px;margin-top:6px;flex:1">
+  <!-- Left: 4 Interactors -->
+  <div class="col" style="flex:1.25;gap:14px">
+    <div style="background:rgba(244,63,94,0.14);border-left:6px solid #F43F5E;border-radius:16px;padding:18px 24px" class="kr" style="--i:2">
+      <div class="row" style="justify-content:space-between;align-items:center">
+        <h3 style="font-size:25px;color:#FFFFFF">Tiazid Diüretikler</h3>
+        <span class="pill danger" style="font-size:15px">KAÇIN! · 1 HAFTA İÇİNDE Li ↑↑</span>
+      </div>
+      <p style="font-size:20px;color:#FFE4E6;margin-top:6px">Proksimal tübülde Li geri emilimini hızla artırır → Lityum düzeyi izlemi zorunlu.</p>
+    </div>
+
+    <div style="background:rgba(245,158,11,0.12);border-left:6px solid #F59E0B;border-radius:16px;padding:18px 24px" class="kr" style="--i:3">
+      <div class="row" style="justify-content:space-between;align-items:center">
+        <h3 style="font-size:25px;color:#FFFFFF">NSAİİ’ler</h3>
+        <span class="pill warn" style="font-size:15px">HIZLI &amp; ANLAMLI Li ↑</span>
+      </div>
+      <p style="font-size:20px;color:#FEF3C7;margin-top:6px">Böbrekte PGE₂/PGI₂ sentezini azaltır → <b>Yerine aspirin, sulindak veya parasetamol</b> seçin.</p>
+    </div>
+
+    <div style="background:rgba(56,189,248,0.10);border-left:6px solid #38BDF8;border-radius:16px;padding:18px 24px" class="kr" style="--i:4">
+      <div class="row" style="justify-content:space-between;align-items:center">
+        <h3 style="font-size:25px;color:#FFFFFF">Furosemid · Bumetanid · Spironolakton</h3>
+        <span class="mono" style="font-size:16px;color:#38BDF8;font-weight:700">Li geri emilimi ↑</span>
+      </div>
+      <p style="font-size:20px;color:#E0F2FE;margin-top:6px">Lityum düzeyi yükselir → yakın serum düzeyi izlemi ve gerekirse doz ayarı.</p>
+    </div>
+
+    <div style="background:rgba(167,139,250,0.10);border-left:6px solid #A78BFA;border-radius:16px;padding:18px 24px" class="kr" style="--i:5">
+      <div class="row" style="justify-content:space-between;align-items:center">
+        <h3 style="font-size:25px;color:#FFFFFF">ADE İnhibitörleri</h3>
+        <span class="mono" style="font-size:16px;color:#DDD6FE;font-weight:700">Li geri emilimi ↑</span>
+      </div>
+      <p style="font-size:20px;color:#EDE9FE;margin-top:6px">Renal lityum atılımını azaltır → düzey izlemi ve doz azaltımı gerekir.</p>
+    </div>
+  </div>
+
+  <!-- Right: Negative Na+ balance triggers (Slide 58) -->
+  <div class="card c-amber kr" style="--i:3;flex:0.8;padding:28px 30px;justify-content:space-between">
+    <div>
+      <span class="pill warn">FİZYOLOJİK TETİKLEYİCİ</span>
+      <h3 style="font-size:30px;color:#FFFFFF;margin-top:12px"><span style="color:#F59E0B">Na⁺ Dengesi Negatif</span> Olduğunda Lityum Toksisitesi Artar</h3>
+    </div>
+    <div class="grid2" style="gap:12px">
+      <div style="background:rgba(245,158,11,0.12);border-radius:12px;padding:16px;text-align:center;font-size:21px;font-weight:700">Hipovolemi</div>
+      <div style="background:rgba(245,158,11,0.12);border-radius:12px;padding:16px;text-align:center;font-size:21px;font-weight:700">GİS Kayıpları</div>
+      <div style="background:rgba(245,158,11,0.12);border-radius:12px;padding:16px;text-align:center;font-size:21px;font-weight:700">Diüretikler</div>
+      <div style="background:rgba(245,158,11,0.12);border-radius:12px;padding:16px;text-align:center;font-size:21px;font-weight:700">Tuzsuz Diyet</div>
+      <div style="background:rgba(245,158,11,0.12);border-radius:12px;padding:16px;text-align:center;font-size:21px;font-weight:700">Aşırı Terleme</div>
+      <div style="background:rgba(245,158,11,0.12);border-radius:12px;padding:16px;text-align:center;font-size:21px;font-weight:700">KKY</div>
+    </div>
+    <p style="font-size:19px;color:#98B6BA">Böbrek sodyumu tutmaya çalıştıkça kimyasal benzerliği nedeniyle <b>lityumu da geri emer</b>.</p>
+  </div>
+</div>
+<div class="foot"><p class="src">Lityum alan hastada hidrasyon, tuz alımı ve eşlik eden NSAİİ/diüretik reçeteleri daima denetlenmelidir</p><p class="pg"></p></div>
+<aside>Lityum böbrekte sodyum gibi işlem görür. Bu nedenle tiazidler, NSAİİ'ler, ADE inhibitörleri ve negatif sodyum dengesi yaratan her durum — kusma, ishal, aşırı terleme, tuzsuz diyet — hızla lityum toksisitesine yol açar. Ağrı kesici gerektiğinde aspirin, sulindak veya parasetamol tercih edilmelidir.</aside>
+</section>
+<section id="ozet-kapanis" class="cover t-emerald" data-transition="zoom">
+<div class="bgi">
+  <svg width="1920" height="1080" viewBox="0 0 1920 1080">
+    <circle cx="1640" cy="230" r="320" fill="none" stroke="rgba(16,185,129,0.16)" stroke-width="2" stroke-dasharray="10 14" class="svg-spin"/>
+    <circle cx="240" cy="920" r="280" fill="rgba(56,189,248,0.08)"/>
+  </svg>
+</div>
+<div style="padding:72px 104px 76px;display:flex;flex-direction:column;gap:22px;height:100%;box-sizing:border-box">
+  <div class="head">
+    <p class="eyebrow kw" style="--i:0">KLİNİK ALTIN ÖZET · GÜVENLİ REÇETELEME</p>
+    <h2 class="kr" style="--i:1;font-size:60px">Her Reçetede <span style="color:#10B981">5 Temel Kontrol</span></h2>
+  </div>
+  <div class="col" style="gap:14px;margin-top:4px">
+    <div class="card c-emerald kr" style="--i:2;padding:20px 28px;flex-direction:row;align-items:center;gap:24px">
+      <span class="disp" style="font-size:44px;font-weight:800;color:#10B981;width:54px;flex:none">01</span>
+      <p style="font-size:24px;color:#FFFFFF"><b>Doğru tanı ve endikasyon:</b> Özellikle ÜSYE’de viral–bakteriyel ayrımı yapmadan antibiyotik reçetelemeyin.</p>
+    </div>
+    <div class="card c-cyan kr" style="--i:3;padding:20px 28px;flex-direction:row;align-items:center;gap:24px">
+      <span class="disp" style="font-size:44px;font-weight:800;color:#38BDF8;width:54px;flex:none">02</span>
+      <p style="font-size:24px;color:#FFFFFF"><b>Doz bireyseldir:</b> Geriatrik hastada (7× toksisite riski) ve böbrek/karaciğer yetmezliğinde dozu mutlaka uyarlayın.</p>
+    </div>
+    <div class="card c-amber kr" style="--i:4;padding:20px 28px;flex-direction:row;align-items:center;gap:24px">
+      <span class="disp" style="font-size:44px;font-weight:800;color:#F59E0B;width:54px;flex:none">03</span>
+      <p style="font-size:24px;color:#FFFFFF"><b>CYP450 kavşaklarını tanıyın:</b> Simetidin, omeprazol, makrolid, azol antifungal ve SSRI eklerken dar terapötik ilaçları kontrol edin.</p>
+    </div>
+    <div class="card c-crimson kr" style="--i:5;padding:20px 28px;flex-direction:row;align-items:center;gap:24px">
+      <span class="disp" style="font-size:44px;font-weight:800;color:#F43F5E;width:54px;flex:none">04</span>
+      <p style="font-size:24px;color:#FFFFFF"><b>Kırmızı çizgileri unutmayın:</b> Sildenafil+Nitrat, QT uzatan çiftler, MAOI/SSRI washout süreleri ve Lityum+Tiazid/NSAİİ.</p>
+    </div>
+    <div class="card c-violet kr" style="--i:6;padding:20px 28px;flex-direction:row;align-items:center;gap:24px">
+      <span class="disp" style="font-size:44px;font-weight:800;color:#A78BFA;width:54px;flex:none">05</span>
+      <p style="font-size:24px;color:#FFFFFF"><b>Reçetesiz ilaçları ve gıdaları sorgulayın:</b> Aspirin, NSAİİ, greyfurt suyu ve bitkisel ürünler tedaviyi sessizce bozabilir.</p>
+    </div>
+  </div>
+  <!-- Timeless author closing bar -->
+  <div class="kr" style="--i:7;margin-top:auto;display:flex;justify-content:space-between;align-items:center;border-top:1.5px solid rgba(255,255,255,0.14);padding-top:18px">
+    <div class="row" style="align-items:center;gap:18px">
+      <div style="width:5px;height:56px;border-radius:3px;background:linear-gradient(180deg,#10B981,#38BDF8)"></div>
+      <div class="col" style="gap:2px">
+        <p class="disp" style="font-size:28px;font-weight:700;color:#FFFFFF">Prof. Dr. Ahmet Altun</p>
+        <p style="font-size:20px;color:#98B6BA">Sivas Cumhuriyet Üniversitesi Tıp Fakültesi · Tıbbi Farmakoloji Anabilim Dalı</p>
+      </div>
+    </div>
+    <div style="text-align:right">
+      <p class="disp" style="font-size:32px;font-weight:800;color:#10B981">Teşekkürler</p>
+      <p class="mono" style="font-size:15.5px;color:#98B6BA">www.akilciilac.gov.tr · akilci.ilac@titck.gov.tr</p>
+    </div>
+  </div>
+</div>
+<aside>Özetle: doğru tanı, bireysel doz, CYP450 farkındalığı, kırmızı çizgi etkileşimlerinden kaçınma ve reçetesiz ürünleri sorgulama — bu beş adım her hastada güvenli tedavinin temelidir. Dinlediğiniz için teşekkür ederim.</aside>
+</section>
+</div>
+<script src="/sunumlar/_player/player.js?v=4"></script>
+</body>
+</html>
