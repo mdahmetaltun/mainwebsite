@@ -1,7 +1,25 @@
 /* Sunum oynatıcısı: 1920×1080 slaytları ekrana sığdırır.
    Varsayılanlar :where() ile sıfır özgüllükte, böylece destenin kendi CSS'i her zaman kazanır. */
-html, body { margin: 0; height: 100%; }
-body.ds-body { background: #0c0b0b; overflow: hidden; }
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  overflow: clip;
+}
+body.ds-body {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  background: #0c0b0b;
+  overflow: hidden;
+  overflow: clip;
+  touch-action: manipulation;
+}
 
 #ds-stage {
   position: absolute; left: 50%; top: 50%;
@@ -122,6 +140,7 @@ body.ds-prezi #ds-stage {
   top: 0;
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
   transform: none !important;
   background: transparent;
   overflow: hidden;
@@ -431,9 +450,10 @@ body.ds-kinetic section.ds-cur > p[style*="position:absolute"] {
 
 /* Kontroller */
 .ds-ui {
-  position: fixed; left: 50%; bottom: 18px; z-index: 50;
+  position: fixed; left: 50%; bottom: max(18px, calc(12px + env(safe-area-inset-bottom, 0px))); z-index: 50;
   translate: -50% 0;
   display: flex; align-items: center; gap: 4px;
+  max-width: calc(100vw - 16px);
   padding: 6px;
   border-radius: 999px;
   background: rgba(18, 14, 12, 0.78);
@@ -475,6 +495,18 @@ body.ds-kinetic section.ds-cur > p[style*="position:absolute"] {
 }
 .ds-hint.is-gone { opacity: 0; pointer-events: none; }
 @media (max-width: 560px) { .ds-hide-sm { display: none !important; } }
+@media (max-width: 480px) {
+  .ds-ui { padding: 4px; gap: 2px; }
+  .ds-ui a, .ds-ui button { min-width: 34px; height: 34px; padding: 0 7px; }
+  .ds-count { min-width: 48px; font-size: 13px; }
+  .ds-sep { margin: 0 2px; }
+}
+@media (hover: none), (pointer: coarse) {
+  .ds-idle .ds-ui { opacity: 0.92; translate: -50% 0; pointer-events: auto; }
+  .ds-idle .ds-close { opacity: 0.92; }
+}
+body.ds-touch.ds-idle .ds-ui { opacity: 0.92; translate: -50% 0; pointer-events: auto; }
+body.ds-touch.ds-idle .ds-close { opacity: 0.92; }
 @media (prefers-reduced-motion: reduce) {
   #ds-stage * , #ds-stage > section { animation-duration: 0.01ms !important; animation-delay: 0ms !important; }
 }

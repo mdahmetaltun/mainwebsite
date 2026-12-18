@@ -347,7 +347,7 @@ PAGE = '''<!doctype html>
 <meta property="og:image" content="/sunumlar/{slug}/cover.jpg">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 {fonts}
-<link rel="stylesheet" href="/sunumlar/_player/player.css?v=4">
+<link rel="stylesheet" href="/sunumlar/_player/player.css?v=5">
 <style>{faces}
 {css}</style>
 </head>
@@ -355,7 +355,7 @@ PAGE = '''<!doctype html>
 <div id="ds-stage">
 {slides}
 </div>
-<script src="/sunumlar/_player/player.js?v=4"></script>
+<script src="/sunumlar/_player/player.js?v=5"></script>
 </body>
 </html>
 '''

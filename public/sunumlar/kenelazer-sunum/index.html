@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>KeneLazer proje sunumu</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap">
@@ -15,23 +15,34 @@
       padding: 0;
       width: 100%;
       height: 100%;
+      height: 100dvh;
       overflow: hidden;
+      overflow: clip;
       background: #090c1e;
       color: #F2F4FF;
       font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
     }
 
     .app {
+      position: fixed;
+      inset: 0;
       display: flex;
       flex-direction: column;
-      width: 100vw;
-      height: 100vh;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      overflow: clip;
     }
 
     .viewport {
       position: relative;
-      flex: 1;
+      flex: 1 1 auto;
+      min-height: 0;
+      min-width: 0;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -42,9 +53,17 @@
     .stage-box {
       position: relative;
       overflow: hidden;
+      overflow: clip;
+      contain: layout size style;
       border-radius: 10px;
       box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.08);
       background: #121735;
+      flex-shrink: 0;
+    }
+
+    body.is-fs .stage-box {
+      border-radius: 0;
+      box-shadow: none;
     }
 
     #stage {
@@ -76,14 +95,16 @@
 
     .notes-panel {
       display: none;
+      flex: 0 0 auto;
       background: #10152f;
       border-top: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 12px 24px;
-      font-size: 14px;
+      padding: 10px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px));
+      font-size: 13.5px;
       line-height: 1.5;
       color: #c8cff4;
-      max-height: 130px;
+      max-height: 24dvh;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
     }
     .notes-panel.open {
       display: block;
@@ -98,30 +119,41 @@
     }
 
     .toolbar {
-      height: 54px;
+      flex: 0 0 auto;
+      width: 100%;
+      max-width: 100%;
+      min-height: 54px;
       background: rgba(13, 17, 38, 0.96);
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 18px;
-      gap: 12px;
-      z-index: 20;
+      padding: 8px max(14px, env(safe-area-inset-right, 0px)) max(8px, env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px));
+      gap: 10px;
+      z-index: 30;
+    }
+
+    body.is-fs .toolbar {
+      background: rgba(9, 12, 30, 0.88);
     }
 
     .tb-group {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       min-width: 0;
+      flex-shrink: 0;
     }
 
     .tb-btn {
       appearance: none;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.06);
       color: #F2F4FF;
-      border-radius: 8px;
+      border-radius: 9px;
+      min-height: 38px;
       padding: 6px 12px;
       font-size: 13px;
       font-weight: 500;
@@ -129,12 +161,28 @@
       cursor: pointer;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
-      transition: background 140ms ease, border-color 140ms ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 140ms ease, border-color 140ms ease, transform 100ms ease;
+    }
+    .tb-btn svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
     .tb-btn:hover:not(:disabled) {
       background: rgba(106, 92, 255, 0.25);
       border-color: rgba(143, 132, 255, 0.55);
+    }
+    .tb-btn:active:not(:disabled) {
+      transform: scale(0.96);
     }
     .tb-btn:disabled {
       opacity: 0.35;
@@ -147,13 +195,13 @@
     }
     .tb-btn.tb-close {
       text-decoration: none;
-      background: rgba(255, 79, 109, 0.14);
-      border-color: rgba(255, 79, 109, 0.42);
+      background: rgba(255, 79, 109, 0.16);
+      border-color: rgba(255, 79, 109, 0.45);
       color: #ffd0d9;
     }
     .tb-btn.tb-close:hover {
-      background: rgba(255, 79, 109, 0.28);
-      border-color: rgba(255, 79, 109, 0.78);
+      background: rgba(255, 79, 109, 0.3);
+      border-color: rgba(255, 79, 109, 0.8);
       color: #ffffff;
     }
 
@@ -161,8 +209,9 @@
       font-family: 'IBM Plex Mono', monospace;
       font-size: 13px;
       color: #19E3C8;
-      padding: 0 8px;
+      padding: 0 6px;
       white-space: nowrap;
+      font-variant-numeric: tabular-nums;
     }
 
     .slide-meta {
@@ -171,7 +220,10 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 44vw;
+      min-width: 0;
+      flex: 1 1 auto;
+      text-align: center;
+      padding: 0 8px;
     }
     .slide-meta strong {
       color: #F2F4FF;
@@ -182,20 +234,21 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(5, 8, 22, 0.72);
+      background: rgba(5, 8, 22, 0.76);
+      -webkit-backdrop-filter: blur(6px);
       backdrop-filter: blur(6px);
-      z-index: 40;
+      z-index: 50;
       align-items: center;
       justify-content: center;
-      padding: 28px;
+      padding: max(14px, env(safe-area-inset-top, 0px)) max(14px, env(safe-area-inset-right, 0px)) max(14px, env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px));
     }
     .drawer-backdrop.open {
       display: flex;
     }
 
     .drawer {
-      width: min(1100px, 94vw);
-      max-height: 82vh;
+      width: min(1100px, 100%);
+      max-height: 86dvh;
       background: #121735;
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 16px;
@@ -208,27 +261,29 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 20px;
+      gap: 10px;
+      padding: 12px 16px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
     .drawer-head h3 {
-      font-size: 16px;
+      font-size: 15px;
       margin: 0;
       font-family: 'Sora', sans-serif;
     }
     .drawer-grid {
-      padding: 18px;
+      padding: 14px;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 10px;
     }
     .slide-card {
       text-align: left;
       background: rgba(27, 34, 80, 0.75);
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 12px;
-      padding: 12px 14px;
+      padding: 11px 13px;
       color: #F2F4FF;
       cursor: pointer;
       transition: transform 120ms ease, border-color 120ms ease, background 120ms ease;
@@ -246,18 +301,81 @@
       font-family: 'IBM Plex Mono', monospace;
       font-size: 11px;
       color: #19E3C8;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
     .slide-card .stitle {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       line-height: 1.3;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
     .slide-card .ssec {
       font-size: 11px;
       color: #9ba5d8;
       line-height: 1.35;
+    }
+
+    @media (max-width: 1024px) {
+      .slide-meta {
+        display: none;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .toolbar {
+        padding: 6px max(10px, env(safe-area-inset-right, 0px)) max(8px, env(safe-area-inset-bottom, 0px)) max(10px, env(safe-area-inset-left, 0px));
+        gap: 6px;
+        min-height: 52px;
+      }
+      .tb-group {
+        gap: 6px;
+      }
+      .tb-btn {
+        min-width: 40px;
+        min-height: 40px;
+        padding: 0 9px;
+      }
+      .tb-btn .btn-label {
+        display: none;
+      }
+      .counter {
+        font-size: 12.5px;
+        padding: 0 4px;
+      }
+    }
+
+    @media (max-width: 370px) {
+      .toolbar {
+        padding: 6px max(6px, env(safe-area-inset-right, 0px)) max(8px, env(safe-area-inset-bottom, 0px)) max(6px, env(safe-area-inset-left, 0px));
+        gap: 4px;
+      }
+      .tb-group {
+        gap: 4px;
+      }
+      .tb-btn {
+        min-width: 35px;
+        min-height: 36px;
+        padding: 0 6px;
+      }
+      .tb-btn svg {
+        width: 16px;
+        height: 16px;
+      }
+      .counter {
+        font-size: 11.5px;
+        padding: 0 2px;
+      }
+    }
+
+    @media (max-height: 480px) {
+      .toolbar {
+        min-height: 44px;
+        padding-top: 4px;
+        padding-bottom: max(4px, env(safe-area-inset-bottom, 0px));
+      }
+      .tb-btn {
+        min-height: 34px;
+      }
     }
   </style>
 </head>
@@ -274,20 +392,38 @@
       <div id="notesText"></div>
     </div>
 
-    <footer class="toolbar">
+    <footer class="toolbar" role="toolbar" aria-label="Sunum kontrolleri">
       <div class="tb-group">
-        <button class="tb-btn" id="prevBtn" title="Önceki slayt (←)">← Önceki</button>
-        <span class="counter" id="counter">1 / 18</span>
-        <button class="tb-btn" id="nextBtn" title="Sonraki slayt (→)">Sonraki →</button>
+        <button class="tb-btn" id="prevBtn" title="Önceki slayt (←)" aria-label="Önceki slayt">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+          <span class="btn-label">Önceki</span>
+        </button>
+        <span class="counter" id="counter" aria-live="polite">1 / 18</span>
+        <button class="tb-btn" id="nextBtn" title="Sonraki slayt (→)" aria-label="Sonraki slayt">
+          <span class="btn-label">Sonraki</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
       </div>
 
       <div class="slide-meta" id="slideMeta"></div>
 
       <div class="tb-group">
-        <button class="tb-btn" id="gridBtn" title="Tüm slaytlar (G)">Slaytlar</button>
-        <button class="tb-btn" id="notesBtn" title="Konuşmacı notları (N)">Notlar</button>
-        <button class="tb-btn" id="fsBtn" title="Tam ekran (F)">Tam Ekran</button>
-        <a class="tb-btn tb-close" href="/#sunumlar" title="Sunumu kapat ve ana sayfaya dön" aria-label="Sunumu kapat">✕ Kapat</a>
+        <button class="tb-btn" id="gridBtn" title="Tüm slaytlar (G)" aria-label="Tüm slaytlar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span class="btn-label">Slaytlar</span>
+        </button>
+        <button class="tb-btn" id="notesBtn" title="Konuşmacı notları (N)" aria-label="Konuşmacı notları">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg>
+          <span class="btn-label">Notlar</span>
+        </button>
+        <button class="tb-btn" id="fsBtn" title="Tam ekran (F)" aria-label="Tam ekran">
+          <svg id="fsIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+          <span class="btn-label" id="fsLabel">Tam Ekran</span>
+        </button>
+        <a class="tb-btn tb-close" href="/#sunumlar" title="Sunumu kapat ve ana sayfaya dön" aria-label="Sunumu kapat">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          <span class="btn-label">Kapat</span>
+        </a>
       </div>
     </footer>
   </div>
@@ -296,7 +432,10 @@
     <div class="drawer" role="dialog" aria-label="Slayt listesi">
       <div class="drawer-head">
         <h3>KeneLazer Proje Sunumu · Slaytlar</h3>
-        <button class="tb-btn" id="closeDrawerBtn">Kapat (Esc)</button>
+        <button class="tb-btn" id="closeDrawerBtn" aria-label="Slayt listesini kapat">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          <span class="btn-label">Kapat</span>
+        </button>
       </div>
       <div class="drawer-grid" id="drawerGrid"></div>
     </div>
@@ -318,20 +457,50 @@
     const gridBtn = document.getElementById('gridBtn');
     const notesBtn = document.getElementById('notesBtn');
     const fsBtn = document.getElementById('fsBtn');
+    const fsIcon = document.getElementById('fsIcon');
+    const fsLabel = document.getElementById('fsLabel');
     const drawerBackdrop = document.getElementById('drawerBackdrop');
     const drawerGrid = document.getElementById('drawerGrid');
     const closeDrawerBtn = document.getElementById('closeDrawerBtn');
 
+    const FS_ENTER_PATH = '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>';
+    const FS_EXIT_PATH = '<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>';
+
+    function getNativeFsEl() {
+      return document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement || null;
+    }
+
+    function isFsActive() {
+      return Boolean(getNativeFsEl()) || document.body.classList.contains('immersive-fs');
+    }
+
+    function syncFsUi() {
+      const active = isFsActive();
+      document.body.classList.toggle('is-fs', active);
+      fsBtn.classList.toggle('active', active);
+      fsIcon.innerHTML = active ? FS_EXIT_PATH : FS_ENTER_PATH;
+      if (fsLabel) fsLabel.textContent = active ? 'Tam Ekrandan Çık' : 'Tam Ekran';
+      fsBtn.title = active ? 'Tam ekrandan çık (F)' : 'Tam ekran (F)';
+      fsBtn.setAttribute('aria-label', active ? 'Tam ekrandan çık' : 'Tam ekran');
+    }
+
+    let fitRaf = 0;
     function fitStage() {
-      const pad = document.fullscreenElement ? 0 : 24;
-      const availW = Math.max(320, viewport.clientWidth - pad);
-      const availH = Math.max(180, viewport.clientHeight - pad);
-      const scale = Math.min(availW / 1920, availH / 1080);
-      const boxW = Math.round(1920 * scale);
-      const boxH = Math.round(1080 * scale);
-      stageBox.style.width = boxW + 'px';
-      stageBox.style.height = boxH + 'px';
-      stage.style.transform = 'scale(' + scale + ')';
+      if (fitRaf) cancelAnimationFrame(fitRaf);
+      fitRaf = requestAnimationFrame(() => {
+        fitRaf = 0;
+        const pad = isFsActive() ? 0 : (window.innerWidth <= 640 ? 8 : 20);
+        const vw = Math.min(viewport.clientWidth || window.innerWidth, window.innerWidth);
+        const vh = Math.min(viewport.clientHeight || window.innerHeight, window.innerHeight);
+        const availW = Math.max(100, vw - pad);
+        const availH = Math.max(100, vh - pad);
+        const scale = Math.min(availW / 1920, availH / 1080);
+        const boxW = Math.round(1920 * scale);
+        const boxH = Math.round(1080 * scale);
+        stageBox.style.width = boxW + 'px';
+        stageBox.style.height = boxH + 'px';
+        stage.style.transform = 'scale(' + scale + ')';
+      });
     }
 
     function parseHash() {
@@ -394,12 +563,42 @@
       fitStage();
     }
 
+    function enterImmersiveFs() {
+      document.body.classList.add('immersive-fs');
+      syncFsUi();
+      fitStage();
+    }
+
     function toggleFullscreen() {
-      if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen?.();
-      } else {
-        document.exitFullscreen?.();
+      const nativeEl = getNativeFsEl();
+      if (nativeEl) {
+        const exitFn = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen;
+        if (exitFn) exitFn.call(document);
+        return;
       }
+      if (document.body.classList.contains('immersive-fs')) {
+        document.body.classList.remove('immersive-fs');
+        syncFsUi();
+        fitStage();
+        return;
+      }
+      const el = document.documentElement;
+      const reqFn = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+      const canNative = Boolean(reqFn) && document.fullscreenEnabled !== false && document.webkitFullscreenEnabled !== false;
+      if (canNative) {
+        try {
+          const res = reqFn.call(el);
+          if (res && typeof res.catch === 'function') {
+            res.catch(enterImmersiveFs);
+          } else {
+            setTimeout(() => {
+              if (!getNativeFsEl()) enterImmersiveFs();
+            }, 250);
+          }
+          return;
+        } catch (_) {}
+      }
+      enterImmersiveFs();
     }
 
     prevBtn.addEventListener('click', () => goTo(current - 1));
@@ -412,14 +611,47 @@
     notesBtn.addEventListener('click', toggleNotes);
     fsBtn.addEventListener('click', toggleFullscreen);
 
+    // Dokunmatik yatay kaydırma ile slayt geçişi
+    let touchX = null;
+    let touchY = null;
+    viewport.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1) return;
+      touchX = e.touches[0].clientX;
+      touchY = e.touches[0].clientY;
+    }, { passive: true });
+    viewport.addEventListener('touchend', (e) => {
+      if (touchX === null || e.changedTouches.length !== 1) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      const dy = e.changedTouches[0].clientY - touchY;
+      touchX = null;
+      touchY = null;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        if (dx < 0) goTo(current + 1);
+        else goTo(current - 1);
+      }
+    }, { passive: true });
+
     window.addEventListener('resize', fitStage);
-    document.addEventListener('fullscreenchange', fitStage);
+    window.addEventListener('orientationchange', () => setTimeout(fitStage, 120));
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', fitStage);
+    }
+    document.addEventListener('fullscreenchange', () => { syncFsUi(); fitStage(); });
+    document.addEventListener('webkitfullscreenchange', () => { syncFsUi(); fitStage(); });
     window.addEventListener('hashchange', () => goTo(parseHash(), false));
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && drawerBackdrop.classList.contains('open')) {
-        toggleDrawer(false);
-        return;
+      if (e.key === 'Escape') {
+        if (drawerBackdrop.classList.contains('open')) {
+          toggleDrawer(false);
+          return;
+        }
+        if (document.body.classList.contains('immersive-fs')) {
+          document.body.classList.remove('immersive-fs');
+          syncFsUi();
+          fitStage();
+          return;
+        }
       }
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
@@ -447,6 +679,7 @@
       .then(r => r.json())
       .then(data => {
         slides = data.slides || [];
+        syncFsUi();
         fitStage();
         goTo(parseHash(), false);
       });

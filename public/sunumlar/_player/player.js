@@ -514,17 +514,29 @@
   }
 
   /* ---------- Ölçek ---------- */
+  var isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0) ||
+    (window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse)').matches);
+  if (isTouchDevice) body.classList.add('ds-touch');
+
   function fit() {
     if (prezi) { prezi.resize(); return; }
-    var k = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    var vw = Math.min(document.documentElement.clientWidth || window.innerWidth, window.innerWidth);
+    var vh = Math.min(document.documentElement.clientHeight || window.innerHeight, window.innerHeight);
+    var k = Math.min(vw / 1920, vh / 1080);
     stage.style.transform = 'translate(-50%,-50%) scale(' + k + ')';
   }
   window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', function () { setTimeout(fit, 120); });
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', fit);
 
   var backUrl = body.getAttribute('data-back') || '/#sunumlar';
   function exitDeck() {
     if (document.fullscreenElement) {
       document.exitFullscreen().catch(function () {});
+      return;
+    }
+    if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
+      document.webkitExitFullscreen();
       return;
     }
     window.location.href = backUrl;
@@ -619,8 +631,15 @@
     notesBtn.setAttribute('aria-pressed', String(!notes.hidden));
   }
   function toggleFull() {
-    if (document.fullscreenElement) document.exitFullscreen();
-    else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function () {});
+    if (document.fullscreenElement) {
+      document.exitFullscreen();
+    } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
+      document.webkitExitFullscreen();
+    } else if (document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen().catch(function () {});
+    } else if (document.documentElement.webkitRequestFullscreen) {
+      document.documentElement.webkitRequestFullscreen();
+    }
   }
   ui.addEventListener('click', function (e) {
     var b = e.target.closest('button');
