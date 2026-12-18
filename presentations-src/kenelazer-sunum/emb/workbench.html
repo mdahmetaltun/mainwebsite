@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; width: 100%; height: 100%; overflow: hidden;
+    background: transparent; color: #F2F4FF;
+    font-family: 'IBM Plex Sans', -apple-system, sans-serif;
+  }
+  .wb {
+    width: 100%; height: 100%;
+    background: linear-gradient(155deg, #131b40 0%, #0b1026 100%);
+    border: 1.5px solid rgba(143,132,255,0.35);
+    border-radius: 22px;
+    padding: 20px 24px;
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .tabs { display: flex; gap: 10px; }
+  .tab {
+    appearance: none; border: 1px solid rgba(255,255,255,0.16);
+    background: rgba(255,255,255,0.04); color: #B4BCEA;
+    border-radius: 10px; padding: 9px 18px; font: 600 14px 'IBM Plex Mono', monospace;
+    cursor: pointer; transition: all 140ms ease;
+  }
+  .tab.active { background: rgba(25,227,200,0.18); border-color: #19E3C8; color: #19E3C8; }
+  .links { display: flex; gap: 14px; font: 600 13px 'IBM Plex Mono', monospace; }
+  .links a { color: #A99FFF; text-decoration: none; border-bottom: 1px dashed rgba(169,159,255,0.5); }
+  .links a:hover { color: #19E3C8; }
+
+  .pane { flex: 1; min-height: 0; display: none; }
+  .pane.active { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 22px; align-items: stretch; }
+  .panel {
+    background: rgba(16, 22, 52, 0.78);
+    border: 1px solid rgba(255,255,255,0.10);
+    border-radius: 16px; padding: 18px 20px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  canvas { display: block; width: 100%; height: 100%; }
+  .ctrl { display: flex; flex-direction: column; gap: 14px; }
+  .ctrl label { font: 600 13px 'IBM Plex Mono', monospace; color: #19E3C8; display: flex; justify-content: space-between; }
+  input[type=range] { width: 100%; accent-color: #19E3C8; cursor: pointer; }
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .stat {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px; padding: 12px 14px;
+  }
+  .stat .k { font: 500 12px 'IBM Plex Mono', monospace; color: #9aa5d8; }
+  .stat .v { font: 800 26px 'Sora', sans-serif; margin-top: 4px; }
+  .badge {
+    padding: 12px 16px; border-radius: 12px; font: 700 14px 'IBM Plex Mono', monospace;
+    text-align: center; border: 1.5px solid;
+  }
+  .sp-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .sp-btn {
+    appearance: none; border: 1px solid rgba(255,255,255,0.14);
+    background: rgba(255,255,255,0.04); color: #dce2ff; border-radius: 10px;
+    padding: 10px 12px; text-align: left; cursor: pointer; font-family: inherit;
+  }
+  .sp-btn.active { background: rgba(106,92,255,0.28); border-color: #8F84FF; color: #fff; }
+  .sp-btn .nm { font-weight: 700; font-size: 14px; }
+  .sp-btn .sz { font: 500 11.5px 'IBM Plex Mono', monospace; color: #9aa5d8; margin-top: 2px; }
+</style>
+</head>
+<body>
+<div class="wb">
+  <div class="top">
+    <div class="tabs">
+      <button class="tab active" data-t="0">01 · IŞIN GEOMETRİSİ &amp; 27° DİYAFRAM TESTİ</button>
+      <button class="tab" data-t="1">02 · TERMAL DOZ &amp; DARBE HESAPLAYICI</button>
+    </div>
+    <div class="links">
+      <a href="https://claude.ai/artifact/FcN3qJM97X152jb8ob6YPh" target="_blank">3B Cihaz Artefaktı ↗</a>
+      <a href="https://github.com/mdahmetaltun/keneler/pull/2" target="_blank">GitHub PR #2 ↗</a>
+    </div>
+  </div>
+
+  <!-- TAB 0: BEAM GEOMETRY INTERACTIVE LAB -->
+  <div class="pane active" id="pane0">
+    <div class="panel" style="padding:10px">
+      <canvas id="geoCanvas"></canvas>
+    </div>
+    <div class="panel">
+      <div class="ctrl">
+        <div>
+          <label><span>HEDEF KONUMU (MAT EKSENİ)</span><span id="posOut">+140 mm</span></label>
+          <input type="range" id="posSlider" min="-560" max="560" value="140" step="5">
+        </div>
+        <div class="stat-grid">
+          <div class="stat"><div class="k">Galvo Açısı (θ)</div><div class="v" id="angOut" style="color:#19E3C8">8,0°</div></div>
+          <div class="stat"><div class="k">Optik Yol (L)</div><div class="v" id="distOut" style="color:#A99FFF">1010 mm</div></div>
+          <div class="stat"><div class="k">Yazılım Sınırı</div><div class="v" style="color:#FFB627">±19,3°</div></div>
+          <div class="stat"><div class="k">Diyafram Sınırı</div><div class="v" style="color:#FF7A92">±27,0°</div></div>
+        </div>
+      </div>
+      <div class="badge" id="geoBadge" style="background:rgba(25,227,200,0.14);border-color:#19E3C8;color:#19E3C8">
+        MAT İÇİNDE · ATEŞ İZNİ AÇIK (±350 mm)
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 1: DOSE CALCULATOR -->
+  <div class="pane" id="pane1">
+    <div class="panel">
+      <div style="font:700 13px 'IBM Plex Mono',monospace;color:#19E3C8;margin-bottom:8px">KENE EVRESİ / CİNSİ SEÇİN</div>
+      <div class="sp-btns" id="spBtns"></div>
+      <div style="margin-top:14px">
+        <label style="font:600 13px 'IBM Plex Mono',monospace;color:#FFB627;display:flex;justify-content:space-between">
+          <span>LAZER GÜCÜ (445 nm)</span><span id="pwrOut">2,0 W</span>
+        </label>
+        <input type="range" id="pwrSlider" min="1.0" max="3.0" step="0.2" value="2.0">
+      </div>
+    </div>
+    <div class="panel">
+      <div class="stat-grid">
+        <div class="stat"><div class="k">Gerekli Darbe (50 ms)</div><div class="v" id="dPulses" style="color:#FF4F6D">4</div></div>
+        <div class="stat"><div class="k">Toplam Enerji</div><div class="v" id="dEnergy" style="color:#FFB627">0,40 J</div></div>
+        <div class="stat"><div class="k">Işınlama Süresi</div><div class="v" id="dMs" style="color:#19E3C8">200 ms</div></div>
+        <div class="stat"><div class="k">Soğurulan Isı (%60)</div><div class="v" id="dAbs" style="color:#A99FFF">0,24 J</div></div>
+      </div>
+      <div class="badge" id="doseNote" style="background:rgba(106,92,255,0.18);border-color:#8F84FF;color:#dce2ff">
+        70 °C ölümcül ısınma modeli · 74HC221 her darbeyi 50 ms ile sınırlar.
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const id = btn.dataset.t;
+    document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b === btn));
+    document.querySelectorAll('.pane').forEach((p, i) => p.classList.toggle('active', String(i) === id));
+    if (id === '0') drawGeo();
+  });
+});
+
+// ---- TAB 0: BEAM GEOMETRY ----
+const GC = document.getElementById('geoCanvas'), GX = GC.getContext('2d');
+const DPR = Math.max(2, Math.min(3, window.devicePixelRatio || 2));
+const slider = document.getElementById('posSlider');
+
+function drawGeo() {
+  const w = GC.clientWidth || 720, h = GC.clientHeight || 420;
+  GC.width = Math.round(w * DPR); GC.height = Math.round(h * DPR);
+  GX.setTransform(DPR, 0, 0, DPR, 0, 0);
+  GX.clearRect(0, 0, w, h);
+
+  const posMm = parseFloat(slider.value);
+  const absMm = Math.abs(posMm);
+  const deg = (Math.atan(absMm / 1000) * 180) / Math.PI;
+  const dist = Math.round(Math.hypot(posMm, 1000));
+
+  document.getElementById('posOut').textContent = `${posMm >= 0 ? '+' : ''}${posMm} mm`;
+  document.getElementById('angOut').textContent = `${posMm < 0 ? '-' : '+'}${deg.toFixed(1)}°`;
+  document.getElementById('distOut').textContent = `${dist} mm`;
+
+  const badge = document.getElementById('geoBadge');
+  const blocked = deg > 27.0;
+  const softOut = absMm > 350 && !blocked;
+  if (blocked) {
+    badge.textContent = '27° DİYAFRAM FİZİKSEL OLARAK KESTİ (IŞIN DIŞARI ÇIKAMAZ)';
+    badge.style.background = 'rgba(255,79,109,0.2)'; badge.style.borderColor = '#FF4F6D'; badge.style.color = '#FF8AA0';
+  } else if (softOut) {
+    badge.textContent = 'MAT DIŞI (>±19,3°) · YAZILIM ATEŞE İZİN VERMEZ';
+    badge.style.background = 'rgba(255,182,39,0.16)'; badge.style.borderColor = '#FFB627'; badge.style.color = '#FFD166';
+  } else {
+    badge.textContent = 'MAT İÇİNDE (±350 mm / ±19,3°) · ATEŞ İZNİ AÇIK';
+    badge.style.background = 'rgba(25,227,200,0.14)'; badge.style.borderColor = '#19E3C8'; badge.style.color = '#19E3C8';
+  }
+
+  const cx = w / 2, topY = 44, matY = h - 46;
+  const pxPerMm = (w * 0.42) / 560;
+  const matHalfPx = 350 * pxPerMm;
+  const coneHalfPx = 510 * pxPerMm;
+
+  // 27 deg cone
+  GX.fillStyle = 'rgba(106,92,255,0.12)';
+  GX.beginPath(); GX.moveTo(cx, topY); GX.lineTo(cx - coneHalfPx, matY); GX.lineTo(cx + coneHalfPx, matY); GX.closePath(); GX.fill();
+  GX.setLineDash([6, 5]); GX.strokeStyle = 'rgba(255,122,146,0.55)'; GX.lineWidth = 1.6;
+  GX.beginPath(); GX.moveTo(cx, topY); GX.lineTo(cx - coneHalfPx, matY); GX.moveTo(cx, topY); GX.lineTo(cx + coneHalfPx, matY); GX.stroke();
+  GX.setLineDash([]);
+
+  // Optical head + mechanical baffle walls
+  GX.fillStyle = '#1e2758'; GX.strokeStyle = '#9aa5d8'; GX.lineWidth = 1.6;
+  GX.fillRect(cx - 56, 12, 112, 34); GX.strokeRect(cx - 56, 12, 112, 34);
+  const bY = topY + 34;
+  const bHalf = Math.tan((27 * Math.PI) / 180) * 34 * (coneHalfPx / ((matY - topY) * Math.tan((27 * Math.PI) / 180)));
+  GX.fillStyle = '#131729'; GX.strokeStyle = '#FF7A92'; GX.lineWidth = 2;
+  GX.fillRect(cx - 56, topY, 56 - bHalf, 34); GX.strokeRect(cx - 56, topY, 56 - bHalf, 34);
+  GX.fillRect(cx + bHalf, topY, 56 - bHalf, 34); GX.strokeRect(cx + bHalf, topY, 56 - bHalf, 34);
+
+  // Target mat
+  GX.fillStyle = '#ede6d2';
+  GX.fillRect(cx - matHalfPx, matY, matHalfPx * 2, 10);
+  GX.strokeStyle = '#19E3C8'; GX.lineWidth = 2;
+  GX.strokeRect(cx - matHalfPx, matY, matHalfPx * 2, 10);
+
+  // Laser ray
+  const targetX = cx + posMm * pxPerMm;
+  GX.save();
+  if (blocked) {
+    // Ray hits inside baffle wall!
+    const stopX = cx + (posMm > 0 ? 1 : -1) * (bHalf + 2);
+    GX.strokeStyle = '#FF4F6D'; GX.lineWidth = 3.5;
+    GX.beginPath(); GX.moveTo(cx, topY); GX.lineTo(stopX, bY - 6); GX.stroke();
+    GX.fillStyle = '#FF4F6D';
+    GX.beginPath(); GX.arc(stopX, bY - 6, 8, 0, Math.PI * 2); GX.fill();
+  } else {
+    const col = softOut ? '#FFB627' : '#6FA3FF';
+    GX.strokeStyle = col; GX.lineWidth = 4; GX.shadowColor = col; GX.shadowBlur = 14;
+    GX.beginPath(); GX.moveTo(cx, topY); GX.lineTo(targetX, matY); GX.stroke();
+    GX.shadowBlur = 0;
+    GX.fillStyle = '#fff';
+    GX.beginPath(); GX.arc(targetX, matY, 6, 0, Math.PI * 2); GX.fill();
+  }
+  GX.restore();
+
+  // Scale captions
+  GX.fillStyle = '#9aa5d8'; GX.font = "600 12px 'IBM Plex Mono', monospace"; GX.textAlign = 'center';
+  GX.fillText('-350 mm', cx - matHalfPx, matY + 26);
+  GX.fillText('0 mm (Eksen)', cx, matY + 26);
+  GX.fillText('+350 mm', cx + matHalfPx, matY + 26);
+  GX.textAlign = 'left';
+}
+slider.addEventListener('input', drawGeo);
+addEventListener('resize', drawGeo);
+drawGeo();
+
+// ---- TAB 1: DOSE CALCULATOR ----
+const SPECIES = [
+  { name: 'Larva', sub: '~0,8 mm · 0,006 J hedef', baseJ: 0.006 },
+  { name: 'Nimf', sub: '~1,5 mm · 0,094 J hedef', baseJ: 0.094 },
+  { name: 'Ixodes erişkin', sub: '~3,5 mm · 0,314 J hedef', baseJ: 0.314 },
+  { name: 'Dermacentor erişkin', sub: '~4,5 mm · 0,80 J hedef', baseJ: 0.80 },
+  { name: 'Hyalomma erişkin', sub: '~6,0 mm · 2,60 J hedef', baseJ: 2.60 }
+];
+let curSp = 2;
+const spWrap = document.getElementById('spBtns');
+const pwrSlider = document.getElementById('pwrSlider');
+
+function updateDose() {
+  const pwr = parseFloat(pwrSlider.value);
+  document.getElementById('pwrOut').textContent = pwr.toFixed(1).replace('.', ',') + ' W';
+  const sp = SPECIES[curSp];
+  const jPerPulse = pwr * 0.05; // 50 ms hard-capped pulse
+  const pulses = Math.max(1, Math.ceil(sp.baseJ / jPerPulse));
+  const totalJ = pulses * jPerPulse;
+  const absJ = totalJ * 0.60;
+  document.getElementById('dPulses').textContent = pulses;
+  document.getElementById('dEnergy').textContent = totalJ.toFixed(2).replace('.', ',') + ' J';
+  document.getElementById('dMs').textContent = (pulses * 50) + ' ms';
+  document.getElementById('dAbs').textContent = absJ.toFixed(2).replace('.', ',') + ' J';
+}
+
+SPECIES.forEach((s, i) => {
+  const b = document.createElement('button');
+  b.className = 'sp-btn' + (i === curSp ? ' active' : '');
+  b.innerHTML = `<div class="nm">${s.name}</div><div class="sz">${s.sub}</div>`;
+  b.addEventListener('click', () => {
+    curSp = i;
+    spWrap.querySelectorAll('.sp-btn').forEach((x, idx) => x.classList.toggle('active', idx === curSp));
+    updateDose();
+  });
+  spWrap.appendChild(b);
+});
+pwrSlider.addEventListener('input', updateDose);
+updateDose();
+</script>
+</body>
+</html>

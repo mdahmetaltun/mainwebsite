@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; width: 100%; height: 100%; background: transparent; overflow: hidden; font-family: 'IBM Plex Sans', sans-serif; }
+  .wrap { position: relative; width: 100%; height: 100%; }
+  canvas { display: block; width: 100%; height: 100%; }
+  .sim-btn {
+    position: absolute;
+    top: 16px;
+    right: 22px;
+    appearance: none;
+    border: 1px solid rgba(255, 79, 109, 0.65);
+    background: rgba(255, 79, 109, 0.16);
+    color: #FFB2BF;
+    border-radius: 999px;
+    padding: 8px 18px;
+    font: 600 14px 'IBM Plex Mono', monospace;
+    cursor: pointer;
+    transition: all 140ms ease;
+    z-index: 5;
+  }
+  .sim-btn:hover { background: rgba(255, 79, 109, 0.34); color: #fff; }
+  .sim-btn.active { background: #FF4F6D; color: #fff; border-color: #FF8AA0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <button class="sim-btn" id="triggerBtn">TEST: CANLI YAKLAŞSIN</button>
+  <canvas id="c"></canvas>
+</div>
+<script>
+const C = document.getElementById('c');
+const X = C.getContext('2d');
+const btn = document.getElementById('triggerBtn');
+let W = 1664, H = 430, D = Math.max(2, Math.min(3, window.devicePixelRatio || 2));
+let manualTripUntil = 0;
+
+btn.addEventListener('click', () => {
+  const nowSec = performance.now() / 1000;
+  if (manualTripUntil > nowSec) {
+    manualTripUntil = 0;
+  } else {
+    manualTripUntil = nowSec + 5.0;
+  }
+});
+
+function fit() {
+  W = C.clientWidth || 1664;
+  H = C.clientHeight || 430;
+  C.width = Math.round(W * D);
+  C.height = Math.round(H * D);
+}
+fit();
+addEventListener('resize', fit);
+
+const MQ = matchMedia('(prefers-reduced-motion: reduce)');
+let RM = MQ.matches;
+MQ.addEventListener && MQ.addEventListener('change', e => RM = e.matches);
+
+const BODY = "'IBM Plex Sans', -apple-system, sans-serif";
+const MONO = "'IBM Plex Mono', ui-monospace, Menlo, monospace";
+
+const POWER_NODES = [
+  ['12,8 V Akü', 'BMS + 10 A'],
+  ['Anahtarlı', 'Şalter'],
+  ['Acil Stop', 'NC Mantar'],
+  ['Kapak', 'Şalteri'],
+  ['Eğim', 'Anahtarı'],
+  ['Watchdog', 'TPL5010'],
+  ['ENABLE', 'GP2 MOSFET'],
+  ['445 nm', 'Sürücü 2 W']
+];
+
+const SENSORS = [
+  ['24 GHz Radar', 'LD2410C · GP6', true],
+  ['PIR Hareket', 'AM312 · GP7', false],
+  ['Sensör Güç', 'Power-Good GP14', false],
+  ['Fotodiyot', 'Kaçak Işık GP10', false],
+  ['Eğim Kilidi', 'Flash Arıza GP8', false]
+];
+
+const LOOP = 11.0;
+
+function rr(x, y, w, h, r) {
+  X.beginPath();
+  if (X.roundRect) X.roundRect(x, y, w, h, r);
+  else X.rect(x, y, w, h);
+}
+
+function frame(ms) {
+  const nowSec = ms / 1000;
+  const t = RM ? 2.5 : nowSec % LOOP;
+  const autoOpen = t > 5.2 && t < 9.2;
+  const manualOpen = manualTripUntil > nowSec;
+  const open = autoOpen || manualOpen;
+
+  btn.classList.toggle('active', open);
+  btn.textContent = manualOpen ? 'KİLİT AKTİF (SIFIRLA)' : 'TEST: CANLI YAKLAŞSIN';
+
+  X.setTransform(D, 0, 0, D, 0, 0);
+  X.clearRect(0, 0, W, H);
+
+  // Outer schematic frame
+  X.fillStyle = 'rgba(14, 20, 48, 0.84)';
+  X.strokeStyle = open ? 'rgba(255, 79, 109, 0.45)' : 'rgba(25, 227, 200, 0.25)';
+  X.lineWidth = 1.6;
+  rr(2, 2, W - 4, H - 4, 22);
+  X.fill();
+  X.stroke();
+
+  // Status banner (top-left)
+  const countdown = manualOpen
+    ? Math.max(1, Math.ceil((manualTripUntil - nowSec) * 12))
+    : Math.max(0, Math.ceil(60 - (t - 5.2) * 15));
+
+  X.fillStyle = open ? '#FF4F6D' : '#19E3C8';
+  X.beginPath(); X.arc(34, 34, 7, 0, Math.PI * 2); X.fill();
+  X.font = `700 20px ${MONO}`;
+  if (open) {
+    X.fillText(`24 GHz RADAR CANLI ALGILADI · GP2 ENABLE AÇIK · BESLEME KESİLDİ · BEKLEME ${countdown} s`, 52, 41);
+  } else {
+    X.fillText('TÜM 8 SERİ HALKA KAPALI · 12,8 V BESLEME HAZIR · SINIF 4 EMNİYET AKTİF', 52, 41);
+  }
+
+  // ---- TOP RAIL: 8 SERIES POWER INTERLOCKS ----
+  X.fillStyle = '#929dd4';
+  X.font = `600 13px ${MONO}`;
+  X.fillText('SERİ GÜÇ ZİNCİRİ (HERHANGİ BİR HALKA AÇILIRSA LAZER BESLEMESİ FİZİKSEL OLARAK KESİLİR)', 34, 78);
+
+  const n = POWER_NODES.length;
+  const padX = 96;
+  const gap = (W - 2 * padX) / (n - 1);
+  const py = 132;
+  const cut = 6; // ENABLE node index
+
+  // Connections between power nodes
+  for (let i = 0; i < n - 1; i++) {
+    const ax = padX + i * gap + 64;
+    const bx = padX + (i + 1) * gap - 64;
+    const energized = !open || i < cut;
+
+    if (open && i === cut) {
+      // Open switch knife-blade graphic between ENABLE and Driver
+      X.strokeStyle = 'rgba(255, 79, 109, 0.95)';
+      X.lineWidth = 4;
+      X.beginPath();
+      X.moveTo(ax, py);
+      X.lineTo(ax + (bx - ax) * 0.25, py);
+      X.lineTo(ax + (bx - ax) * 0.72, py - 24);
+      X.stroke();
+      X.strokeStyle = 'rgba(255, 255, 255, 0.16)';
+      X.beginPath();
+      X.moveTo(ax + (bx - ax) * 0.75, py);
+      X.lineTo(bx, py);
+      X.stroke();
+    } else {
+      X.strokeStyle = energized ? 'rgba(25, 227, 200, 0.65)' : 'rgba(255, 255, 255, 0.14)';
+      X.lineWidth = 4;
+      X.beginPath(); X.moveTo(ax, py); X.lineTo(bx, py); X.stroke();
+    }
+  }
+
+  // Animated current flow pulses along top rail
+  const maxFlowX = open ? padX + cut * gap - 64 : padX + (n - 1) * gap - 64;
+  for (let k = 0; k < 16; k++) {
+    const u = ((RM ? 0.3 : nowSec * 0.42) + k / 16) % 1;
+    const fx = padX + u * ((n - 1) * gap);
+    if (fx > maxFlowX) continue;
+    X.fillStyle = '#19E3C8';
+    X.shadowColor = '#19E3C8';
+    X.shadowBlur = 12;
+    X.beginPath(); X.arc(fx, py, 4.5, 0, Math.PI * 2); X.fill();
+    X.shadowBlur = 0;
+  }
+
+  // Power node boxes
+  POWER_NODES.forEach(([topTxt, botTxt], i) => {
+    const cx = padX + i * gap;
+    const bw = 128, bh = 68;
+    const isDriver = i === n - 1;
+    const isEnable = i === cut;
+    const isDead = open && i > cut;
+    const isTripped = open && isEnable;
+
+    X.fillStyle = isTripped
+      ? 'rgba(255, 79, 109, 0.25)'
+      : isDriver && !open
+        ? 'rgba(255, 79, 109, 0.22)'
+        : isDead
+          ? 'rgba(22, 28, 58, 0.65)'
+          : 'rgba(24, 33, 78, 0.95)';
+
+    X.strokeStyle = isTripped
+      ? '#FF4F6D'
+      : isDriver
+        ? (open ? 'rgba(255,255,255,0.18)' : '#FF4F6D')
+        : isEnable
+          ? '#8F84FF'
+          : 'rgba(25, 227, 200, 0.62)';
+    X.lineWidth = isTripped || (isDriver && !open) ? 2.5 : 1.6;
+
+    if (isDriver && !open) {
+      X.shadowColor = '#FF4F6D';
+      X.shadowBlur = 20 + 8 * Math.sin(nowSec * 6);
+    }
+    rr(cx - bw / 2, py - bh / 2, bw, bh, 12);
+    X.fill();
+    X.stroke();
+    X.shadowBlur = 0;
+
+    // Step number badge
+    X.fillStyle = isTripped ? '#FF4F6D' : (isDead ? '#5a638f' : '#19E3C8');
+    X.font = `700 11px ${MONO}`;
+    X.fillText(`0${i + 1}`, cx - bw / 2 + 10, py - bh / 2 + 16);
+
+    X.textAlign = 'center';
+    X.fillStyle = isDead ? '#6f79a8' : '#F2F4FF';
+    X.font = `700 16px ${BODY}`;
+    X.fillText(topTxt, cx, py + 4);
+    X.fillStyle = isTripped ? '#FF9EB0' : (isDead ? '#5b6594' : '#A6B1E6');
+    X.font = `500 13px ${MONO}`;
+    X.fillText(botTxt, cx, py + 23);
+    X.textAlign = 'left';
+  });
+
+  // ---- BOTTOM RAIL: RP2040 CONTROL + 74HC221 + SENSORS ----
+  const cy = 266;
+  const rpX = padX + 3.2 * gap;
+  const monoX = padX + 5.1 * gap;
+  const piX = padX + 0.9 * gap;
+  const ttlX = padX + 7 * gap;
+
+  // Vertical GP2 ENABLE dashed control link from RP2040 up to ENABLE MOSFET
+  const enableX = padX + cut * gap;
+  X.save();
+  X.setLineDash([6, 5]);
+  X.strokeStyle = open ? '#FF4F6D' : '#8F84FF';
+  X.lineWidth = 2.5;
+  X.beginPath();
+  X.moveTo(rpX + 95, cy - 30);
+  X.lineTo(rpX + 95, 206);
+  X.lineTo(enableX, 206);
+  X.lineTo(enableX, py + 36);
+  X.stroke();
+  X.setLineDash([]);
+  X.fillStyle = open ? '#FF7A92' : '#A99FFF';
+  X.font = `700 13px ${MONO}`;
+  X.fillText(open ? 'GP2 ENABLE = LOW (KESİK)' : 'GP2 ENABLE = HIGH', rpX + 112, 198);
+  X.restore();
+
+  // Horizontal control arrows: Pi 5 -> RP2040 -> 74HC221 -> Driver TTL
+  function arrow(x1, y1, x2, y2, col, label) {
+    X.strokeStyle = col;
+    X.lineWidth = 2.5;
+    X.beginPath(); X.moveTo(x1, y1); X.lineTo(x2, y2); X.stroke();
+    X.fillStyle = col;
+    X.beginPath();
+    X.moveTo(x2, y2); X.lineTo(x2 - 9, y2 - 5); X.lineTo(x2 - 9, y2 + 5);
+    X.closePath(); X.fill();
+    if (label) {
+      X.font = `600 12px ${MONO}`;
+      X.textAlign = 'center';
+      X.fillText(label, (x1 + x2) / 2, y1 - 9);
+      X.textAlign = 'left';
+    }
+  }
+
+  arrow(piX + 115, cy, rpX - 115, cy, '#8F84FF', 'UART: HB / ARM / FIRE');
+  arrow(rpX + 115, cy, monoX - 110, cy, open ? 'rgba(255,255,255,0.2)' : '#FFB627', 'GP3 TTL');
+  arrow(monoX + 110, cy, ttlX - 64, cy, open ? 'rgba(255,255,255,0.2)' : '#FF4F6D', '≤ 50 ms DARBE');
+  // Vertical link from Driver TTL up to Driver power block
+  X.strokeStyle = open ? 'rgba(255,255,255,0.16)' : '#FF4F6D';
+  X.lineWidth = 2;
+  X.beginPath(); X.moveTo(ttlX, cy - 30); X.lineTo(ttlX, py + 36); X.stroke();
+
+  function ctrlBox(cx, y, w, h, title, sub, borderCol, bgCol) {
+    X.fillStyle = bgCol;
+    X.strokeStyle = borderCol;
+    X.lineWidth = 2;
+    rr(cx - w / 2, y - h / 2, w, h, 14);
+    X.fill();
+    X.stroke();
+    X.textAlign = 'center';
+    X.fillStyle = '#F2F4FF';
+    X.font = `700 17px ${BODY}`;
+    X.fillText(title, cx, y - 3);
+    X.fillStyle = '#B4BCEA';
+    X.font = `500 13px ${MONO}`;
+    X.fillText(sub, cx, y + 18);
+    X.textAlign = 'left';
+  }
+
+  ctrlBox(piX, cy, 230, 62, 'Raspberry Pi 5', 'yalnızca istek gönderir', 'rgba(143,132,255,0.45)', 'rgba(24,33,78,0.85)');
+  ctrlBox(rpX, cy, 230, 62, 'Güvenlik Kartı RP2040', 'tek yazılım ateş yetkilisi', open ? '#FF4F6D' : '#8F84FF', open ? 'rgba(255,79,109,0.20)' : 'rgba(106,92,255,0.22)');
+  ctrlBox(monoX, cy, 220, 62, '74HC221 Monostabil', '50 ms donanım sınırı', '#FFB627', 'rgba(255,182,39,0.12)');
+  ctrlBox(ttlX, cy, 128, 62, 'TTL Giriş', 'modülasyon', open ? 'rgba(255,255,255,0.18)' : '#FF4F6D', 'rgba(255,79,109,0.12)');
+
+  // ---- SENSOR BUS FEEDING RP2040 ----
+  const sy = 368;
+  const sGap = (W - 220) / (SENSORS.length - 1);
+  // Horizontal collector bus
+  X.strokeStyle = open ? 'rgba(255,79,109,0.65)' : 'rgba(25,227,200,0.35)';
+  X.lineWidth = 2;
+  X.beginPath();
+  X.moveTo(110, 326);
+  X.lineTo(W - 110, 326);
+  X.moveTo(rpX, 326);
+  X.lineTo(rpX, cy + 32);
+  X.stroke();
+
+  SENSORS.forEach(([sname, ssub, isRadar], idx) => {
+    const sx = 110 + idx * sGap;
+    const triggered = open && isRadar;
+    X.strokeStyle = triggered ? '#FF4F6D' : 'rgba(25,227,200,0.35)';
+    X.lineWidth = 2;
+    X.beginPath(); X.moveTo(sx, sy - 24); X.lineTo(sx, 326); X.stroke();
+
+    X.fillStyle = triggered ? 'rgba(255, 79, 109, 0.25)' : 'rgba(20, 28, 64, 0.9)';
+    X.strokeStyle = triggered ? '#FF4F6D' : 'rgba(255, 255, 255, 0.14)';
+    X.lineWidth = triggered ? 2.2 : 1.2;
+    rr(sx - 122, sy - 24, 244, 48, 12);
+    X.fill();
+    X.stroke();
+
+    X.textAlign = 'center';
+    X.fillStyle = triggered ? '#FFFFFF' : '#E2E7FF';
+    X.font = `700 15px ${BODY}`;
+    X.fillText(triggered ? '● 24 GHz RADAR: CANLI!' : sname, sx, sy - 2);
+    X.fillStyle = triggered ? '#FFB2BF' : '#96a1d4';
+    X.font = `500 12px ${MONO}`;
+    X.fillText(ssub, sx, sy + 16);
+    X.textAlign = 'left';
+  });
+
+  if (!RM) requestAnimationFrame(frame);
+}
+
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

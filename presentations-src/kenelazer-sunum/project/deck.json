@@ -1,0 +1,73 @@
+{
+  "v": 5,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-18T12:06:38Z"
+  },
+  "lists": "css",
+  "format": {
+    "v": 1,
+    "shared": [
+      "project/deck.css"
+    ]
+  },
+  "title": "KeneLazer proje sunumu",
+  "cover": "cover",
+  "order": [
+    "cover",
+    "sorun",
+    "zoom",
+    "fikir",
+    "cihaz",
+    "zincir",
+    "parcalar",
+    "optik",
+    "cizimler",
+    "doz",
+    "guvenlik",
+    "simulasyon",
+    "mimari",
+    "panel",
+    "enerji",
+    "dogrulama",
+    "canli",
+    "kapanis"
+  ],
+  "sections": {
+    "s1": {
+      "description": "Neden: kene sorunu, ölçek ve fikir",
+      "start": "cover"
+    },
+    "s2": {
+      "description": "Cihaz: yapı, 68 ms karar zinciri, parçalar ve optik",
+      "start": "cihaz"
+    },
+    "s3": {
+      "description": "Mühendislik: çizimler, doz ve güvenlik",
+      "start": "cizimler"
+    },
+    "s4": {
+      "description": "Dijital: simülasyon, mimari ve panel",
+      "start": "simulasyon"
+    },
+    "s5": {
+      "description": "Enerji, açık sorular ve sonraki adımlar",
+      "start": "enerji"
+    }
+  },
+  "faces": {
+    "sora": {
+      "family": "Sora",
+      "href": "https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap"
+    },
+    "ibm-plex-sans": {
+      "family": "IBM Plex Sans",
+      "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+    },
+    "ibm-plex-mono": {
+      "family": "IBM Plex Mono",
+      "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

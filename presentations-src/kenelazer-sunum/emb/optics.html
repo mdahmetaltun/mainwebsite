@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; width: 100%; height: 100%; background: transparent; overflow: hidden; }
+  canvas { display: block; width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+const C = document.getElementById('c');
+const X = C.getContext('2d');
+let W = 940, H = 760, D = Math.max(2, Math.min(3, window.devicePixelRatio || 2));
+
+function fit() {
+  W = C.clientWidth || 940;
+  H = C.clientHeight || 760;
+  C.width = Math.round(W * D);
+  C.height = Math.round(H * D);
+}
+fit();
+addEventListener('resize', fit);
+
+const MQ = matchMedia('(prefers-reduced-motion: reduce)');
+let RM = MQ.matches;
+MQ.addEventListener && MQ.addEventListener('change', e => RM = e.matches);
+
+const SANS = "'Sora', 'IBM Plex Sans', sans-serif";
+const BODY = "'IBM Plex Sans', sans-serif";
+const MONO = "'IBM Plex Mono', ui-monospace, monospace";
+
+function rr(x, y, w, h, r) {
+  X.beginPath();
+  if (X.roundRect) X.roundRect(x, y, w, h, r);
+  else X.rect(x, y, w, h);
+}
+
+function frame(ms) {
+  const t = RM ? 1.2 : ms / 1000;
+  X.setTransform(D, 0, 0, D, 0, 0);
+  X.clearRect(0, 0, W, H);
+
+  // Dark optical bench backdrop
+  const bg = X.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, '#0e1535');
+  bg.addColorStop(1, '#090e24');
+  X.fillStyle = bg;
+  rr(0, 0, W, H, 24);
+  X.fill();
+
+  // Subtle blueprint grid
+  X.strokeStyle = 'rgba(143, 132, 255, 0.06)';
+  X.lineWidth = 1;
+  for (let gx = 32; gx < W; gx += 32) { X.beginPath(); X.moveTo(gx, 0); X.lineTo(gx, H); X.stroke(); }
+  for (let gy = 32; gy < H; gy += 32) { X.beginPath(); X.moveTo(0, gy); X.lineTo(W, gy); X.stroke(); }
+
+  // Coordinate system (generous left & right margins for crisp callouts)
+  const cx = W * 0.49;
+  const boxW = 424, boxH = 260;
+  const boxX = cx - boxW / 2, boxY = 148;
+  const dichY = 244;
+  const galvoY = 346;
+  const baffleTopY = boxY + boxH;
+  const baffleBotY = baffleTopY + 70;
+  const matY = H - 72;
+
+  // Dynamic galvo scan angle (±19.3 deg)
+  const deg = 18.8 * Math.sin(t * 0.95);
+  const rad = (deg * Math.PI) / 180;
+  const hitX = cx + Math.tan(rad) * (matY - galvoY);
+
+  // 27° mechanical cone envelope
+  const cone27 = Math.tan((27 * Math.PI) / 180);
+  const bTopHalf = 46;
+  const bBotHalf = 84;
+  const matConeHalf = cone27 * (matY - galvoY);
+
+  // 27° mechanical safety envelope fill
+  X.save();
+  const envGrad = X.createLinearGradient(0, galvoY, 0, matY);
+  envGrad.addColorStop(0, 'rgba(106, 92, 255, 0.22)');
+  envGrad.addColorStop(1, 'rgba(25, 227, 200, 0.05)');
+  X.fillStyle = envGrad;
+  X.beginPath();
+  X.moveTo(cx, galvoY);
+  X.lineTo(cx - matConeHalf, matY);
+  X.lineTo(cx + matConeHalf, matY);
+  X.closePath();
+  X.fill();
+
+  // Dashed 27° mechanical boundary lines
+  X.setLineDash([7, 6]);
+  X.strokeStyle = 'rgba(143, 132, 255, 0.45)';
+  X.lineWidth = 1.6;
+  X.beginPath();
+  X.moveTo(cx, galvoY); X.lineTo(cx - matConeHalf, matY);
+  X.moveTo(cx, galvoY); X.lineTo(cx + matConeHalf, matY);
+  X.stroke();
+  X.setLineDash([]);
+  X.restore();
+
+  // ---- IP65 OPTICAL HEAD ENCLOSURE (220 × 160 × 110 mm) ----
+  X.fillStyle = 'rgba(23, 31, 70, 0.72)';
+  X.strokeStyle = 'rgba(210, 220, 255, 0.32)';
+  X.lineWidth = 2.5;
+  rr(boxX, boxY, boxW, boxH, 14);
+  X.fill();
+  X.stroke();
+
+  // Enclosure dimension header (top-left of canvas, clear of HQ camera)
+  X.fillStyle = '#8d98cd';
+  X.font = `600 13px ${MONO}`;
+  X.fillText('IP65 OPTİK KAFA KESİTİ · 220 × 160 × 110 mm', 24, 34);
+
+  // Raspberry Pi 5 + Hailo-8L PCB on left wall
+  X.fillStyle = '#1b5e3a';
+  X.strokeStyle = '#38d39f';
+  X.lineWidth = 1.4;
+  rr(boxX + 18, boxY + 52, 20, 162, 4);
+  X.fill(); X.stroke();
+  X.fillStyle = '#253978';
+  X.strokeStyle = '#8F84FF';
+  rr(boxX + 46, boxY + 68, 12, 124, 3);
+  X.fill(); X.stroke();
+
+  // Wide Camera (CM3) at bottom left of enclosure
+  X.fillStyle = '#1b5e3a';
+  X.strokeStyle = '#19E3C8';
+  rr(boxX + 74, boxY + boxH - 22, 48, 16, 4);
+  X.fill(); X.stroke();
+  X.fillStyle = '#0a0f24';
+  X.fillRect(boxX + 88, boxY + boxH - 6, 20, 12);
+
+  // RP2040 Safety PCB on bottom right
+  X.fillStyle = '#1e356d';
+  X.strokeStyle = '#FFB627';
+  X.lineWidth = 1.4;
+  rr(boxX + boxW - 120, boxY + boxH - 28, 102, 16, 4);
+  X.fill(); X.stroke();
+
+  // ---- COAXIAL CLOSE-UP CAMERA (HQ + 50 mm) ON TOP ----
+  X.fillStyle = '#1b5e3a';
+  X.strokeStyle = '#19E3C8';
+  X.lineWidth = 1.6;
+  rr(cx - 44, 62, 88, 24, 6);
+  X.fill(); X.stroke();
+  // 50 mm anodized black telephoto lens barrel
+  const lensG = X.createLinearGradient(cx - 26, 0, cx + 26, 0);
+  lensG.addColorStop(0, '#181e30');
+  lensG.addColorStop(0.5, '#3b4566');
+  lensG.addColorStop(1, '#14192a');
+  X.fillStyle = lensG;
+  X.strokeStyle = 'rgba(255,255,255,0.25)';
+  rr(cx - 26, 86, 52, 86, 5);
+  X.fill(); X.stroke();
+  // Blue AR-coated objective glass
+  X.fillStyle = 'rgba(25, 227, 200, 0.35)';
+  X.fillRect(cx - 20, 168, 40, 6);
+
+  // ---- 445 nm 2 W LASER DIODE + COPPER HEATSINK (RIGHT) ----
+  const lasX = cx + 76, lasY = dichY - 28;
+  // Copper heatsink fins
+  const copG = X.createLinearGradient(lasX, lasY, lasX, lasY + 56);
+  copG.addColorStop(0, '#d98a4e');
+  copG.addColorStop(0.5, '#b86330');
+  copG.addColorStop(1, '#7a3c1a');
+  X.fillStyle = copG;
+  X.strokeStyle = '#f2b179';
+  X.lineWidth = 1.2;
+  rr(lasX + 22, lasY, 96, 56, 6);
+  X.fill(); X.stroke();
+  // Cooling fin grooves
+  X.strokeStyle = 'rgba(30, 14, 6, 0.45)';
+  X.lineWidth = 2;
+  for (let fx = lasX + 38; fx < lasX + 112; fx += 13) {
+    X.beginPath(); X.moveTo(fx, lasY + 2); X.lineTo(fx, lasY + 54); X.stroke();
+  }
+  // Collimator nozzle
+  X.fillStyle = '#252e4a';
+  X.fillRect(lasX, dichY - 11, 24, 22);
+
+  // ---- OPTICAL RAYS ----
+  // 1. Outgoing 445 nm Blue-Violet Laser Ray: Diode -> Dichroic -> Galvo -> Target
+  X.save();
+  X.strokeStyle = 'rgba(90, 138, 255, 0.45)';
+  X.lineWidth = 11;
+  X.lineCap = 'round';
+  X.lineJoin = 'round';
+  X.shadowColor = '#5E88FF';
+  X.shadowBlur = 18;
+  X.beginPath();
+  X.moveTo(lasX, dichY);
+  X.lineTo(cx, dichY);
+  X.lineTo(cx, galvoY);
+  X.lineTo(hitX, matY);
+  X.stroke();
+
+  X.strokeStyle = '#CFE0FF';
+  X.lineWidth = 2.6;
+  X.beginPath();
+  X.moveTo(lasX, dichY);
+  X.lineTo(cx, dichY);
+  X.lineTo(cx, galvoY);
+  X.lineTo(hitX, matY);
+  X.stroke();
+  X.restore();
+
+  // 2. Returning Visible Light Ray (Coaxial Vision): Target -> Galvo -> STRAIGHT THROUGH Dichroic -> HQ Camera!
+  X.save();
+  X.setLineDash([7, 7]);
+  X.lineDashOffset = t * 48; // animates upward into the camera!
+  X.strokeStyle = '#19E3C8';
+  X.lineWidth = 2.5;
+  X.beginPath();
+  X.moveTo(hitX + 4, matY);
+  X.lineTo(cx + 4, galvoY);
+  X.lineTo(cx + 4, 168);
+  X.stroke();
+  X.setLineDash([]);
+  X.restore();
+
+  // ---- 45° DICHROIC BEAM-SPLITTER MIRROR ----
+  X.save();
+  X.translate(cx, dichY);
+  X.rotate(-Math.PI / 4);
+  const dGrad = X.createLinearGradient(-34, 0, 34, 0);
+  dGrad.addColorStop(0, 'rgba(25, 227, 200, 0.35)');
+  dGrad.addColorStop(0.5, 'rgba(130, 180, 255, 0.92)');
+  dGrad.addColorStop(1, 'rgba(25, 227, 200, 0.35)');
+  X.fillStyle = dGrad;
+  X.strokeStyle = '#A8F5FF';
+  X.lineWidth = 2;
+  rr(-36, -5, 72, 10, 3);
+  X.fill(); X.stroke();
+  X.restore();
+
+  // ---- DUAL-AXIS X/Y GALVO MIRROR ASSEMBLY ----
+  X.save();
+  X.translate(cx, galvoY);
+  // Galvo housing block
+  X.fillStyle = 'rgba(20, 28, 60, 0.9)';
+  X.strokeStyle = 'rgba(143, 132, 255, 0.55)';
+  X.lineWidth = 1.6;
+  rr(-54, -22, 108, 44, 8);
+  X.fill(); X.stroke();
+  // Rotating mirror paddle
+  X.rotate(rad * 0.5);
+  X.fillStyle = '#E6EEFF';
+  X.strokeStyle = '#8F84FF';
+  X.lineWidth = 2;
+  rr(-24, -3.5, 48, 7, 2);
+  X.fill(); X.stroke();
+  X.restore();
+
+  // ---- BLACK ANODIZED 27° MECHANICAL APERTURE BAFFLE (DİYAFRAM) ----
+  X.fillStyle = '#1b2033';
+  X.strokeStyle = '#6c78a6';
+  X.lineWidth = 2;
+  // Left bevel wall
+  X.beginPath();
+  X.moveTo(cx - 122, baffleTopY);
+  X.lineTo(cx - bTopHalf, baffleTopY);
+  X.lineTo(cx - bBotHalf, baffleBotY);
+  X.lineTo(cx - 122, baffleBotY);
+  X.closePath();
+  X.fill(); X.stroke();
+  // Right bevel wall
+  X.beginPath();
+  X.moveTo(cx + bTopHalf, baffleTopY);
+  X.lineTo(cx + 122, baffleTopY);
+  X.lineTo(cx + 122, baffleBotY);
+  X.lineTo(cx + bBotHalf, baffleBotY);
+  X.closePath();
+  X.fill(); X.stroke();
+
+  // Diagonal hatch inside baffle walls
+  X.strokeStyle = 'rgba(180, 192, 235, 0.22)';
+  X.lineWidth = 1;
+  for (let i = 0; i < 6; i++) {
+    const yy = baffleTopY + 12 + i * 11;
+    X.beginPath(); X.moveTo(cx - 118, yy); X.lineTo(cx - 60 - i * 4, yy - 8); X.stroke();
+    X.beginPath(); X.moveTo(cx + 118, yy); X.lineTo(cx + 60 + i * 4, yy - 8); X.stroke();
+  }
+
+  // ---- TARGET MAT AT BOTTOM (0.7 m) ----
+  const matHalf = Math.tan((19.3 * Math.PI) / 180) * (matY - galvoY);
+  X.fillStyle = '#ede6d2';
+  rr(cx - matHalf, matY, matHalf * 2, 12, 4);
+  X.fill();
+  X.strokeStyle = '#19E3C8';
+  X.lineWidth = 2;
+  X.stroke();
+
+  // Glowing laser spot on mat
+  const sp = X.createRadialGradient(hitX, matY, 0, hitX, matY, 26);
+  sp.addColorStop(0, '#FFFFFF');
+  sp.addColorStop(0.35, 'rgba(106, 150, 255, 0.9)');
+  sp.addColorStop(1, 'rgba(106, 92, 255, 0)');
+  X.fillStyle = sp;
+  X.beginPath(); X.arc(hitX, matY, 26, 0, Math.PI * 2); X.fill();
+
+  // ---- CRISP CALLOUT LABELS ----
+  function callout(x, y, tx, ty, title, sub, col) {
+    X.strokeStyle = col;
+    X.lineWidth = 1.4;
+    X.beginPath(); X.moveTo(x, y); X.lineTo(tx, ty); X.stroke();
+    X.fillStyle = col;
+    X.beginPath(); X.arc(x, y, 4, 0, Math.PI * 2); X.fill();
+
+    const right = tx >= x;
+    X.textAlign = right ? 'left' : 'right';
+    const lx = tx + (right ? 8 : -8);
+    X.fillStyle = '#F2F4FF';
+    X.font = `700 15px ${BODY}`;
+    X.fillText(title, lx, ty + 2);
+    if (sub) {
+      X.fillStyle = col;
+      X.font = `500 12.5px ${MONO}`;
+      X.fillText(sub, lx, ty + 18);
+    }
+    X.textAlign = 'left';
+  }
+
+  callout(cx + 28, 108, cx + 114, 82, 'Yakın Kamera (HQ+50 mm)', 'Görünür ışık aynadan geçer', '#19E3C8');
+  callout(cx - 26, dichY - 10, boxX - 18, dichY - 38, 'Dikroik Ayna (45°)', '445 nm yansır · eş eksen', '#8F84FF');
+  callout(lasX + 116, dichY, boxX + boxW + 16, dichY - 22, '445 nm Diyot Lazer', '2 W · bakır soğutuculu', '#6FA3FF');
+  callout(cx + 54, galvoY, boxX + boxW + 16, galvoY - 4, 'Galvo X/Y Tarayıcı', `Anlık açı: ${deg >= 0 ? '+' : ''}${deg.toFixed(1)}°`, '#FFB627');
+  callout(cx + 122, baffleTopY + 34, boxX + boxW + 16, baffleTopY + 36, 'Diyafram (Eloksal)', 'Ø43,8→Ø74,3 mm · 27°', '#FF7A92');
+  callout(boxX + 28, boxY + 136, boxX - 18, boxY + 158, 'Pi 5 + Hailo-8L', 'Tespit & NPU (25 ms)', '#38d39f');
+  callout(boxX + 98, boxY + boxH - 12, boxX - 18, boxY + boxH + 34, 'Geniş Kamera (CM3)', 'Tüm mat (0,152 mm/px)', '#19E3C8');
+
+  // Bottom mat scale caption
+  X.textAlign = 'center';
+  X.fillStyle = '#19E3C8';
+  X.font = `600 14px ${MONO}`;
+  X.fillText(`HEDEF MAT ÖRTÜ · 700 × 700 mm (±19,3° YAZILIM SINIRI · 27° MEKANİK KONİ)`, cx, H - 26);
+  X.textAlign = 'left';
+
+  if (!RM) requestAnimationFrame(frame);
+}
+
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

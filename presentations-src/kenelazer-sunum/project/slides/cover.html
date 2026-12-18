@@ -1,0 +1,513 @@
+<section id="cover" lang="tr" data-transition="fade" data-transition-style="zoom">
+<svg data-alt="decorative" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none"><style>.sc{animation:sc 11s linear infinite}@keyframes sc{from{transform:translateY(-90px)}to{transform:translateY(1120px)}}.tw{animation:tw 6s ease-in-out infinite alternate}@keyframes tw{from{opacity:.18}to{opacity:.65}}</style><defs><radialGradient id="g1" cx="1420" cy="540" r="980" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6A5CFF" stop-opacity=".34"/><stop offset="1" stop-color="#0B1026" stop-opacity="0"/></radialGradient><radialGradient id="g2" cx="140" cy="1020" r="880" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#19E3C8" stop-opacity=".20"/><stop offset="1" stop-color="#0B1026" stop-opacity="0"/></radialGradient><pattern id="dp" width="44" height="44" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.2" fill="#B4BCEA" fill-opacity=".11"/></pattern><linearGradient id="sl" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#19E3C8" stop-opacity="0"/><stop offset="1" stop-color="#19E3C8" stop-opacity=".07"/></linearGradient></defs><rect width="1920" height="1080" fill="url(#g1)"/><rect width="1920" height="1080" fill="url(#g2)"/><rect width="1920" height="1080" fill="url(#dp)"/><g class="sc"><rect y="-60" width="1920" height="60" fill="url(#sl)"/><rect y="0" width="1920" height="1.5" fill="#19E3C8" fill-opacity=".16"/></g><g class="tw"><circle cx="1420" cy="540" r="180" fill="none" stroke="#6A5CFF" stroke-opacity=".20" stroke-width="1.5"/><circle cx="1420" cy="540" r="300" fill="none" stroke="#6A5CFF" stroke-opacity=".11" stroke-width="1.5"/></g></svg><svg data-alt="decorative" width="1920" height="6" viewBox="0 0 1920 6" style="position:absolute;left:0;top:0;width:1920px;height:6px;pointer-events:none"><defs><linearGradient id="pg" x1="0" x2="1"><stop offset="0" stop-color="#19E3C8"/><stop offset=".5" stop-color="#6A5CFF"/><stop offset="1" stop-color="#FF4F6D"/></linearGradient></defs><rect width="1920" height="6" fill="#FFFFFF" fill-opacity=".06"/><rect width="107" height="6" fill="url(#pg)"/></svg><x-embed style="position:absolute;left:1044px;top:154px;width:756px;height:756px"><!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; width: 100%; height: 100%; background: transparent; overflow: hidden; }
+  canvas { display: block; width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+const C = document.getElementById('c');
+const X = C.getContext('2d');
+let W = 752, H = 752, D = Math.max(2, Math.min(3, window.devicePixelRatio || 2));
+
+function fit() {
+  W = C.clientWidth || 752;
+  H = C.clientHeight || 752;
+  C.width = Math.round(W * D);
+  C.height = Math.round(H * D);
+}
+fit();
+addEventListener('resize', fit);
+
+const MQ = matchMedia('(prefers-reduced-motion: reduce)');
+let RM = MQ.matches;
+MQ.addEventListener && MQ.addEventListener('change', e => RM = e.matches);
+
+const SANS = "'IBM Plex Sans', -apple-system, 'Segoe UI', sans-serif";
+const MONO = "'IBM Plex Mono', ui-monospace, Menlo, monospace";
+
+function rng(seed) {
+  let s = seed;
+  return () => ((s = (s * 16807) % 2147483647) / 2147483647);
+}
+const r = rng(42);
+const FIBERS = Array.from({ length: 1400 }, () => [r() * 2 - 1, r() * 2 - 1, r(), r() * Math.PI]);
+
+// Entities on 0.7 x 0.7 m matte pad (normalized -0.82..0.82)
+// k: 1 = Tick (Ixodes/Hyalomma), 0 = Beetle (non-target), 2 = Spider (non-target)
+const BUGS = [
+  { ox: -0.44, oy: -0.34, k: 1, species: 'Hyalomma', conf: 97, pulses: 4, a: 0.7 },
+  { ox:  0.42, oy: -0.42, k: 0, species: 'Coleoptera', conf: 4, pulses: 0, a: 2.1 },
+  { ox:  0.18, oy:  0.34, k: 1, species: 'Ixodes', conf: 94, pulses: 2, a: -1.1 },
+  { ox: -0.48, oy:  0.40, k: 2, species: 'Araneae', conf: 6, pulses: 0, a: 1.4 },
+  { ox:  0.48, oy:  0.18, k: 1, species: 'Dermacentor', conf: 96, pulses: 3, a: -0.4 },
+  { ox: -0.06, oy: -0.04, k: 0, species: 'Formicidae', conf: 3, pulses: 0, a: 0.2 }
+];
+BUGS.forEach(b => { b.x = b.ox; b.y = b.oy; b.dead = 0; b.deadAt = -1; });
+
+function roundRect(x, y, w, h, rad) {
+  X.beginPath();
+  if (X.roundRect) X.roundRect(x, y, w, h, rad);
+  else X.rect(x, y, w, h);
+}
+
+function drawTick(x, y, s, a, dead, t) {
+  X.save();
+  X.translate(x, y);
+  X.rotate(a);
+  X.scale(s, s);
+
+  // Soft shadow on fabric
+  X.fillStyle = 'rgba(20, 14, 10, 0.24)';
+  X.beginPath();
+  X.ellipse(0.08, 0.14, 0.56, 0.72, 0, 0, Math.PI * 2);
+  X.fill();
+
+  // 4 pairs of articulated legs
+  X.strokeStyle = dead ? '#757c8c' : '#3a160f';
+  X.lineWidth = 0.085;
+  X.lineCap = 'round';
+  X.lineJoin = 'round';
+  const wig = dead ? 0 : Math.sin(t * 7 + x) * 0.06;
+  for (let i = 0; i < 4; i++) {
+    for (const sd of [-1, 1]) {
+      const y0 = -0.26 + i * 0.21;
+      const kx = sd * (0.64 + 0.04 * i);
+      const ky = y0 - 0.16 + i * 0.08 + (i % 2 ? wig : -wig);
+      const tx = sd * (0.98 + 0.04 * (i === 1 || i === 2 ? 1 : 0));
+      const ty = y0 + (i - 1.5) * 0.26 + (i % 2 ? -wig : wig);
+      X.beginPath();
+      X.moveTo(sd * 0.28, y0);
+      X.lineTo(kx, ky);
+      X.lineTo(tx, ty);
+      X.stroke();
+    }
+  }
+
+  // Idiosoma (abdomen) with radial shading
+  const g = X.createRadialGradient(-0.12, -0.05, 0.06, 0, 0.12, 0.65);
+  if (dead) {
+    g.addColorStop(0, '#9ea5b5');
+    g.addColorStop(1, '#585f6e');
+  } else {
+    g.addColorStop(0, '#9c3a22');
+    g.addColorStop(0.65, '#642012');
+    g.addColorStop(1, '#310d07');
+  }
+  X.fillStyle = g;
+  X.beginPath();
+  X.ellipse(0, 0.12, 0.43, 0.58, 0, 0, Math.PI * 2);
+  X.fill();
+
+  // Scutum (dorsal shield)
+  X.fillStyle = dead ? '#6c7382' : '#240b06';
+  X.beginPath();
+  X.ellipse(0, -0.18, 0.30, 0.28, 0, 0, Math.PI * 2);
+  X.fill();
+
+  // Subtle dorsal specular highlight
+  X.fillStyle = 'rgba(255, 225, 210, 0.22)';
+  X.beginPath();
+  X.ellipse(-0.10, -0.22, 0.10, 0.06, -0.4, 0, Math.PI * 2);
+  X.fill();
+
+  // Capitulum / mouthparts
+  X.fillStyle = dead ? '#636a78' : '#240b06';
+  X.beginPath();
+  X.ellipse(0, -0.58, 0.11, 0.16, 0, 0, Math.PI * 2);
+  X.fill();
+
+  X.restore();
+}
+
+function drawBeetle(x, y, s, a, t) {
+  X.save();
+  X.translate(x, y);
+  X.rotate(a);
+  X.scale(s, s);
+  X.fillStyle = 'rgba(15, 25, 18, 0.22)';
+  X.beginPath(); X.ellipse(0.08, 0.12, 0.46, 0.62, 0, 0, Math.PI * 2); X.fill();
+
+  // 3 pairs of legs + antennae
+  X.strokeStyle = '#243a2b';
+  X.lineWidth = 0.075;
+  X.lineCap = 'round';
+  const wig = Math.sin(t * 9 + y) * 0.05;
+  for (let i = 0; i < 3; i++) {
+    for (const sd of [-1, 1]) {
+      const yy = -0.18 + i * 0.24;
+      X.beginPath();
+      X.moveTo(sd * 0.24, yy);
+      X.lineTo(sd * 0.78, yy + (i - 1) * 0.22 + (i % 2 ? wig : -wig));
+      X.stroke();
+    }
+  }
+  // Antennae
+  for (const sd of [-1, 1]) {
+    X.beginPath();
+    X.moveTo(sd * 0.10, -0.50);
+    X.quadraticCurveTo(sd * 0.26, -0.78, sd * 0.44, -0.88);
+    X.stroke();
+  }
+  // Elytra
+  const g = X.createRadialGradient(-0.1, 0, 0.05, 0, 0.1, 0.6);
+  g.addColorStop(0, '#4f8f69');
+  g.addColorStop(1, '#224532');
+  X.fillStyle = g;
+  X.beginPath(); X.ellipse(0, 0.12, 0.36, 0.50, 0, 0, Math.PI * 2); X.fill();
+  X.strokeStyle = '#142a1d';
+  X.lineWidth = 0.05;
+  X.beginPath(); X.moveTo(0, -0.34); X.lineTo(0, 0.60); X.stroke();
+  // Head
+  X.fillStyle = '#1e3c2b';
+  X.beginPath(); X.arc(0, -0.42, 0.20, 0, Math.PI * 2); X.fill();
+  X.restore();
+}
+
+function drawSpider(x, y, s, a, t) {
+  X.save();
+  X.translate(x, y);
+  X.rotate(a);
+  X.scale(s, s);
+  X.strokeStyle = '#252936';
+  X.lineWidth = 0.06;
+  X.lineCap = 'round';
+  X.lineJoin = 'round';
+  const wig = Math.sin(t * 6 + x) * 0.05;
+  for (let i = 0; i < 4; i++) {
+    for (const sd of [-1, 1]) {
+      const ang = -0.65 + i * 0.42;
+      X.beginPath();
+      X.moveTo(0, -0.05);
+      X.lineTo(sd * 0.62, ang - 0.18 + wig);
+      X.lineTo(sd * 1.12, ang + 0.12 - wig);
+      X.stroke();
+    }
+  }
+  X.fillStyle = '#2d3140';
+  X.beginPath(); X.ellipse(0, 0.34, 0.34, 0.42, 0, 0, Math.PI * 2); X.fill();
+  X.fillStyle = '#3b4052';
+  X.beginPath(); X.arc(0, -0.16, 0.22, 0, Math.PI * 2); X.fill();
+  X.restore();
+}
+
+const PERIOD = 5.6;
+const SEQ = [0, 1, 2, 3, 4];
+let lastCycle = -1;
+
+function frame(ms) {
+  const t = RM ? 3.2 : ms / 1000;
+  X.setTransform(D, 0, 0, D, 0, 0);
+  X.clearRect(0, 0, W, H);
+
+  const cx = W * 0.5, cy = H * 0.51;
+  const R = Math.min(W, H) * 0.375;
+
+  // Ambient optical halo behind device FOV
+  const halo = X.createRadialGradient(cx, cy, R * 0.25, cx, cy, R * 1.48);
+  halo.addColorStop(0, 'rgba(106, 92, 255, 0.30)');
+  halo.addColorStop(0.55, 'rgba(25, 227, 200, 0.10)');
+  halo.addColorStop(1, 'rgba(11, 16, 38, 0)');
+  X.fillStyle = halo;
+  X.fillRect(0, 0, W, H);
+
+  // Outer HUD instrument ring
+  X.save();
+  X.translate(cx, cy);
+  X.strokeStyle = 'rgba(25, 227, 200, 0.20)';
+  X.lineWidth = 1.25;
+  X.beginPath(); X.arc(0, 0, R * 1.31, 0, Math.PI * 2); X.stroke();
+
+  X.setLineDash([4, 8]);
+  X.strokeStyle = 'rgba(143, 132, 255, 0.26)';
+  X.beginPath(); X.arc(0, 0, R * 1.25, 0, Math.PI * 2); X.stroke();
+  X.setLineDash([]);
+
+  // Degree ticks around optical bezel
+  for (let deg = 0; deg < 360; deg += 15) {
+    const rad = deg * Math.PI / 180;
+    const major = deg % 45 === 0;
+    const r0 = R * (major ? 1.25 : 1.28);
+    const r1 = R * 1.31;
+    X.strokeStyle = major ? 'rgba(25, 227, 200, 0.55)' : 'rgba(180, 188, 234, 0.24)';
+    X.lineWidth = major ? 2 : 1;
+    X.beginPath();
+    X.moveTo(Math.cos(rad) * r0, Math.sin(rad) * r0);
+    X.lineTo(Math.cos(rad) * r1, Math.sin(rad) * r1);
+    X.stroke();
+  }
+  X.restore();
+
+  // Phase timing
+  const cyc = Math.floor(t / PERIOD);
+  const ph = (t % PERIOD) / PERIOD;
+  const targetIdx = SEQ[cyc % SEQ.length];
+  if (cyc !== lastCycle) {
+    lastCycle = cyc;
+    if (cyc % SEQ.length === 0) {
+      BUGS.forEach(b => { b.dead = 0; });
+    }
+  }
+
+  // Tilted 0.7 x 0.7 m target pad
+  const tilt = -0.035;
+  X.save();
+  X.translate(cx, cy);
+  X.rotate(tilt);
+
+  // Pad outer shadow & bezel
+  X.shadowColor = 'rgba(0, 0, 0, 0.55)';
+  X.shadowBlur = 32;
+  X.fillStyle = '#0d132c';
+  roundRect(-R - 10, -R - 10, 2 * R + 20, 2 * R + 20, 18);
+  X.fill();
+  X.shadowBlur = 0;
+
+  // Fabric pad surface
+  const padGrad = X.createLinearGradient(-R, -R, R, R);
+  padGrad.addColorStop(0, '#f2ecdc');
+  padGrad.addColorStop(1, '#e3dac2');
+  X.fillStyle = padGrad;
+  roundRect(-R, -R, 2 * R, 2 * R, 10);
+  X.fill();
+
+  X.save();
+  roundRect(-R, -R, 2 * R, 2 * R, 10);
+  X.clip();
+
+  // Calibrated 50 mm metric grid
+  const step = (2 * R) / 14;
+  X.strokeStyle = 'rgba(110, 96, 68, 0.14)';
+  X.lineWidth = 1;
+  for (let i = -7; i <= 7; i++) {
+    const p = i * step;
+    X.beginPath(); X.moveTo(p, -R); X.lineTo(p, R); X.stroke();
+    X.beginPath(); X.moveTo(-R, p); X.lineTo(R, p); X.stroke();
+  }
+  // Center cross axes
+  X.strokeStyle = 'rgba(25, 227, 200, 0.30)';
+  X.setLineDash([6, 6]);
+  X.beginPath(); X.moveTo(0, -R); X.lineTo(0, R); X.stroke();
+  X.beginPath(); X.moveTo(-R, 0); X.lineTo(R, 0); X.stroke();
+  X.setLineDash([]);
+
+  // Micro-weave texture
+  X.fillStyle = 'rgba(92, 74, 46, 0.10)';
+  for (let i = 0; i < FIBERS.length; i++) {
+    const f = FIBERS[i];
+    X.fillRect(f[0] * R, f[1] * R, 1.5, 1.5);
+  }
+
+  // Update & draw bugs
+  BUGS.forEach((b, i) => {
+    const w = RM ? 0 : t * 0.32 + i * 1.7;
+    if (!b.dead) {
+      b.x = b.ox + 0.045 * Math.sin(w * 1.2);
+      b.y = b.oy + 0.045 * Math.cos(w * 0.9);
+      b.curA = b.a + 0.45 * Math.sin(w * 0.7);
+    }
+    const bx = b.x * R, by = b.y * R, sc = R * 0.088;
+    if (b.k === 1) drawTick(bx, by, sc, b.curA || b.a, b.dead, t);
+    else if (b.k === 0) drawBeetle(bx, by, sc, b.curA || b.a, t);
+    else drawSpider(bx, by, sc * 0.92, b.curA || b.a, t);
+  });
+
+  // Wide-camera scanning sweep (ph 0 .. 0.36)
+  if (ph < 0.38) {
+    const u = Math.min(1, ph / 0.34);
+    const sy = -R + 2 * R * u;
+    const sg = X.createLinearGradient(0, sy - 90, 0, sy + 6);
+    sg.addColorStop(0, 'rgba(25, 227, 200, 0)');
+    sg.addColorStop(0.85, 'rgba(25, 227, 200, 0.32)');
+    sg.addColorStop(1, 'rgba(25, 227, 200, 0.75)');
+    X.fillStyle = sg;
+    X.fillRect(-R, sy - 90, 2 * R, 96);
+    X.fillStyle = '#19E3C8';
+    X.fillRect(-R, sy - 1.5, 2 * R, 3);
+  }
+
+  // Optical lock reticle on current candidate
+  const tgt = BUGS[targetIdx];
+  const tx = tgt.x * R, ty = tgt.y * R;
+  const isTick = tgt.k === 1;
+
+  if (ph >= 0.34) {
+    const k = Math.min(1, (ph - 0.34) / 0.14);
+    const ease = 1 - Math.pow(1 - k, 3);
+    const rad = R * (0.26 - 0.13 * ease);
+    const col = ph > 0.50 ? (isTick ? '#FF4F6D' : '#19E3C8') : '#7C6EFF';
+
+    // Coaxial close-up FOV square (14 mm x 14 mm representation)
+    const sq = rad * 1.18;
+    X.strokeStyle = col;
+    X.lineWidth = 2.5;
+    // Corner brackets
+    const br = sq * 0.38;
+    [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([sx, sy]) => {
+      X.beginPath();
+      X.moveTo(tx + sx * sq, ty + sy * (sq - br));
+      X.lineTo(tx + sx * sq, ty + sy * sq);
+      X.lineTo(tx + sx * (sq - br), ty + sy * sq);
+      X.stroke();
+    });
+
+    // Rotating precision ring
+    X.save();
+    X.translate(tx, ty);
+    X.rotate(t * 1.4);
+    X.strokeStyle = col;
+    X.globalAlpha = 0.65;
+    X.lineWidth = 1.8;
+    X.setLineDash([8, 6]);
+    X.beginPath(); X.arc(0, 0, rad * 0.82, 0, Math.PI * 2); X.stroke();
+    X.setLineDash([]);
+    X.restore();
+  }
+
+  // 445 nm Laser impact bloom (ph 0.56 .. 0.74)
+  if (isTick && ph >= 0.56 && ph <= 0.76) {
+    const f = (ph - 0.56) / 0.20;
+    const pulse = Math.sin(f * Math.PI);
+    const g = X.createRadialGradient(tx, ty, 0, tx, ty, R * 0.28);
+    g.addColorStop(0, `rgba(255, 255, 255, ${0.95 * pulse})`);
+    g.addColorStop(0.22, `rgba(110, 165, 255, ${0.9 * pulse})`);
+    g.addColorStop(0.55, `rgba(106, 92, 255, ${0.55 * pulse})`);
+    g.addColorStop(1, 'rgba(106, 92, 255, 0)');
+    X.fillStyle = g;
+    X.beginPath(); X.arc(tx, ty, R * 0.28, 0, Math.PI * 2); X.fill();
+    if (f > 0.45) tgt.dead = 1;
+  }
+
+  X.restore(); // end pad clip
+
+  // Pad crisp border
+  X.strokeStyle = 'rgba(25, 227, 200, 0.45)';
+  X.lineWidth = 2;
+  roundRect(-R, -R, 2 * R, 2 * R, 10);
+  X.stroke();
+
+  // Pad corner calibration ticks
+  X.fillStyle = '#0f1636';
+  X.font = `600 13px ${MONO}`;
+  X.fillText('0,70 m × 0,70 m MAT ÖRTÜ', -R + 12, R - 12);
+
+  X.restore(); // end tilt
+
+  // Incident 445 nm laser beam from top optical head to target
+  if (isTick && ph >= 0.55 && ph <= 0.72) {
+    const c0 = Math.cos(tilt), s0 = Math.sin(tilt);
+    const gx = cx + tx * c0 - ty * s0;
+    const gy = cy + tx * s0 + ty * c0;
+    const f = Math.sin(((ph - 0.55) / 0.17) * Math.PI);
+
+    X.save();
+    // Outer blue-violet glow
+    X.strokeStyle = `rgba(92, 130, 255, ${0.55 * f})`;
+    X.lineWidth = 12;
+    X.lineCap = 'round';
+    X.shadowColor = '#5E7BFF';
+    X.shadowBlur = 24;
+    X.beginPath(); X.moveTo(cx, 38); X.lineTo(gx, gy); X.stroke();
+
+    // Inner coherent 445 nm core
+    X.strokeStyle = `rgba(235, 245, 255, ${0.95 * f})`;
+    X.lineWidth = 2.8;
+    X.beginPath(); X.moveTo(cx, 38); X.lineTo(gx, gy); X.stroke();
+    X.restore();
+  }
+
+  // Floating classification pill near target
+  if (ph >= 0.44) {
+    const c0 = Math.cos(tilt), s0 = Math.sin(tilt);
+    const gx = cx + tx * c0 - ty * s0;
+    const gy = cy + tx * s0 + ty * c0;
+    const fired = isTick && ph >= 0.65;
+    const label = isTick
+      ? (fired ? `KENE · VURULDU (${tgt.species})` : `KENE %${tgt.conf} · ATEŞ`)
+      : `${tgt.species.toUpperCase()} · ATEŞ YOK`;
+
+    X.font = `600 15px ${MONO}`;
+    const tw = X.measureText(label).width + 28;
+    const px = Math.min(W - tw - 16, Math.max(16, gx + 22));
+    const py = Math.max(66, gy - 48);
+
+    X.fillStyle = isTick ? 'rgba(255, 79, 109, 0.94)' : 'rgba(13, 24, 48, 0.92)';
+    X.strokeStyle = isTick ? '#FF9EB0' : '#19E3C8';
+    X.lineWidth = 1.5;
+    roundRect(px, py, tw, 34, 17);
+    X.fill();
+    X.stroke();
+
+    X.fillStyle = isTick ? '#FFFFFF' : '#19E3C8';
+    X.fillText(label, px + 14, py + 22);
+  }
+
+  // Top & bottom scientific HUD telemetry bars
+  X.fillStyle = 'rgba(14, 20, 48, 0.84)';
+  X.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+  X.lineWidth = 1;
+  roundRect(18, 12, W - 36, 42, 12);
+  X.fill();
+  X.stroke();
+
+  // Status dot
+  const firing = isTick && ph >= 0.55 && ph <= 0.72;
+  X.fillStyle = firing ? '#FF4F6D' : '#19E3C8';
+  X.beginPath(); X.arc(38, 33, 5, 0, Math.PI * 2); X.fill();
+
+  X.font = `600 14px ${MONO}`;
+  X.fillStyle = '#F2F4FF';
+  X.fillText(firing ? '445 nm DARBE AKTİF' : 'OPTİK TARAMA · HAZIR', 52, 38);
+
+  X.fillStyle = '#B4BCEA';
+  X.textAlign = 'right';
+  const mmX = Math.round(tgt.x * 350);
+  const mmY = Math.round(tgt.y * 350);
+  X.fillText(`X:${mmX >= 0 ? '+' : ''}${mmX}mm  Y:${mmY >= 0 ? '+' : ''}${mmY}mm  |  68 ms`, W - 32, 38);
+  X.textAlign = 'left';
+
+  // Bottom HUD bar
+  X.fillStyle = 'rgba(14, 20, 48, 0.84)';
+  X.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+  roundRect(18, H - 52, W - 36, 40, 12);
+  X.fill();
+  X.stroke();
+
+  X.font = `500 13px ${MONO}`;
+  X.fillStyle = '#19E3C8';
+  X.fillText('CM3 0,152 mm/px', 34, H - 27);
+  X.fillStyle = '#8F84FF';
+  X.fillText('HQ+50mm 0,031 mm/px', 195, H - 27);
+  X.fillStyle = '#FFB627';
+  X.textAlign = 'right';
+  X.fillText('RP2040 KİLİT: KAPALI · 50 ms MAX', W - 34, H - 27);
+  X.textAlign = 'left';
+
+  if (!RM) requestAnimationFrame(frame);
+}
+
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
+</x-embed>
+<p class="eb r" style="position:absolute;left:120px;top:148px;width:860px;--i:0">KENELER LAZER PROJESİ · 2026</p>
+<h1 class="r" style="position:absolute;left:120px;top:216px;width:900px;font-size:132px;--i:1">Keneyi gör.</h1>
+<h1 class="r teal" style="position:absolute;left:120px;top:358px;width:900px;font-size:132px;--i:2">Tanı.</h1>
+<h1 class="r coral" style="position:absolute;left:120px;top:500px;width:900px;font-size:132px;--i:3">Vur.</h1>
+<div class="grow" style="position:absolute;left:120px;top:672px;width:340px;height:6px;border-radius:4px;background:linear-gradient(90deg,#19E3C8,#6A5CFF,#FF4F6D);--i:4"></div>
+<p class="lead r" style="position:absolute;left:120px;top:712px;width:860px;--i:5"><b style="color:#FFFFFF">KeneLazer:</b> toprağa sabitlenen, çift kamera ve yapay zekâ ile keneyi doğrulayan ve yalnızca keneye 445 nm lazer darbesi gönderen otonom saha cihazı.</p>
+<div class="r" style="position:absolute;left:120px;top:866px;width:860px;display:flex;gap:20px;align-items:center;--i:6">
+  <div style="width:5px;height:60px;background:linear-gradient(180deg,#19E3C8,#FF4F6D);border-radius:3px"></div>
+  <div>
+    <p style="font-size:27px;font-weight:700;color:#FFFFFF">Prof. Dr. Ahmet Altun</p>
+    <p style="font-size:22px;color:#A8B2E4">Sivas Cumhuriyet Üniversitesi · Bilimsel &amp; Mühendislik Sunumu</p>
+  </div>
+</div>
+<aside>Açılış. Sağdaki canlı optik tarayıcı cihazın gözü: 0,70 × 0,70 m mat örtü taranıyor, kene bulununca eş eksenli nişan alınıyor ve 445 nm lazer yalnızca keneye gidiyor; böceğe ve örümceğe ateş yok.</aside>
+</section>

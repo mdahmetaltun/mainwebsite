@@ -1,0 +1,264 @@
+<section id="zincir" lang="tr" data-transition="fade">
+<svg data-alt="decorative" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none"><style>.sc{animation:sc 11s linear infinite}@keyframes sc{from{transform:translateY(-90px)}to{transform:translateY(1120px)}}.tw{animation:tw 6s ease-in-out infinite alternate}@keyframes tw{from{opacity:.18}to{opacity:.65}}</style><defs><radialGradient id="g1" cx="1650" cy="180" r="980" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFB627" stop-opacity=".34"/><stop offset="1" stop-color="#0B1026" stop-opacity="0"/></radialGradient><radialGradient id="g2" cx="140" cy="1020" r="880" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6A5CFF" stop-opacity=".20"/><stop offset="1" stop-color="#0B1026" stop-opacity="0"/></radialGradient><pattern id="dp" width="44" height="44" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.2" fill="#B4BCEA" fill-opacity=".11"/></pattern><linearGradient id="sl" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#19E3C8" stop-opacity="0"/><stop offset="1" stop-color="#19E3C8" stop-opacity=".07"/></linearGradient></defs><rect width="1920" height="1080" fill="url(#g1)"/><rect width="1920" height="1080" fill="url(#g2)"/><rect width="1920" height="1080" fill="url(#dp)"/><g class="sc"><rect y="-60" width="1920" height="60" fill="url(#sl)"/><rect y="0" width="1920" height="1.5" fill="#19E3C8" fill-opacity=".16"/></g><g class="tw"><circle cx="1650" cy="180" r="180" fill="none" stroke="#FFB627" stroke-opacity=".20" stroke-width="1.5"/><circle cx="1650" cy="180" r="300" fill="none" stroke="#FFB627" stroke-opacity=".11" stroke-width="1.5"/></g></svg><svg data-alt="decorative" width="1920" height="6" viewBox="0 0 1920 6" style="position:absolute;left:0;top:0;width:1920px;height:6px;pointer-events:none"><defs><linearGradient id="pg" x1="0" x2="1"><stop offset="0" stop-color="#19E3C8"/><stop offset=".5" stop-color="#6A5CFF"/><stop offset="1" stop-color="#FF4F6D"/></linearGradient></defs><rect width="1920" height="6" fill="#FFFFFF" fill-opacity=".06"/><rect width="640" height="6" fill="url(#pg)"/></svg>
+<p class="eb r" style="position:absolute;left:120px;top:114px;width:1000px;--i:0">GERÇEK ZAMANLI KARAR ZİNCİRİ</p>
+<h2 class="r" style="position:absolute;left:120px;top:162px;width:1600px;--i:1">Adaydan atışa yalnızca <span class="amber">68 milisaniye</span></h2><x-embed style="position:absolute;left:120px;top:274px;width:1680px;height:540px"><!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; width: 100%; height: 100%; background: transparent; overflow: hidden; }
+  canvas { display: block; width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+const C = document.getElementById('c');
+const X = C.getContext('2d');
+let W = 1664, H = 530, D = Math.max(2, Math.min(3, window.devicePixelRatio || 2));
+
+function fit() {
+  W = C.clientWidth || 1664;
+  H = C.clientHeight || 530;
+  C.width = Math.round(W * D);
+  C.height = Math.round(H * D);
+}
+fit();
+addEventListener('resize', fit);
+
+const MQ = matchMedia('(prefers-reduced-motion: reduce)');
+let RM = MQ.matches;
+MQ.addEventListener && MQ.addEventListener('change', e => RM = e.matches);
+
+const SANS = "'Sora', 'IBM Plex Sans', -apple-system, sans-serif";
+const BODY = "'IBM Plex Sans', -apple-system, sans-serif";
+const MONO = "'IBM Plex Mono', ui-monospace, Menlo, monospace";
+
+const STAGES = [
+  { t0: 0,  t1: 10,  color: '#19E3C8', name: 'Galvo X/Y Nişan', dur: '10 ms', sub: 'MCP4922 DAC · ±19,3° adım oturma', ch: 'GALVO_POS' },
+  { t0: 10, t1: 43,  color: '#8F84FF', name: 'Yakın Kare (HQ)', dur: '33 ms', sub: '50 mm lens · 0,031 mm/px · 14 mm FOV', ch: 'HQ_SHUTTER' },
+  { t0: 43, t1: 68,  color: '#FFB627', name: 'Hailo-8L NPU',    dur: '25 ms', sub: 'CNN sınıflama · Kene %96 doğrulama', ch: 'NPU_INFER' },
+  { t0: 68, t1: 118, color: '#FF4F6D', name: '445 nm Darbe',    dur: '50 ms', sub: 'RP2040 ENABLE · 74HC221 donanım sınırı', ch: 'LASER_TTL' }
+];
+
+const TMAX = 125;
+const SLOW = 28;
+const LOOP = (TMAX * SLOW) / 1000 + 2.4;
+
+function rr(x, y, w, h, r) {
+  X.beginPath();
+  if (X.roundRect) X.roundRect(x, y, w, h, r);
+  else X.rect(x, y, w, h);
+}
+
+function frame(ms) {
+  const t = RM ? LOOP - 1.2 : (ms / 1000) % LOOP;
+  const now = Math.min(TMAX, (t * 1000) / SLOW);
+  X.setTransform(D, 0, 0, D, 0, 0);
+  X.clearRect(0, 0, W, H);
+
+  // Outer scientific instrument card
+  X.fillStyle = 'rgba(15, 21, 52, 0.82)';
+  X.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+  X.lineWidth = 1.5;
+  rr(2, 2, W - 4, H - 4, 24);
+  X.fill();
+  X.stroke();
+
+  // Header strip
+  X.fillStyle = '#B4BCEA';
+  X.font = `600 18px ${MONO}`;
+  X.fillText('DONANIM ZAMANLAMA ANALİZÖRÜ  ·  ×28 AĞIR ÇEKİM', 36, 44);
+
+  // Target drift indicator (tick moves < 0.4 mm in 68 ms at ~5 mm/s)
+  const driftMm = (Math.min(now, 68) * 0.0055).toFixed(2);
+  X.fillStyle = 'rgba(25, 227, 200, 0.12)';
+  X.strokeStyle = 'rgba(25, 227, 200, 0.4)';
+  rr(640, 20, 350, 36, 18);
+  X.fill();
+  X.stroke();
+  X.fillStyle = '#19E3C8';
+  X.font = `600 16px ${MONO}`;
+  X.fillText(`KENE KAYMASI (Δd): ${driftMm} mm`, 662, 43);
+
+  // Live ms digital readout
+  const activeStage = STAGES.find(s => now >= s.t0 && now < s.t1) || (now >= 118 ? STAGES[3] : STAGES[0]);
+  X.textAlign = 'right';
+  X.fillStyle = activeStage.color;
+  X.font = `800 54px ${SANS}`;
+  X.fillText(`${Math.min(118, Math.round(now))} ms`, W - 36, 56);
+  X.textAlign = 'left';
+
+  // Timeline coordinate space
+  const x0 = 210, x1 = W - 44;
+  const sx = v => x0 + ((x1 - x0) * v) / TMAX;
+
+  // Vertical gridlines every 10 ms
+  for (let v = 0; v <= 120; v += 10) {
+    const gx = sx(v);
+    const major = v % 20 === 0;
+    X.strokeStyle = major ? 'rgba(180, 188, 234, 0.14)' : 'rgba(180, 188, 234, 0.05)';
+    X.lineWidth = 1;
+    X.beginPath();
+    X.moveTo(gx, 86);
+    X.lineTo(gx, H - 62);
+    X.stroke();
+    if (major) {
+      X.fillStyle = '#8b96cb';
+      X.font = `500 16px ${MONO}`;
+      X.textAlign = 'center';
+      X.fillText(`${v} ms`, gx, H - 30);
+    }
+  }
+  X.textAlign = 'left';
+
+  // 4 Logic / Oscilloscope Channels
+  const rowTop = 104;
+  const rowGap = 86;
+  const barH = 54;
+
+  STAGES.forEach((s, idx) => {
+    const ry = rowTop + idx * rowGap;
+    const isLive = now >= s.t0 && now < s.t1;
+    const isDone = now >= s.t1;
+
+    // Left channel label pill
+    X.fillStyle = isLive ? 'rgba(255,255,255,0.08)' : 'rgba(255,255,255,0.025)';
+    X.strokeStyle = isLive ? s.color : 'rgba(255,255,255,0.09)';
+    X.lineWidth = isLive ? 1.8 : 1;
+    rr(28, ry, 162, barH, 12);
+    X.fill();
+    X.stroke();
+
+    X.fillStyle = isLive || isDone ? s.color : '#6e78aa';
+    X.font = `700 15px ${MONO}`;
+    X.fillText(`CH${idx + 1} · ${s.ch}`, 42, ry + 23);
+    X.fillStyle = isLive || isDone ? '#F2F4FF' : '#7e88ba';
+    X.font = `500 14px ${BODY}`;
+    X.fillText(s.dur, 42, ry + 43);
+
+    // Baseline waveform track
+    X.strokeStyle = 'rgba(255, 255, 255, 0.10)';
+    X.lineWidth = 2;
+    X.beginPath();
+    X.moveTo(x0, ry + barH - 6);
+    X.lineTo(x1, ry + barH - 6);
+    X.stroke();
+
+    // Planned ghost slot
+    const bx0 = sx(s.t0);
+    const bx1 = sx(s.t1);
+    X.fillStyle = 'rgba(255, 255, 255, 0.035)';
+    rr(bx0, ry + 4, bx1 - bx0, barH - 12, 10);
+    X.fill();
+
+    // Active filled pulse block
+    if (now > s.t0) {
+      const curEnd = sx(Math.min(now, s.t1));
+      const bw = Math.max(4, curEnd - bx0);
+      const grad = X.createLinearGradient(bx0, ry, bx1, ry);
+      grad.addColorStop(0, s.color);
+      grad.addColorStop(1, s.color + 'bb');
+      X.save();
+      if (isLive) {
+        X.shadowColor = s.color;
+        X.shadowBlur = 22;
+      }
+      X.fillStyle = grad;
+      rr(bx0, ry + 4, bw, barH - 12, 10);
+      X.fill();
+      X.restore();
+
+      // Digital high waveform edge overlay
+      X.strokeStyle = '#ffffff';
+      X.globalAlpha = 0.65;
+      X.lineWidth = 2;
+      X.beginPath();
+      X.moveTo(bx0, ry + barH - 8);
+      X.lineTo(bx0, ry + 8);
+      X.lineTo(curEnd, ry + 8);
+      if (isDone) X.lineTo(curEnd, ry + barH - 8);
+      X.stroke();
+      X.globalAlpha = 1;
+    }
+
+    // Inline annotation to the right or inside the bar
+    const labelX = (s.t1 - s.t0) >= 30 ? bx0 + 16 : bx1 + 16;
+    const inside = (s.t1 - s.t0) >= 30;
+    X.fillStyle = inside ? (now > s.t0 + 4 ? '#0B1026' : '#E2E7FF') : (now >= s.t0 ? '#F2F4FF' : '#7f89bb');
+    X.font = `700 17px ${BODY}`;
+    X.fillText(`${s.name} (${s.dur})`, labelX, ry + 26);
+
+    if (!inside || (bx1 - bx0) > 300) {
+      X.fillStyle = inside ? (now > s.t0 + 10 ? 'rgba(11,16,38,0.82)' : '#9ba5d8') : '#9aa4d6';
+      X.font = `500 13px ${MONO}`;
+      X.fillText(s.sub, labelX, ry + 42);
+    } else {
+      X.fillStyle = now >= s.t0 ? '#B4BCEA' : '#6c76a8';
+      X.font = `500 14px ${MONO}`;
+      X.fillText(s.sub, bx1 + 16, ry + 32);
+    }
+  });
+
+  // 68 ms Decision Boundary Marker
+  const decX = sx(68);
+  X.save();
+  X.setLineDash([7, 6]);
+  X.strokeStyle = '#FFB627';
+  X.lineWidth = 2.5;
+  X.beginPath();
+  X.moveTo(decX, 78);
+  X.lineTo(decX, H - 56);
+  X.stroke();
+  X.setLineDash([]);
+
+  // Decision pill at top of marker
+  const decReady = now >= 68;
+  X.fillStyle = decReady ? '#FFB627' : 'rgba(255, 182, 39, 0.20)';
+  rr(decX - 96, 68, 192, 28, 14);
+  X.fill();
+  X.fillStyle = decReady ? '#0B1026' : '#FFB627';
+  X.font = `700 14px ${MONO}`;
+  X.textAlign = 'center';
+  X.fillText('KARAR NOKTASI · 68 ms', decX, 87);
+  X.textAlign = 'left';
+  X.restore();
+
+  // Playhead cursor
+  const px = sx(now);
+  X.strokeStyle = '#FFFFFF';
+  X.lineWidth = 2.5;
+  X.shadowColor = '#FFFFFF';
+  X.shadowBlur = 12;
+  X.beginPath();
+  X.moveTo(px, 86);
+  X.lineTo(px, H - 58);
+  X.stroke();
+  X.shadowBlur = 0;
+
+  // Cursor diamond head
+  X.fillStyle = '#FFFFFF';
+  X.beginPath();
+  X.moveTo(px, 82);
+  X.lineTo(px + 6, 90);
+  X.lineTo(px, 98);
+  X.lineTo(px - 6, 90);
+  X.closePath();
+  X.fill();
+
+  // Bottom legend summary
+  X.fillStyle = '#9aa4d6';
+  X.font = `500 15px ${MONO}`;
+  X.fillText('TOPLAM KARAR: 10 + 33 + 25 = 68 ms   |   DONANIM DARBE SINIRI: 50 ms (74HC221 MONOSTABİL)', 210, H - 8);
+
+  if (!RM) requestAnimationFrame(frame);
+}
+
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
+</x-embed>
+<p class="body r" style="position:absolute;left:120px;top:848px;width:1680px;font-size:24px;--i:3">Galvo yakın kamerayı adaya çevirir (10 ms), HQ kare alınır (33 ms), Hailo-8L NPU sınıflar (25 ms). Karar keneyse RP2040 onay verir; darbe 74HC221 monostabil ile donanımda 50 ms ile fiziksel olarak kesilir.</p><div class="foot">KENELAZER · OTONOM OPTİK KENE MÜCADELESİ</div><div class="pg"></div>
+<aside>Zaman çizelgesi 28 kat yavaşlatıldı. Üç adım karar süresini verir: 10 + 33 + 25 = 68 ms. Ardından 50 ms lazer darbesi. Kene 68 ms içinde yarım milimetreden az hareket eder.</aside>
+</section>

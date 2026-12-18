@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; width: 100%; height: 100%; overflow: hidden;
+    background: #0d132c; color: #F2F4FF;
+    font-family: 'IBM Plex Sans', -apple-system, sans-serif;
+  }
+  .shell {
+    display: grid;
+    grid-template-columns: 1.12fr 0.88fr;
+    gap: 16px;
+    width: 100%;
+    height: 100%;
+    padding: 16px;
+    background: linear-gradient(160deg, #101736 0%, #0b1026 100%);
+  }
+  .left {
+    display: flex; flex-direction: column; gap: 10px; min-height: 0;
+  }
+  .bar-top {
+    display: flex; align-items: center; justify-content: space-between;
+    font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #9aa5d8;
+    padding: 8px 12px; background: rgba(255,255,255,0.04); border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #19E3C8; margin-right: 8px; }
+  .dot.lock { background: #FF4F6D; box-shadow: 0 0 10px #FF4F6D; }
+  .canvas-box {
+    position: relative; flex: 1; min-height: 0; border-radius: 14px; overflow: hidden;
+    border: 1px solid rgba(143,132,255,0.35); background: #1a2138;
+  }
+  canvas { display: block; width: 100%; height: 100%; }
+  .controls {
+    display: flex; gap: 8px; flex-wrap: wrap;
+  }
+  button {
+    appearance: none; border: 1px solid rgba(255,255,255,0.16);
+    background: rgba(27,34,80,0.8); color: #F2F4FF; border-radius: 9px;
+    padding: 8px 13px; font: 600 13px 'IBM Plex Mono', monospace; cursor: pointer;
+    transition: all 130ms ease;
+  }
+  button:hover { background: rgba(106,92,255,0.35); border-color: #8F84FF; }
+  button.danger { border-color: rgba(255,79,109,0.5); color: #FF9CB0; background: rgba(255,79,109,0.14); }
+  button.danger.on { background: #FF4F6D; color: #fff; }
+  button.primary { border-color: rgba(25,227,200,0.5); color: #19E3C8; background: rgba(25,227,200,0.12); }
+
+  .right {
+    display: flex; flex-direction: column; gap: 12px; min-height: 0;
+  }
+  .card {
+    background: rgba(22, 29, 68, 0.78);
+    border: 1px solid rgba(255,255,255,0.10);
+    border-radius: 14px;
+    padding: 12px 14px;
+  }
+  .crop-row { display: grid; grid-template-columns: 128px 1fr; gap: 14px; align-items: center; }
+  .crop-wrap {
+    width: 128px; height: 128px; border-radius: 10px; overflow: hidden;
+    border: 1px solid rgba(25,227,200,0.4); background: #efe8d4;
+  }
+  .label-sm {
+    font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 1px;
+    text-transform: uppercase; color: #8b96cb; margin-bottom: 4px;
+  }
+  .verdict { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+  .prob-row { display: grid; grid-template-columns: 84px 1fr 38px; align-items: center; gap: 8px; font-size: 12px; margin: 5px 0; color: #c7cff5; }
+  .prob-track { height: 7px; border-radius: 99px; background: rgba(255,255,255,0.08); overflow: hidden; }
+  .prob-fill { height: 100%; border-radius: 99px; transition: width 180ms ease; }
+  .chain-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .pill {
+    font: 600 11px 'IBM Plex Mono', monospace; padding: 5px 10px; border-radius: 999px;
+    background: rgba(255,255,255,0.06); color: #8c96c9; border: 1px solid rgba(255,255,255,0.08);
+    transition: all 140ms ease;
+  }
+  .pill.on { background: rgba(106,92,255,0.35); color: #fff; border-color: #8F84FF; }
+  .pill.fire { background: rgba(255,79,109,0.35); color: #fff; border-color: #FF4F6D; }
+  .pill.safe { background: rgba(25,227,200,0.22); color: #19E3C8; border-color: #19E3C8; }
+
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .kpi {
+    background: rgba(14, 20, 48, 0.72); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px; padding: 8px 10px;
+  }
+  .kpi .v { font-family: 'Sora', sans-serif; font-size: 24px; font-weight: 800; line-height: 1.1; }
+  .kpi .k { font-size: 11px; color: #96a1d4; margin-top: 2px; }
+
+  .log { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
+  .log-list { display: flex; flex-direction: column; gap: 5px; font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; margin-top: 6px; }
+  .log-item { display: flex; gap: 8px; padding: 4px 8px; border-radius: 6px; background: rgba(255,255,255,0.03); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .log-item.hit { color: #FF8AA0; background: rgba(255,79,109,0.10); }
+  .log-item.skip { color: #8ee8d8; }
+  .log-item.warn { color: #FFD166; background: rgba(255,182,39,0.12); }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="left">
+    <div class="bar-top">
+      <div><span class="dot" id="statusDot"></span><span id="statusTxt">GENİŞ KAMERA CM3 · 30 FPS · TİTREŞİM AÇIK</span></div>
+      <div id="coordTxt">0,70 × 0,70 m</div>
+    </div>
+    <div class="canvas-box">
+      <canvas id="mainCanvas"></canvas>
+    </div>
+    <div class="controls">
+      <button class="primary" id="swarmBtn">+ Sürü Gönder</button>
+      <button class="danger" id="radarBtn">İnsan Yaklaşsın (Radar)</button>
+      <button id="pauseBtn">Duraklat</button>
+    </div>
+  </div>
+
+  <div class="right">
+    <div class="card">
+      <div class="crop-row">
+        <div class="crop-wrap"><canvas id="cropCanvas"></canvas></div>
+        <div>
+          <div class="label-sm" id="cropMeta">YAKIN KAMERA (14 mm · 0,031 mm/px)</div>
+          <div class="verdict" id="verdictTxt" style="color:#19E3C8">Aday taranıyor…</div>
+          <div class="prob-row"><span>Kene</span><div class="prob-track"><div class="prob-fill" id="p0" style="width:0%;background:#FF4F6D"></div></div><span id="v0">0%</span></div>
+          <div class="prob-row"><span>Akar</span><div class="prob-track"><div class="prob-fill" id="p1" style="width:0%;background:#FFB627"></div></div><span id="v1">0%</span></div>
+          <div class="prob-row"><span>Böcek</span><div class="prob-track"><div class="prob-fill" id="p2" style="width:0%;background:#19E3C8"></div></div><span id="v2">0%</span></div>
+          <div class="prob-row"><span>Cansız</span><div class="prob-track"><div class="prob-fill" id="p3" style="width:0%;background:#8F84FF"></div></div><span id="v3">0%</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="label-sm">68 ms Karar Zinciri</div>
+      <div class="chain-pills">
+        <span class="pill" id="st0">1. Aday (CM3)</span>
+        <span class="pill" id="st1">2. Galvo (10 ms)</span>
+        <span class="pill" id="st2">3. Yakın Kare (33 ms)</span>
+        <span class="pill" id="st3">4. Hailo-8L (25 ms)</span>
+        <span class="pill" id="st4">5. 445 nm Atış</span>
+      </div>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><div class="v" id="kKills" style="color:#FF4F6D">0</div><div class="k">Öldürülen kene</div></div>
+      <div class="kpi"><div class="v" id="kSpared" style="color:#19E3C8">0</div><div class="k">Bırakılan canlı</div></div>
+      <div class="kpi"><div class="v" id="kPulses" style="color:#FFB627">0</div><div class="k">Lazer darbesi</div></div>
+      <div class="kpi"><div class="v" style="color:#8F84FF">0</div><div class="k">Yanlış atış</div></div>
+    </div>
+
+    <div class="card log">
+      <div class="label-sm">Canlı Olay Günlüğü</div>
+      <div class="log-list" id="logList"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const MC = document.getElementById('mainCanvas'), MX = MC.getContext('2d');
+const CC = document.getElementById('cropCanvas'), CX = CC.getContext('2d');
+const DPR = Math.max(2, Math.min(3, window.devicePixelRatio || 2));
+
+function fitCanvas(c) {
+  const w = c.clientWidth || 300, h = c.clientHeight || 300;
+  c.width = Math.round(w * DPR);
+  c.height = Math.round(h * DPR);
+  return { w, h };
+}
+let MS = fitCanvas(MC), CS = fitCanvas(CC);
+addEventListener('resize', () => { MS = fitCanvas(MC); CS = fitCanvas(CC); });
+
+let paused = false;
+let radarLockUntil = 0;
+let simTime = 0;
+let kills = 0, spared = 0, pulses = 0;
+let entities = [];
+let activeTarget = null;
+let targetPhase = 0;
+let nextId = 1;
+const logs = [];
+
+const TYPES = [
+  { kind: 'tick', name: 'Ixodes nimf', pulses: 1, probs: [93, 3, 2, 2], size: 11 },
+  { kind: 'tick', name: 'Ixodes erişkin', pulses: 4, probs: [96, 2, 1, 1], size: 14 },
+  { kind: 'tick', name: 'Hyalomma erişkin', pulses: 6, probs: [98, 1, 1, 0], size: 16 },
+  { kind: 'beetle', name: 'Uğur böceği', pulses: 0, probs: [3, 2, 92, 3], size: 14 },
+  { kind: 'spider', name: 'Örümcek', pulses: 0, probs: [5, 8, 84, 3], size: 14 },
+  { kind: 'debris', name: 'Çakıl / yaprak', pulses: 0, probs: [2, 1, 4, 93], size: 12 }
+];
+
+function addLog(text, cls) {
+  logs.unshift({ t: simTime.toFixed(1) + 's', text, cls });
+  if (logs.length > 6) logs.pop();
+  document.getElementById('logList').innerHTML = logs
+    .map(l => `<div class="log-item ${l.cls}"><span>${l.t}</span><span>${l.text}</span></div>`).join('');
+}
+
+function spawnWave(n = 6) {
+  for (let i = 0; i < n; i++) {
+    const spec = TYPES[Math.floor(Math.random() * TYPES.length)];
+    const margin = 0.14;
+    const x = margin + Math.random() * (1 - 2 * margin);
+    const y = margin + Math.random() * (1 - 2 * margin);
+    const ang = Math.random() * Math.PI * 2;
+    const spd = spec.kind === 'debris' ? 0 : (0.012 + Math.random() * 0.018);
+    entities.push({
+      id: nextId++,
+      ...spec,
+      x, y,
+      vx: Math.cos(ang) * spd,
+      vy: Math.sin(ang) * spd,
+      ang,
+      state: 'new' // new | checked | dead
+    });
+  }
+  if (entities.length > 18) entities = entities.slice(-18);
+}
+
+spawnWave(8);
+addLog('Simülasyon başlatıldı · 8 aday mat üzerinde', 'skip');
+
+document.getElementById('swarmBtn').addEventListener('click', () => {
+  spawnWave(5);
+  addLog('Sürü eklendi: +5 yeni aday', 'skip');
+});
+document.getElementById('radarBtn').addEventListener('click', () => {
+  const now = performance.now() / 1000;
+  if (radarLockUntil > now) {
+    radarLockUntil = 0;
+  } else {
+    radarLockUntil = now + 4.5;
+    addLog('24 GHz RADAR: Canlı yaklaştı · ENABLE kesildi!', 'warn');
+  }
+});
+document.getElementById('pauseBtn').addEventListener('click', (e) => {
+  paused = !paused;
+  e.target.textContent = paused ? 'Devam Et' : 'Duraklat';
+});
+
+function drawCreature(ctx, e, x, y, sc, t) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(e.ang);
+  ctx.scale(sc, sc);
+  if (e.kind === 'tick') {
+    const dead = e.state === 'dead';
+    ctx.strokeStyle = dead ? '#7b8291' : '#3a150e';
+    ctx.lineWidth = 0.1; ctx.lineCap = 'round';
+    for (let i = 0; i < 4; i++) for (const sd of [-1, 1]) {
+      const yy = -0.25 + i * 0.2;
+      ctx.beginPath();
+      ctx.moveTo(sd * 0.28, yy);
+      ctx.quadraticCurveTo(sd * 0.72, yy - 0.15, sd * 0.98, yy + (i - 1.5) * 0.25);
+      ctx.stroke();
+    }
+    ctx.fillStyle = dead ? '#8b92a1' : '#7a2917';
+    ctx.beginPath(); ctx.ellipse(0, 0.12, 0.42, 0.58, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = dead ? '#636a78' : '#240b06';
+    ctx.beginPath(); ctx.ellipse(0, -0.2, 0.3, 0.28, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(0, -0.58, 0.11, 0.15, 0, 0, Math.PI * 2); ctx.fill();
+  } else if (e.kind === 'beetle') {
+    ctx.strokeStyle = '#202620'; ctx.lineWidth = 0.08;
+    for (let i = 0; i < 3; i++) for (const sd of [-1, 1]) {
+      ctx.beginPath(); ctx.moveTo(0, -0.15 + i * 0.22); ctx.lineTo(sd * 0.75, -0.2 + i * 0.28); ctx.stroke();
+    }
+    ctx.fillStyle = '#d9483b';
+    ctx.beginPath(); ctx.ellipse(0, 0.08, 0.44, 0.52, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#1b1d24';
+    ctx.beginPath(); ctx.arc(0, -0.44, 0.22, 0, Math.PI * 2); ctx.fill();
+    [[-0.18, -0.05], [0.18, -0.05], [-0.16, 0.24], [0.16, 0.24]].forEach(([dx, dy]) => {
+      ctx.beginPath(); ctx.arc(dx, dy, 0.09, 0, Math.PI * 2); ctx.fill();
+    });
+  } else if (e.kind === 'spider') {
+    ctx.strokeStyle = '#222633'; ctx.lineWidth = 0.07;
+    for (let i = 0; i < 4; i++) for (const sd of [-1, 1]) {
+      const a = -0.6 + i * 0.4;
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(sd * 0.65, a - 0.15); ctx.lineTo(sd * 1.1, a + 0.15); ctx.stroke();
+    }
+    ctx.fillStyle = '#2f3445';
+    ctx.beginPath(); ctx.ellipse(0, 0.34, 0.34, 0.42, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(0, -0.15, 0.22, 0, Math.PI * 2); ctx.fill();
+  } else {
+    ctx.fillStyle = '#8b8373';
+    ctx.beginPath();
+    ctx.moveTo(-0.45, -0.2); ctx.lineTo(0.1, -0.48); ctx.lineTo(0.5, -0.05);
+    ctx.lineTo(0.32, 0.42); ctx.lineTo(-0.35, 0.35); ctx.closePath();
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+function updateUI(target, stageIdx, locked) {
+  for (let i = 0; i < 5; i++) {
+    const el = document.getElementById('st' + i);
+    el.className = 'pill';
+    if (i === stageIdx) {
+      if (i === 4 && target && target.kind === 'tick') el.classList.add('fire');
+      else if (i === 4) el.classList.add('safe');
+      else el.classList.add('on');
+    }
+  }
+  const dot = document.getElementById('statusDot');
+  const stxt = document.getElementById('statusTxt');
+  const rBtn = document.getElementById('radarBtn');
+  dot.className = locked ? 'dot lock' : 'dot';
+  rBtn.classList.toggle('on', locked);
+  stxt.textContent = locked
+    ? '24 GHz RADAR KİLİDİ AKTİF · ATEŞ ENGELLENDİ'
+    : 'GENİŞ KAMERA CM3 · 30 FPS · TİTREŞİM AÇIK';
+
+  if (target) {
+    const isTick = target.kind === 'tick';
+    const mx = Math.round((target.x - 0.5) * 700);
+    const my = Math.round((target.y - 0.5) * 700);
+    document.getElementById('cropMeta').textContent = `HEDEF #${target.id} · X:${mx}mm Y:${my}mm`;
+    const vEl = document.getElementById('verdictTxt');
+    if (locked) {
+      vEl.textContent = 'RADAR KİLİDİ: ATEŞ YOK';
+      vEl.style.color = '#FFB627';
+    } else if (stageIdx < 3) {
+      vEl.textContent = 'Yakınlaştırma & Sınıflama…';
+      vEl.style.color = '#8F84FF';
+    } else if (isTick) {
+      vEl.textContent = `KENE: ATEŞ (${target.pulses} darbe)`;
+      vEl.style.color = '#FF4F6D';
+    } else {
+      vEl.textContent = `${target.name}: ATEŞ YOK`;
+      vEl.style.color = '#19E3C8';
+    }
+    target.probs.forEach((p, idx) => {
+      const val = stageIdx >= 3 ? p : Math.round(p * 0.25);
+      document.getElementById('p' + idx).style.width = val + '%';
+      document.getElementById('v' + idx).textContent = val + '%';
+    });
+  }
+  document.getElementById('kKills').textContent = kills;
+  document.getElementById('kSpared').textContent = spared;
+  document.getElementById('kPulses').textContent = pulses;
+}
+
+let lastMs = performance.now();
+function loop(ms) {
+  const dt = Math.min(0.05, (ms - lastMs) / 1000);
+  lastMs = ms;
+  const nowSec = ms / 1000;
+  const locked = radarLockUntil > nowSec;
+
+  if (!paused) {
+    simTime += dt;
+    entities.forEach(e => {
+      if (e.state === 'dead' || e.kind === 'debris') return;
+      e.x += e.vx * dt;
+      e.y += e.vy * dt;
+      if (e.x < 0.08 || e.x > 0.92) { e.vx *= -1; e.ang = Math.atan2(e.vy, e.vx) + Math.PI / 2; }
+      if (e.y < 0.08 || e.y > 0.92) { e.vy *= -1; e.ang = Math.atan2(e.vy, e.vx) + Math.PI / 2; }
+    });
+
+    if (!activeTarget) {
+      const cand = entities.find(e => e.state === 'new');
+      if (cand) {
+        activeTarget = cand;
+        targetPhase = 0;
+      } else {
+        spawnWave(5);
+      }
+    } else {
+      targetPhase += dt;
+      if (targetPhase >= 2.1) {
+        if (!locked && activeTarget.kind === 'tick') {
+          activeTarget.state = 'dead';
+          kills++;
+          pulses += activeTarget.pulses;
+          addLog(`${activeTarget.name}: %${activeTarget.probs[0]} → ${activeTarget.pulses} darbe (öldürüldü)`, 'hit');
+        } else if (locked && activeTarget.kind === 'tick') {
+          activeTarget.state = 'new';
+        } else {
+          activeTarget.state = 'checked';
+          spared++;
+          addLog(`${activeTarget.name}: kene %${activeTarget.probs[0]} → ateş yok`, 'skip');
+        }
+        activeTarget = null;
+        targetPhase = 0;
+      }
+    }
+  }
+
+  const stageIdx = !activeTarget ? 0 : (targetPhase < 0.35 ? 0 : targetPhase < 0.7 ? 1 : targetPhase < 1.1 ? 2 : targetPhase < 1.55 ? 3 : 4);
+  updateUI(activeTarget, stageIdx, locked);
+
+  // Render main pad
+  MX.setTransform(DPR, 0, 0, DPR, 0, 0);
+  const { w, h } = MS;
+  MX.fillStyle = '#182419';
+  MX.fillRect(0, 0, w, h);
+
+  const pad = Math.min(w, h) - 34;
+  const px0 = (w - pad) / 2, py0 = (h - pad) / 2;
+
+  // Matte pad
+  MX.fillStyle = '#ede6d2';
+  MX.fillRect(px0, py0, pad, pad);
+  MX.strokeStyle = 'rgba(110,95,65,0.16)';
+  MX.lineWidth = 1;
+  const gStep = pad / 10;
+  for (let i = 1; i < 10; i++) {
+    MX.beginPath(); MX.moveTo(px0 + i * gStep, py0); MX.lineTo(px0 + i * gStep, py0 + pad); MX.stroke();
+    MX.beginPath(); MX.moveTo(px0, py0 + i * gStep); MX.lineTo(px0 + pad, py0 + i * gStep); MX.stroke();
+  }
+
+  // Draw entities & bounding boxes
+  entities.forEach(e => {
+    const ex = px0 + e.x * pad, ey = py0 + e.y * pad;
+    drawCreature(MX, e, ex, ey, e.size, simTime);
+
+    const isAct = activeTarget && activeTarget.id === e.id;
+    const col = e.state === 'dead' ? '#FF4F6D' : isAct ? '#7C6EFF' : (e.state === 'checked' ? '#19E3C8' : 'rgba(110,120,160,0.45)');
+    const b = 19;
+    MX.strokeStyle = col;
+    MX.lineWidth = isAct ? 2.2 : 1.3;
+    MX.strokeRect(ex - b, ey - b, b * 2, b * 2);
+
+    if (e.state !== 'new' || isAct) {
+      const tag = e.state === 'dead' ? 'VURULDU' : (isAct ? `#${e.id}` : 'ATEŞ YOK');
+      MX.font = "600 10px 'IBM Plex Mono', monospace";
+      const tw = MX.measureText(tag).width + 10;
+      MX.fillStyle = e.state === 'dead' ? 'rgba(255,79,109,0.9)' : isAct ? 'rgba(106,92,255,0.92)' : 'rgba(14,22,48,0.86)';
+      MX.fillRect(ex - tw / 2, ey - b - 16, tw, 14);
+      MX.fillStyle = '#fff';
+      MX.textAlign = 'center';
+      MX.fillText(tag, ex, ey - b - 6);
+      MX.textAlign = 'left';
+    }
+  });
+
+  // Laser beam during stage 4 for tick when unlocked
+  if (activeTarget && !locked && activeTarget.kind === 'tick' && stageIdx === 4) {
+    const ex = px0 + activeTarget.x * pad, ey = py0 + activeTarget.y * pad;
+    const f = Math.sin(Math.min(1, (targetPhase - 1.55) / 0.55) * Math.PI);
+    MX.save();
+    MX.strokeStyle = `rgba(92,132,255,${0.7 * f})`;
+    MX.lineWidth = 8; MX.shadowColor = '#6A5CFF'; MX.shadowBlur = 18;
+    MX.beginPath(); MX.moveTo(w / 2, 0); MX.lineTo(ex, ey); MX.stroke();
+    MX.strokeStyle = `rgba(255,255,255,${0.95 * f})`; MX.lineWidth = 2;
+    MX.beginPath(); MX.moveTo(w / 2, 0); MX.lineTo(ex, ey); MX.stroke();
+    const rg = MX.createRadialGradient(ex, ey, 0, ex, ey, 36);
+    rg.addColorStop(0, `rgba(255,255,255,${0.95 * f})`);
+    rg.addColorStop(0.4, `rgba(110,160,255,${0.75 * f})`);
+    rg.addColorStop(1, 'rgba(106,92,255,0)');
+    MX.fillStyle = rg;
+    MX.beginPath(); MX.arc(ex, ey, 36, 0, Math.PI * 2); MX.fill();
+    MX.restore();
+  }
+
+  // Radar safety overlay when locked
+  if (locked) {
+    MX.fillStyle = 'rgba(255, 79, 109, 0.16)';
+    MX.fillRect(px0, py0, pad, pad);
+    MX.strokeStyle = '#FF4F6D'; MX.lineWidth = 3;
+    MX.strokeRect(px0 + 2, py0 + 2, pad - 4, pad - 4);
+    MX.fillStyle = 'rgba(15, 18, 42, 0.9)';
+    MX.fillRect(w / 2 - 160, h / 2 - 24, 320, 48);
+    MX.fillStyle = '#FF7A92';
+    MX.font = "700 15px 'IBM Plex Mono', monospace";
+    MX.textAlign = 'center';
+    MX.fillText('24 GHz RADAR · CANLI ALGILANDI', w / 2, h / 2 + 5);
+    MX.textAlign = 'left';
+  }
+
+  // Render Coaxial Close-up Crop Canvas (14 mm FOV)
+  CX.setTransform(DPR, 0, 0, DPR, 0, 0);
+  const cw = CS.w, ch = CS.h;
+  CX.fillStyle = '#efe8d4';
+  CX.fillRect(0, 0, cw, ch);
+  CX.strokeStyle = 'rgba(130,110,70,0.22)'; CX.lineWidth = 1;
+  for (let i = 0; i < cw; i += 14) {
+    CX.beginPath(); CX.moveTo(i, 0); CX.lineTo(i, ch); CX.stroke();
+    CX.beginPath(); CX.moveTo(0, i); CX.lineTo(cw, i); CX.stroke();
+  }
+  if (activeTarget) {
+    drawCreature(CX, activeTarget, cw / 2, ch / 2, 42, simTime);
+    if (!locked && activeTarget.kind === 'tick' && stageIdx === 4) {
+      const g = CX.createRadialGradient(cw / 2, ch / 2, 0, cw / 2, ch / 2, 54);
+      g.addColorStop(0, 'rgba(255,255,255,0.92)');
+      g.addColorStop(0.4, 'rgba(106,92,255,0.65)');
+      g.addColorStop(1, 'rgba(106,92,255,0)');
+      CX.fillStyle = g;
+      CX.fillRect(0, 0, cw, ch);
+    }
+    // Crosshair
+    CX.strokeStyle = activeTarget.kind === 'tick' ? 'rgba(255,79,109,0.75)' : 'rgba(25,227,200,0.75)';
+    CX.lineWidth = 1.5;
+    CX.beginPath(); CX.arc(cw / 2, ch / 2, 44, 0, Math.PI * 2); CX.stroke();
+  }
+
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

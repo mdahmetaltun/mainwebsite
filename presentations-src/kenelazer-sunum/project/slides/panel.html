@@ -1,0 +1,198 @@
+<section id="panel" lang="tr" data-transition="fade">
+<svg data-alt="decorative" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none"><style>.sc{animation:sc 11s linear infinite}@keyframes sc{from{transform:translateY(-90px)}to{transform:translateY(1120px)}}.tw{animation:tw 6s ease-in-out infinite alternate}@keyframes tw{from{opacity:.18}to{opacity:.65}}</style><defs><radialGradient id="g1" cx="400" cy="300" r="980" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6A5CFF" stop-opacity=".34"/><stop offset="1" stop-color="#0B1026" stop-opacity="0"/></radialGradient><radialGradient id="g2" cx="140" cy="1020" r="880" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FF4F6D" stop-opacity=".20"/><stop offset="1" stop-color="#0B1026" stop-opacity="0"/></radialGradient><pattern id="dp" width="44" height="44" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.2" fill="#B4BCEA" fill-opacity=".11"/></pattern><linearGradient id="sl" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#19E3C8" stop-opacity="0"/><stop offset="1" stop-color="#19E3C8" stop-opacity=".07"/></linearGradient></defs><rect width="1920" height="1080" fill="url(#g1)"/><rect width="1920" height="1080" fill="url(#g2)"/><rect width="1920" height="1080" fill="url(#dp)"/><g class="sc"><rect y="-60" width="1920" height="60" fill="url(#sl)"/><rect y="0" width="1920" height="1.5" fill="#19E3C8" fill-opacity=".16"/></g><g class="tw"><circle cx="400" cy="300" r="180" fill="none" stroke="#6A5CFF" stroke-opacity=".20" stroke-width="1.5"/><circle cx="400" cy="300" r="300" fill="none" stroke="#6A5CFF" stroke-opacity=".11" stroke-width="1.5"/></g></svg><svg data-alt="decorative" width="1920" height="6" viewBox="0 0 1920 6" style="position:absolute;left:0;top:0;width:1920px;height:6px;pointer-events:none"><defs><linearGradient id="pg" x1="0" x2="1"><stop offset="0" stop-color="#19E3C8"/><stop offset=".5" stop-color="#6A5CFF"/><stop offset="1" stop-color="#FF4F6D"/></linearGradient></defs><rect width="1920" height="6" fill="#FFFFFF" fill-opacity=".06"/><rect width="1493" height="6" fill="url(#pg)"/></svg><x-embed style="position:absolute;left:780px;top:122px;width:1020px;height:796px"><!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; width: 100%; height: 100%; overflow: hidden;
+    background: #0d132c; color: #F2F4FF;
+    font-family: 'IBM Plex Sans', -apple-system, sans-serif;
+  }
+  .dash {
+    width: 100%; height: 100%; padding: 18px;
+    display: flex; flex-direction: column; gap: 14px;
+    background: linear-gradient(155deg, #11183b 0%, #0b1026 100%);
+  }
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; font-family: 'Sora', sans-serif; }
+  .live-badge {
+    font: 600 12px 'IBM Plex Mono', monospace; color: #19E3C8;
+    background: rgba(25,227,200,0.14); border: 1px solid rgba(25,227,200,0.45);
+    padding: 4px 10px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .pulse { width: 7px; height: 7px; border-radius: 50%; background: #19E3C8; animation: blink 1.6s ease-in-out infinite; }
+  @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.25; } }
+  .endpoint { font: 500 12px 'IBM Plex Mono', monospace; color: #8c96c9; }
+
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .kpi {
+    background: rgba(23, 31, 72, 0.85); border: 1px solid rgba(255,255,255,0.10);
+    border-radius: 14px; padding: 12px 16px; position: relative; overflow: hidden;
+  }
+  .kpi::before { content: ''; position: absolute; left: 0; top: 0; right: 0; height: 3px; background: var(--ac); }
+  .kpi .v { font: 800 32px 'Sora', sans-serif; color: var(--ac); line-height: 1.1; }
+  .kpi .k { font-size: 12px; color: #B4BCEA; margin-top: 4px; }
+
+  .grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.35fr 0.95fr; grid-template-rows: 1.15fr 0.85fr; gap: 12px; }
+  .panel {
+    background: rgba(20, 27, 64, 0.82); border: 1px solid rgba(255,255,255,0.10);
+    border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; min-height: 0;
+  }
+  .ptitle { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .ptitle h4 { margin: 0; font: 700 14px 'Sora', sans-serif; color: #F2F4FF; }
+  .ptitle span { font: 500 11px 'IBM Plex Mono', monospace; color: #8b96cb; }
+
+  .chart-wrap { flex: 1; display: flex; align-items: flex-end; gap: 6px; padding-top: 8px; }
+  .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; }
+  .bar-stack { width: 100%; display: flex; flex-direction: column-reverse; gap: 2px; align-items: center; }
+  .b-hit { width: 78%; background: linear-gradient(180deg, #FF6B85, #FF4F6D); border-radius: 4px 4px 2px 2px; }
+  .b-skip { width: 78%; background: rgba(25,227,200,0.45); border-radius: 4px 4px 2px 2px; }
+  .b-lbl { font: 500 10px 'IBM Plex Mono', monospace; color: #7e88ba; }
+
+  .mat-wrap { flex: 1; display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 0; }
+  .mat-svg { width: 100%; height: 100%; max-height: 220px; }
+
+  .genus-list { display: flex; flex-direction: column; gap: 10px; justify-content: center; flex: 1; }
+  .g-row { display: grid; grid-template-columns: 112px 1fr 34px; gap: 10px; align-items: center; font-size: 13px; }
+  .g-track { height: 9px; border-radius: 99px; background: rgba(255,255,255,0.08); overflow: hidden; }
+  .g-fill { height: 100%; border-radius: 99px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 12px; font-family: 'IBM Plex Mono', monospace; }
+  th { text-align: left; color: #7f89bb; font-weight: 600; padding: 4px 6px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  td { padding: 6px 6px; border-bottom: 1px solid rgba(255,255,255,0.05); color: #dce2ff; }
+  .tag { padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+  .tag.hit { background: rgba(255,79,109,0.20); color: #FF8AA0; }
+  .tag.skip { background: rgba(25,227,200,0.16); color: #19E3C8; }
+</style>
+</head>
+<body>
+<div class="dash">
+  <div class="topbar">
+    <div class="brand">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#19E3C8" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="#FF4F6D"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5" stroke="#8F84FF" stroke-width="1.8"/></svg>
+      KeneLazer Saha Paneli · Ünite #01 (Sivas)
+      <span class="live-badge"><span class="pulse"></span>CANLI · 15 s</span>
+    </div>
+    <div class="endpoint">GET /kenelazer/api/summary · TLS 1.3 · Belirteç doğrulandı</div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi" style="--ac:#FF4F6D"><div class="v" id="k1">37</div><div class="k">Öldürülen kene (24 s)</div></div>
+    <div class="kpi" style="--ac:#19E3C8"><div class="v" id="k2">114</div><div class="k">Kene değil, bırakıldı</div></div>
+    <div class="kpi" style="--ac:#FFB627"><div class="v" id="k3">168</div><div class="k">Toplam lazer darbesi</div></div>
+    <div class="kpi" style="--ac:#8F84FF"><div class="v">12,9 V</div><div class="k">LiFePO4 · SOC %84</div></div>
+  </div>
+
+  <div class="grid">
+    <div class="panel">
+      <div class="ptitle">
+        <h4>Son 24 Saatlik Aktivite</h4>
+        <span><b style="color:#FF4F6D">■</b> Kene &nbsp; <b style="color:#19E3C8">■</b> Bırakılan</span>
+      </div>
+      <div class="chart-wrap" id="barChart"></div>
+    </div>
+
+    <div class="panel">
+      <div class="ptitle">
+        <h4>Mat Üzerindeki Konumlar</h4>
+        <span>0,70 × 0,70 m · Kazık solda</span>
+      </div>
+      <div class="mat-wrap">
+        <svg class="mat-svg" viewBox="0 0 280 220" id="matSvg">
+          <rect x="46" y="14" width="192" height="192" rx="10" fill="#141c42" stroke="rgba(25,227,200,0.45)" stroke-width="1.5"/>
+          <g stroke="rgba(255,255,255,0.08)" stroke-width="1">
+            <line x1="142" y1="14" x2="142" y2="206" stroke-dasharray="4 4"/>
+            <line x1="46" y1="110" x2="238" y2="110" stroke-dasharray="4 4"/>
+            <line x1="94" y1="14" x2="94" y2="206"/><line x1="190" y1="14" x2="190" y2="206"/>
+            <line x1="46" y1="62" x2="238" y2="62"/><line x1="46" y1="158" x2="238" y2="158"/>
+          </g>
+          <rect x="16" y="96" width="16" height="28" rx="4" fill="#9aa5d8"/>
+          <text x="24" y="138" text-anchor="middle" fill="#8b96cb" font-size="10" font-family="IBM Plex Mono">kazık</text>
+          <g id="hitDots"></g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="ptitle">
+        <h4>Cinse Göre Dağılım</h4>
+        <span>Eğitim sonrası hedef sınıflar</span>
+      </div>
+      <div class="genus-list">
+        <div class="g-row"><span>Ixodes</span><div class="g-track"><div class="g-fill" style="width:52%;background:#FF4F6D"></div></div><span class="endpoint">19</span></div>
+        <div class="g-row"><span>Hyalomma*</span><div class="g-track"><div class="g-fill" style="width:27%;background:#FFB627"></div></div><span class="endpoint">10</span></div>
+        <div class="g-row"><span>Dermacentor</span><div class="g-track"><div class="g-fill" style="width:16%;background:#8F84FF"></div></div><span class="endpoint">6</span></div>
+        <div class="g-row"><span>Belirsiz</span><div class="g-track"><div class="g-fill" style="width:5%;background:#19E3C8"></div></div><span class="endpoint">2</span></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="ptitle">
+        <h4>Son Olay Akışı</h4>
+        <span>SQLite → HTTPS kuyruğu</span>
+      </div>
+      <table>
+        <thead><tr><th>Saat</th><th>Durum</th><th>Cins</th><th>Güven</th><th>Darbe</th></tr></thead>
+        <tbody id="evtBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+const HOURS = [
+  ['00',1,3],['02',0,2],['04',1,4],['06',3,9],['08',5,14],['10',6,18],
+  ['12',4,12],['14',3,11],['16',5,15],['18',6,17],['20',2,6],['22',1,3]
+];
+const chart = document.getElementById('barChart');
+HOURS.forEach(([h, hit, skip]) => {
+  const col = document.createElement('div');
+  col.className = 'bar-col';
+  col.innerHTML = `
+    <div class="bar-stack">
+      <div class="b-hit" style="height:${hit * 14}px"></div>
+      <div class="b-skip" style="height:${skip * 4.5}px"></div>
+    </div>
+    <div class="b-lbl">${h}</div>`;
+  chart.appendChild(col);
+});
+
+const HITS = [
+  [78,44],[118,86],[166,58],[204,132],[92,164],[148,124],[184,96],[68,118],
+  [134,174],[212,72],[108,52],[174,162],[152,42],[86,92],[198,176]
+];
+const dotsG = document.getElementById('hitDots');
+HITS.forEach(([x, y], i) => {
+  const isTick = i % 3 !== 2;
+  dotsG.innerHTML += isTick
+    ? `<circle cx="${x}" cy="${y}" r="8" fill="rgba(255,79,109,0.22)"/><circle cx="${x}" cy="${y}" r="3.5" fill="#FF4F6D"/>`
+    : `<circle cx="${x}" cy="${y}" r="2.8" fill="#19E3C8" opacity="0.75"/>`;
+});
+
+const EVENTS = [
+  ['15:48', 'hit', 'Öldürüldü', 'Ixodes', '%96', '4'],
+  ['15:46', 'skip', 'Bırakıldı', '—', '%11', '—'],
+  ['15:41', 'hit', 'Öldürüldü', 'Hyalomma', '%97', '26'],
+  ['15:35', 'skip', 'Bırakıldı', '—', '%07', '—'],
+  ['15:29', 'hit', 'Öldürüldü', 'Dermacentor', '%94', '8']
+];
+document.getElementById('evtBody').innerHTML = EVENTS
+  .map(([t, c, s, g, p, d]) => `<tr><td>${t}</td><td><span class="tag ${c}">${s}</span></td><td>${g}</td><td>${p}</td><td>${d}</td></tr>`).join('');
+</script>
+</body>
+</html>
+</x-embed>
+<p class="eb r" style="position:absolute;left:120px;top:140px;width:620px;--i:0">CANLI TELEMETRİ PANELİ</p>
+<h2 class="r" style="position:absolute;left:120px;top:190px;width:620px;font-size:56px;--i:1">Her cihazın son 24 saati</h2>
+<div style="position:absolute;left:120px;top:404px;width:620px;display:flex;flex-direction:column;gap:22px">
+  <div class="card r" style="padding:22px 28px;border-left:4px solid #19E3C8;--i:2"><h3 class="teal" style="font-size:26px">Anlık metrikler</h3><p class="body" style="font-size:22px;margin-top:6px">Öldürülen kene, bırakılan canlı sayısı, toplam lazer darbesi ve akü gerilimi.</p></div>
+  <div class="card r" style="padding:22px 28px;border-left:4px solid #FFB627;--i:3"><h3 class="amber" style="font-size:26px">Mekânsal &amp; tür analizi</h3><p class="body" style="font-size:22px;margin-top:6px">0,7 × 0,7 m mat koordinat haritası, saatlik yoğunluk ve cinse göre dağılım.</p></div>
+  <div class="card r" style="padding:22px 28px;border-left:4px solid #FF4F6D;--i:4"><h3 class="coral" style="font-size:26px">Güvenli canlı akış</h3><p class="body" style="font-size:22px;margin-top:6px">TLS 1.3 ve erişim belirteciyle 15 saniyede bir otomatik güncellenir.</p></div>
+</div><div class="foot">KENELAZER · OTONOM OPTİK KENE MÜCADELESİ</div><div class="pg"></div>
+<aside>Canlı telemetri paneli görünümü. Saatlik aktivite grafiği, mat üzerindeki isabet konumları, cinse göre dağılım ve son olay akışı tek ekranda izlenir.</aside>
+</section>

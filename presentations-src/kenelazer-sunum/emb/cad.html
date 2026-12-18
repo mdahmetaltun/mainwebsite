@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; width: 100%; height: 100%; overflow: hidden;
+    background: transparent; color: #F2F4FF;
+    font-family: 'IBM Plex Sans', -apple-system, sans-serif;
+  }
+  .wrap {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .tabs {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+  }
+  .tab {
+    appearance: none; text-align: left;
+    background: rgba(20, 27, 64, 0.85);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 12px; padding: 10px 14px;
+    color: #B4BCEA; cursor: pointer;
+    transition: all 140ms ease;
+  }
+  .tab:hover { border-color: rgba(143,132,255,0.6); color: #fff; }
+  .tab.active {
+    background: rgba(106,92,255,0.24);
+    border-color: #19E3C8;
+    color: #fff;
+    box-shadow: 0 0 20px rgba(25,227,200,0.16);
+  }
+  .tab .k { font: 700 12px 'IBM Plex Mono', monospace; color: #19E3C8; }
+  .tab .t { font: 700 15px 'Sora', sans-serif; margin-top: 2px; }
+
+  .sheet {
+    flex: 1; min-height: 0;
+    background: linear-gradient(160deg, #0f1738 0%, #0a0f26 100%);
+    border: 1.5px solid rgba(25,227,200,0.35);
+    border-radius: 18px;
+    overflow: hidden;
+    position: relative;
+  }
+  .sheet svg { display: block; width: 100%; height: 100%; }
+  .pane { display: none; width: 100%; height: 100%; }
+  .pane.active { display: block; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="tabs">
+    <button class="tab active" data-tab="0"><div class="k">LEVHA 1 / 4</div><div class="t">Genel Düzen (mm)</div></button>
+    <button class="tab" data-tab="1"><div class="k">LEVHA 2 / 4</div><div class="t">Optik Kafa &amp; Diyafram</div></button>
+    <button class="tab" data-tab="2"><div class="k">LEVHA 3 / 4</div><div class="t">Işın Geometrisi &amp; Doz</div></button>
+    <button class="tab" data-tab="3"><div class="k">LEVHA 4 / 4</div><div class="t">Güvenlik Kuralları</div></button>
+  </div>
+
+  <div class="sheet">
+    <!-- SHEET 1: GENEL DÜZEN -->
+    <div class="pane active" id="p0">
+      <svg viewBox="0 0 1160 630" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="bp" width="24" height="24" patternUnits="userSpaceOnUse">
+            <path d="M24 0 L0 0 0 24" fill="none" stroke="rgba(143,132,255,0.07)" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <rect width="1160" height="630" fill="url(#bp)"/>
+        <rect x="16" y="16" width="1128" height="598" rx="10" fill="none" stroke="rgba(25,227,200,0.32)" stroke-width="1.5"/>
+
+        <text x="40" y="52" fill="#19E3C8" font-family="IBM Plex Mono" font-size="14" font-weight="700">YAN GÖRÜNÜŞ (ÖLÇÜLER: mm, DERECE)</text>
+        <text x="640" y="52" fill="#19E3C8" font-family="IBM Plex Mono" font-size="14" font-weight="700">ÜST GÖRÜNÜŞ (700 × 700 mm MAT)</text>
+
+        <!-- Ground line -->
+        <line x1="60" y1="440" x2="580" y2="440" stroke="#19E3C8" stroke-width="2"/>
+        <rect x="60" y="440" width="520" height="145" fill="rgba(25,227,200,0.04)"/>
+
+        <!-- Aluminum Pole Ø40 -->
+        <rect x="150" y="92" width="18" height="450" fill="#293564" stroke="#A6B4EB" stroke-width="1.6"/>
+        <!-- Ground fins + tip -->
+        <rect x="134" y="485" width="50" height="36" fill="none" stroke="#A6B4EB" stroke-width="1.4"/>
+        <polygon points="150,542 168,542 159,572" fill="#293564" stroke="#A6B4EB" stroke-width="1.5"/>
+        <!-- Vibration unit on pole below ground -->
+        <rect x="168" y="458" width="24" height="36" fill="#FFB627" fill-opacity="0.35" stroke="#FFB627" stroke-width="1.5"/>
+        <!-- Battery Box -->
+        <rect x="98" y="275" width="52" height="84" rx="4" fill="#1b2654" stroke="#8F84FF" stroke-width="1.8"/>
+
+        <!-- Horizontal Arm 400 mm + Strut -->
+        <rect x="168" y="108" width="175" height="12" fill="#293564" stroke="#A6B4EB" stroke-width="1.5"/>
+        <line x1="168" y1="205" x2="295" y2="120" stroke="#A6B4EB" stroke-width="2"/>
+
+        <!-- Solar Panel 80W (15 deg tilt) -->
+        <line x1="252" y1="100" x2="412" y2="62" stroke="#19E3C8" stroke-width="6" stroke-linecap="round"/>
+
+        <!-- Optical Head 220x160x110 -->
+        <rect x="285" y="114" width="110" height="58" rx="6" fill="#1c275a" stroke="#F2F4FF" stroke-width="2"/>
+        <!-- Beacon -->
+        <rect x="372" y="96" width="14" height="18" rx="3" fill="#FFB627"/>
+        <!-- Baffle -->
+        <rect x="318" y="172" width="44" height="14" fill="#0d132b" stroke="#FF7A92" stroke-width="1.8"/>
+
+        <!-- Laser Cone: 19.3° scan + 27° mechanical -->
+        <polygon points="340,186 218,440 462,440" fill="rgba(106,92,255,0.16)" stroke="#8F84FF" stroke-width="1.8"/>
+        <line x1="340" y1="186" x2="178" y2="440" stroke="#FF7A92" stroke-width="1.4" stroke-dasharray="6 5"/>
+        <line x1="340" y1="186" x2="502" y2="440" stroke="#FF7A92" stroke-width="1.4" stroke-dasharray="6 5"/>
+        <line x1="340" y1="186" x2="340" y2="440" stroke="rgba(255,255,255,0.3)" stroke-dasharray="4 4"/>
+
+        <!-- Target mat side -->
+        <rect x="218" y="434" width="244" height="6" fill="#ede6d2"/>
+
+        <!-- Dimensions (Side) -->
+        <g stroke="#19E3C8" fill="#19E3C8" font-family="IBM Plex Mono" font-size="13" font-weight="600">
+          <!-- 400 mm arm -->
+          <line x1="159" y1="78" x2="340" y2="78"/>
+          <text x="249" y="72" text-anchor="middle">400 mm kol</text>
+          <!-- 1000 mm height -->
+          <line x1="538" y1="186" x2="538" y2="440"/>
+          <text x="550" y="318" transform="rotate(-90 550 318)" text-anchor="middle">1000 mm optik yükseklik</text>
+          <!-- 700 mm mat -->
+          <line x1="218" y1="466" x2="462" y2="466"/>
+          <text x="340" y="486" text-anchor="middle">700 mm mat örtü</text>
+          <!-- Angles -->
+          <text x="348" y="328" fill="#A99FFF">19,3°</text>
+          <text x="272" y="294" fill="#FF7A92">27° sınır</text>
+        </g>
+
+        <!-- TOP VIEW (RIGHT) -->
+        <g transform="translate(650, 82)">
+          <!-- 27 deg mechanical cone footprint Ø1019 -->
+          <circle cx="235" cy="155" r="142" fill="rgba(255,79,109,0.06)" stroke="#FF7A92" stroke-width="1.5" stroke-dasharray="6 5"/>
+          <!-- 700x700 Target Square -->
+          <rect x="135" y="55" width="200" height="200" fill="rgba(237,230,210,0.12)" stroke="#19E3C8" stroke-width="2"/>
+          <!-- Pole + Battery + Arm + Head -->
+          <rect x="34" y="128" width="32" height="54" rx="4" fill="#1b2654" stroke="#8F84FF" stroke-width="1.5"/>
+          <circle cx="78" cy="155" r="10" fill="#293564" stroke="#A6B4EB" stroke-width="1.6"/>
+          <rect x="88" y="149" width="120" height="12" fill="#293564" stroke="#A6B4EB" stroke-width="1.4"/>
+          <rect x="200" y="132" width="66" height="46" rx="5" fill="#1c275a" stroke="#F2F4FF" stroke-width="1.8"/>
+          <text x="235" y="44" text-anchor="middle" fill="#19E3C8" font-family="IBM Plex Mono" font-size="13">±350 mm tarama karesi (700 × 700)</text>
+          <text x="235" y="316" text-anchor="middle" fill="#FF7A92" font-family="IBM Plex Mono" font-size="13">Ø1019 mm (27° diyafram koni izi)</text>
+        </g>
+
+        <!-- Legend & Title Block -->
+        <g transform="translate(640, 428)" font-family="IBM Plex Mono" font-size="13">
+          <rect width="480" height="164" rx="10" fill="rgba(16,22,52,0.9)" stroke="rgba(255,255,255,0.18)"/>
+          <text x="18" y="28" fill="#19E3C8" font-weight="700">ANA BİLEŞENLER</text>
+          <text x="18" y="52" fill="#dce2ff">• Alüminyum kazık Ø40 mm, 400 mm gömülü</text>
+          <text x="18" y="74" fill="#dce2ff">• Kol 40×20 mm profil + 400 mm erişim</text>
+          <text x="18" y="96" fill="#dce2ff">• Optik kafa 220×160×110 mm, IP65</text>
+          <text x="18" y="118" fill="#dce2ff">• Güneş paneli 80 W (15° eğik) + LiFePO4 30 Ah</text>
+          <text x="18" y="144" fill="#8F84FF" font-weight="700">KENELAZER SAHA CİHAZI · LEVHA 1/4</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- SHEET 2: OPTİK KAFA KESİTİ & DİYAFRAM -->
+    <div class="pane" id="p1">
+      <svg viewBox="0 0 1160 630" xmlns="http://www.w3.org/2000/svg">
+        <rect width="1160" height="630" fill="url(#bp)"/>
+        <rect x="16" y="16" width="1128" height="598" rx="10" fill="none" stroke="rgba(25,227,200,0.32)" stroke-width="1.5"/>
+
+        <text x="40" y="52" fill="#19E3C8" font-family="IBM Plex Mono" font-size="14" font-weight="700">A–A OPTİK KAFA KESİTİ (220 × 110 mm)</text>
+        <text x="650" y="52" fill="#FF7A92" font-family="IBM Plex Mono" font-size="14" font-weight="700">AYRINTI B: 27° MEKANİK DİYAFRAM</text>
+
+        <!-- Head Cross Section -->
+        <g transform="translate(80, 120)">
+          <rect x="0" y="50" width="440" height="220" rx="8" fill="rgba(24,33,78,0.65)" stroke="#dce2ff" stroke-width="2.2"/>
+          <!-- HQ Camera + 50mm on top -->
+          <rect x="188" y="-20" width="64" height="72" rx="4" fill="#18203c" stroke="#19E3C8" stroke-width="1.8"/>
+          <!-- 445nm Laser Module + Heatsink -->
+          <rect x="285" y="76" width="128" height="52" rx="5" fill="#9c5428" stroke="#f2b179" stroke-width="1.6"/>
+          <!-- Dichroic 45 deg -->
+          <line x1="196" y1="126" x2="244" y2="78" stroke="#19E3C8" stroke-width="4"/>
+          <!-- Galvo X/Y -->
+          <rect x="172" y="178" width="96" height="32" rx="4" fill="#232c62" stroke="#8F84FF" stroke-width="1.8"/>
+          <!-- Pi 5 left -->
+          <rect x="22" y="78" width="16" height="148" fill="#1b5e3a" stroke="#38d39f"/>
+          <!-- RP2040 right -->
+          <rect x="308" y="242" width="104" height="14" fill="#1f3770" stroke="#FFB627"/>
+          <!-- CM3 wide cam -->
+          <rect x="74" y="254" width="48" height="14" fill="#1b5e3a" stroke="#19E3C8"/>
+
+          <!-- Rays -->
+          <polyline points="285,102 220,102 220,390" fill="none" stroke="#6FA3FF" stroke-width="3"/>
+          <line x1="220" y1="194" x2="122" y2="386" stroke="#8F84FF" stroke-width="1.6" stroke-dasharray="6 5"/>
+          <line x1="220" y1="194" x2="318" y2="386" stroke="#8F84FF" stroke-width="1.6" stroke-dasharray="6 5"/>
+
+          <!-- Baffle under housing -->
+          <polygon points="130,270 180,270 156,330 130,330" fill="#161b2e" stroke="#FF7A92" stroke-width="1.8"/>
+          <polygon points="260,270 310,270 310,330 284,330" fill="#161b2e" stroke="#FF7A92" stroke-width="1.8"/>
+
+          <!-- Dimensions -->
+          <text x="220" y="38" text-anchor="middle" fill="#19E3C8" font-family="IBM Plex Mono" font-size="13">← 220 mm →</text>
+          <text x="466" y="165" fill="#19E3C8" font-family="IBM Plex Mono" font-size="13">110 mm</text>
+          <text x="234" y="248" fill="#FFB627" font-family="IBM Plex Mono" font-size="12">40 mm</text>
+          <text x="235" y="312" fill="#FF7A92" font-family="IBM Plex Mono" font-size="13">27°</text>
+        </g>
+
+        <!-- Detail B: Aperture Baffle Zoom -->
+        <g transform="translate(650, 95)">
+          <!-- Galvo Pivot Apex -->
+          <circle cx="220" cy="40" r="6" fill="#FFB627"/>
+          <text x="236" y="45" fill="#FFB627" font-family="IBM Plex Mono" font-size="13">Galvo dönme noktası (koni tepesi)</text>
+          <line x1="220" y1="40" x2="220" y2="335" stroke="rgba(255,255,255,0.3)" stroke-dasharray="5 5"/>
+
+          <!-- 27 deg cone -->
+          <line x1="220" y1="40" x2="90" y2="325" stroke="#8F84FF" stroke-width="2" stroke-dasharray="7 5"/>
+          <line x1="220" y1="40" x2="350" y2="325" stroke="#8F84FF" stroke-width="2" stroke-dasharray="7 5"/>
+
+          <!-- Baffle walls (scale exaggerated for clarity) -->
+          <polygon points="50,165 162,165 112,275 50,275" fill="rgba(255,79,109,0.16)" stroke="#FF7A92" stroke-width="2.2"/>
+          <polygon points="278,165 390,165 390,275 328,275" fill="rgba(255,79,109,0.16)" stroke="#FF7A92" stroke-width="2.2"/>
+
+          <!-- Exact callout dimensions -->
+          <g stroke="#19E3C8" fill="#19E3C8" font-family="IBM Plex Mono" font-size="14" font-weight="700">
+            <line x1="162" y1="184" x2="278" y2="184"/>
+            <text x="220" y="178" text-anchor="middle">Üst ağız Ø43,8 mm</text>
+            <line x1="112" y1="262" x2="328" y2="262"/>
+            <text x="220" y="254" text-anchor="middle">Alt ağız Ø74,3 mm</text>
+            <text x="406" y="226" fill="#FFB627">h = 30 mm</text>
+            <text x="234" y="114" fill="#A99FFF">27°</text>
+          </g>
+
+          <!-- Formula Box -->
+          <rect x="0" y="346" width="465" height="142" rx="12" fill="rgba(16,22,52,0.9)" stroke="rgba(255,255,255,0.18)"/>
+          <text x="18" y="376" fill="#19E3C8" font-family="IBM Plex Mono" font-size="13" font-weight="700">MEKANİK SINIR FORMÜLÜ</text>
+          <text x="18" y="404" fill="#F2F4FF" font-family="IBM Plex Mono" font-size="13">r_iç(z) = z · tan(27°) + 1,5 mm (ışın yarıçapı)</text>
+          <text x="18" y="430" fill="#B4BCEA" font-size="13.5">• 27° üzerindeki her ışın siyah eloksal duvara çarpar.</text>
+          <text x="18" y="454" fill="#B4BCEA" font-size="13.5">• Dış çap Ø104,3 mm · Basımdan sonra IR kartla doğrulanır.</text>
+          <text x="18" y="476" fill="#8F84FF" font-family="IBM Plex Mono" font-size="12" font-weight="700">KENELAZER OPTİK KAFA · LEVHA 2/4</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- SHEET 3: IŞIN GEOMETRİSİ & DOZ -->
+    <div class="pane" id="p2">
+      <svg viewBox="0 0 1160 630" xmlns="http://www.w3.org/2000/svg">
+        <rect width="1160" height="630" fill="url(#bp)"/>
+        <rect x="16" y="16" width="1128" height="598" rx="10" fill="none" stroke="rgba(25,227,200,0.32)" stroke-width="1.5"/>
+
+        <text x="40" y="52" fill="#19E3C8" font-family="IBM Plex Mono" font-size="14" font-weight="700">KÖŞEGEN KESİT · TARAMA VE EMNİYET AÇILARI</text>
+
+        <!-- Cone Geometry Diagram -->
+        <g transform="translate(80, 90)">
+          <circle cx="240" cy="24" r="6" fill="#19E3C8"/>
+          <line x1="240" y1="24" x2="240" y2="384" stroke="rgba(255,255,255,0.3)" stroke-dasharray="5 5"/>
+          <!-- 27° mechanical (510 mm) -->
+          <polygon points="240,24 44,384 436,384" fill="rgba(106,92,255,0.12)" stroke="#FF7A92" stroke-width="1.8" stroke-dasharray="7 5"/>
+          <!-- 26.3° corner (495 mm) -->
+          <line x1="240" y1="24" x2="430" y2="384" stroke="#FFB627" stroke-width="2.2"/>
+          <!-- 19.3° edge (350 mm) -->
+          <line x1="240" y1="24" x2="374" y2="384" stroke="#19E3C8" stroke-width="2.4"/>
+
+          <!-- Mat bar -->
+          <rect x="106" y="380" width="268" height="8" fill="#ede6d2"/>
+
+          <!-- Labels -->
+          <text x="20" y="210" fill="#B4BCEA" font-family="IBM Plex Mono" font-size="14" transform="rotate(-90 20 210)">h = 1000 mm</text>
+          <text x="256" y="268" fill="#19E3C8" font-family="IBM Plex Mono" font-size="14" font-weight="700">19,3° (mat kenarı: 350 mm)</text>
+          <text x="268" y="206" fill="#FFB627" font-family="IBM Plex Mono" font-size="14" font-weight="700">26,3° (mat köşesi: 495 mm)</text>
+          <text x="256" y="140" fill="#FF7A92" font-family="IBM Plex Mono" font-size="14" font-weight="700">27,0° (diyafram: 510 mm)</text>
+
+          <rect x="0" y="418" width="480" height="86" rx="10" fill="rgba(16,22,52,0.9)" stroke="rgba(255,255,255,0.16)"/>
+          <text x="16" y="446" fill="#19E3C8" font-family="IBM Plex Mono" font-size="13">Yazılım sınırı: ±19,3° = arctan(350 / 1000)</text>
+          <text x="16" y="470" fill="#FFB627" font-family="IBM Plex Mono" font-size="13">Köşe ışını 26,3° · mekanik 27° ile 0,7° emniyet payı</text>
+          <text x="16" y="492" fill="#B4BCEA" font-size="12.5">Kare dışı hedefe yazılım ateş etmez; diyafram 27° dışını keser.</text>
+        </g>
+
+        <!-- Tables on Right -->
+        <g transform="translate(615, 76)" font-family="IBM Plex Mono">
+          <!-- Camera Resolution Table -->
+          <rect width="500" height="170" rx="14" fill="rgba(16,22,52,0.9)" stroke="rgba(25,227,200,0.35)"/>
+          <text x="20" y="34" fill="#19E3C8" font-size="15" font-weight="700">KAMERA ÇÖZÜNÜRLÜĞÜ</text>
+          <line x1="20" y1="48" x2="480" y2="48" stroke="rgba(255,255,255,0.14)"/>
+          <text x="20" y="72" fill="#8d98cd" font-size="12.5">Kamera</text>
+          <text x="220" y="72" fill="#8d98cd" font-size="12.5">mm/px</text>
+          <text x="315" y="72" fill="#8d98cd" font-size="12.5">Erişkin</text>
+          <text x="415" y="72" fill="#8d98cd" font-size="12.5">Nimf</text>
+
+          <text x="20" y="108" fill="#F2F4FF" font-size="13.5">Geniş (CM3, 4608 px)</text>
+          <text x="220" y="108" fill="#19E3C8" font-size="13.5">0,152</text>
+          <text x="315" y="108" fill="#F2F4FF" font-size="13.5">26 px</text>
+          <text x="415" y="108" fill="#F2F4FF" font-size="13.5">10 px</text>
+
+          <text x="20" y="144" fill="#F2F4FF" font-size="13.5">Yakın (HQ + 50 mm)</text>
+          <text x="220" y="144" fill="#FF7A92" font-size="13.5">0,031</text>
+          <text x="315" y="144" fill="#FFB627" font-size="13.5" font-weight="700">129 px</text>
+          <text x="415" y="144" fill="#FFB627" font-size="13.5" font-weight="700">48 px</text>
+
+          <!-- Laser Dose Table -->
+          <rect y="196" width="500" height="316" rx="14" fill="rgba(16,22,52,0.9)" stroke="rgba(255,79,109,0.38)"/>
+          <text x="20" y="230" fill="#FF7A92" font-size="15" font-weight="700">LAZER DOZU (2 W · %60 SOĞURMA · 70 °C)</text>
+          <line x1="20" y1="244" x2="480" y2="244" stroke="rgba(255,255,255,0.14)"/>
+          <text x="20" y="270" fill="#8d98cd" font-size="12.5">Evre / Cins</text>
+          <text x="250" y="270" fill="#8d98cd" font-size="12.5">Süre</text>
+          <text x="345" y="270" fill="#8d98cd" font-size="12.5">Darbe (50 ms)</text>
+
+          <text x="20" y="306" fill="#F2F4FF" font-size="14">Larva</text><text x="250" y="306" fill="#19E3C8" font-size="14">3 ms</text><text x="345" y="306" fill="#FFB627" font-size="14">1 darbe (0,1 J)</text>
+          <text x="20" y="340" fill="#F2F4FF" font-size="14">Nimf</text><text x="250" y="340" fill="#19E3C8" font-size="14">47 ms</text><text x="345" y="340" fill="#FFB627" font-size="14">1 darbe (0,1 J)</text>
+          <text x="20" y="374" fill="#F2F4FF" font-size="14">Ixodes erişkin</text><text x="250" y="374" fill="#A99FFF" font-size="14">157 ms</text><text x="345" y="374" fill="#FFB627" font-size="14">4 darbe (0,4 J)</text>
+          <text x="20" y="408" fill="#F2F4FF" font-size="14">Dermacentor erişkin</text><text x="250" y="408" fill="#A99FFF" font-size="14">≈400 ms</text><text x="345" y="408" fill="#FFB627" font-size="14">8 darbe (0,8 J)</text>
+          <text x="20" y="442" fill="#FF7A92" font-size="14" font-weight="700">Hyalomma erişkin</text><text x="250" y="442" fill="#FF4F6D" font-size="14" font-weight="700">1,3 s</text><text x="345" y="442" fill="#FF4F6D" font-size="14" font-weight="700">26 darbe (2,6 J)</text>
+          <text x="20" y="490" fill="#8d98cd" font-size="11.5">Tasarım hesabı; gerçek eşik (min_kill_pulses) laboratuvarda ölçülecek.</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- SHEET 4: GÜVENLİK ZİNCİRİ KURALLARI -->
+    <div class="pane" id="p3">
+      <svg viewBox="0 0 1160 630" xmlns="http://www.w3.org/2000/svg">
+        <rect width="1160" height="630" fill="url(#bp)"/>
+        <rect x="16" y="16" width="1128" height="598" rx="10" fill="none" stroke="rgba(255,79,109,0.4)" stroke-width="1.5"/>
+
+        <text x="40" y="52" fill="#FF7A92" font-family="IBM Plex Mono" font-size="14" font-weight="700">SINIF 4 LAZER EMNİYET KURALLARI VE DONANIM KİLİTLERİ (LEVHA 4/4)</text>
+
+        <!-- 8-link quick schematic -->
+        <g transform="translate(40, 82)" font-family="IBM Plex Mono" font-size="12">
+          <line x1="20" y1="36" x2="1060" y2="36" stroke="#19E3C8" stroke-width="3"/>
+          <g transform="translate(0,0)"><rect width="122" height="72" rx="10" fill="#182252" stroke="#19E3C8"/><text x="61" y="30" text-anchor="middle" fill="#fff" font-weight="700">1. Akü 12,8V</text><text x="61" y="50" text-anchor="middle" fill="#9ba5d8">BMS+10A</text></g>
+          <g transform="translate(136,0)"><rect width="122" height="72" rx="10" fill="#182252" stroke="#19E3C8"/><text x="61" y="30" text-anchor="middle" fill="#fff" font-weight="700">2. Anahtarlı</text><text x="61" y="50" text-anchor="middle" fill="#9ba5d8">operatörde</text></g>
+          <g transform="translate(272,0)"><rect width="122" height="72" rx="10" fill="#182252" stroke="#19E3C8"/><text x="61" y="30" text-anchor="middle" fill="#fff" font-weight="700">3. Acil Stop</text><text x="61" y="50" text-anchor="middle" fill="#9ba5d8">NC mantar</text></g>
+          <g transform="translate(408,0)"><rect width="122" height="72" rx="10" fill="#182252" stroke="#19E3C8"/><text x="61" y="30" text-anchor="middle" fill="#fff" font-weight="700">4. Kapak</text><text x="61" y="50" text-anchor="middle" fill="#9ba5d8">açılırsa kes</text></g>
+          <g transform="translate(544,0)"><rect width="122" height="72" rx="10" fill="#182252" stroke="#19E3C8"/><text x="61" y="30" text-anchor="middle" fill="#fff" font-weight="700">5. Eğim</text><text x="61" y="50" text-anchor="middle" fill="#9ba5d8">devrilirse kes</text></g>
+          <g transform="translate(680,0)"><rect width="122" height="72" rx="10" fill="#182252" stroke="#FFB627"/><text x="61" y="30" text-anchor="middle" fill="#fff" font-weight="700">6. Watchdog</text><text x="61" y="50" text-anchor="middle" fill="#FFB627">TPL5010+röle</text></g>
+          <g transform="translate(816,0)"><rect width="122" height="72" rx="10" fill="#281f5c" stroke="#8F84FF"/><text x="61" y="30" text-anchor="middle" fill="#fff" font-weight="700">7. ENABLE</text><text x="61" y="50" text-anchor="middle" fill="#A99FFF">GP2 MOSFET</text></g>
+          <g transform="translate(952,0)"><rect width="126" height="72" rx="10" fill="rgba(255,79,109,0.2)" stroke="#FF4F6D"/><text x="63" y="30" text-anchor="middle" fill="#fff" font-weight="700">8. Sürücü</text><text x="63" y="50" text-anchor="middle" fill="#FF9CB0">445 nm 2 W</text></g>
+        </g>
+
+        <!-- 6 Hard Safety Rules Cards -->
+        <g transform="translate(40, 194)" font-family="IBM Plex Sans">
+          <rect x="0" y="0" width="526" height="114" rx="14" fill="rgba(20,28,64,0.9)" stroke="rgba(25,227,200,0.35)"/>
+          <text x="22" y="34" fill="#19E3C8" font-family="IBM Plex Mono" font-size="13" font-weight="700">01 · KALP ATIŞI &amp; WATCHDOG</text>
+          <text x="22" y="64" fill="#F2F4FF" font-size="16" font-weight="600">Son HB &gt; 200 ms ise silah otomatik çözülür.</text>
+          <text x="22" y="90" fill="#9ba5d8" font-size="13.5">RP2040 iç watchdog 200 ms; açılışta ENABLE her zaman LOW (kapalı).</text>
+
+          <rect x="552" y="0" width="526" height="114" rx="14" fill="rgba(20,28,64,0.9)" stroke="rgba(255,79,109,0.4)"/>
+          <text x="574" y="34" fill="#FF7A92" font-family="IBM Plex Mono" font-size="13" font-weight="700">02 · 24 GHz RADAR &amp; PIR KİLİDİ</text>
+          <text x="574" y="64" fill="#F2F4FF" font-size="16" font-weight="600">Canlı algılanırsa ateş yok + 60 s ek bekleme.</text>
+          <text x="574" y="90" fill="#9ba5d8" font-size="13.5">Radar UART çerçevesi 500 ms susarsa arıza → fail-safe canlı var kabulü.</text>
+
+          <rect x="0" y="136" width="526" height="114" rx="14" fill="rgba(20,28,64,0.9)" stroke="rgba(255,182,39,0.4)"/>
+          <text x="22" y="170" fill="#FFB627" font-family="IBM Plex Mono" font-size="13" font-weight="700">03 · 74HC221 DONANIM DARBE SINIRI</text>
+          <text x="22" y="200" fill="#F2F4FF" font-size="16" font-weight="600">Her darbe donanımda ≤ 50 ms ile fiziksel sınırlı.</text>
+          <text x="22" y="226" fill="#9ba5d8" font-size="13.5">Yeniden tetiklenmez (non-retriggerable); yazılım kilitlense bile ışın kesilir.</text>
+
+          <rect x="552" y="136" width="526" height="114" rx="14" fill="rgba(20,28,64,0.9)" stroke="rgba(143,132,255,0.4)"/>
+          <text x="574" y="170" fill="#A99FFF" font-family="IBM Plex Mono" font-size="13" font-weight="700">04 · EMNİYET KAPAĞI &amp; KALICI ARIZA</text>
+          <text x="574" y="200" fill="#F2F4FF" font-size="16" font-weight="600">Eğim/kaçak ışık arızası flash belleğe kilitlenir.</text>
+          <text x="574" y="226" fill="#9ba5d8" font-size="13.5">ARM sonrası 300 ms kapak oturma süresi; arıza yalnız anahtar kapalıyken RESET edilir.</text>
+
+          <rect x="0" y="274" width="1078" height="112" rx="14" fill="rgba(255,79,109,0.08)" stroke="rgba(255,79,109,0.32)"/>
+          <text x="24" y="310" fill="#FF7A92" font-family="IBM Plex Mono" font-size="14" font-weight="700">MİMARİ İLKE: YAZILIM HATASI SINIF 4 GÜVENLİĞİ AŞAMAZ</text>
+          <text x="24" y="344" fill="#F2F4FF" font-size="16">Raspberry Pi 5 yalnızca UART üzerinden istek (HB / ARM / FIRE) gönderir; güç beslemesi 8 seri donanım halkasından,</text>
+          <text x="24" y="368" fill="#B4BCEA" font-size="15">darbe süresi 74HC221 RC zaman sabitinden, ışın açısı ise 27° siyah eloksal diyaframdan bağımsız korunur.</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<script>
+const tabs = document.querySelectorAll('.tab');
+const panes = document.querySelectorAll('.pane');
+tabs.forEach(t => {
+  t.addEventListener('click', () => {
+    const idx = t.dataset.tab;
+    tabs.forEach(x => x.classList.toggle('active', x === t));
+    panes.forEach((p, i) => p.classList.toggle('active', String(i) === idx));
+  });
+});
+</script>
+</body>
+</html>

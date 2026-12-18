@@ -1,0 +1,456 @@
+<section id="zoom" lang="tr" data-transition="fade" data-transition-style="zoom">
+<svg data-alt="decorative" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none"><style>.sc{animation:sc 11s linear infinite}@keyframes sc{from{transform:translateY(-90px)}to{transform:translateY(1120px)}}.tw{animation:tw 6s ease-in-out infinite alternate}@keyframes tw{from{opacity:.18}to{opacity:.65}}</style><defs><radialGradient id="g1" cx="1600" cy="200" r="980" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#19E3C8" stop-opacity=".34"/><stop offset="1" stop-color="#0B1026" stop-opacity="0"/></radialGradient><radialGradient id="g2" cx="140" cy="1020" r="880" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6A5CFF" stop-opacity=".20"/><stop offset="1" stop-color="#0B1026" stop-opacity="0"/></radialGradient><pattern id="dp" width="44" height="44" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.2" fill="#B4BCEA" fill-opacity=".11"/></pattern><linearGradient id="sl" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#19E3C8" stop-opacity="0"/><stop offset="1" stop-color="#19E3C8" stop-opacity=".07"/></linearGradient></defs><rect width="1920" height="1080" fill="url(#g1)"/><rect width="1920" height="1080" fill="url(#g2)"/><rect width="1920" height="1080" fill="url(#dp)"/><g class="sc"><rect y="-60" width="1920" height="60" fill="url(#sl)"/><rect y="0" width="1920" height="1.5" fill="#19E3C8" fill-opacity=".16"/></g><g class="tw"><circle cx="1600" cy="200" r="180" fill="none" stroke="#19E3C8" stroke-opacity=".20" stroke-width="1.5"/><circle cx="1600" cy="200" r="300" fill="none" stroke="#19E3C8" stroke-opacity=".11" stroke-width="1.5"/></g></svg><svg data-alt="decorative" width="1920" height="6" viewBox="0 0 1920 6" style="position:absolute;left:0;top:0;width:1920px;height:6px;pointer-events:none"><defs><linearGradient id="pg" x1="0" x2="1"><stop offset="0" stop-color="#19E3C8"/><stop offset=".5" stop-color="#6A5CFF"/><stop offset="1" stop-color="#FF4F6D"/></linearGradient></defs><rect width="1920" height="6" fill="#FFFFFF" fill-opacity=".06"/><rect width="320" height="6" fill="url(#pg)"/></svg>
+<p class="eb r" style="position:absolute;left:120px;top:116px;width:1000px;--i:0">ÇİFT ÖLÇEKLİ OPTİK MİMARİ</p>
+<h2 class="r" style="position:absolute;left:120px;top:164px;width:1600px;--i:1">Çayırdan keneye dört kademede yakınlaşın</h2><x-embed style="position:absolute;left:120px;top:272px;width:1680px;height:648px"><!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; width: 100%; height: 100%; background: transparent; overflow: hidden; }
+  canvas { display: block; width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+const C = document.getElementById('c');
+const X = C.getContext('2d');
+let W = 1664, H = 620, D = Math.max(2, Math.min(3, window.devicePixelRatio || 2));
+
+function fit() {
+  W = C.clientWidth || 1664;
+  H = C.clientHeight || 620;
+  C.width = Math.round(W * D);
+  C.height = Math.round(H * D);
+}
+fit();
+addEventListener('resize', fit);
+
+const MQ = matchMedia('(prefers-reduced-motion: reduce)');
+let RM = MQ.matches;
+MQ.addEventListener && MQ.addEventListener('change', e => RM = e.matches);
+
+const SANS = "'Sora', 'IBM Plex Sans', -apple-system, sans-serif";
+const BODY = "'IBM Plex Sans', -apple-system, sans-serif";
+const MONO = "'IBM Plex Mono', ui-monospace, Menlo, monospace";
+
+function rng(s) {
+  return () => ((s = (s * 16807) % 2147483647) / 2147483647);
+}
+const r0 = rng(7);
+const GRASS = Array.from({ length: 1800 }, () => [r0() * 2 - 1, r0() * 2 - 1, r0(), r0(), r0()]);
+const r1 = rng(19);
+const WEAVE = Array.from({ length: 700 }, () => [r1() * 2 - 1, r1() * 2 - 1, r1()]);
+
+const STAGES = [
+  {
+    code: '01 / 04',
+    title: 'Çayır Ölçeği',
+    metric: '≈ 5,0 m × 5,0 m alan',
+    detail: 'Cihaz kazıkla toprağa sabitlenir; 0,7 m mat örtü otların arasında hedef alanı oluşturur.',
+    scaleLabel: '1 m',
+    pxInfo: 'Saha bağlamı',
+    accent: '#19E3C8'
+  },
+  {
+    code: '02 / 04',
+    title: 'Mat Örtü',
+    metric: '0,70 m × 0,70 m tarama karesi',
+    detail: 'Açık renkli dokuma mat yüksek kontrast sağlar; titreşim keneleri örtüye çeker.',
+    scaleLabel: '10 cm',
+    pxInfo: '±19,3° tarama açısı',
+    accent: '#19E3C8'
+  },
+  {
+    code: '03 / 04',
+    title: 'Geniş Kamera (CM3)',
+    metric: '0,152 mm/piksel · 30 kare/s',
+    detail: 'Erişkin kene ≈ 26 piksel, nimf ≈ 10 piksel. Hareketli aday koordinatı galvoya iletilir.',
+    scaleLabel: '10 mm',
+    pxInfo: '26 px (erişkin) · 10 px (nimf)',
+    accent: '#8F84FF'
+  },
+  {
+    code: '04 / 04',
+    title: 'Yakın Kamera (HQ + 50 mm)',
+    metric: '0,031 mm/piksel · 14 mm kare',
+    detail: 'Erişkin kene ≈ 129 piksel, nimf ≈ 48 piksel. 8 bacak, scutum ve ağız parçaları net ayrılır.',
+    scaleLabel: '1 mm',
+    pxInfo: '129 px (erişkin) · 48 px (nimf)',
+    accent: '#FF4F6D'
+  }
+];
+
+const TG = [[0.28, -0.14], [0.22, 0.26], [0.04, 0.02]];
+const SC = [0.15, 0.045, 0.24];
+
+function roundRect(x, y, w, h, r) {
+  X.beginPath();
+  if (X.roundRect) X.roundRect(x, y, w, h, r);
+  else X.rect(x, y, w, h);
+}
+
+function drawTick(scale, detailed) {
+  X.save();
+  X.scale(scale, scale);
+  X.lineCap = 'round';
+  X.lineJoin = 'round';
+
+  // Soft contact shadow
+  X.fillStyle = 'rgba(20, 12, 8, 0.22)';
+  X.beginPath(); X.ellipse(0.06, 0.14, 0.56, 0.72, 0, 0, Math.PI * 2); X.fill();
+
+  // 4 pairs of segmented legs
+  X.strokeStyle = '#38150e';
+  X.lineWidth = detailed ? 0.068 : 0.085;
+  for (let i = 0; i < 4; i++) {
+    for (const sd of [-1, 1]) {
+      const y0 = -0.26 + i * 0.20;
+      X.beginPath();
+      X.moveTo(sd * 0.28, y0);
+      X.quadraticCurveTo(sd * 0.70, y0 - 0.16 + i * 0.07, sd * (0.94 + 0.04 * i), y0 + 0.26 * (i - 1.5));
+      if (detailed) {
+        X.lineTo(sd * (1.12 + 0.04 * i), y0 + 0.34 * (i - 1.5) + 0.14);
+      }
+      X.stroke();
+    }
+  }
+
+  // Body (idiosoma)
+  const g = X.createRadialGradient(-0.14, -0.06, 0.04, 0, 0.12, 0.68);
+  g.addColorStop(0, '#a63f24');
+  g.addColorStop(0.6, '#652113');
+  g.addColorStop(1, '#310d07');
+  X.fillStyle = g;
+  X.beginPath(); X.ellipse(0, 0.12, 0.43, 0.59, 0, 0, Math.PI * 2); X.fill();
+
+  // Scutum
+  X.fillStyle = '#230b06';
+  X.beginPath(); X.ellipse(0, -0.20, 0.31, 0.29, 0, 0, Math.PI * 2); X.fill();
+
+  // Capitulum + palps
+  X.beginPath(); X.ellipse(0, -0.60, 0.12, 0.17, 0, 0, Math.PI * 2); X.fill();
+  if (detailed) {
+    // Festoons & dorsal striae
+    X.strokeStyle = 'rgba(255, 215, 195, 0.24)';
+    X.lineWidth = 0.018;
+    for (let i = -2; i <= 2; i++) {
+      X.beginPath();
+      X.moveTo(i * 0.11, 0.18);
+      X.lineTo(i * 0.12, 0.62);
+      X.stroke();
+    }
+    X.fillStyle = 'rgba(255, 240, 230, 0.30)';
+    X.beginPath(); X.ellipse(-0.12, -0.26, 0.09, 0.05, -0.45, 0, Math.PI * 2); X.fill();
+  }
+  X.restore();
+}
+
+const LAYERS = [
+  // 0: Meadow aerial view
+  () => {
+    const bg = X.createRadialGradient(0, 0, 0.1, 0, 0, 1.5);
+    bg.addColorStop(0, '#36582a');
+    bg.addColorStop(1, '#1d3217');
+    X.fillStyle = bg;
+    X.fillRect(-1, -1, 2, 2);
+    for (let i = 0; i < GRASS.length; i++) {
+      const g = GRASS[i];
+      X.strokeStyle = `rgba(${50 + (g[2] * 55) | 0}, ${95 + (g[3] * 65) | 0}, 36, 0.72)`;
+      X.lineWidth = 0.0055;
+      X.beginPath();
+      X.moveTo(g[0], g[1]);
+      X.lineTo(g[0] + (g[4] - 0.5) * 0.03, g[1] - 0.032);
+      X.stroke();
+    }
+    // Stake shadow & arm
+    X.fillStyle = 'rgba(0,0,0,0.34)';
+    X.beginPath();
+    X.moveTo(TG[0][0] - 0.16, TG[0][1] + 0.16);
+    X.lineTo(TG[0][0] - 0.52, TG[0][1] + 0.48);
+    X.lineTo(TG[0][0] - 0.49, TG[0][1] + 0.51);
+    X.lineTo(TG[0][0] - 0.13, TG[0][1] + 0.19);
+    X.fill();
+    X.fillStyle = '#aeb8c9';
+    X.beginPath(); X.arc(TG[0][0] - 0.23, TG[0][1], 0.025, 0, Math.PI * 2); X.fill();
+    X.fillStyle = '#dce4f0';
+    X.fillRect(TG[0][0] - 0.23, TG[0][1] - 0.012, 0.23, 0.024);
+    X.fillStyle = '#242e4c';
+    X.fillRect(TG[0][0] - 0.04, TG[0][1] - 0.032, 0.08, 0.064);
+  },
+  // 1: 0.7 m Matte Target Pad
+  () => {
+    X.fillStyle = '#ece5d1';
+    X.fillRect(-1, -1, 2, 2);
+    X.strokeStyle = 'rgba(120, 100, 62, 0.18)';
+    X.lineWidth = 0.004;
+    for (let i = -1; i <= 1; i += 0.08) {
+      X.beginPath(); X.moveTo(i, -1); X.lineTo(i, 1); X.stroke();
+      X.beginPath(); X.moveTo(-1, i); X.lineTo(1, i); X.stroke();
+    }
+    for (let i = 0; i < WEAVE.length; i++) {
+      const m = WEAVE[i];
+      X.fillStyle = `rgba(92,72,42,${0.08 + m[2] * 0.08})`;
+      X.fillRect(m[0], m[1], 0.007, 0.007);
+    }
+    // Other small specks/arthropods
+    [[-0.5, -0.35, 0], [0.46, -0.52, 2], [-0.32, 0.48, 1], [0.58, 0.56, 0]].forEach(([cx, cy, k]) => {
+      X.save(); X.translate(cx, cy);
+      if (k === 1) drawTick(0.028, false);
+      else {
+        X.fillStyle = k === 2 ? '#2c3040' : '#355c44';
+        X.beginPath(); X.ellipse(0, 0, 0.022, 0.032, 0.5, 0, Math.PI * 2); X.fill();
+      }
+      X.restore();
+    });
+    X.save(); X.translate(TG[1][0], TG[1][1]); drawTick(0.006, false); X.restore();
+  },
+  // 2: Wide Camera CM3 (0.152 mm/px pixelated crop)
+  () => {
+    const N = 36, px = 2 / N;
+    for (let i = 0; i < N; i++) {
+      for (let j = 0; j < N; j++) {
+        const x = -1 + i * px + px / 2;
+        const y = -1 + j * px + px / 2;
+        const dx = (x - TG[2][0]) / 0.14;
+        const dy = (y - TG[2][1] - 0.01) / 0.18;
+        const d = dx * dx + dy * dy;
+        let col;
+        if (d < 1.0) {
+          const k = 0.45 + 0.55 * d;
+          col = `rgb(${(68 + 62 * k) | 0}, ${(28 + 22 * k) | 0}, ${(18 + 16 * k) | 0})`;
+        } else if (d < 1.8 && ((i + j) % 2 === 0)) {
+          col = 'rgb(198, 188, 166)';
+        } else {
+          const n = ((i * 7 + j * 13) % 5) * 3;
+          col = `rgb(${232 - n}, ${224 - n}, ${202 - n})`;
+        }
+        X.fillStyle = col;
+        X.fillRect(-1 + i * px, -1 + j * px, px + 0.002, px + 0.002);
+      }
+    }
+    // Subtle sensor pixel grid
+    X.strokeStyle = 'rgba(143, 132, 255, 0.14)';
+    X.lineWidth = 0.003;
+    for (let i = 0; i <= N; i += 2) {
+      const p = -1 + i * px;
+      X.beginPath(); X.moveTo(p, -1); X.lineTo(p, 1); X.stroke();
+      X.beginPath(); X.moveTo(-1, p); X.lineTo(1, p); X.stroke();
+    }
+  },
+  // 3: Close-up Camera HQ + 50mm (0.031 mm/px high detail)
+  () => {
+    X.fillStyle = '#efe8d4';
+    X.fillRect(-1, -1, 2, 2);
+    // Fine woven fabric threads visible at 0.031 mm/px
+    X.strokeStyle = 'rgba(136, 112, 70, 0.28)';
+    X.lineWidth = 0.010;
+    for (let i = -1; i <= 1; i += 0.14) {
+      X.beginPath(); X.moveTo(i, -1); X.lineTo(i + 0.03, 1); X.stroke();
+      X.beginPath(); X.moveTo(-1, i); X.lineTo(1, i + 0.025); X.stroke();
+    }
+    drawTick(0.54, true);
+  }
+];
+
+const PER = 3.6;
+const NL = 4;
+const HOLD = 4.2;
+const TOTAL = (NL - 1) * PER + HOLD;
+
+function frame(ms) {
+  const t0 = RM ? TOTAL - 1.2 : (ms / 1000) % TOTAL;
+  X.setTransform(D, 0, 0, D, 0, 0);
+  X.clearRect(0, 0, W, H);
+
+  const k = Math.min(NL - 1, Math.floor(t0 / PER));
+  const p = k < NL - 1 ? (t0 % PER) / PER : 0;
+  const e0 = Math.max(0, (p - 0.30) / 0.70);
+  const e = e0 < 0.5 ? 4 * e0 * e0 * e0 : 1 - Math.pow(-2 * e0 + 2, 3) / 2;
+
+  // Layout: left info column (0..720), right square viewport (centered at x=1220)
+  const R = Math.min(H * 0.45, 286);
+  const ox0 = W - R - 46;
+  const oy0 = H * 0.50;
+
+  // Left side: 4-step vertical progression stepper
+  const activeFloat = k + (k < NL - 1 ? e : 0);
+  const activeIdx = Math.min(NL - 1, Math.round(activeFloat));
+
+  for (let i = 0; i < NL; i++) {
+    const st = STAGES[i];
+    const isAct = i === activeIdx;
+    const isPast = i < activeIdx;
+    const cy = 62 + i * 136;
+
+    // Connector line
+    if (i < NL - 1) {
+      X.strokeStyle = isPast ? 'rgba(25, 227, 200, 0.55)' : 'rgba(255, 255, 255, 0.12)';
+      X.lineWidth = 2;
+      X.beginPath(); X.moveTo(28, cy + 16); X.lineTo(28, cy + 120); X.stroke();
+    }
+
+    // Card background
+    X.fillStyle = isAct ? 'rgba(28, 36, 86, 0.92)' : 'rgba(18, 24, 58, 0.45)';
+    X.strokeStyle = isAct ? st.accent : 'rgba(255, 255, 255, 0.10)';
+    X.lineWidth = isAct ? 2 : 1;
+    roundRect(62, cy - 38, W - 2 * R - 180, 114, 18);
+    X.fill();
+    X.stroke();
+
+    // Node dot
+    X.fillStyle = isAct ? st.accent : (isPast ? '#19E3C8' : '#252e60');
+    if (isAct) { X.shadowColor = st.accent; X.shadowBlur = 16; }
+    X.beginPath(); X.arc(28, cy + 12, isAct ? 10 : 7, 0, Math.PI * 2); X.fill();
+    X.shadowBlur = 0;
+
+    // Text inside card
+    X.fillStyle = isAct ? st.accent : '#8894c8';
+    X.font = `600 17px ${MONO}`;
+    X.fillText(`${st.code}  ·  ${st.metric}`, 86, cy - 8);
+
+    X.fillStyle = isAct ? '#F2F4FF' : '#96a1d4';
+    X.font = `700 28px ${SANS}`;
+    X.fillText(st.title, 86, cy + 28);
+
+    X.fillStyle = isAct ? '#C6CEF5' : '#6d77a8';
+    X.font = `400 19px ${BODY}`;
+    X.fillText(st.detail, 86, cy + 58);
+  }
+
+  // Right side: high-precision optical viewport frame
+  X.fillStyle = 'rgba(13, 19, 44, 0.9)';
+  X.strokeStyle = 'rgba(143, 132, 255, 0.42)';
+  X.lineWidth = 2;
+  roundRect(ox0 - R - 14, oy0 - R - 14, 2 * R + 28, 2 * R + 28, 22);
+  X.fill();
+  X.stroke();
+
+  X.save();
+  roundRect(ox0 - R, oy0 - R, 2 * R, 2 * R, 12);
+  X.clip();
+
+  if (k < NL - 1) {
+    const s = SC[k];
+    const v = Math.pow(s, e);
+    const cx = TG[k][0] * (1 - v) / (1 - s);
+    const cy = TG[k][1] * (1 - v) / (1 - s);
+    const sc = R / v;
+    const set = (ox, oy, ss) =>
+      X.setTransform(D * sc * ss, 0, 0, D * sc * ss, D * (ox0 + (ox - cx) * sc), D * (oy0 + (oy - cy) * sc));
+
+    set(0, 0, 1);
+    LAYERS[k]();
+
+    set(TG[k][0], TG[k][1], s);
+    X.save();
+    X.beginPath(); X.rect(-1, -1, 2, 2); X.clip();
+    X.globalAlpha = k === 0 ? 1 : Math.min(1, e * 1.6);
+    LAYERS[k + 1]();
+    X.restore();
+
+    // Target zoom-in box on current layer
+    if (e < 0.7) {
+      set(TG[k][0], TG[k][1], s);
+      X.strokeStyle = 'rgba(25, 227, 200, 0.85)';
+      X.lineWidth = 0.05;
+      X.strokeRect(-1, -1, 2, 2);
+    }
+  } else {
+    X.setTransform(D * R, 0, 0, D * R, D * ox0, D * oy0);
+    LAYERS[3]();
+    const q = t0 - (NL - 1) * PER;
+    if (q > 0.9) {
+      const f = Math.min(1, (q - 0.9) / 0.45);
+      X.strokeStyle = '#FF4F6D';
+      X.lineWidth = 0.022;
+      X.beginPath(); X.arc(0, 0, 0.88 - 0.22 * f, 0, Math.PI * 2); X.stroke();
+      for (let a = 0; a < 4; a++) {
+        const an = a * Math.PI / 2;
+        X.beginPath();
+        X.moveTo(Math.cos(an) * 0.44, Math.sin(an) * 0.44);
+        X.lineTo(Math.cos(an) * 0.92, Math.sin(an) * 0.92);
+        X.stroke();
+      }
+    }
+    if (q > 1.8 && q < 2.9) {
+      const f = (q - 1.8) / 1.1;
+      const pulse = Math.sin(f * Math.PI);
+      const g = X.createRadialGradient(0, 0, 0, 0, 0, 0.95);
+      g.addColorStop(0, `rgba(255,255,255,${0.95 * pulse})`);
+      g.addColorStop(0.32, `rgba(110,160,255,${0.85 * pulse})`);
+      g.addColorStop(1, 'rgba(106,92,255,0)');
+      X.fillStyle = g;
+      X.fillRect(-1, -1, 2, 2);
+    }
+  }
+  X.restore();
+
+  // Viewport HUD overlays (untransformed coordinates)
+  X.setTransform(D, 0, 0, D, 0, 0);
+
+  // Top-left resolution pill
+  const curStage = STAGES[activeIdx];
+  X.fillStyle = 'rgba(11, 16, 38, 0.84)';
+  roundRect(ox0 - R + 14, oy0 - R + 14, 300, 38, 10);
+  X.fill();
+  X.fillStyle = curStage.accent;
+  X.font = `600 15px ${MONO}`;
+  X.fillText(curStage.pxInfo, ox0 - R + 28, oy0 - R + 38);
+
+  // Bottom-left physical scale bar
+  const sbX = ox0 - R + 20, sbY = oy0 + R - 24, sbW = 110;
+  X.fillStyle = 'rgba(11, 16, 38, 0.82)';
+  roundRect(sbX - 10, sbY - 30, sbW + 24, 42, 10);
+  X.fill();
+  X.strokeStyle = '#F2F4FF';
+  X.lineWidth = 2.5;
+  X.beginPath();
+  X.moveTo(sbX, sbY - 6); X.lineTo(sbX, sbY);
+  X.lineTo(sbX + sbW, sbY); X.lineTo(sbX + sbW, sbY - 6);
+  X.stroke();
+  X.fillStyle = '#F2F4FF';
+  X.font = `600 14px ${MONO}`;
+  X.fillText(curStage.scaleLabel, sbX + 4, sbY - 12);
+
+  // Bottom-right magnification readout
+  const zf = k < NL - 1
+    ? SC.slice(0, k).reduce((a, b) => a / b, 1) / Math.pow(SC[k], e)
+    : SC.reduce((a, b) => a / b, 1);
+  X.fillStyle = 'rgba(11, 16, 38, 0.84)';
+  roundRect(ox0 + R - 134, oy0 + R - 54, 120, 42, 10);
+  X.fill();
+  X.fillStyle = '#19E3C8';
+  X.font = `700 22px ${MONO}`;
+  X.textAlign = 'right';
+  X.fillText('×' + Math.round(zf).toLocaleString('tr-TR'), ox0 + R - 24, oy0 + R - 26);
+  X.textAlign = 'left';
+
+  // Final lock badge on stage 4
+  if (k === NL - 1) {
+    const q = t0 - (NL - 1) * PER;
+    if (q > 1.1) {
+      const fired = q > 1.9;
+      const txt = fired ? '445 nm DARBE · 50 ms · 0,1 J' : 'KENE DOĞRULANDI · NİŞAN KİLİTLİ';
+      X.font = `700 16px ${MONO}`;
+      const tw = X.measureText(txt).width + 32;
+      X.fillStyle = fired ? 'rgba(255, 79, 109, 0.94)' : 'rgba(106, 92, 255, 0.92)';
+      roundRect(ox0 - tw / 2, oy0 - R + 64, tw, 36, 18);
+      X.fill();
+      X.fillStyle = '#FFFFFF';
+      X.textAlign = 'center';
+      X.fillText(txt, ox0, oy0 - R + 87);
+      X.textAlign = 'left';
+    }
+  }
+
+  if (!RM) requestAnimationFrame(frame);
+}
+
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
+</x-embed><div class="foot">KENELAZER · OTONOM OPTİK KENE MÜCADELESİ</div><div class="pg"></div>
+<aside>Yakınlaşma: önce çayır, sonra 0,7 metrelik mat örtü, sonra geniş kameranın (0,152 mm/px) gördüğü aday, en sonda yakın kameranın (0,031 mm/px) keskin görüntüsü. Sol sütunda ölçek adım adım ilerler.</aside>
+</section>

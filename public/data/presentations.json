@@ -1,5 +1,29 @@
 [
  {
+  "slug": "kenelazer-sunum",
+  "title": "KeneLazer: Otonom Optik Kene Tespit ve 445 nm Lazer Sistemi",
+  "title_en": "KeneLazer: Autonomous Optical Tick Detection & 445 nm Laser System",
+  "event": "Sivas Cumhuriyet Üniversitesi · Bilimsel & Mühendislik Sunumu",
+  "event_en": "Sivas Cumhuriyet University · Scientific & Engineering Presentation",
+  "date": "2026-12",
+  "lang": "tr",
+  "tags": [
+   "Yapay zeka",
+   "Halk sağlığı",
+   "Görüntü işleme"
+  ],
+  "tags_en": [
+   "AI",
+   "Public health",
+   "Image processing"
+  ],
+  "kind": "web",
+  "url": "/sunumlar/kenelazer-sunum/",
+  "cover": "/sunumlar/kenelazer-sunum/cover.jpg",
+  "featured": true,
+  "slides": 18
+ },
+ {
   "slug": "tip-egitiminde-program-tasarimi",
   "title": "Tıp Eğitiminde Program Tasarımı",
   "title_en": "Curriculum & Learning Objectives Design in Medical Education",

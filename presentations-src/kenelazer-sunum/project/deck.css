@@ -1,0 +1,123 @@
+@property --n { syntax: '<integer>'; inherits: false; initial-value: 0 }
+:root {
+  --night: #0B1026;
+  --night2: #121838;
+  --card: #161E47;
+  --violet: #6A5CFF;
+  --vhi: #9A8FFF;
+  --teal: #19E3C8;
+  --coral: #FF4F6D;
+  --amber: #FFB627;
+  --fg: #F4F6FF;
+  --soft: #B4BCEA;
+}
+
+section {
+  background: radial-gradient(ellipse at 20% 10%, #141c44 0%, #0B1026 70%);
+  color: var(--fg);
+  font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  padding: 120px 120px 140px;
+  box-sizing: border-box;
+  counter-increment: page;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: geometricPrecision;
+}
+
+h1, h2, h3 {
+  font-family: 'Sora', 'IBM Plex Sans', sans-serif;
+  margin: 0;
+}
+h1 { font-size: 118px; font-weight: 800; letter-spacing: -3px; line-height: 1.02; }
+h2 { font-size: 60px; font-weight: 700; letter-spacing: -1.4px; line-height: 1.08; }
+h3 { font-size: 30px; font-weight: 700; letter-spacing: -0.4px; line-height: 1.2; }
+p { margin: 0; }
+a { text-decoration: none; }
+
+.eb {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: 3.2px;
+  text-transform: uppercase;
+  color: #19E3C8;
+}
+.lead { font-size: 32px; line-height: 1.38; color: #C2CAFA; }
+.body { font-size: 26px; line-height: 1.42; color: #B4BCEA; }
+.mono { font-family: 'IBM Plex Mono', monospace; }
+.teal { color: #19E3C8; }
+.coral { color: #FF5B78; }
+.amber { color: #FFB627; }
+.vio { color: #9A8FFF; }
+
+.card {
+  background: linear-gradient(155deg, rgba(26, 34, 78, 0.84) 0%, rgba(15, 21, 50, 0.88) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 22px;
+  padding: 28px 34px;
+  box-sizing: border-box;
+  box-shadow: 0 14px 40px rgba(4, 7, 22, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.chip {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  padding: 7px 18px;
+  border-radius: 999px;
+  background: rgba(25, 227, 200, 0.13);
+  color: #19E3C8;
+  border: 1px solid rgba(25, 227, 200, 0.45);
+}
+.chip.c { background: rgba(255, 79, 109, 0.15); color: #FF8AA0; border-color: rgba(255, 79, 109, 0.48); }
+.chip.a { background: rgba(255, 182, 39, 0.15); color: #FFD166; border-color: rgba(255, 182, 39, 0.48); }
+.chip.v { background: rgba(106, 92, 255, 0.22); color: #B5ACFF; border-color: rgba(143, 132, 255, 0.52); }
+
+.frame {
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1.5px solid rgba(143, 132, 255, 0.42);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55), 0 0 80px rgba(106, 92, 255, 0.22);
+}
+
+.foot {
+  position: absolute;
+  left: 120px;
+  bottom: 48px;
+  width: 1200px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 20px;
+  letter-spacing: 2.2px;
+  color: rgba(168, 178, 228, 0.72);
+}
+.pg {
+  position: absolute;
+  right: 120px;
+  bottom: 48px;
+  width: 120px;
+  text-align: right;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 21px;
+  font-weight: 600;
+  color: rgba(168, 178, 228, 0.85);
+}
+.pg::after { content: counter(page); }
+
+.r { animation: rise 0.72s cubic-bezier(0.2, 0.78, 0.25, 1) both; animation-delay: calc(var(--i, 0) * 120ms); }
+.pop { animation: pop 0.78s cubic-bezier(0.2, 0.82, 0.25, 1) both; animation-delay: calc(var(--i, 0) * 160ms); }
+.wipe { animation: wipe 0.9s cubic-bezier(0.6, 0, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 140ms); }
+.kb { animation: kb 2.2s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.drift { animation: drift 16s ease-in-out infinite alternate; }
+.grow { transform-origin: left center; animation: grow 0.95s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 140ms + 220ms); }
+.glowp { animation: glowp 2.8s ease-in-out infinite alternate; }
+.n { animation: count 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(36px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pop { from { opacity: 0; transform: scale(1.12); } to { opacity: 1; transform: scale(1); } }
+@keyframes wipe { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0% 0 0); } }
+@keyframes kb { from { opacity: 0.2; transform: scale(1.06); } to { opacity: 1; transform: scale(1); } }
+@keyframes drift { from { transform: scale(1); } to { transform: scale(1.04); } }
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes glowp { from { box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 28px rgba(106, 92, 255, 0.22); } to { box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 90px rgba(25, 227, 200, 0.32); } }
+@keyframes count { from { --n: 0; } }

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; width: 100%; height: 100%; overflow: hidden;
+    background: transparent;
+    font-family: 'IBM Plex Sans', -apple-system, sans-serif;
+  }
+  svg { display: block; width: 100%; height: 100%; }
+  .flow-cyan { stroke-dasharray: 8 8; animation: dash 1.2s linear infinite; }
+  .flow-vio  { stroke-dasharray: 7 7; animation: dash 1.0s linear infinite; }
+  .flow-cor  { stroke-dasharray: 6 6; animation: dash 0.85s linear infinite; }
+  .flow-amb  { stroke-dasharray: 7 7; animation: dash 1.3s linear infinite; }
+  .flow-net  { stroke-dasharray: 10 8; animation: dash 1.5s linear infinite; }
+  @keyframes dash { to { stroke-dashoffset: -32; } }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 1240 580" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgCard" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#131a3d"/>
+      <stop offset="100%" stop-color="#0b1026"/>
+    </linearGradient>
+    <linearGradient id="edgeZone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#19E3C8" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#6A5CFF" stop-opacity="0.03"/>
+    </linearGradient>
+    <linearGradient id="srvZone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8F84FF" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#FF4F6D" stop-opacity="0.03"/>
+    </linearGradient>
+    <marker id="arrCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1 L9 5 L0 9 z" fill="#19E3C8"/>
+    </marker>
+    <marker id="arrVio" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1 L9 5 L0 9 z" fill="#8F84FF"/>
+    </marker>
+    <marker id="arrCor" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1 L9 5 L0 9 z" fill="#FF4F6D"/>
+    </marker>
+    <marker id="arrAmb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1 L9 5 L0 9 z" fill="#FFB627"/>
+    </marker>
+    <filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+
+  <!-- Outer Container -->
+  <rect x="2" y="2" width="1236" height="576" rx="22" fill="url(#bgCard)" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+
+  <!-- ZONE 1: SAHA CİHAZI (EDGE) -->
+  <rect x="22" y="22" width="760" height="536" rx="18" fill="url(#edgeZone)" stroke="rgba(25,227,200,0.32)" stroke-width="1.5"/>
+  <text x="44" y="54" fill="#F2F4FF" font-family="Sora, sans-serif" font-size="22" font-weight="700">Saha Cihazı (Edge)</text>
+  <text x="44" y="76" fill="#19E3C8" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600">OTONOM KARAR · İNTERNET OLMADAN DA ÇALIŞIR</text>
+
+  <!-- ZONE 2: SUNUCU VE PANEL -->
+  <rect x="828" y="22" width="390" height="536" rx="18" fill="url(#srvZone)" stroke="rgba(143,132,255,0.35)" stroke-width="1.5"/>
+  <text x="850" y="54" fill="#F2F4FF" font-family="Sora, sans-serif" font-size="22" font-weight="700">Sunucu ve Canlı Panel</text>
+  <text x="850" y="76" fill="#A99FFF" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600">FASTAPI · TLS 1.3 · BELİRTEÇ KORUMALI</text>
+
+  <!-- ====== ANIMATED FLOW PATHS ====== -->
+  <!-- Wide Cam -> Pi 5 -->
+  <path d="M 244 150 L 274 150 L 274 196 L 302 196" fill="none" stroke="#19E3C8" stroke-width="2.4" class="flow-cyan" marker-end="url(#arrCyan)"/>
+  <!-- Close Cam -> Pi 5 -->
+  <path d="M 244 264 L 274 264 L 274 222 L 302 222" fill="none" stroke="#19E3C8" stroke-width="2.4" class="flow-cyan" marker-end="url(#arrCyan)"/>
+
+  <!-- Pi 5 -> Safety RP2040 (ARM / FIRE) -->
+  <path d="M 412 262 L 412 332" fill="none" stroke="#8F84FF" stroke-width="2.8" class="flow-vio" marker-end="url(#arrVio)"/>
+  <text x="424" y="303" fill="#A99FFF" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600">UART: ARM / FIRE</text>
+
+  <!-- Radar & PIR -> Safety RP2040 -->
+  <path d="M 244 388 L 302 388" fill="none" stroke="#FFB627" stroke-width="2.6" class="flow-amb" marker-end="url(#arrAmb)"/>
+  <text x="273" y="378" text-anchor="middle" fill="#FFB627" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">KİLİT</text>
+
+  <!-- Safety RP2040 -> Laser & Galvo -->
+  <path d="M 412 436 L 412 464" fill="none" stroke="#FF4F6D" stroke-width="2.8" class="flow-cor" marker-end="url(#arrCor)"/>
+  <text x="424" y="456" fill="#FF7A92" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600">ENABLE + 50 ms TTL</text>
+
+  <!-- Pi 5 -> SQLite Queue -->
+  <path d="M 522 208 L 570 208" fill="none" stroke="#19E3C8" stroke-width="2.4" class="flow-cyan" marker-end="url(#arrCyan)"/>
+
+  <!-- SQLite Queue -> Uploader -->
+  <path d="M 664 256 L 664 316" fill="none" stroke="#19E3C8" stroke-width="2.4" class="flow-cyan" marker-end="url(#arrCyan)"/>
+
+  <!-- Uploader -> HTTPS POST (Cross-zone encrypted bridge!) -->
+  <path d="M 756 364 L 860 364" fill="none" stroke="#8F84FF" stroke-width="3.2" class="flow-net" marker-end="url(#arrVio)" filter="url(#glow)"/>
+  <rect x="768" y="328" width="82" height="24" rx="12" fill="#231f5c" stroke="#8F84FF" stroke-width="1"/>
+  <text x="809" y="344" text-anchor="middle" fill="#D7D1FF" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700">HTTPS</text>
+
+  <!-- POST -> DB -->
+  <path d="M 980 408 L 980 448" fill="none" stroke="#8F84FF" stroke-width="2.4" class="flow-vio" marker-end="url(#arrVio)"/>
+
+  <!-- DB -> Live Panel (Read loop on right) -->
+  <path d="M 1100 494 L 1172 494 L 1172 176 L 1106 176" fill="none" stroke="#19E3C8" stroke-width="2.4" class="flow-cyan" marker-end="url(#arrCyan)"/>
+  <text x="1186" y="340" fill="#19E3C8" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" transform="rotate(90 1186 340)">GET / 15 s YENİLEME</text>
+
+  <!-- ====== NODES ====== -->
+  <!-- Wide Camera -->
+  <g transform="translate(44, 110)">
+    <rect width="200" height="80" rx="14" fill="#17204a" stroke="rgba(25,227,200,0.5)" stroke-width="1.6"/>
+    <text x="16" y="30" fill="#F2F4FF" font-size="16" font-weight="700">Geniş Kamera (CM3)</text>
+    <text x="16" y="52" fill="#19E3C8" font-family="IBM Plex Mono, monospace" font-size="12.5">30 kare/s · 0,152 mm/px</text>
+    <text x="16" y="69" fill="#9ba5d8" font-size="12">Tüm matta aday tespiti</text>
+  </g>
+
+  <!-- Close Camera -->
+  <g transform="translate(44, 224)">
+    <rect width="200" height="80" rx="14" fill="#17204a" stroke="rgba(25,227,200,0.5)" stroke-width="1.6"/>
+    <text x="16" y="30" fill="#F2F4FF" font-size="16" font-weight="700">Yakın Kamera (HQ)</text>
+    <text x="16" y="52" fill="#19E3C8" font-family="IBM Plex Mono, monospace" font-size="12.5">50 mm lens · 0,031 mm/px</text>
+    <text x="16" y="69" fill="#9ba5d8" font-size="12">14 mm eş eksenli makro kare</text>
+  </g>
+
+  <!-- Radar & PIR -->
+  <g transform="translate(44, 344)">
+    <rect width="200" height="88" rx="14" fill="#211f42" stroke="rgba(255,182,39,0.65)" stroke-width="1.6"/>
+    <text x="16" y="30" fill="#FFD166" font-size="16" font-weight="700">24 GHz Radar + PIR</text>
+    <text x="16" y="52" fill="#FFB627" font-family="IBM Plex Mono, monospace" font-size="12.5">LD2410C + AM312</text>
+    <text x="16" y="72" fill="#c9d0f2" font-size="12">Canlı varsa 60 s emniyet kilidi</text>
+  </g>
+
+  <!-- Raspberry Pi 5 + Hailo-8L -->
+  <g transform="translate(306, 152)">
+    <rect width="216" height="110" rx="16" fill="#1e245c" stroke="#8F84FF" stroke-width="2"/>
+    <text x="16" y="30" fill="#FFFFFF" font-size="17" font-weight="700">Raspberry Pi 5</text>
+    <text x="16" y="51" fill="#A99FFF" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600">+ AI HAT+ (Hailo-8L)</text>
+    <text x="16" y="75" fill="#d0d7fa" font-size="12.5">• CNN sınıflama (25 ms)</text>
+    <text x="16" y="95" fill="#d0d7fa" font-size="12.5">• Takip &amp; Galvo X/Y nişanı</text>
+  </g>
+
+  <!-- RP2040 Safety Card -->
+  <g transform="translate(306, 336)">
+    <rect width="216" height="100" rx="16" fill="#271e58" stroke="#A99FFF" stroke-width="2"/>
+    <text x="16" y="30" fill="#FFFFFF" font-size="17" font-weight="700">Güvenlik Kartı RP2040</text>
+    <text x="16" y="52" fill="#19E3C8" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600">TEK ATEŞ YETKİLİSİ</text>
+    <text x="16" y="74" fill="#d0d7fa" font-size="12.5">• 8 seri donanım halkası</text>
+    <text x="16" y="91" fill="#FFB627" font-size="12.5">• 74HC221 · 50 ms sınır</text>
+  </g>
+
+  <!-- Laser & Galvo -->
+  <g transform="translate(306, 468)">
+    <rect width="216" height="72" rx="14" fill="rgba(255,79,109,0.18)" stroke="#FF4F6D" stroke-width="2"/>
+    <text x="16" y="29" fill="#FFFFFF" font-size="16" font-weight="700">Lazer ve Galvo</text>
+    <text x="16" y="52" fill="#FF9CB0" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600">445 nm · 2 W · ±19,3°</text>
+  </g>
+
+  <!-- SQLite Queue -->
+  <g transform="translate(574, 166)">
+    <rect width="182" height="90" rx="14" fill="#17204a" stroke="rgba(25,227,200,0.45)" stroke-width="1.5"/>
+    <text x="16" y="30" fill="#F2F4FF" font-size="16" font-weight="700">Olay Kuyruğu</text>
+    <text x="16" y="52" fill="#19E3C8" font-family="IBM Plex Mono, monospace" font-size="12.5">Yerel SQLite DB</text>
+    <text x="16" y="72" fill="#9ba5d8" font-size="12">Kırpıntı + tekil olay ID</text>
+  </g>
+
+  <!-- Uploader -->
+  <g transform="translate(574, 320)">
+    <rect width="182" height="88" rx="14" fill="#17204a" stroke="rgba(143,132,255,0.5)" stroke-width="1.5"/>
+    <text x="16" y="30" fill="#F2F4FF" font-size="16" font-weight="700">Yükleyici Servis</text>
+    <text x="16" y="52" fill="#A99FFF" font-family="IBM Plex Mono, monospace" font-size="12.5">60 s’de bir · ≤50 olay</text>
+    <text x="16" y="72" fill="#9ba5d8" font-size="12">Tekrarlı kayıt koruması</text>
+  </g>
+
+  <!-- Live Panel (Server top) -->
+  <g transform="translate(864, 128)">
+    <rect width="236" height="96" rx="16" fill="#192356" stroke="#19E3C8" stroke-width="1.8"/>
+    <text x="18" y="32" fill="#FFFFFF" font-size="17" font-weight="700">Canlı İzleme Paneli</text>
+    <text x="18" y="54" fill="#19E3C8" font-family="IBM Plex Mono, monospace" font-size="12.5">/kenelazer/ · GET 15 s</text>
+    <text x="18" y="77" fill="#c7cff5" font-size="12.5">24 s grafik, mat haritası, cinsler</text>
+  </g>
+
+  <!-- POST Endpoint -->
+  <g transform="translate(864, 316)">
+    <rect width="236" height="92" rx="16" fill="#21225c" stroke="#8F84FF" stroke-width="1.8"/>
+    <text x="18" y="30" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="700">POST /api/device/</text>
+    <text x="18" y="50" fill="#A99FFF" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="700">detections</text>
+    <text x="18" y="74" fill="#c7cff5" font-size="12.5">Belirteç doğrulama &amp; şema</text>
+  </g>
+
+  <!-- Server DB -->
+  <g transform="translate(864, 452)">
+    <rect width="236" height="84" rx="16" fill="#17204a" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+    <text x="18" y="32" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="700">device_events</text>
+    <text x="18" y="56" fill="#9ba5d8" font-size="12.5">SQLite + kanıt görüntüleri</text>
+    <text x="18" y="73" fill="#19E3C8" font-family="IBM Plex Mono, monospace" font-size="11.5">idempotent kayıt</text>
+  </g>
+</svg>
+</body>
+</html>
